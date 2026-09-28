@@ -440,3 +440,32 @@ i nachylenie Zipfa (rangi 1–1000) różnią się od `NAI-R` o ≤ 5% (względn
 
 Każdy wynik z kontrolą negatywną obok. Słowa „złamane”, „rozwiązane”, „przełom”, „sukces” nie występują — seria 2
 nie testuje odczytania. Wynik negatywny lub nierozstrzygnięty jest raportowany z tą samą szczegółowością.
+
+---
+
+## Poprawka R6 — 2026-09-28T23:20Z, **przed** jakimkolwiek wynikiem serii 2 (TRAIN ani TEST); doprecyzowania z implementacji
+
+Powód: pisanie kodu serii 2 (`analysis/s2_*.py`, `analysis/h8b_backoff_lm.py`, `analysis/naibbe_l.py`,
+`analysis/banana_multi.py`, `analysis/run_series2.py`) i testów jednostkowych (`tests/test_series2.py`, tylko dane
+syntetyczne). Żaden próg ani żadna hipoteza się nie zmienia.
+
+1. **Kontrola dla korpusów zbiorczych innych niż `LAT-DIPL`** (`ITA/IBR/FRA/DEU/ALL/MED-DIPL`): R5.2 wymaga reguły
+   BANANA-50, a R5.6 uruchamia BANANA-50 tylko dla VMS i `LAT-DIPL`. Rozstrzygam sprzeczność na korzyść R5.6:
+   dla tych korpusów (jak dla pojedynczych rękopisów) kontrolą negatywną jest `NULL-SHUF`; w raporcie oznaczam to.
+2. **`NULL-SHUF` w P1-sel/P2-sel:** znacznik wybrany na prawdziwym TRAIN, oceniany na TEST przetasowanym w wierszach
+   (2 000 permutacji). P3: `full_test` na przetasowanym TEST. P4: `h4.run` na przetasowanym TEST (50 podpróbek
+   połówkowych; używane jest tylko p). P5: modele uczone na przetasowanym TRAIN, oceniane na przetasowanym TEST
+   (bootstrap 300) — jak R2.
+3. **Liczby wewnętrzne przedziałów:** P3 — 50 ponownych losowań do odjęcia biasu w każdej podpróbce (200 w estymacji
+   punktowej); P4 — jak w serii 1 (20/20 wewnątrz podpróbki). P5 dla VMS: bootstrap po foliach (jak seria 1),
+   dla korpusów zbiorczych po stronach, dla rękopisów po wierszach.
+4. **Jednostki indywidualne:** analizuję każdy kwalifikujący się rękopis z `ALL-DIPL` ∪ `MED-DIPL`; do zbiorów
+   odniesienia R5.4 wchodzą tylko rękopisy `ALL-DIPL` (REF-ALL) i `LAT-DIPL` (REF-LAT). P2 w jednostce, która nie
+   spełnia progu akapitów, jest „nieokreślone” i nie wchodzi do rodziny Holma tej jednostki ani do porównania P2.
+5. **Kolejność klas R5.4:** jeśli jednostka spełnia warunek NIEWYJĄTKOWY, klasa to NIEWYJĄTKOWY (warunki WYJĄTKOWY
+   i NIEWYJĄTKOWY wykluczają się, gdy estymata leży w swoim przedziale; reguła rozstrzyga przypadki brzegowe).
+6. **H8b:** w leave-one-out wyboru β także P0 jest liczone bez odłożonego tokenu. Przedział: bootstrap po foliach
+   (VMS), akapitach (kontrole serii 1), stronach (`LAT-DIPL`).
+7. **Etap TRAIN serii 2:** te same analizy z TEST zastąpionym przez TRAIN (ocena w próbie, tylko raport — jak
+   w serii 1); BANANA-50 tylko na etapie TEST.
+8. **Opisowe P1-abbr, P2-class, P4-nohyph i cechy H1 serii 1 (VMS):** 2 000 permutacji.

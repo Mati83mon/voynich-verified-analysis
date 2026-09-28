@@ -16,14 +16,18 @@ from analysis.corpus import UNK, Corpus
 from analysis.stats import N_BOOT, N_DEBIAS, _mi_from_joint, ci, perm_p, rng_for
 
 
-def pairs(corpus: Corpus, group_by: str = "folio") -> dict:
-    """group_by: 'folio' (VMS) or 'para' (controls) - the resampling unit of the bootstrap."""
-    if group_by not in ("folio", "para"):
+def pairs(corpus: Corpus, group_by: str = "folio", drop_hyphenated: bool = False) -> dict:
+    """group_by: 'folio' (VMS; page for diplomatic corpora), 'para' (controls) or 'line' (single manuscripts) -
+    the resampling unit of the interval. An across-line pair requires the last token of line j and the first token
+    of line j+1 to be in the same paragraph (Line.para_last handles paragraphs that start mid-line).
+    drop_hyphenated: skip across-line pairs whose left line ends with an explicit word-division mark."""
+    if group_by not in ("folio", "para", "line"):
         raise ValueError(group_by)
     wx, wy, wg, ax, ay, ag = [], [], [], [], [], []
     lines = corpus.lines
     for j, ln in enumerate(lines):
-        grp = ln.folio if group_by == "folio" else f"{ln.doc}|{ln.para_id}"
+        grp = (ln.folio if group_by == "folio" else f"{ln.doc}|{ln.para_id}" if group_by == "para"
+               else f"{ln.doc}|{ln.line_id}")
         t = ln.tokens
         for a, b in zip(t, t[1:]):
             if a != UNK and b != UNK:
@@ -32,7 +36,9 @@ def pairs(corpus: Corpus, group_by: str = "folio") -> dict:
                 wg.append(grp)
         if j + 1 < len(lines):
             nx = lines[j + 1]
-            if nx.doc == ln.doc and nx.para_id == ln.para_id and not nx.para_start and t and nx.tokens:
+            last_para = ln.para_last if ln.para_last >= 0 else ln.para_id
+            if (nx.doc == ln.doc and nx.para_id == last_para and not nx.para_start and t and nx.tokens
+                    and not (drop_hyphenated and ln.hyphen_end)):
                 a, b = t[-1], nx.tokens[0]
                 if a != UNK and b != UNK:
                     ax.append(ord(a[-1]))
@@ -125,9 +131,10 @@ def half_sample_interval(pr: dict, rng, n_rep: int = N_BOOT, frac: float = 0.5, 
             "D_ci": ci(np.array(Ds)), "R_ci": ci(np.array(Rs))}
 
 
-def run(corpus: Corpus, n_perm: int, n_rep: int = N_BOOT, group_by: str = "folio") -> dict:
-    rng = rng_for(f"H4|{corpus.name}")
-    pr = pairs(corpus, group_by)
+def run(corpus: Corpus, n_perm: int, n_rep: int = N_BOOT, group_by: str = "folio",
+        drop_hyphenated: bool = False) -> dict:
+    rng = rng_for(f"H4|{corpus.name}" + ("|nohyph" if drop_hyphenated else ""))
+    pr = pairs(corpus, group_by, drop_hyphenated)
     out = {"corpus": corpus.name, "resampling_unit": group_by}
     out.update(effect_sizes(pr, rng))
     out.update(permutation_test(pr, rng, n_perm))

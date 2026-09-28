@@ -26,18 +26,19 @@ from analysis.corpus import UNK, Corpus
 from analysis.stats import N_BOOT, ci, rng_for
 
 ALPHABET = "abcdefghijklmnopqrstuvwxyz"
-END = "$"
+END = "\U0010FFFE"          # end-of-word symbol (outside every glyph alphabet used here)
+RARE = "\U0010FFFD"         # series 2: all glyphs below the frequency threshold collapse to this symbol
 B_GRID = [2.0 ** k for k in range(0, 21)]
 EM_ITERS = 500
 PSEUDO = 0.1
 
 
 class CharBigram:
-    def __init__(self, words: list[str], alpha: float = 0.5):
-        syms = list(ALPHABET) + [END]
+    def __init__(self, words: list[str], alpha: float = 0.5, alphabet: str = ALPHABET):
+        syms = list(alphabet) + [END]
         self.idx = {s: i for i, s in enumerate(syms)}
-        self.start = np.full(len(ALPHABET), alpha)
-        self.trans = np.full((len(ALPHABET), len(syms)), alpha)
+        self.start = np.full(len(alphabet), alpha)
+        self.trans = np.full((len(alphabet), len(syms)), alpha)
         for w in words:
             self.start[self.idx[w[0]]] += 1
             for a, b in zip(w, w[1:]):
@@ -62,13 +63,14 @@ class CharBigram:
 
 
 class InteriorModel:
-    def __init__(self, interior_tokens: list[str]):
+    def __init__(self, interior_tokens: list[str], alphabet: str = ALPHABET):
         if not interior_tokens:
             raise ValueError("no interior tokens")
+        self.alphabet = alphabet
         self.c = Counter(interior_tokens)
         self.N = len(interior_tokens)
         self.a = float(len(self.c))
-        self.q = CharBigram(list(self.c.elements()))
+        self.q = CharBigram(list(self.c.elements()), alphabet=alphabet)
         self._cache: dict[str, float] = {}
 
     def prob(self, w: str) -> float:
@@ -81,26 +83,38 @@ class InteriorModel:
         return v
 
 
-def _valid(w: str) -> bool:
-    return w != UNK and all(ch in ALPHABET for ch in w)
+def _valid(w: str, alphabet: str = ALPHABET) -> bool:
+    return w != UNK and all(ch in alphabet for ch in w)
 
 
-def collect(corpus: Corpus, edge: str) -> dict[str, list]:
-    """Edge tokens (with group labels) and interior tokens split by line parity."""
+def _group(ln, group_by: str) -> str:
+    if group_by == "auto":          # series 1: folio for VMS, paragraph for the control corpora
+        return ln.folio if ln.folio.startswith("f") else f"{ln.doc}|{ln.para_id}"
+    if group_by == "page":
+        return ln.doc
+    if group_by == "line":
+        return ln.line_id
+    raise ValueError(group_by)
+
+
+def collect(corpus: Corpus, edge: str, alphabet: str = ALPHABET, group_by: str = "auto",
+            para_initial: bool = False) -> dict[str, list]:
+    """Edge tokens (with group labels) and interior tokens split by line parity.
+    para_initial=True collects the F tokens of paragraph-initial lines instead (used by Naibbe-L, R5.7)."""
     out = {"edge": [], "group": [], "int_even": [], "int_odd": []}
     k = 0
     for ln in corpus.lines:
         t = ln.tokens
         if len(t) < 3:
             continue
-        (out["int_even"] if k % 2 == 0 else out["int_odd"]).extend(w for w in t[1:-1] if _valid(w))
+        (out["int_even"] if k % 2 == 0 else out["int_odd"]).extend(w for w in t[1:-1] if _valid(w, alphabet))
         k += 1
-        if edge == "F" and ln.para_start:
+        if edge == "F" and ln.para_start != para_initial:
             continue
         w = t[0] if edge == "F" else t[-1]
-        if _valid(w):
+        if _valid(w, alphabet):
             out["edge"].append(w)
-            out["group"].append(ln.folio if ln.folio.startswith("f") else f"{ln.doc}|{ln.para_id}")
+            out["group"].append(_group(ln, group_by))
     return out
 
 
@@ -109,9 +123,23 @@ class TransformModel:
         if edge not in ("F", "L"):
             raise ValueError(edge)
         self.base, self.edge = base, edge
+        self.alphabet = base.alphabet
+        self.gidx = {c: i for i, c in enumerate(self.alphabet)}
+        k = len(self.alphabet)
         self.lam = np.array([0.8, 0.1, 0.1])
-        self.pi = np.full(26, 1 / 26)
-        self.rho = np.full(26, 1 / 26)
+        self.pi = np.full(k, 1 / k)
+        self.rho = np.full(k, 1 / k)
+        self._sub_cache: dict[str, float] = {}
+
+    def _subst_sum(self, rest: str) -> float:
+        v = self._sub_cache.get(rest)
+        if v is None:
+            if self.edge == "F":
+                v = sum(self.base.prob(h + rest) for h in self.alphabet)
+            else:
+                v = sum(self.base.prob(rest + h) for h in self.alphabet)
+            self._sub_cache[rest] = v
+        return v
 
     def _features(self, words: list[str]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
         p0 = np.empty(len(words))
@@ -121,14 +149,12 @@ class TransformModel:
         for k, w in enumerate(words):
             if self.edge == "F":
                 gl, rest = w[0], w[1:]
-                s = sum(self.base.prob(h + rest) for h in ALPHABET)
             else:
                 gl, rest = w[-1], w[:-1]
-                s = sum(self.base.prob(rest + h) for h in ALPHABET)
             p0[k] = self.base.prob(w)
             add[k] = self.base.prob(rest) if rest else 0.0
-            sub[k] = s
-            g[k] = ord(gl) - 97
+            sub[k] = self._subst_sum(rest)
+            g[k] = self.gidx[gl]
         return p0, add, sub, g
 
     def fit(self, words: list[str], iters: int = EM_ITERS, tol: float = 1e-10) -> "TransformModel":
@@ -141,8 +167,8 @@ class TransformModel:
             tot = v.sum(1)
             r = v / tot[:, None]
             self.lam = r.mean(0)
-            pa = np.bincount(g, weights=r[:, 1], minlength=26) + PSEUDO
-            pr = np.bincount(g, weights=r[:, 2], minlength=26) + PSEUDO
+            pa = np.bincount(g, weights=r[:, 1], minlength=len(self.alphabet)) + PSEUDO
+            pr = np.bincount(g, weights=r[:, 2], minlength=len(self.alphabet)) + PSEUDO
             self.pi, self.rho = pa / pa.sum(), pr / pr.sum()
             ll = float(np.mean(np.log(tot)))
             if ll - prev < tol:
@@ -157,8 +183,8 @@ class TransformModel:
     def prob(self, w: str) -> float:
         return float(self.probs([w])[0])
 
-    def summary(self) -> dict:
-        top = lambda arr: [(chr(97 + i), round(float(arr[i]), 4)) for i in np.argsort(-arr)[:6]]  # noqa: E731
+    def summary(self, label=lambda c: c) -> dict:
+        top = lambda arr: [(label(self.alphabet[i]), round(float(arr[i]), 4)) for i in np.argsort(-arr)[:6]]  # noqa: E731
         return {"lambda": [round(float(x), 4) for x in self.lam], "top_pi": top(self.pi), "top_rho": top(self.rho)}
 
 
@@ -181,10 +207,29 @@ class MemoryModel:
         return (cnt + self.b * backoff_probs) / (self.N + self.b)
 
 
-def run(train: Corpus, test: Corpus, edge: str, n_boot: int = N_BOOT) -> dict:
-    tr = collect(train, edge)
-    te = collect(test, edge)
-    base = InteriorModel(tr["int_even"])
+def rare_mapping(train: Corpus, min_count: int) -> tuple[str, dict[str, str]]:
+    """Series 2 (R5.2): glyphs with >= min_count occurrences in the TRAIN tokens form the alphabet; every other glyph
+    maps to RARE. Returns (alphabet, mapping) - the mapping is applied to TRAIN and TEST tokens alike."""
+    c = Counter(ch for ln in train.lines for t in ln.tokens if t != UNK for ch in t)
+    keep = sorted(g for g, n in c.items() if n >= min_count)
+    if not keep:
+        raise ValueError("no glyph reaches the frequency threshold")
+    return "".join(keep) + RARE, {g: g for g in keep}
+
+
+def apply_mapping(corpus: Corpus, keep: dict[str, str], name: str | None = None) -> Corpus:
+    new = [tuple(t if t == UNK else "".join(ch if ch in keep else RARE for ch in t) for t in ln.tokens)
+           for ln in corpus.lines]
+    return corpus.with_tokens(new, name or corpus.name)
+
+
+def run(train: Corpus, test: Corpus, edge: str, n_boot: int = N_BOOT, alphabet: str = ALPHABET,
+        group_by: str = "auto", label=lambda c: c) -> dict:
+    tr = collect(train, edge, alphabet, group_by)
+    te = collect(test, edge, alphabet, group_by)
+    if not tr["edge"] or not te["edge"]:
+        raise ValueError(f"no edge tokens for H12 ({train.name} / {test.name})")
+    base = InteriorModel(tr["int_even"], alphabet)
     m0 = TransformModel(base, edge).fit(tr["int_odd"])
     mtr = TransformModel(base, edge).fit(tr["edge"])
     voc = MemoryModel(tr["edge"], m0.probs(tr["edge"]))
@@ -219,4 +264,5 @@ def run(train: Corpus, test: Corpus, edge: str, n_boot: int = N_BOOT) -> dict:
             "p": (1 + int(np.sum(primary <= 0))) / (1 + len(primary)),
             "secondary": {k: {"mean": float(d.mean()), "ci": ci(np.array(boots[k]))} for k, d in diffs.items()
                           if k != "both_minus_voc"},
-            "theta_interior": m0.summary(), "theta_edge": mtr.summary(), "b_voc": voc.b, "b_both": both.b}
+            "theta_interior": m0.summary(label), "theta_edge": mtr.summary(label), "b_voc": voc.b, "b_both": both.b,
+            "alphabet_size": len(alphabet), "bootstrap_unit": group_by}

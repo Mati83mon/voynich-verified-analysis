@@ -43,6 +43,9 @@ class Line:
     language: str = "-"      # IVTFF $L (Currier A/B)
     hand: str = "-"          # IVTFF $H
     has_gap: bool = False    # line contains a drawing interruption <-> or <~>
+    para_last: int = -1      # paragraph of the LAST token when a paragraph starts mid-line (series 2); -1 = para_id
+    hyphen_end: bool = False # explicit line-end word division (series 2 diplomatic corpora)
+    page_idx: int = -1       # page index inside the manuscript, reading order (series 2 diplomatic corpora)
 
     @property
     def folio(self) -> str:
