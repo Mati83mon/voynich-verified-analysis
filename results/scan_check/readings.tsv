@@ -1,0 +1,128 @@
+# H0 readings from Beinecke scans (IIIF manifest 2002046), made from the crops/strips in this folder
+# WITHOUT consulting ZL3b for these folios. Reader: Claude (model), calibrated on TRAIN folio f108r for the
+# shape of line-final m (results/scan_check/calibration). Line numbers are the reader's own, top to bottom.
+# Gallows are read as 'gallows' reliably, their identity (t/k/p/f) with low confidence. '?' = unreadable.
+folio	line	first	last	conf_first	conf_last	note
+f2v	1	k	y	low	high	gallows identity uncertain
+f2v	2	k	n	low	high	
+f2v	3	o	n	high	high	
+f2v	4	s	n	low	high	c with top flourish read as sh
+f2v	5	k	n	low	high	'fc' written above the line not counted
+f2v	6	d	n	high	high	
+f2v	7	d	n	high	high	
+f2v	8	c	y	high	high	
+f26r	1	p	y	low	low	right fragment assigned by slant
+f26r	2	d	r	high	low	
+f26r	3	o	s	high	low	r/s ambiguous
+f26r	4	q	y	high	high	
+f26r	5	r	y	low	low	r/s ambiguous; ending cthay?
+f26r	6	p	y	low	high	
+f26r	7	p	r	low	high	gallows identity uncertain
+f26r	8	d	y	high	high	
+f26r	9	k	y	low	high	gallows identity uncertain
+f26r	10	s	?	low	low	end under the drawing unreadable
+f111r	1	t	y	low	high	
+f111r	2	d	m	high	high	
+f111r	3	d	m	high	high	
+f111r	4	s	r	low	high	
+f111r	5	s	n	low	high	
+f111r	6	d	y	high	high	
+f111r	7	s	m	low	high	
+f111r	8	d	y	high	high	
+f111r	9	y	m	high	high	
+f111r	10	y	y	high	high	
+f111r	11	d	m	high	high	
+f111r	12	d	m	high	high	
+f111r	13	q	n	high	high	
+f111r	14	d	y	high	high	
+f111r	15	s	m	low	high	
+f111r	16	d	y	high	high	
+f111r	17	o	m	high	high	
+f111r	18	d	d	high	low	
+f111r	19	s	y	low	high	
+f111r	20	q	m	high	high	
+f111r	21	d	y	high	high	
+f111r	22	s	y	low	high	
+f111r	23	d	y	high	high	
+f111r	24	s	m	low	high	
+f111r	25	s	y	low	high	
+f111r	26	s	n	low	high	
+f111r	27	d	l	high	low	
+f111r	28	q	m	high	high	
+f111r	29	s	d	low	low	
+f111r	30	q	n	high	high	
+f111r	31	s	y	low	high	
+f111r	32	d	y	high	high	
+f111r	33	q	l	high	low	
+f111r	34	t	d	low	low	
+f111r	35	y	m	high	high	
+f111r	36	t	l	low	low	
+f111r	37	d	y	high	high	
+f111r	38	d	n	high	high	
+f111r	39	s	?	low	low	
+f111r	40	s	l	low	low	
+f111r	41	y	l	high	low	
+f111r	42	q	m	high	low	
+f111r	43	o	y	high	high	
+f111r	44	t	?	low	low	
+f111r	45	o	?	high	low	
+f111r	46	y	m	high	high	
+f111r	47	s	y	low	high	
+f111r	48	t	m	low	high	
+f111r	49	d	l	high	low	
+f111r	50	o	l	high	low	
+f111r	51	t	y	low	high	
+f111r	52	d	m	high	low	
+f111r	53	y	n	high	high	
+f111r	54	k	l	low	low	
+f113r	1	t	y	high	high	
+f113r	2	d	l	high	high	
+f113r	3	s	y	low	high	
+f113r	4	k	d	low	low	
+f113r	5	y	y	high	high	
+f113r	6	s	l	low	high	
+f113r	7	c	n	high	high	
+f113r	8	t	l	high	high	
+f113r	9	d	n	high	high	
+f113r	10	t	y	high	high	
+f113r	11	d	l	high	low	
+f113r	12	y	n	high	high	
+f113r	13	t	y	high	high	
+f113r	14	y	o	high	low	
+f113r	15	c	l	high	high	
+f113r	16	t	m	high	low	
+f113r	17	d	m	high	low	
+f113r	18	y	y	high	high	
+f113r	19	y	l	high	high	
+f113r	20	k	y	low	high	
+f113r	21	a	y	high	high	
+f113r	22	k	m	low	high	
+f113r	23	y	n	high	high	
+f113r	24	d	y	high	high	
+f113r	25	t	y	high	high	
+f113r	26	k	y	low	high	
+f113r	27	k	m	low	high	
+f113r	28	s	m	low	low	
+f113r	29	y	y	high	high	
+f113r	30	t	y	high	high	
+f113r	31	y	y	high	high	
+f113r	32	c	l	high	high	
+f113r	33	y	y	high	high	
+f113r	34	t	y	high	high	
+f113r	35	y	n	high	high	
+f113r	36	d	n	high	high	
+f113r	37	k	l	low	high	
+f113r	38	d	n	high	high	
+f113r	39	t	y	high	high	
+f113r	40	k	m	low	high	
+f113r	41	s	y	low	high	
+f113r	42	t	l	high	high	
+f113r	43	y	m	high	high	
+f113r	44	c	n	high	high	
+f113r	45	k	y	low	high	
+f113r	46	o	l	high	high	
+f113r	47	y	m	high	high	
+f113r	48	k	?	low	low	
+f113r	49	s	l	low	high	
+f113r	50	k	y	low	high	
+f113r	51	y	y	high	high	
