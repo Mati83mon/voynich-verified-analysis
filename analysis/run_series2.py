@@ -155,7 +155,7 @@ def classify(vms_unit: dict, refs: list[tuple[str, dict, dict | None]]) -> dict:
                     "units_at_least_as_strong_and_positive": [r["unit"] for r in stronger_pos],
                     "units_with_bound_reaching_VMS": [r["unit"] for r in rows if not s_vms > r["bound"]],
                     "strongest_reference": best,
-                    "reference_points_quantiles": [float(np.nanquantile([r["point"] for r in rows], q))
+                    "reference_points_quantiles": [float(np.nanquantile([r["point"] for r in rows], q, method="nearest"))
                                                    for q in (0.0, 0.5, 1.0)]}
     n_exc = sum(1 for v in out.values() if v["class"] == "WYJĄTKOWY")
     n_not = sum(1 for v in out.values() if v["class"] == "NIEWYJĄTKOWY")

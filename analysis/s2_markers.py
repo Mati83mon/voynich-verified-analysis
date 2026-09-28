@@ -125,10 +125,22 @@ def bootstrap_E(corpus: Corpus, test_name: str, feature, unit: str, rng, n_boot:
         with np.errstate(divide="ignore", invalid="ignore"):
             vals.append((s[0] / s[1]) / (s[2] / s[3]) if s[1] > 0 and s[3] > 0 else np.nan)
     vals = np.array(vals, dtype=float)
-    finite = vals[~np.isnan(vals)]
-    lo, hi = (float(np.quantile(finite, 0.025)), float(np.quantile(finite, 0.975))) if finite.size else (np.nan, np.nan)
+    defined = vals[~np.isnan(vals)]
+    lo, hi = _quantiles_with_inf(defined)
     return {"E_ci": (lo, hi), "unit": unit, "n_groups": int(len(uniq)), "n_boot": n_boot,
-            "share_inf": float(np.mean(np.isinf(finite))) if finite.size else float("nan")}
+            "share_inf": float(np.mean(np.isinf(defined))) if defined.size else float("nan"),
+            "share_undefined": float(np.mean(np.isnan(vals)))}
+
+
+def _quantiles_with_inf(v: np.ndarray) -> tuple[float, float]:
+    """2.5% / 97.5% quantiles of values that may contain +inf (a resample in which the glyph never occurs in the
+    interior). np.quantile interpolates inf - inf = nan, so +inf is replaced by a sentinel and restored."""
+    if v.size == 0:
+        return float("nan"), float("nan")
+    big = 1e300
+    w = np.where(np.isinf(v), big, v)
+    q = [float(np.quantile(w, a)) for a in (0.025, 0.975)]
+    return tuple(math.inf if x >= 1e299 else x for x in q)
 
 
 def run(train: Corpus, test: Corpus, test_name: str, n_perm: int, rng, unit: str, n_boot: int = N_BOOT,
