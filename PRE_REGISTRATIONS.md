@@ -199,3 +199,24 @@ Jeśli żaden wynik nie przejdzie kryteriów, głównym wnioskiem raportu jest: 
 potwierdzone są tylko opisane właściwości statystyczne tekstu”**. Słowa „złamane”, „rozwiązane”, „przełom”,
 „sukces” nie występują w wynikach, chyba że obok stoi test, n i wynik kontroli negatywnej — a żaden z powyższych
 testów nie dotyczy odczytania treści, więc nie mogą wystąpić w odniesieniu do odczytania manuskryptu.
+
+---
+
+## Poprawka R2 — 2026-09-28T12:40Z, **przed** policzeniem jakiegokolwiek wyniku (TRAIN ani TEST)
+
+Powód: podczas pisania kodu H12 zauważyłem wadę projektu R1. M_voc ze stałym b = liczba typów F zapamiętuje
+słownictwo pozycji nawet wtedy, gdy pozycja nic nie znaczy; płaci za to wariancją. M_tr w takiej sytuacji dostaje
+λ0 ≈ 1 i sprowadza się do P_I. Kryterium „ΔLL > 0” faworyzowałoby więc M_tr także na danych bez efektu.
+Zmiany (dotyczą tylko H12 i szczegółów obliczeń, nie progów H1–H11):
+
+1. **H12:** b w M_voc wybierane na TRAIN przez maksymalizację wiarygodności leave-one-out
+   (P_loo(t) = (c_F(t) − 1 + b·P_I(t)) / (N_F − 1 + b)) na siatce b ∈ {2⁰, 2¹, …, 2²⁰}. Dodaję model
+   M_both = (c_F(w) + b′·P_Mtr(w)) / (N_F + b′), b′ tak samo z LOO — czy po przekształceniu zostaje jeszcze
+   słownictwo specyficzne dla pozycji. Kryterium H12a/H12b bez zmian (ΔLL = M_tr − M_voc na TEST, dolna granica
+   bootstrapu > 0, p_Holm < 0,01). Dodatkowo raportuję ΔLL(M_both − M_tr).
+2. **Kontrola negatywna H12:** modele uczone na TRAIN przetasowanym wewnątrz wierszy i oceniane na TEST
+   przetasowanym wewnątrz wierszy (`NULL-SHUF` dla obu części). Oczekiwanie: ΔLL ≈ 0; jeśli p < 0,05 — H12 nie może
+   być uznana za pozytywną (metoda faworyzuje M_tr).
+3. **Szczegóły obliczeniowe (nie zmieniają statystyk):** w bootstrapie H4 wewnętrzne odjęcie biasu używa
+   20 tasowań i 20 podpróbek na próbę bootstrapową (200 w estymacji punktowej); tokeny o długości 1 w H12
+   mają składnik „dopisania” równy 0; alfabet modelu znaków Q = a–z.
