@@ -1,0 +1,201 @@
+# PRE_REGISTRATIONS — hipotezy zapisane przed testem
+
+**Rejestracja R1:** 2026-09-28T12:10Z (UTC). Dowodem kolejności jest historia gita: ten plik
+trafia do repozytorium w pierwszym commicie, **zanim** powstał kod analiz, zanim zbudowano korpusy
+kontrolne i zanim policzono jakąkolwiek statystykę na zbiorze TRAIN lub TEST tego repozytorium.
+Wyniki TRAIN są commitowane osobno i **przed** uruchomieniem etapu TEST (`python -m analysis.run_all --stage test`
+odmawia pracy, jeśli w `results/train/` nie ma zapisanych wyników TRAIN z tym samym skrótem SHA-256 tego pliku).
+
+Zmiany po rejestracji są dopuszczalne tylko jako **poprawki R2, R3…** dopisane na końcu pliku,
+z datą, powodem i informacją, czy poprawka powstała przed czy po obejrzeniu wyników TRAIN.
+Poprawka po obejrzeniu wyników TEST nie może zmienić rozstrzygnięcia żadnej hipotezy.
+
+---
+
+## 0. Co wiedziałem przed rejestracją (ujawnienie)
+
+To nie jest analiza na ślepo w całości. Przed rejestracją:
+
+1. W poprzednim audycie (`voynich_audit`, a6_morphology_oos) policzyłem na **całym** ZL3b, bez podziału:
+   tokeny zaczynające się od `y` są ok. 2,95× częstsze na początku wiersza; ok. 70% tokenów z końcowym `m`
+   stoi na końcu wiersza (×5,9); 200/260 (77%) akapitów zaczyna się od słowa z galgantem.
+   Hipotezy H1a–H1c są więc **replikacją** na odseparowanych foliach, nie odkryciem.
+2. Literatura: Currier (1976) — wiersz jako jednostka funkcjonalna; E. Vogt (2012, *The Line as a Functional
+   Unit in the Voynich Manuscript*) — pierwsze słowo wiersza dłuższe, drugie krótsze, brak takiego efektu
+   w tekstach łacińskich/włoskich/niemieckich przełamanych na wiersze; P. Feaster (2022, *Rightward and
+   Downward Grapheme Distributions in the Voynich Manuscript*, Int. Conf. on the Voynich Manuscript, CEUR-WS
+   Vol-3313) — `m`, `g` na końcach wierszy, `p`, `f` w pierwszych wierszach akapitów.
+3. F. Stalnecker (`voynich-evidence`, reprodukcja 6/6 PASS) raportuje „prawa gramatyczne” GL13/32/54/57/85
+   jako ilorazy częstości bez testu istotności i bez kontroli generatywnej.
+4. Szyfr Naibbe (Greshko 2025) usuwa spacje tekstu jawnego i szyfruje 1–2-literowe kawałki niezależnie od
+   pozycji w wierszu. Pozycyjne efekty w szyfrogramie mogą się więc pojawić **tylko** jako echo struktury
+   wierszy tekstu jawnego (np. wiersz = werset Dantego). Nie liczyłem tego wcześniej.
+5. Nie liczyłem wcześniej niczego z H3–H8, H11, H12 ani skanów z H0 dla tych czterech foliów.
+
+## 1. Dane i przetwarzanie (zamrożone)
+
+- **Główna transliteracja:** ZL3b (`data/raw/ZL3b-n.txt`, SHA-256 `bf5b6d4a…ccafc`). **Odporność:** IT2a
+  (Takahashi, `data/raw/IT2a-n.txt`, SHA-256 `7f27a8b0…6fb5`). Żadnych danych z ekstrakcji Vision API/LLM.
+- **Jednostki:** tylko tekst akapitowy (drugi znak typu locus = `P`: `@P0`, `+P0`, `*P0`, `=Pt`, `+Pb`…).
+  Etykiety, teksty kołowe i radialne są wyłączone.
+- **Tokenizacja:** `.` i `,` (niepewna spacja) = granica słowa; `[a:b]` → pierwszy wariant; `{..}` → litery
+  w środku; komentarze `<!…>` usunięte; każdy inny znacznik `<…>` = granica słowa. Token zawierający `?`, `*`,
+  kod rzadkiego glifu `@nnn;` lub znak spoza a–z → placeholder `UNK` **na swoim miejscu** (pozycje pozostałych
+  tokenów nie przesuwają się). Pozycje zajęte przez `UNK` są pomijane w liczeniu, ale liczą się do długości wiersza.
+- **Akapit:** zaczyna się od znacznika `<%>` (albo nową stroną), kończy znacznikiem `<$>`.
+- **Pozycje:** F = pierwszy token wiersza, L = ostatni, I = wszystkie pomiędzy. Testy F/I/L używają wierszy
+  o długości ≥ 3 tokeny.
+- **Podział TRAIN/TEST:** `data/split/folio_split.json` (ziarno 1912; jednostka = strona folio, f67v1+f67v2 razem;
+  warstwy = sekcja `$I` × język Currier `$L`; w każdej warstwie n//2 foliów do TEST). 99 foliów TRAIN
+  (2218 wierszy), 92 folia TEST (1901 wierszy).
+- **Protokół:** każda hipoteza jest liczona na TRAIN (raportowane) i na TEST (rozstrzygające). Progi dotyczą TEST.
+  Parametry modeli (H5 słownik wnętrza, H8, H11, H12) uczone **wyłącznie** na TRAIN.
+
+## 2. Kontrole (definicje zamrożone)
+
+| Kod | Co to jest | Rola |
+|---|---|---|
+| `NULL-SHUF` | VMS TEST z tokenami przetasowanymi **w obrębie każdego wiersza** | kontrola negatywna każdego testu pozycyjnego |
+| `BANANA` | VMS TEST, każdy token zastąpiony losowym ciągiem tej samej długości z rozkładu unigramów glifów VMS | kontrola negatywna „banana” |
+| `LAT-R` | łacińska proza (Gesta Romanorum + Apicius, *De re coquinaria*) pocięta na wiersze wg rozkładu długości wierszy i akapitów VMS TRAIN | język naturalny bez struktury wiersza |
+| `LAT-P` | Pliniusz, NH XVI, z łamaniem wierszy wydania drukowanego (plik wejściowy Greshko) | łacina z fizycznymi wierszami |
+| `ITA-V` | Dante, *Commedia*: wiersz = werset, akapit = tercyna | tekst z prawdziwą strukturą wiersza |
+| `NAI-P` | opublikowany szyfrogram Naibbe Greshko dla NH XVI (wiersz = wiersz drukowany) | Naibbe na łacinie z wierszami |
+| `NAI-V` | Naibbe (kod Greshko, wersja z artykułu, ziarno 2025) zastosowany wiersz po wierszu do wersetów *Commedii* | Naibbe z silną strukturą wiersza tekstu jawnego |
+| `NAI-R` | Naibbe (to samo) na ciągłym strumieniu `LAT-R`, szyfrogram pocięty wg rozkładu długości wierszy VMS TRAIN | Naibbe bez struktury wiersza |
+
+Kontrole bez folio dzielone są na TRAIN/TEST według parzystości numeru akapitu (parzyste → TRAIN).
+Albertanus z Brescii (używany w poprzednim audycie) został **wyłączony przed jakąkolwiek analizą**: tekst źródłowy
+w The Latin Library ma sklejone słowa na utraconych łamaniach wierszy (np. `diligatfilialem`, `moribusconformare`),
+co fałszowałoby statystyki pierwszej/ostatniej litery.
+
+## 3. Rodziny testów i korekta
+
+- **Rodzina pierwszorzędowa (Holm, α = 0,01):** H1a, H1b, H1c, H4, H5a, H8.
+- **Rodzina drugorzędowa (Holm, α = 0,01):** H3-first, H3-last, H5b-d, H5b-s, H5b-o, H5b-q, H6, H7, H11, H12a, H12b.
+- H0, H2, H9, H10 to porównania/odporność z własnymi kryteriami (bez Holma; każde p < 0,01).
+- Testy permutacyjne: 10 000 permutacji (pierwszorzędowe), 2 000 (drugorzędowe);
+  p jednostronne = (1 + #{T_null ≥ T_obs}) / (1 + B). Bootstrap: 1 000 prób po foliach (VMS) lub akapitach (kontrole).
+- Ziarno analiz: 20260928 (+ stały offset dla każdego testu).
+- **Wynik „pozytywny” wymaga łącznie:** progu wielkości efektu, p po korekcie Holma < 0,01 na TEST i braku
+  efektu w kontroli negatywnej właściwej dla testu (p > 0,05): `NULL-SHUF` i `BANANA` dla testów pozycyjnych
+  (H1, H3–H8, H12), losowy słownik o tej samej częstości i permutacja etykiet dla H11.
+  Inaczej wynik trafia do `results/negative_findings.md`.
+
+## 4. Hipotezy
+
+### H0 — integralność danych wobec skanów Beinecke
+Na 4 foliach TEST (f2v — H/A, f26r — H/B, f111r i f113r — S/B) wycinam lewą i prawą krawędź bloku tekstu
+z oficjalnych skanów IIIF Yale (manifest 2002046) i odczytuję pierwszy i ostatni glif każdego wiersza
+**bez wyświetlania transliteracji**. Odczyty zapisuję i commituję w `results/scan_check/readings.tsv`
+**przed** porównaniem z ZL3b. Cechy binarne: pierwszy glif = `y`; pierwszy glif ∈ {p,t,k,f}; ostatni glif = `m`.
+**Kryterium:** zgodność ≥ 90% dla każdej cechy na wierszach, które da się jednoznacznie przyporządkować.
+Zastrzeżenie: mój odczyt glifów ma znany błąd (w poprzednim audycie przeoczyłem `y` na f112v), więc niezgodność
+może być moim błędem; wycinki są w repo do weryfikacji przez człowieka.
+
+### H1a — `y` na początku wiersza (replikacja)
+Populacja: wiersze ≥ 3 tokeny, **nie** pierwsze w akapicie. E = P(pierwszy glif = `y` | F) / P(pierwszy glif = `y` | I),
+I z tych samych wierszy. Null: permutacja tokenów w obrębie wiersza. **Pozytyw:** E ≥ 2,0 i p_Holm < 0,01.
+
+### H1b — `m` na końcu wiersza (replikacja)
+Populacja: wszystkie wiersze ≥ 3 tokeny. E = P(ostatni glif = `m` | L) / P(ostatni glif = `m` | I).
+**Pozytyw:** E ≥ 3,0 i p_Holm < 0,01.
+
+### H1c — galganty na początku akapitu (replikacja)
+Populacja: pierwsze wiersze akapitów, ≥ 3 tokeny. E = P(pierwszy glif ∈ {p,t,k,f} | F) / P(to samo | I), I z tych
+samych wierszy. **Pozytyw:** E ≥ 3,0 i p_Holm < 0,01.
+
+### H1d — profil eksploracyjny (bez progu)
+Dla każdego glifu: wzbogacenie jako pierwszy glif na F i ostatni na L (TEST, p z korektą Holma w obrębie profilu);
+średnia długość tokenu na F, na drugiej pozycji i na I (sprawdzenie efektu Vogta). Tylko opis.
+
+### H2 — czy Naibbe odtwarza H1a–H1c
+Te same statystyki na `NAI-P`, `NAI-V`, `NAI-R` (wszystkie wiersze danej kontroli, 10 000 permutacji).
+Naibbe **odtwarza** efekt X, jeśli E ≥ 1,5 i p < 0,01 w tym samym kierunku.
+Przewidywanie: `NAI-R` nie odtwarza żadnego. Dla `NAI-P` i `NAI-V` brak przewidywania — to pytanie otwarte.
+Reguła wniosku: efekt VMS jest „niewyjaśniony przez Naibbe w opublikowanej postaci” tylko jeśli przechodzi H1x
+na TEST i **żadna** z trzech kontroli Naibbe go nie odtwarza.
+
+### H3 — zależność pozycja–glif bez założeń o alfabecie
+Dla każdego wiersza ≥ 3 tokeny bierzemy trójkę: F, L i jeden losowy token I (klasy zrównoważone 1/3).
+U = [MI(klasa; glif) − średnia MI po 200 tasowaniach wewnątrz wiersza] / H(glif), osobno dla pierwszego
+glifu (H3-first) i ostatniego (H3-last). Wszystkie korpusy podpróbkowane do tej samej liczby wierszy
+(minimum po korpusach, 50 powtórzeń; raport mediany i przedziału 2,5–97,5%).
+**Pozytyw dla VMS TEST:** U ≥ 0,01, U ≥ 3 × max(U) z `LAT-R`, `LAT-P`, `NAI-R`, i dolna granica przedziału VMS
+powyżej górnej granicy każdej z tych trzech kontroli; p (permutacja wewnątrz wiersza) po Holmie < 0,01.
+`ITA-V`, `NAI-V`, `NAI-P` raportowane opisowo.
+
+### H4 — styk słów przez granicę wiersza
+Pary sąsiednich tokenów: wewnątrz wiersza (w_i, w_{i+1}) oraz przez granicę (ostatni token wiersza j, pierwszy
+wiersza j+1, oba w tym samym akapicie). X = ostatni glif lewego, Y = pierwszy glif prawego. MI z odjętym
+biasem (200 tasowań Y), pary wewnętrzne podpróbkowane do liczby par granicznych (200 powtórzeń, mediana).
+D = MI_wewn − MI_gran [bity], R = MI_gran / MI_wewn.
+p: permutacja etykiet „wewnątrz/granica” między parami (10 000). **Pozytyw (VMS TEST):** R < 0,5, górna granica
+bootstrapu R < 0,8, p_Holm < 0,01.
+**Warunek ważności metody:** dla `NAI-R` (granice wierszy arbitralne) przedział R musi zawierać 1; jeśli nie —
+metoda uznana za wadliwą, a H4 za nierozstrzygniętą.
+
+### H5a — czy `y` na początku wiersza to przedrostek do zwykłego słowa (nowe, na ślepo)
+V_I = typy o liczności ≥ 5 wśród tokenów I w TRAIN (zamrożone). A = tokeny F (wiersze nie-pierwsze w akapicie)
+zaczynające się od `y`, długość ≥ 3. B = tokeny I zaczynające się od `y`, długość ≥ 3.
+trafienie(t) = t[1:] ∈ V_I. RR = trafienia(A)/|A| : trafienia(B)/|B|, test Fishera jednostronny.
+**Pozytyw:** RR ≥ 1,5 i p_Holm < 0,01; w `NULL-SHUF` RR < 1,2.
+Interpretacja dopuszczalna przy wyniku pozytywnym: „`y` na początku wiersza zachowuje się jak element doklejany
+do słów występujących normalnie wewnątrz wiersza”. Niedopuszczalna: cokolwiek o znaczeniu `y`.
+
+### H5b — to samo dla pierwszego glifu `d`, `s`, `o`, `q` (drugorzędowe)
+Definicje jak H5a z podmienionym glifem. Pozytyw: RR ≥ 1,5 i p_Holm < 0,01.
+
+### H6 — galgant na początku akapitu jako przedrostek
+A = tokeny F pierwszych wierszy akapitów zaczynające się od {p,t,k,f}, długość ≥ 3; B = tokeny I (wszystkie wiersze)
+zaczynające się od {p,t,k,f}, długość ≥ 3; trafienie = t[1:] ∈ V_I. Pozytyw: RR ≥ 1,5 i p_Holm < 0,01.
+
+### H7 — końcowe `m` jako wariant innego zakończenia
+A = tokeny L kończące się na `m`, długość ≥ 2; B = tokeny I kończące się na `m`, długość ≥ 2.
+trafienie(t) = istnieje x ∈ {r, l, n, s, y, iin} takie, że t[:-1] + x ∈ V_I. Pozytyw: RR ≥ 1,5 i p_Holm < 0,01.
+
+### H8 — ile informacji niesie pozycja (model językowy, na ślepo)
+M0: unigram wszystkich tokenów TRAIN (add-k, k = 0,5, klasa UNK dla nieznanych). M1: unigram zależny od pozycji
+(F-akapitu, F, L, I), interpolowany z M0, λ = 0,5. G = średni log2 P_M1 − log2 P_M0 na tokenach TEST (bity/token).
+p: permutacja tokenów TEST wewnątrz wierszy (model bez zmian). Bootstrap po foliach TEST.
+**Pozytyw:** G ≥ 0,05, dolna granica przedziału > 0, p_Holm < 0,01, i G_VMS ≥ 2 × max(G) z `LAT-P`, `NAI-P`, `NAI-R`.
+
+### H9 — odporność H1a i H1b
+Pozytyw H9 wymaga, by H1a i H1b przeszły osobno: (a) na IT2a TEST z progami H1; (b) dla każdej ręki
+(`$H` = 1, 2, 3; ręce z ≥ 100 wierszami TEST) z E ≥ 1,5 i p < 0,05; (c) na wierszach bez przerwy rysunkowej
+`<->`; (d) przy niepewnych spacjach `,` traktowanych jako brak spacji.
+
+### H10 — prawa gramatyczne Stalneckera (GL13, GL32, GL54, GL57, GL85)
+(a) Kalibracja: jego loader i definicje przeniesione 1:1 na pełny ZL3b muszą odtworzyć jego ilorazy
+6,479 / 4,965 / 1,757 / 5,604 / 0,330 (±0,001). (b) Te same definicje ilorazów (opener = pierwszy wiersz akapitu,
+kontynuacja = pozostałe) na VMS TRAIN i TEST, z p z permutacji wewnątrz wiersza (2 000).
+Prawo **replikuje się**, jeśli na TEST iloraz spełnia jego próg i p < 0,01. (c) Te same ilorazy na `NAI-P`,
+`NAI-V`, `NAI-R`: prawo jest **specyficzne dla VMS**, jeśli żadna kontrola Naibbe nie spełnia jego progu przy p < 0,01.
+
+### H11 — test „znaczenia” na ślepo: czy słowa przewidują sekcję (jedyny test semantyczny)
+Tylko folia języka Currier B, sekcje H, B, S. TRAIN: dla typów z ≥ 5 wystąpieniami liczę udział sekcji
+znormalizowany przez rozmiar sekcji; typ z udziałem ≥ 0,8 trafia do słownika słowo → sekcja.
+TEST: trafność = odsetek tokenów TEST ze słownika, dla których sekcja folio = etykieta.
+Kontrola (zasada 3): 1 000 losowych słowników — każde hasło zastąpione losowym typem TRAIN z tego samego
+przedziału częstości (kosze log2), z tą samą etykietą. Druga kontrola: permutacja etykiet sekcji między foliami TEST.
+**Pozytyw:** p < 0,01 względem losowych słowników po Holmie i trafność − średnia losowych ≥ 0,10.
+Wynik pozytywny oznacza tylko „rozkład słownictwa zależy od sekcji” — nie tłumaczenie. Raportuję skład rąk
+pisarskich w sekcjach, bo ręka i sekcja mogą być nierozdzielne.
+
+### H12 — mechanizm: przekształcenie słowa czy osobne słownictwo pozycji (porównanie modeli generatywnych)
+P_I: model słów wnętrza TRAIN, P_I(w) = (c_I(w) + a·Q(w)) / (N_I + a), a = liczba typów I, Q = model bigramów
+znaków (add-0,5, ≥ 1 znak). Dla tokenów F (wiersze nie-pierwsze w akapicie):
+- M_voc: (c_F(w) + b·P_I(w)) / (N_F + b), b = liczba typów F w TRAIN (pamięć słownictwa pozycji);
+- M_tr: λ0·P_I(w) + λ1·Σ_g π_g·[w = g + v]·P_I(v) + λ2·Σ_g ρ_g·[w₀ = g]·Σ_h P_I(h + w[1:])
+  (dopisanie glifu albo podmiana pierwszego glifu; λ, π, ρ z EM na TRAIN).
+H12a: ΔLL = średni log2 P_Mtr − log2 P_Mvoc na tokenach F z TEST. **Pozytyw:** ΔLL > 0, dolna granica bootstrapu
+po foliach > 0, p_Holm < 0,01 (p z bootstrapu: odsetek prób z ΔLL ≤ 0).
+H12b: analogicznie dla tokenów L (dopisanie ostatniego glifu albo podmiana ostatniego glifu).
+Raportuję też M0 = P_I oraz nauczone π, ρ.
+
+## 5. Reguła końcowa
+
+Jeśli żaden wynik nie przejdzie kryteriów, głównym wnioskiem raportu jest: **„brak przekonującego rozwiązania;
+potwierdzone są tylko opisane właściwości statystyczne tekstu”**. Słowa „złamane”, „rozwiązane”, „przełom”,
+„sukces” nie występują w wynikach, chyba że obok stoi test, n i wynik kontroli negatywnej — a żaden z powyższych
+testów nie dotyczy odczytania treści, więc nie mogą wystąpić w odniesieniu do odczytania manuskryptu.
