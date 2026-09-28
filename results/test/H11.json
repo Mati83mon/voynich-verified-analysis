@@ -1,0 +1,433 @@
+{
+ "main": {
+  "train": "VMS:train",
+  "test": "VMS:test",
+  "hand": null,
+  "sections": [
+   "H",
+   "B",
+   "S"
+  ],
+  "dictionary_size": 46,
+  "dictionary_by_section": {
+   "H": 10,
+   "S": 19,
+   "B": 17
+  },
+  "train_accuracy": 0.8635437881873728,
+  "train_tokens_covered": 491,
+  "train_random_mean": 0.38887762762843037,
+  "test_accuracy": 0.6378378378378379,
+  "test_tokens_covered": 370,
+  "test_random_mean": 0.3736483254895158,
+  "test_random_q99": 0.4712075447238786,
+  "p_vs_random": 0.000999000999000999,
+  "random_entries_from_neighbour_bin": 0.0,
+  "label_perm_mean": 0.3122594594594595,
+  "p_vs_label_perm": 0.000999000999000999,
+  "test_folios_per_section": {
+   "H": 15,
+   "B": 9,
+   "S": 11
+  },
+  "majority_token_share": 0.5178110480123903,
+  "lines_per_section_by_hand": {
+   "H": {
+    "2": 254,
+    "5": 62,
+    "3": 61
+   },
+   "B": {
+    "2": 745
+   },
+   "S": {
+    "3": 1039,
+    "?": 45
+   }
+  },
+  "example_entries": [
+   [
+    "chal",
+    "S"
+   ],
+   [
+    "chdal",
+    "H"
+   ],
+   [
+    "cheal",
+    "S"
+   ],
+   [
+    "chedain",
+    "S"
+   ],
+   [
+    "chedal",
+    "S"
+   ],
+   [
+    "cheeo",
+    "S"
+   ],
+   [
+    "chekar",
+    "H"
+   ],
+   [
+    "cheky",
+    "H"
+   ],
+   [
+    "cheo",
+    "S"
+   ],
+   [
+    "cho",
+    "S"
+   ],
+   [
+    "chodaiin",
+    "S"
+   ],
+   [
+    "daiir",
+    "H"
+   ],
+   [
+    "keody",
+    "H"
+   ],
+   [
+    "lkaiin",
+    "S"
+   ],
+   [
+    "ly",
+    "B"
+   ],
+   [
+    "okchedy",
+    "S"
+   ],
+   [
+    "okeeo",
+    "S"
+   ],
+   [
+    "okeody",
+    "H"
+   ],
+   [
+    "olchedy",
+    "B"
+   ],
+   [
+    "olkain",
+    "B"
+   ],
+   [
+    "olkedy",
+    "B"
+   ],
+   [
+    "olol",
+    "B"
+   ],
+   [
+    "olshedy",
+    "B"
+   ],
+   [
+    "olshey",
+    "B"
+   ],
+   [
+    "orol",
+    "B"
+   ]
+  ]
+ },
+ "within_hand": {
+  "2": {
+   "train": "VMS:train|hand2",
+   "test": "VMS:test|hand2",
+   "hand": "2",
+   "sections": [
+    "H",
+    "B"
+   ],
+   "dictionary_size": 70,
+   "dictionary_by_section": {
+    "H": 12,
+    "B": 58
+   },
+   "train_accuracy": 0.9463373083475298,
+   "train_tokens_covered": 1174,
+   "train_random_mean": 0.7397552178066135,
+   "test_accuracy": 0.8545279383429673,
+   "test_tokens_covered": 1038,
+   "test_random_mean": 0.6256723864758269,
+   "test_random_q99": 0.6887103090747297,
+   "p_vs_random": 0.001996007984031936,
+   "random_entries_from_neighbour_bin": 0.0,
+   "label_perm_mean": 0.4451599229287091,
+   "p_vs_label_perm": 0.001996007984031936,
+   "test_folios_per_section": {
+    "H": 12,
+    "B": 9
+   },
+   "majority_token_share": 0.6518852264643111,
+   "lines_per_section_by_hand": {
+    "H": {
+     "2": 254
+    },
+    "B": {
+     "2": 745
+    }
+   },
+   "example_entries": [
+    [
+     "air",
+     "H"
+    ],
+    [
+     "ar",
+     "H"
+    ],
+    [
+     "cheky",
+     "H"
+    ],
+    [
+     "cheor",
+     "B"
+    ],
+    [
+     "ches",
+     "B"
+    ],
+    [
+     "chol",
+     "B"
+    ],
+    [
+     "dain",
+     "B"
+    ],
+    [
+     "dam",
+     "H"
+    ],
+    [
+     "dol",
+     "B"
+    ],
+    [
+     "kain",
+     "B"
+    ],
+    [
+     "kar",
+     "H"
+    ],
+    [
+     "keedy",
+     "B"
+    ],
+    [
+     "lchedy",
+     "B"
+    ],
+    [
+     "lol",
+     "B"
+    ],
+    [
+     "lshedy",
+     "B"
+    ],
+    [
+     "ly",
+     "B"
+    ],
+    [
+     "ody",
+     "H"
+    ],
+    [
+     "okeey",
+     "B"
+    ],
+    [
+     "okol",
+     "B"
+    ],
+    [
+     "ol",
+     "B"
+    ],
+    [
+     "olchedy",
+     "B"
+    ],
+    [
+     "olchey",
+     "B"
+    ],
+    [
+     "olkain",
+     "B"
+    ],
+    [
+     "olkedy",
+     "B"
+    ],
+    [
+     "olkeedy",
+     "B"
+    ]
+   ]
+  },
+  "3": {
+   "train": "VMS:train|hand3",
+   "test": "VMS:test|hand3",
+   "hand": "3",
+   "sections": [
+    "H",
+    "S"
+   ],
+   "dictionary_size": 155,
+   "dictionary_by_section": {
+    "H": 26,
+    "S": 129
+   },
+   "train_accuracy": 0.9079271294928607,
+   "train_tokens_covered": 2031,
+   "train_random_mean": 0.8684497673601334,
+   "test_accuracy": 0.8444302176696543,
+   "test_tokens_covered": 1562,
+   "test_random_mean": 0.8486296285412229,
+   "test_random_q99": 0.8716099079260679,
+   "p_vs_random": 0.6347305389221557,
+   "random_entries_from_neighbour_bin": 0.5548387096774193,
+   "label_perm_mean": 0.7513828425096031,
+   "p_vs_label_perm": 0.007984031936127744,
+   "test_folios_per_section": {
+    "H": 2,
+    "S": 11
+   },
+   "majority_token_share": 0.9337181158071123,
+   "lines_per_section_by_hand": {
+    "H": {
+     "3": 61
+    },
+    "S": {
+     "3": 1039
+    }
+   },
+   "example_entries": [
+    [
+     "aiir",
+     "S"
+    ],
+    [
+     "ain",
+     "S"
+    ],
+    [
+     "al",
+     "S"
+    ],
+    [
+     "am",
+     "H"
+    ],
+    [
+     "chal",
+     "S"
+    ],
+    [
+     "chckhey",
+     "S"
+    ],
+    [
+     "chdaiin",
+     "H"
+    ],
+    [
+     "chdar",
+     "S"
+    ],
+    [
+     "chdy",
+     "H"
+    ],
+    [
+     "cheal",
+     "S"
+    ],
+    [
+     "chear",
+     "S"
+    ],
+    [
+     "checkhy",
+     "S"
+    ],
+    [
+     "chedaiin",
+     "H"
+    ],
+    [
+     "chedain",
+     "S"
+    ],
+    [
+     "chedal",
+     "S"
+    ],
+    [
+     "cheeo",
+     "S"
+    ],
+    [
+     "chees",
+     "S"
+    ],
+    [
+     "cheo",
+     "S"
+    ],
+    [
+     "cheol",
+     "S"
+    ],
+    [
+     "cheor",
+     "H"
+    ],
+    [
+     "cheos",
+     "S"
+    ],
+    [
+     "ches",
+     "S"
+    ],
+    [
+     "chey",
+     "S"
+    ],
+    [
+     "chl",
+     "S"
+    ],
+    [
+     "cho",
+     "S"
+    ]
+   ]
+  }
+ }
+}
