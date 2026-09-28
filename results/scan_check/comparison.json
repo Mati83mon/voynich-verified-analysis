@@ -1,0 +1,703 @@
+{
+ "per_folio": {
+  "f2v": {
+   "lines_read": 8,
+   "lines_ZL3b": 8,
+   "aligned": 8,
+   "agreement": {
+    "first_is_y": {
+     "n": 8,
+     "agreement": 1.0,
+     "positives_reading": 0,
+     "positives_ZL3b": 0,
+     "positives_both": 0
+    },
+    "first_is_gallows": {
+     "n": 8,
+     "agreement": 1.0,
+     "positives_reading": 3,
+     "positives_ZL3b": 3,
+     "positives_both": 3
+    },
+    "last_is_m": {
+     "n": 8,
+     "agreement": 1.0,
+     "positives_reading": 0,
+     "positives_ZL3b": 0,
+     "positives_both": 0
+    },
+    "first_glyph_exact": {
+     "n": 8,
+     "agreement": 1.0
+    },
+    "last_glyph_exact": {
+     "n": 8,
+     "agreement": 1.0
+    }
+   },
+   "disagreements": []
+  },
+  "f26r": {
+   "lines_read": 10,
+   "lines_ZL3b": 10,
+   "aligned": 10,
+   "agreement": {
+    "first_is_y": {
+     "n": 10,
+     "agreement": 1.0,
+     "positives_reading": 0,
+     "positives_ZL3b": 0,
+     "positives_both": 0
+    },
+    "first_is_gallows": {
+     "n": 10,
+     "agreement": 0.9,
+     "positives_reading": 4,
+     "positives_ZL3b": 3,
+     "positives_both": 3
+    },
+    "last_is_m": {
+     "n": 9,
+     "agreement": 1.0,
+     "positives_reading": 0,
+     "positives_ZL3b": 0,
+     "positives_both": 0
+    },
+    "first_glyph_exact": {
+     "n": 10,
+     "agreement": 0.7
+    },
+    "last_glyph_exact": {
+     "n": 9,
+     "agreement": 0.8888888888888888
+    }
+   },
+   "disagreements": [
+    {
+     "reading_line": 2,
+     "ZL3b_line": 2,
+     "reading": [
+      "d",
+      "r"
+     ],
+     "ZL3b": [
+      "d",
+      "s"
+     ]
+    },
+    {
+     "reading_line": 5,
+     "ZL3b_line": 5,
+     "reading": [
+      "r",
+      "y"
+     ],
+     "ZL3b": [
+      "s",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 6,
+     "ZL3b_line": 6,
+     "reading": [
+      "p",
+      "y"
+     ],
+     "ZL3b": [
+      "r",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 9,
+     "ZL3b_line": 9,
+     "reading": [
+      "k",
+      "y"
+     ],
+     "ZL3b": [
+      "t",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 10,
+     "ZL3b_line": 10,
+     "reading": [
+      "s",
+      "?"
+     ],
+     "ZL3b": [
+      "s",
+      "l"
+     ]
+    }
+   ]
+  },
+  "f111r": {
+   "lines_read": 54,
+   "lines_ZL3b": 54,
+   "aligned": 54,
+   "agreement": {
+    "first_is_y": {
+     "n": 54,
+     "agreement": 1.0,
+     "positives_reading": 6,
+     "positives_ZL3b": 6,
+     "positives_both": 6
+    },
+    "first_is_gallows": {
+     "n": 54,
+     "agreement": 1.0,
+     "positives_reading": 7,
+     "positives_ZL3b": 7,
+     "positives_both": 7
+    },
+    "last_is_m": {
+     "n": 49,
+     "agreement": 0.9795918367346939,
+     "positives_reading": 14,
+     "positives_ZL3b": 15,
+     "positives_both": 14
+    },
+    "first_glyph_exact": {
+     "n": 54,
+     "agreement": 0.8888888888888888
+    },
+    "last_glyph_exact": {
+     "n": 49,
+     "agreement": 0.9591836734693877
+    }
+   },
+   "disagreements": [
+    {
+     "reading_line": 1,
+     "ZL3b_line": 1,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "k",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 4,
+     "ZL3b_line": 4,
+     "reading": [
+      "s",
+      "r"
+     ],
+     "ZL3b": [
+      "s",
+      "m"
+     ]
+    },
+    {
+     "reading_line": 20,
+     "ZL3b_line": 20,
+     "reading": [
+      "q",
+      "m"
+     ],
+     "ZL3b": [
+      "q",
+      "?"
+     ]
+    },
+    {
+     "reading_line": 24,
+     "ZL3b_line": 24,
+     "reading": [
+      "s",
+      "m"
+     ],
+     "ZL3b": [
+      "s",
+      "?"
+     ]
+    },
+    {
+     "reading_line": 34,
+     "ZL3b_line": 34,
+     "reading": [
+      "t",
+      "d"
+     ],
+     "ZL3b": [
+      "t",
+      "r"
+     ]
+    },
+    {
+     "reading_line": 36,
+     "ZL3b_line": 36,
+     "reading": [
+      "t",
+      "l"
+     ],
+     "ZL3b": [
+      "p",
+      "l"
+     ]
+    },
+    {
+     "reading_line": 39,
+     "ZL3b_line": 39,
+     "reading": [
+      "s",
+      "?"
+     ],
+     "ZL3b": [
+      "s",
+      "r"
+     ]
+    },
+    {
+     "reading_line": 44,
+     "ZL3b_line": 44,
+     "reading": [
+      "t",
+      "?"
+     ],
+     "ZL3b": [
+      "p",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 45,
+     "ZL3b_line": 45,
+     "reading": [
+      "o",
+      "?"
+     ],
+     "ZL3b": [
+      "o",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 48,
+     "ZL3b_line": 48,
+     "reading": [
+      "t",
+      "m"
+     ],
+     "ZL3b": [
+      "p",
+      "m"
+     ]
+    },
+    {
+     "reading_line": 51,
+     "ZL3b_line": 51,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "p",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 54,
+     "ZL3b_line": 54,
+     "reading": [
+      "k",
+      "l"
+     ],
+     "ZL3b": [
+      "t",
+      "l"
+     ]
+    }
+   ]
+  },
+  "f113r": {
+   "lines_read": 51,
+   "lines_ZL3b": 51,
+   "aligned": 51,
+   "agreement": {
+    "first_is_y": {
+     "n": 50,
+     "agreement": 1.0,
+     "positives_reading": 13,
+     "positives_ZL3b": 13,
+     "positives_both": 13
+    },
+    "first_is_gallows": {
+     "n": 50,
+     "agreement": 1.0,
+     "positives_reading": 19,
+     "positives_ZL3b": 19,
+     "positives_both": 19
+    },
+    "last_is_m": {
+     "n": 50,
+     "agreement": 0.92,
+     "positives_reading": 8,
+     "positives_ZL3b": 8,
+     "positives_both": 6
+    },
+    "first_glyph_exact": {
+     "n": 50,
+     "agreement": 0.6
+    },
+    "last_glyph_exact": {
+     "n": 50,
+     "agreement": 0.86
+    }
+   },
+   "disagreements": [
+    {
+     "reading_line": 1,
+     "ZL3b_line": 1,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "?",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 4,
+     "ZL3b_line": 4,
+     "reading": [
+      "k",
+      "d"
+     ],
+     "ZL3b": [
+      "k",
+      "m"
+     ]
+    },
+    {
+     "reading_line": 8,
+     "ZL3b_line": 8,
+     "reading": [
+      "t",
+      "l"
+     ],
+     "ZL3b": [
+      "p",
+      "l"
+     ]
+    },
+    {
+     "reading_line": 10,
+     "ZL3b_line": 10,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "p",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 11,
+     "ZL3b_line": 11,
+     "reading": [
+      "d",
+      "l"
+     ],
+     "ZL3b": [
+      "d",
+      "m"
+     ]
+    },
+    {
+     "reading_line": 13,
+     "ZL3b_line": 13,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "p",
+      "o"
+     ]
+    },
+    {
+     "reading_line": 14,
+     "ZL3b_line": 14,
+     "reading": [
+      "y",
+      "o"
+     ],
+     "ZL3b": [
+      "y",
+      "l"
+     ]
+    },
+    {
+     "reading_line": 15,
+     "ZL3b_line": 15,
+     "reading": [
+      "c",
+      "l"
+     ],
+     "ZL3b": [
+      "c",
+      "n"
+     ]
+    },
+    {
+     "reading_line": 16,
+     "ZL3b_line": 16,
+     "reading": [
+      "t",
+      "m"
+     ],
+     "ZL3b": [
+      "p",
+      "r"
+     ]
+    },
+    {
+     "reading_line": 21,
+     "ZL3b_line": 21,
+     "reading": [
+      "a",
+      "y"
+     ],
+     "ZL3b": [
+      "o",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 22,
+     "ZL3b_line": 22,
+     "reading": [
+      "k",
+      "m"
+     ],
+     "ZL3b": [
+      "t",
+      "m"
+     ]
+    },
+    {
+     "reading_line": 25,
+     "ZL3b_line": 25,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "p",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 26,
+     "ZL3b_line": 26,
+     "reading": [
+      "k",
+      "y"
+     ],
+     "ZL3b": [
+      "t",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 27,
+     "ZL3b_line": 27,
+     "reading": [
+      "k",
+      "m"
+     ],
+     "ZL3b": [
+      "t",
+      "m"
+     ]
+    },
+    {
+     "reading_line": 28,
+     "ZL3b_line": 28,
+     "reading": [
+      "s",
+      "m"
+     ],
+     "ZL3b": [
+      "s",
+      "s"
+     ]
+    },
+    {
+     "reading_line": 30,
+     "ZL3b_line": 30,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "f",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 32,
+     "ZL3b_line": 32,
+     "reading": [
+      "c",
+      "l"
+     ],
+     "ZL3b": [
+      "s",
+      "l"
+     ]
+    },
+    {
+     "reading_line": 34,
+     "ZL3b_line": 34,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "p",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 37,
+     "ZL3b_line": 37,
+     "reading": [
+      "k",
+      "l"
+     ],
+     "ZL3b": [
+      "t",
+      "l"
+     ]
+    },
+    {
+     "reading_line": 39,
+     "ZL3b_line": 39,
+     "reading": [
+      "t",
+      "y"
+     ],
+     "ZL3b": [
+      "p",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 40,
+     "ZL3b_line": 40,
+     "reading": [
+      "k",
+      "m"
+     ],
+     "ZL3b": [
+      "t",
+      "m"
+     ]
+    },
+    {
+     "reading_line": 41,
+     "ZL3b_line": 41,
+     "reading": [
+      "s",
+      "y"
+     ],
+     "ZL3b": [
+      "d",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 42,
+     "ZL3b_line": 42,
+     "reading": [
+      "t",
+      "l"
+     ],
+     "ZL3b": [
+      "p",
+      "l"
+     ]
+    },
+    {
+     "reading_line": 45,
+     "ZL3b_line": 45,
+     "reading": [
+      "k",
+      "y"
+     ],
+     "ZL3b": [
+      "t",
+      "y"
+     ]
+    },
+    {
+     "reading_line": 48,
+     "ZL3b_line": 48,
+     "reading": [
+      "k",
+      "?"
+     ],
+     "ZL3b": [
+      "t",
+      "s"
+     ]
+    },
+    {
+     "reading_line": 50,
+     "ZL3b_line": 50,
+     "reading": [
+      "k",
+      "y"
+     ],
+     "ZL3b": [
+      "t",
+      "y"
+     ]
+    }
+   ]
+  }
+ },
+ "pooled": {
+  "first_is_y": {
+   "n": 122,
+   "agreement": 1.0,
+   "positives_reading": 19,
+   "positives_ZL3b": 19,
+   "positives_both": 19
+  },
+  "first_is_gallows": {
+   "n": 122,
+   "agreement": 0.9918032786885246,
+   "positives_reading": 33,
+   "positives_ZL3b": 32,
+   "positives_both": 32
+  },
+  "last_is_m": {
+   "n": 116,
+   "agreement": 0.9568965517241379,
+   "positives_reading": 22,
+   "positives_ZL3b": 23,
+   "positives_both": 20
+  },
+  "first_glyph_exact": {
+   "n": 122,
+   "agreement": 0.7622950819672131
+  },
+  "last_glyph_exact": {
+   "n": 116,
+   "agreement": 0.9137931034482759
+  }
+ },
+ "criterion_90pct_each_feature": true
+}
