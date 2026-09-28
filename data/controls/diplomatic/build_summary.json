@@ -1,0 +1,471 @@
+{
+ "stats": {
+  "pages": 368,
+  "dropcap_zones": 203,
+  "dropcap_matched": 191,
+  "dropcap_without_text": 141,
+  "first_token_unknown_dropcap": 133,
+  "para_start:dropcap": 159,
+  "heading_lines": 122,
+  "para_start:heading": 71,
+  "excluded_linetype:InterlinearLine": 71,
+  "para_start:pilcrow": 117,
+  "empty_lines": 737,
+  "dropcap_unmatched": 12,
+  "dropcap_with_text": 50,
+  "relabelled_DropCapitalLine_as_text": 111,
+  "skipped_mets_files": 1,
+  "ref_para_start:initial": 597,
+  "ref_pages_capped": 2263,
+  "ref_heading_lines": 407,
+  "ref_para_start:heading": 172
+ },
+ "n_lines": 70721,
+ "n_manuscripts": 111,
+ "per_manuscript": {
+  "cat-bnf-esp-98": {
+   "lines": 240,
+   "tokens": 2584
+  },
+  "deu-ref-F001": {
+   "lines": 1062,
+   "tokens": 5675
+  },
+  "deu-ref-F002": {
+   "lines": 1022,
+   "tokens": 9926
+  },
+  "deu-ref-F004": {
+   "lines": 579,
+   "tokens": 3110
+  },
+  "deu-ref-F005": {
+   "lines": 711,
+   "tokens": 3896
+  },
+  "deu-ref-F007": {
+   "lines": 1011,
+   "tokens": 8878
+  },
+  "deu-ref-F008": {
+   "lines": 1063,
+   "tokens": 4216
+  },
+  "deu-ref-F019": {
+   "lines": 1000,
+   "tokens": 7801
+  },
+  "deu-ref-F022": {
+   "lines": 1003,
+   "tokens": 11363
+  },
+  "deu-ref-F025": {
+   "lines": 1062,
+   "tokens": 4175
+  },
+  "deu-ref-F040": {
+   "lines": 176,
+   "tokens": 5285
+  },
+  "deu-ref-F046": {
+   "lines": 1027,
+   "tokens": 5141
+  },
+  "deu-ref-F064": {
+   "lines": 1007,
+   "tokens": 6804
+  },
+  "deu-ref-F065": {
+   "lines": 1028,
+   "tokens": 11476
+  },
+  "deu-ref-F067": {
+   "lines": 1005,
+   "tokens": 8197
+  },
+  "deu-ref-F070": {
+   "lines": 1021,
+   "tokens": 10586
+  },
+  "deu-ref-F071": {
+   "lines": 1019,
+   "tokens": 9120
+  },
+  "deu-ref-F088": {
+   "lines": 1042,
+   "tokens": 5565
+  },
+  "deu-ref-F089": {
+   "lines": 1001,
+   "tokens": 7592
+  },
+  "deu-ref-F091": {
+   "lines": 1002,
+   "tokens": 8032
+  },
+  "deu-ref-F092": {
+   "lines": 1037,
+   "tokens": 11492
+  },
+  "deu-ref-F112": {
+   "lines": 1016,
+   "tokens": 8503
+  },
+  "deu-ref-F113": {
+   "lines": 908,
+   "tokens": 11560
+  },
+  "deu-ref-F115": {
+   "lines": 1019,
+   "tokens": 9456
+  },
+  "deu-ref-F116": {
+   "lines": 1012,
+   "tokens": 6640
+  },
+  "deu-ref-F118": {
+   "lines": 1007,
+   "tokens": 5897
+  },
+  "deu-ref-F120": {
+   "lines": 1007,
+   "tokens": 6485
+  },
+  "deu-ref-F133": {
+   "lines": 1024,
+   "tokens": 7466
+  },
+  "deu-ref-F137": {
+   "lines": 1005,
+   "tokens": 5943
+  },
+  "deu-ref-F154": {
+   "lines": 995,
+   "tokens": 13524
+  },
+  "deu-ref-F155": {
+   "lines": 1023,
+   "tokens": 4158
+  },
+  "deu-ref-F161": {
+   "lines": 1046,
+   "tokens": 5283
+  },
+  "deu-ref-F175": {
+   "lines": 1047,
+   "tokens": 5215
+  },
+  "deu-ref-F181": {
+   "lines": 495,
+   "tokens": 3764
+  },
+  "deu-ref-F202": {
+   "lines": 1059,
+   "tokens": 6834
+  },
+  "deu-ref-F203": {
+   "lines": 1034,
+   "tokens": 8123
+  },
+  "deu-ref-F215": {
+   "lines": 1011,
+   "tokens": 6296
+  },
+  "deu-ref-F218": {
+   "lines": 1026,
+   "tokens": 19526
+  },
+  "deu-ref-F220": {
+   "lines": 1060,
+   "tokens": 5663
+  },
+  "deu-ref-F241": {
+   "lines": 1016,
+   "tokens": 6807
+  },
+  "deu-ref-F245": {
+   "lines": 1003,
+   "tokens": 7791
+  },
+  "deu-ref-F259": {
+   "lines": 1073,
+   "tokens": 8160
+  },
+  "deu-ref-F260": {
+   "lines": 1005,
+   "tokens": 6261
+  },
+  "deu-ref-F262": {
+   "lines": 684,
+   "tokens": 9098
+  },
+  "deu-ref-F280": {
+   "lines": 1001,
+   "tokens": 7497
+  },
+  "deu-ref-F281": {
+   "lines": 1028,
+   "tokens": 8767
+  },
+  "deu-ref-F283": {
+   "lines": 1024,
+   "tokens": 11429
+  },
+  "deu-ref-F286": {
+   "lines": 1053,
+   "tokens": 4745
+  },
+  "deu-ref-F304": {
+   "lines": 1028,
+   "tokens": 5112
+  },
+  "deu-ref-F308": {
+   "lines": 1000,
+   "tokens": 8647
+  },
+  "deu-ref-F310": {
+   "lines": 1005,
+   "tokens": 4701
+  },
+  "deu-ref-F329": {
+   "lines": 1052,
+   "tokens": 5086
+  },
+  "deu-ref-F332": {
+   "lines": 1026,
+   "tokens": 10772
+  },
+  "fra-bnf-ars-3346": {
+   "lines": 283,
+   "tokens": 1746
+  },
+  "fra-bnf-fr-11610": {
+   "lines": 150,
+   "tokens": 1114
+  },
+  "fra-bnf-fr-12554": {
+   "lines": 172,
+   "tokens": 1634
+  },
+  "fra-bnf-fr-13568": {
+   "lines": 198,
+   "tokens": 896
+  },
+  "fra-bnf-fr-1357": {
+   "lines": 266,
+   "tokens": 2401
+  },
+  "fra-bnf-fr-263": {
+   "lines": 1043,
+   "tokens": 8726
+  },
+  "fra-bnf-fr-2701": {
+   "lines": 272,
+   "tokens": 2522
+  },
+  "fra-bnf-fr-5024": {
+   "lines": 190,
+   "tokens": 2093
+  },
+  "fra-bnf-fr-619": {
+   "lines": 352,
+   "tokens": 2713
+  },
+  "fra-bnf-naf-27401": {
+   "lines": 1000,
+   "tokens": 7246
+  },
+  "ita-bnf-it-434": {
+   "lines": 172,
+   "tokens": 1515
+  },
+  "ita-bnf-it-481": {
+   "lines": 498,
+   "tokens": 3313
+  },
+  "ita-bnf-it-590": {
+   "lines": 330,
+   "tokens": 1813
+  },
+  "ita-bnf-it-783": {
+   "lines": 145,
+   "tokens": 1193
+  },
+  "ita-bnf-it-912": {
+   "lines": 100,
+   "tokens": 419
+  },
+  "ita-bodl-canon-ital-260": {
+   "lines": 330,
+   "tokens": 3058
+  },
+  "ita-harvard-typ-316": {
+   "lines": 170,
+   "tokens": 1312
+  },
+  "ita-rouen-leber-1158": {
+   "lines": 237,
+   "tokens": 2692
+  },
+  "lat-an-ll-106b": {
+   "lines": 82,
+   "tokens": 630
+  },
+  "lat-an-ll-108a": {
+   "lines": 238,
+   "tokens": 2404
+  },
+  "lat-an-ll-108b": {
+   "lines": 207,
+   "tokens": 1979
+  },
+  "lat-an-ll-110": {
+   "lines": 172,
+   "tokens": 1554
+  },
+  "lat-an-ll-125": {
+   "lines": 283,
+   "tokens": 2324
+  },
+  "lat-arras-861": {
+   "lines": 350,
+   "tokens": 2477
+  },
+  "lat-berlin-germ-oct-511": {
+   "lines": 54,
+   "tokens": 168
+  },
+  "lat-berlin-hdschr-25": {
+   "lines": 232,
+   "tokens": 932
+  },
+  "lat-bis-193": {
+   "lines": 598,
+   "tokens": 6828
+  },
+  "lat-biu-sante-5119": {
+   "lines": 282,
+   "tokens": 1836
+  },
+  "lat-bl-egerton-821": {
+   "lines": 114,
+   "tokens": 1088
+  },
+  "lat-bnf-fr-442": {
+   "lines": 30,
+   "tokens": 180
+  },
+  "lat-bnf-lat-15168": {
+   "lines": 886,
+   "tokens": 6179
+  },
+  "lat-bnf-lat-16195": {
+   "lines": 430,
+   "tokens": 3993
+  },
+  "lat-bnf-lat-16204": {
+   "lines": 413,
+   "tokens": 3254
+  },
+  "lat-bnf-lat-16657": {
+   "lines": 144,
+   "tokens": 1559
+  },
+  "lat-bnf-lat-7720": {
+   "lines": 437,
+   "tokens": 2680
+  },
+  "lat-bnf-nal-632": {
+   "lines": 185,
+   "tokens": 1422
+  },
+  "lat-bnf-nal-775": {
+   "lines": 451,
+   "tokens": 3006
+  },
+  "lat-laur-53-08": {
+   "lines": 216,
+   "tokens": 3321
+  },
+  "lat-laur-53-09": {
+   "lines": 125,
+   "tokens": 1323
+  },
+  "lat-leipzig-ubl-758": {
+   "lines": 461,
+   "tokens": 4328
+  },
+  "lat-lisboa-bn-il-134": {
+   "lines": 604,
+   "tokens": 4605
+  },
+  "lat-lisboa-bn-il-135": {
+   "lines": 1128,
+   "tokens": 7807
+  },
+  "lat-mazarine-915": {
+   "lines": 418,
+   "tokens": 4470
+  },
+  "lat-montpellier-h318": {
+   "lines": 414,
+   "tokens": 4670
+  },
+  "lat-munich-clm-13027": {
+   "lines": 609,
+   "tokens": 6684
+  },
+  "lat-phil-cpp-10a135": {
+   "lines": 139,
+   "tokens": 1714
+  },
+  "lat-vat-pal-lat-373": {
+   "lines": 432,
+   "tokens": 2199
+  },
+  "spa-bnf-esp-110": {
+   "lines": 173,
+   "tokens": 2811
+  },
+  "spa-bnf-esp-285": {
+   "lines": 213,
+   "tokens": 1352
+  },
+  "spa-bnf-esp-286": {
+   "lines": 174,
+   "tokens": 1801
+  },
+  "spa-bnf-esp-33": {
+   "lines": 488,
+   "tokens": 3516
+  },
+  "spa-bnf-esp-36": {
+   "lines": 467,
+   "tokens": 3205
+  },
+  "spa-bnf-esp-44": {
+   "lines": 417,
+   "tokens": 2966
+  },
+  "spa-bnf-esp-440": {
+   "lines": 326,
+   "tokens": 1864
+  },
+  "spa-bnf-esp-458": {
+   "lines": 327,
+   "tokens": 5093
+  },
+  "spa-bnf-esp-533": {
+   "lines": 222,
+   "tokens": 1794
+  },
+  "spa-bnf-esp-563": {
+   "lines": 235,
+   "tokens": 2601
+  },
+  "spa-bnf-esp-65": {
+   "lines": 727,
+   "tokens": 3987
+  }
+ }
+}

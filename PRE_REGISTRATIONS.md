@@ -281,3 +281,162 @@ ani nie usuwa hipotezy.
    w próbie (model oceniany na danych, na których był uczony) i nie nadają się do wnioskowania — np. łacina
    pocięta losowo (`LAT-R`) daje w próbie G = 0,106 bita/token, choć nie ma żadnej struktury wiersza.
    Rozstrzyga wyłącznie TEST.
+
+---
+
+# SERIA 2 — kontrola średniowieczna (luka N8), naprawa H8, Naibbe z regułami krawędzi, BANANA z wieloma ziarnami
+
+## Rejestracja R5 — 2026-09-28T23:10Z, **przed** policzeniem jakiejkolwiek statystyki pozycyjnej na korpusach dyplomatycznych
+
+Kolejność dowodzi historia gita: ten tekst trafia do repozytorium razem z danymi `data/controls/diplomatic/`
+(zbudowanymi przez `tools/build_diplomatic.py`) **przed** powstaniem kodu analiz serii 2. Etap TEST serii 2
+(`python -m analysis.run_series2 --stage test`) odmawia pracy, jeśli w `results/series2/train/` nie ma zacommitowanych
+wyników TRAIN policzonych z tym samym SHA-256 tego pliku. Poprawki po rejestracji: tylko jako R6, R7… na końcu
+pliku, z datą i informacją, czy powstały przed/po obejrzeniu wyników TRAIN/TEST.
+
+### R5.0 Co wiedziałem przed rejestracją (ujawnienie)
+
+1. Wszystkie wyniki serii 1 dla VMS (TRAIN i TEST, `results/train`, `results/test`), w tym liczby P1–P5
+   z `results/positive_findings.md`.
+2. Przy przeglądzie źródeł i pisaniu parserów oglądałem: metadane (README, `data-registry.csv`, nagłówki CorA),
+   kilkadziesiąt pojedynczych wierszy transkrypcji (sprawdzenie tokenizacji: m.in. Phil. CPP 10a 135, BIU Santé 5119,
+   AN LL 108A, BnF it. 783, esp. 44, fr. 1357, ReF F001/F116, Lisboa 134; wcześniej w przeglądzie źródeł kilka
+   wierszy CATMuS, ReF F219 i OSTA), inwentarz grafemów oraz **liczebności**: wiersze, tokeny, strony, liczbę
+   wierszy rozpoczynających akapit w połówkach TRAIN/TEST każdego rękopisu (potrzebne do progów kwalifikacji).
+   **Nie liczyłem żadnej statystyki pozycyjnej** (częstości pierwszego/ostatniego grafemu wg pozycji, wzbogacenia,
+   MI, R, ΔLL, odsetka łączników na końcu wiersza) na żadnym korpusie dyplomatycznym.
+3. Wiedza paleograficzna (oczekiwania podane niżej w R5.8): skrybowie częściej skracają na końcu wiersza
+   (justowanie prawego marginesu), dzielą słowa między wierszami (z łącznikiem lub bez), zaczynają akapit inicjałem,
+   majuskułą albo ¶.
+
+### R5.1 Dane (zamrożone)
+
+- Źródła (commit/wersja przypięte w `tools/diplomatic_registry.py`, skróty SHA-256 plików XML w
+  `data/controls/diplomatic/source_files.tsv`): HTRomance (łacina, włoski, „Medieval Spain”, francuski),
+  CREMMA Medii Aevi, HTRogène (łacina, włoski, hiszpański), CIHAM Liber — ALTO v4 z eScriptorium, transkrypcja
+  grafematyczna (skróty nierozwinięte, łamanie wierszy zachowane, pliki `.chocomufin.xml`), CC BY 4.0;
+  ReF 1.0.2 (Referenzkorpus Frühneuhochdeutsch, warstwa dyplomatyczna `tok_dipl/@utf`, układ strona/kolumna/wiersz
+  rękopisu), CC BY-SA 4.0.
+- Rejestr rękopisów: `data/controls/diplomatic/manuscripts.csv` (instytucja, sygnatura, wiek, typ, gatunek, treść,
+  licencja, link, powód wyłączenia). Metadane wyłącznie ze źródeł.
+- **Reguła prozy:** typ źródła = `prose`; albo typ nieznany i gatunek `Treatises`/`Documents of practice`;
+  albo (CREMMA, bez kolumny typu) treść jest dziełem prozą. Wiersz, `mixed`, nieznany typ + narracja/poezja
+  → wyłączone. ReF: nagłówek `genre: P`, `medium: Handschrift`, `time` 14,x lub 15,x; wyłączone F094 (transkrypcja
+  z edycji) i F131 (brak sygnatury).
+- **Korpusy:** `LAT-DIPL` (główny): łacina, XIV–XV w., proza — 23 rękopisy. Drugorzędne: `ITA-DIPL` (8), `IBR-DIPL`
+  (12; ibero-romańskie: kastylijski, kataloński, nawarro-aragoński — źródła nie podają języka rękopisu),
+  `FRA-DIPL` (10), `DEU-DIPL` (52), `ALL-DIPL` = suma pięciu (105), `MED-DIPL` = medycyna/astrologia/astronomia/
+  przyroda, proza, XII–XV w., wszystkie języki (15).
+- **Wiersze i akapity (reguły parsera, `tools/build_diplomatic.py`):** wiersze `DefaultLine` (lub bez typu)
+  w strefach `MainZone*` (lub nieoznaczonych strefach z ≥ 5 wierszami); `DropCapitalLine` z > 3 literami traktuję
+  jako źle oznaczony wiersz tekstu; `HeadingLine`, `InterlinearLine`, marginesy, żywa pagina itd. wyłączone.
+  Początek akapitu: wiersz zaczynający się od ¶; pierwszy wiersz po `HeadingLine`; wiersz obok inicjału
+  (`DropCapitalZone` lub krótka `DropCapitalLine`) — litery inicjału doklejone do pierwszego tokenu, a gdy inicjał
+  nie jest przepisany, pierwszy token = `UNK` (pozycja zachowana, glif nieliczony). ReF: inicjał `*{…*}` na początku
+  wiersza lub pierwszy wiersz po `<title>`. ¶ w środku wiersza rozpoczyna nowy akapit bez oznaczania wiersza
+  jako początkowego. Nowa strona = nowy numer akapitu, ale **bez** flagi początku (tekst płynie przez strony).
+  ReF: najwyżej 1000 wierszy na tekst (całe strony po kolei).
+- **Tokeny i glify (`analysis/diplomatic_text.py`):** token = ciąg liter (w tym liter modyfikujących, np. `ꝰ`, `ᵃ`),
+  znaków łączących, cyfr i znaków `⁊ & ÷ ℥` (oraz `;` po `q`/`b`); wszystko inne rozdziela tokeny. **Glif = grafem**
+  (znak bazowy + wszystkie znaki łączące, NFC), np. `q̃`, `ũ`, `ꝙͣ`. Wielkość liter zachowana. Łącznik na końcu
+  wiersza (`- ⸗ = ¬ ‐`) usuwany i zapisywany jako `hyphen_end`.
+- **Podział TRAIN/TEST:** w każdym rękopisie strony w kolejności czytania, indeks parzysty → TRAIN, nieparzysty → TEST.
+  Korpusy zbiorcze = suma połówek. VMS: podział z serii 1 (99/92 folia).
+- **Kwalifikacja rękopisu do porównań indywidualnych:** ≥ 80 wierszy o ≥ 3 tokenach w TRAIN i w TEST (P1, P3, P4, P5);
+  dla P2 dodatkowo ≥ 10 wierszy początkowych akapitu (≥ 3 tokeny) w TRAIN i w TEST.
+
+### R5.2 Testy P1–P5 (te same statystyki co w serii 1, uogólnione na dowolny alfabet)
+
+Wiersze ≥ 3 tokeny, pozycje F/I/L jak w serii 1. Wszystkie p jednostronne z permutacji (10 000 dla P1/P2 i P4,
+2 000 dla P3), przedziały i p dla P5 z bootstrapu jak w serii 1. Dla każdego korpusu liczone na TRAIN (raport)
+i na TEST (rozstrzyga).
+
+- **P1-sel — znacznik końca wiersza wybrany na TRAIN.** Kandydaci: glify g, którymi kończy się ≥ max(2% tokenów L,
+  10 tokenów) na TRAIN. g* = argmax E_L(g) na TRAIN (E = częstość na L / częstość we wnętrzu tych samych wierszy;
+  E = ∞ dopuszczalne). Statystyka: E_L(g*) na TEST. Ta sama procedura dla VMS (oczekuję g* = `m`).
+- **P1-abbr (opisowo, tylko rękopisy):** cecha „ostatni grafem niesie skrót” (znak łączący, litera modyfikująca,
+  litera z bloku A730–A7FF, znak z ramką, `⁊ & ÷ ℥ ;`).
+- **P2-sel — znacznik początku akapitu wybrany na TRAIN.** Populacja: wiersze początkowe akapitu. Kandydaci:
+  pierwsze glify z ≥ max(2% tokenów F, 5 tokenów) na TRAIN; g* = argmax E_F(g); statystyka E_F(g*) na TEST.
+- **P2-class (opisowo):** VMS — galganty {p,t,k,f} (H1c serii 1); rękopisy — pierwszy grafem wielką literą.
+- **P3 — U pierwszego i ostatniego glifu** (H3 serii 1, bez zmian; glif = grafem).
+- **P4 — R = MI_granica / MI_wnętrze** (H4 serii 1 z poprawką R4, bez zmian; para przez granicę tylko w obrębie
+  akapitu i strony). **P4-nohyph (opisowo):** bez par, w których lewy wiersz kończy się jawnym łącznikiem.
+- **P5a/P5b — ΔLL = LL(M_both) − LL(M_voc)** (H12 serii 1 po R3, bez zmian w modelu), alfabet = grafemy występujące
+  ≥ 20 razy w TRAIN danego korpusu; rzadsze grafemy zastąpione jednym symbolem RARE (wyłącznie w P5, dla
+  wykonalności obliczeń). Dla VMS alfabet a–z jak w serii 1.
+
+**Rodzina Holma (α = 0,01) osobno dla każdego korpusu:** {P1-sel, P2-sel, P3-first, P3-last, P4, P5a, P5b}.
+**Efekt „pozytywny” w danym korpusie** — łącznie: próg efektu jak w serii 1 (P1/P2: E ≥ 3,0; P3: U ≥ 0,01;
+P4: R < 0,5 i górna granica przedziału < 0,8; P5: ΔLL > 0 i dolna granica > 0), p_Holm < 0,01, `NULL-SHUF` p > 0,05
+i reguła BANANA-50 (R5.6). Dla pojedynczych rękopisów: to samo, ale kontrola tylko `NULL-SHUF` (jedno ziarno).
+
+### R5.3 Przedziały dla porównań
+
+VMS i korpusy zbiorcze: P1/P2 — bootstrap po foliach/stronach (1 000); P3/P4 — 50% podpróbki foliów/stron bez
+zwracania (1 000; jak R4); P5 — bootstrap po foliach/stronach (1 000). Pojedyncze rękopisy (mało stron): te same
+metody z wierszem jako jednostką (P1/P2/P5 — bootstrap wierszy 1 000; P3/P4 — 50% podpróbki wierszy, 200).
+
+### R5.4 Pytanie główne: czy efekty brzegowe VMS są wyjątkowe względem prawdziwych konwencji skrybalnych
+
+Dla każdego z 7 testów T ∈ {P1-sel, P2-sel, P3-first, P3-last, P4, P5a, P5b}, S = statystyka T na TEST
+(„silniej” = większe E, U, ΔLL; mniejsze R). Zbiór odniesienia **REF-LAT** = kwalifikujące się rękopisy `LAT-DIPL`
++ korpus zbiorczy `LAT-DIPL`; **REF-ALL** = kwalifikujące się rękopisy `ALL-DIPL` + korpusy zbiorcze
+`LAT/ITA/IBR/FRA/DEU/ALL-DIPL`.
+- **WYJĄTKOWY(T):** S_VMS silniejsze niż granica przedziału (górna dla E/U/ΔLL, dolna dla R) **każdej** jednostki
+  zbioru odniesienia.
+- **NIEWYJĄTKOWY(T):** istnieje jednostka zbioru odniesienia z estymatą punktową co najmniej tak silną jak S_VMS,
+  której efekt T jest „pozytywny” wg R5.2.
+- **NIEROZSTRZYGNIĘTY(T):** żaden z powyższych.
+**Zdanie końcowe (wg REF-LAT; REF-ALL raportowane obok):** „wyjątkowe” — jeśli ≥ 5 z 7 testów WYJĄTKOWY i żaden
+NIEWYJĄTKOWY; „niewyjątkowe” — jeśli ≥ 5 z 7 NIEWYJĄTKOWY; w przeciwnym razie „mieszane” z wyliczeniem testów.
+
+### R5.5 H8b — naprawa H8 (wycofanie do rozkładu ogólnego)
+
+P0(w) = (c(w) + a·Q(w)) / (N + a): unigram wszystkich tokenów TRAIN z wycofaniem do modelu bigramów znaków Q
+(add-0,5, alfabet = znaki korpusu), a = liczba typów — bez klasy UNK. M1(w | poz) = (c_poz(w) + β_poz·P0(w)) /
+(N_poz + β_poz), poz ∈ {F-akapitu, F, L, I}, β_poz z leave-one-out na TRAIN (siatka 2⁰…2²⁰). Słowo nieznane dostaje
+w M1 masę β/(N_poz+β)·P0 ≤ P0 — pozycja nie może „zyskać” na słowach nieznanych (wada E3 usunięta).
+G = średnia na TEST [log2 M1 − log2 P0]; p: permutacja tokenów TEST w wierszach (10 000); przedział: bootstrap po
+foliach (VMS) / akapitach (kontrole) / stronach (rękopisy). Korpusy: VMS, NULL-SHUF, `LAT-P`, `LAT-R`, `NAI-P`,
+`NAI-R`, `NAI-V`, `ITA-V`, `LAT-DIPL` (opisowo). **Pozytyw (VMS TEST):** G ≥ 0,05, dolna granica > 0, p < 0,01,
+G_VMS ≥ 2 × max(G) z `LAT-P`, `NAI-P`, `NAI-R`, `NULL-SHUF` p > 0,05, reguła BANANA-50.
+Wynik H8 serii 1 (negatywny) **nie zmienia się** — H8b to nowa hipoteza z nową rejestracją.
+
+### R5.6 BANANA-50 — kontrola negatywna z wieloma ziarnami
+
+50 ziaren (`rng_for("BANANA50|<korpus>|<i>")`); w każdym TRAIN i TEST przekształcone tym samym BANANA
+(losowe ciągi glifów tej samej długości z rozkładu unigramów korpusu), dalej identyczna procedura (selekcja
+znacznika na TRAIN-BANANA, modele P5/H8b uczone na TRAIN-BANANA). Testy: H1a, H1b, H1c (VMS), P1-sel, P2-sel,
+P3-first, P3-last, P4 (2 000 permutacji), P5a, P5b (bootstrap 300), H8b (2 000 permutacji); korpusy: VMS TEST
+i `LAT-DIPL` TEST. **Kontrola zaliczona**, jeśli co najwyżej 5 z 50 ziaren (10%) daje p < 0,05 (dla poprawnego
+testu P(≥ 6 z 50) ≈ 0,04).
+**H1a serii 1:** raportuję ponowną klasyfikację według tej reguły, oznaczoną jako **post hoc** (reguła powstała
+po obejrzeniu E1); decyzja H1a w serii 1 pozostaje w `negative_findings.md` z adnotacją.
+
+### R5.7 Naibbe-L — minimalna modyfikacja Naibbe z regułami krawędzi wiersza
+
+Baza: `NAI-R` (szyfrogram Naibbe cięty wg długości wierszy VMS TRAIN). Parametry wyłącznie z VMS TRAIN: model
+przekształceń H12 (λ, π, ρ) dopasowany do tokenów F (wiersze nie-początkowe), osobno do F wierszy początkowych
+akapitu i do L. Generowanie (ziarno `rng_for("NAIBBE-L")`): na F i L każdego wiersza z prawdopodobieństwem λ1
+dopisz glif g ~ π, z λ2 podmień glif brzegowy na g ~ ρ, inaczej bez zmian. Podział TRAIN/TEST wg parzystości
+akapitu (jak kontrole serii 1).
+**Odtwarza efekt**, jeśli na TEST spełnia próg VMS z serii 1: H1b (E ≥ 3, p < 0,01), H1c (E ≥ 3, p < 0,01),
+H4 (R < 0,5, górna granica < 0,8, p < 0,01 **i** MI wewnątrz wiersza ≥ 0,05 bita), H12a/b (ΔLL > 0, dolna granica > 0,
+p < 0,01); H1a i H3 raportowane. **Nie psuje dotychczasowych dopasowań**, jeśli entropia unigramów glifów h1,
+entropia warunkowa h2 (bigramy w słowach), średnia długość tokenu, TTR (pierwsze 10 000 tokenów), udział hapaksów
+i nachylenie Zipfa (rangi 1–1000) różnią się od `NAI-R` o ≤ 5% (względnie).
+
+### R5.8 Przewidywania (zapisane przed wynikami)
+
+- `LAT-DIPL`: P1-sel pozytywny (skróty na końcu wiersza), P2-sel pozytywny (inicjały/majuskuły), P5b prawdopodobnie
+  pozytywny; P4 — **brak** zerowania (R bliskie 1 lub większe), bo słowa są dzielone między wiersze; P3 i P5a —
+  bez przewidywania.
+- Porównanie z VMS: oczekuję NIEWYJĄTKOWY dla P2, prawdopodobnie dla P1; WYJĄTKOWY dla P4.
+- Naibbe-L: odtworzy H1b, H1c i P5 (z konstrukcji), **nie** odtworzy H4 (brak zależności wewnątrz wiersza).
+- H8b: bez przewidywania kierunku względem progu 0,05.
+
+### R5.9 Reguła raportowania
+
+Każdy wynik z kontrolą negatywną obok. Słowa „złamane”, „rozwiązane”, „przełom”, „sukces” nie występują — seria 2
+nie testuje odczytania. Wynik negatywny lub nierozstrzygnięty jest raportowany z tą samą szczegółowością.
