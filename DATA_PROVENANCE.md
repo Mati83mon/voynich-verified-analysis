@@ -74,3 +74,60 @@ https://collections.library.yale.edu/manifests/2002046 , pobrane 2026-09-28 mię
 pobiera je do `data/scans/` (ignorowane przez git). Do repo trafia tylko materiał odczytu w obniżonej jakości:
 pasy wierszy (`results/scan_check/strips/`), arkusze lewych krawędzi (`results/scan_check/sheets/`) i wycinek
 kalibracyjny (`results/scan_check/calibration/`).
+
+## data/controls/diplomatic/ — seria 2: transkrypcje dyplomatyczne rękopisów średniowiecznych
+
+Zbudowane przez `python -m tools.build_diplomatic --sources DIR` z klonów źródeł przypiętych w
+`tools/diplomatic_registry.py` (pobranie i przebudowa: `bash tools/fetch_diplomatic.sh DIR`; skrypt sprawdza
+commity, SHA-256 archiwum ReF i na końcu skróty plików wynikowych z `data/SHA256SUMS`). Pobrano 2026-09-28,
+22:00–22:50 UTC. Budowa jest deterministyczna (dwukrotna przebudowa → identyczne skróty).
+
+| Plik | Zawartość |
+|---|---|
+| `lines.tsv` | 70 721 wierszy tekstu w kolejności czytania: rękopis, język, strona, indeks strony, numer akapitu (pierwszego i ostatniego tokenu), flaga i powód początku akapitu (¶ / nagłówek / inicjał / inicjał ReF), jawny łącznik na końcu wiersza, tokeny (NFC) |
+| `manuscripts.csv` | rejestr 140 rozpatrzonych rękopisów: instytucja i sygnatura, wiek i data, typ i gatunek wg źródła, treść, licencja, URL źródła i commit, link do katalogu/digitalizacji, przynależność do zbiorów, powód wyłączenia (111 włączonych) |
+| `source_files.tsv` | SHA-256 każdego pliku XML, z którego pochodzą wiersze, i liczba użytych wierszy |
+| `build_summary.json` | liczebności (wiersze, tokeny na rękopis; statystyki parsera: inicjały, nagłówki, wiersze puste) — bez żadnej statystyki pozycyjnej |
+
+| Źródło | Repozytorium / DOI | Wersja | Licencja | Rękopisy włączone |
+|---|---|---|---|---|
+| HTRomance, Medieval Latin | https://github.com/HTRomance-Project/medieval-latin (doi:10.5281/zenodo.8288817) | `fe25eb9f` | CC BY 4.0 | 5 |
+| HTRomance, Medieval Italian | https://github.com/HTRomance-Project/medieval-italian | `af3644de` | CC BY 4.0 | 5 |
+| HTRomance, Medieval Spain | https://github.com/HTRomance-Project/middle-ages-in-spain | `6a5f7d0a` | CC BY 4.0 | 9 |
+| HTRomance, Medieval French | https://github.com/HTRomance-Project/medieval-french | `b7a1a7db` | CC BY 4.0 | 8 |
+| CREMMA Medii Aevi | https://github.com/HTR-United/CREMMA-Medieval-LAT | `29252596` | CC BY 4.0 | 14 |
+| HTRogène, Latin | https://github.com/HTRogene/latin | `c2bed97d` | CC BY 4.0 | 8 |
+| HTRogène, Italian | https://github.com/HTRogene/italian | `617dd9f2` | CC BY 4.0 | 3 |
+| HTRogène, Spanish | https://github.com/HTRogene/spanish | `febc846c` | CC BY 4.0 | 3 |
+| CIHAM Liber | https://github.com/CIHAM-HTR/Liber | `c4d4d3e3` | CC BY 4.0 | 4 |
+| ReF — Referenzkorpus Frühneuhochdeutsch 1.0.2 | https://doi.org/10.5281/zenodo.5793616 (`ReF-v1.0.2.tar.gz`, SHA-256 `288a478d…99f0e`, MD5 `65673554…cfd48e`) | 1.0.2 | CC BY-SA 4.0 wg README wydania (metadane rekordu Zenodo: CC BY 4.0; stosuję surowszą) | 52 |
+
+Plik `lines.tsv` jest utworem zależnym tych zbiorów i podlega ich licencjom (CC BY 4.0; wiersze ReF — CC BY-SA 4.0);
+kod repozytorium pozostaje na licencji MIT. Cytowania wymagane przez źródła: `tools/diplomatic_registry.py` (pole
+`citation`) i `CITATION` poniżej w README.
+
+Konwencje transkrypcji: CREMMA/HTRomance/HTRogène/Liber — transkrypcja grafematyczna wg Pinche (2023), *Guidelines
+for the Transcription of Medieval Manuscripts* (JOHD, hal-03828353), normalizacja „chocomufin” (m.in. v→u, j→i,
+brak rozróżnienia s długiego i okrągłego — **formy końcowe liter nie są zachowane**); ReF — warstwa dyplomatyczna
+(ſ/s, znaki skrótów, rubryki, podział słowa na końcu wiersza) wg wytycznych ReF.
+
+### Źródła sprawdzone i niewykorzystane (z powodem)
+
+| Źródło | Co oferuje | Powód |
+|---|---|---|
+| DISTINGUO (Nakala, doi:10.34847/nkl.48ad8b8d), 8 rękopisów łac. XIII–XV w. | PAGE XML z liniami | skróty **rozwinięte**, interpunkcja znormalizowana (opis zbioru) — nie jest dyplomatyczna |
+| e-NDP (Zenodo 7575693), rejestry kapituły Notre-Dame 1326–1504 | PAGE XML, 914 MB | te same rejestry AN LL co w HTRogène (LL 106B–125); nie dodaje nowej instytucji |
+| OSTA (Zenodo 18931376 / hispanicseminary/OSTA) | półpaleograficzne transkrypcje staro-hiszpańskie, wiersz po wierszu | licencja CC BY-NC-SA 4.0 i osobny format; hiszpański pokrywa już 12 rękopisów ALTO |
+| MEG-C (Stavanger), 320 próbek ang. 1350–1500 | wiersze zachowane, skróty odtwarzalne | CC BY-NC-SA 3.0, osobny format — nie włączone w tej serii |
+| Menota | transkrypcje nordyckie „line for line”, skróty nierozwinięte | materiał nordycki, katalog niedostępny do automatycznego pobrania |
+| Faithful Transcriptions (Zenodo 5582483) | 12 rękopisów niem./niderl./łac. | 3 z nich już w CREMMA Medii Aevi (oznaczone ‡); reszta nie sprawdzona pod kątem skrótów |
+| CATMuS Medieval (Hugging Face) | 195 tys. par obraz–wiersz | wiersze bez kolejności i bez akapitów; pochodzą z tych samych repozytoriów |
+| Gallicorpora HTR-MSS-15e-Siècle | ALTO, rękopisy franc. XV w. | brak metadanych proza/wiersz i wieku na rękopis (jeden rękopis XVI w.) |
+| HTRogène French, cremma-medieval | ALTO | brak typu proza/wiersz w tabelach dla większości rękopisów |
+| Paris Bible Project | TEI | XIII w. (poza oknem), tylko Biblia |
+| TranscriboQuest 2025 (Zenodo) | ALTO | licencja NC lub zbiory mieszane; nie włączone |
+| Königsfelden (Zenodo 5179361) | PAGE, dokumenty 1292–1570 | przekroczenie czasu pobrania; dokumenty praktyki |
+| e-codices, Digital Scriptorium, British Library, Gallica, DigiVatLib, Digital Bodleian, Europeana | obrazy (IIIF) i opisy katalogowe (TEI/CSV) | brak warstwy transkrypcji do pobrania hurtowo |
+| TITUS, Corpus Corporum, Internet Archive | teksty z wydań krytycznych / skany wydań | nie są transkrypcjami rękopisów (łamanie wierszy wydania) |
+| DEAF, ARLIMA, manuscripts.org.uk, Sexy Codicology (DMMapp) | bibliografie, katalogi, katalog linków | nie są korpusami tekstu |
+| Cambridge Digital Library (Curious Cures), Leiden, Bologna | CUDL: 1 179 transkrypcji tekstów medycznych do oglądania; Leiden/Bologna: obrazy | CUDL nie udostępnia eksportu hurtowego (stan na 2026-09-28) |
