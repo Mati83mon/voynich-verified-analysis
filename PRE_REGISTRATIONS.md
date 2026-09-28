@@ -220,3 +220,37 @@ Zmiany (dotyczą tylko H12 i szczegółów obliczeń, nie progów H1–H11):
 3. **Szczegóły obliczeniowe (nie zmieniają statystyk):** w bootstrapie H4 wewnętrzne odjęcie biasu używa
    20 tasowań i 20 podpróbek na próbę bootstrapową (200 w estymacji punktowej); tokeny o długości 1 w H12
    mają składnik „dopisania” równy 0; alfabet modelu znaków Q = a–z.
+
+Uwaga do R2: tekst napisany ok. 12:40Z, zacommitowany o 17:32Z (commit `b9968a3`) z powodu kilkugodzinnej
+niedostępności narzędzia powłoki. W tym czasie nie uruchomiono żadnej analizy; historia gita nie zawiera
+żadnych plików wyników przed commitem etapu TRAIN.
+
+---
+
+## Poprawka R3 — 2026-09-28T17:37Z, **przed** policzeniem jakiegokolwiek wyniku na danych VMS lub kontrolach
+
+Powód: test jednostkowy `test_h12_null_after_shuffle_is_small` (dane syntetyczne z przedrostkiem `y`, po
+przetasowaniu wewnątrz wierszy — czyli **bez** efektu pozycji) dał ΔLL(M_tr − M_voc) = +0,27 bita. Kryterium R1/R2
+mierzyło więc lepszą morfologię (model przekształceń jest lepszym modelem słów w ogóle), a nie pozycję.
+Poprawka H12 (definicje w `analysis/h12_affix_models.py`):
+
+- P_I uczone na tokenach wnętrza **parzystych** wierszy TRAIN; parametry przekształceń θ_I uczone EM na tokenach
+  wnętrza **nieparzystych** wierszy (odłożonych względem P_I); θ_E uczone EM na tokenach krawędzi TRAIN
+  (też odłożonych względem P_I). T(θ) = λ0·P_I + λ1·π·P_I(reszta) + λ2·ρ·Σ_h P_I(h+reszta).
+- M0 = T(θ_I) (te same przekształcenia co we wnętrzu), M_tr = T(θ_E), M_voc = pamięć słów krawędzi nad M0,
+  M_both = pamięć słów krawędzi nad M_tr (b, b′ z leave-one-out na TRAIN, jak w R2).
+- **Statystyka rozstrzygająca H12a/H12b:** ΔLL = LL(M_both) − LL(M_voc) na tokenach krawędzi TEST, czyli: czy
+  nadanie krawędzi własnych częstości dopisywania/podmiany glifu poprawia przewidywanie ponad samą pamięć słów
+  pozycji. **Pozytyw:** ΔLL > 0, dolna granica bootstrapu po foliach > 0, p_Holm < 0,01, a w kontroli
+  `NULL-SHUF` (TRAIN i TEST przetasowane w wierszach) p > 0,05.
+- Raportowane dodatkowo: ΔLL(M_tr − M0) (sam efekt zmiany częstości przekształceń), ΔLL(M_both − M_tr)
+  (resztkowe słownictwo pozycji), ΔLL(M_tr − M_voc).
+- Znane ograniczenie (z testów jednostkowych): gdy efekt pozycji jest czysto leksykalny, ΔLL wychodzi ujemne
+  (składniki przekształceń działają wtedy jak wygładzanie słów nieznanych i szkodzą znanym słowom). Wynik ujemny
+  H12 oznacza więc „brak dowodu na mechanizm przekształcenia”, a nie „dowód na osobne słownictwo”.
+
+Pozostałe doprecyzowania wynikłe z testów jednostkowych:
+- **H11:** gdy przedział częstości (kosz log2) losowego słownika jest wyczerpany, hasło bierze się z najbliższego
+  kosza z nieużytymi typami (b+1, b−1, b+2, …); raportuję odsetek takich haseł.
+- **H1/H2:** jeśli dana cecha nie występuje we wnętrzu wierszy korpusu (częstość I = 0), E jest nieokreślone —
+  raportowane jako „nieokreślone”, nie jako wynik.

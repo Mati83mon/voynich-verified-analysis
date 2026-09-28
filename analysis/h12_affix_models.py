@@ -1,16 +1,19 @@
 """H12: which generative mechanism explains the line-initial (H12a) and line-final (H12b) tokens better on
-held-out folios - a separate positional vocabulary, or ordinary interior words with one glyph added/changed?
+held-out folios - a separate positional vocabulary, or ordinary words whose edge glyph is added/changed at a
+position-specific rate?  (Design as amended in PRE_REGISTRATIONS.md R3.)
 
-Base model of interior words (TRAIN, lines >= 3 tokens):
-    P_I(w) = (c_I(w) + a * Q(w)) / (N_I + a),  a = number of interior types,
-    Q = character bigram model over a-z with an end symbol, add-0.5, at least one character.
-Models for the tokens at the edge position E (F of non-paragraph-initial lines, or L of all lines):
-    M0     P_I(w)
-    M_voc  (c_E(w) + b P_I(w)) / (N_E + b)           b by leave-one-out likelihood on TRAIN (R2)
-    M_tr   l0 P_I(w) + l1 pi_g P_I(v) [w = g+v (F) or v+g (L)] + l2 rho_g sum_h P_I(h+rest) [edge glyph replaced]
-           (l, pi, rho by EM on TRAIN)
-    M_both (c_E(w) + b' P_tr(w)) / (N_E + b')        b' by leave-one-out likelihood on TRAIN
-Held-out score: mean log2 probability of TEST edge tokens. Bootstrap over TEST folios (or paragraphs).
+P_I      interior word model: (c_I(w) + a Q(w)) / (N_I + a), a = number of types, Q = character bigram
+         model over a-z with an end symbol (add-0.5, >= 1 character). Trained on interior tokens of the
+         even-numbered TRAIN lines (lines with >= 3 tokens).
+T(theta) transformation mixture on top of P_I:
+             l0 P_I(w) + l1 pi_g P_I(rest) + l2 rho_g sum_h P_I(h + rest)          (edge F: w = g + rest)
+             l0 P_I(w) + l1 pi_g P_I(rest) + l2 rho_g sum_h P_I(rest + h)          (edge L: w = rest + g)
+theta_I  EM on interior tokens of the odd-numbered TRAIN lines (held out from P_I)  -> M0 = T(theta_I)
+theta_E  EM on TRAIN edge tokens (also held out from P_I)                          -> M_tr = T(theta_E)
+M_voc    (c_E(w) + b M0(w)) / (N_E + b),    b by leave-one-out likelihood on TRAIN edge tokens
+M_both   (c_E(w) + b' M_tr(w)) / (N_E + b'), b' likewise
+Primary statistic (R3): dLL = mean log2 M_both - mean log2 M_voc on TEST edge tokens, i.e. does giving the
+edge its own addition/substitution rates improve held-out prediction beyond position-specific word memory?
 """
 from __future__ import annotations
 
@@ -25,7 +28,8 @@ from analysis.stats import N_BOOT, ci, rng_for
 ALPHABET = "abcdefghijklmnopqrstuvwxyz"
 END = "$"
 B_GRID = [2.0 ** k for k in range(0, 21)]
-EM_ITERS = 300
+EM_ITERS = 500
+PSEUDO = 0.1
 
 
 class CharBigram:
@@ -81,135 +85,138 @@ def _valid(w: str) -> bool:
     return w != UNK and all(ch in ALPHABET for ch in w)
 
 
-def edge_tokens(corpus: Corpus, edge: str) -> tuple[list[str], list[str], list[str]]:
-    """(edge tokens, interior tokens, group label per edge token)."""
-    e, i, g = [], [], []
+def collect(corpus: Corpus, edge: str) -> dict[str, list]:
+    """Edge tokens (with group labels) and interior tokens split by line parity."""
+    out = {"edge": [], "group": [], "int_even": [], "int_odd": []}
+    k = 0
     for ln in corpus.lines:
         t = ln.tokens
         if len(t) < 3:
             continue
-        i.extend(w for w in t[1:-1] if _valid(w))
+        (out["int_even"] if k % 2 == 0 else out["int_odd"]).extend(w for w in t[1:-1] if _valid(w))
+        k += 1
         if edge == "F" and ln.para_start:
             continue
         w = t[0] if edge == "F" else t[-1]
         if _valid(w):
-            e.append(w)
-            g.append(ln.folio if ln.folio.startswith("f") else f"{ln.doc}|{ln.para_id}")
-    return e, i, g
+            out["edge"].append(w)
+            out["group"].append(ln.folio if ln.folio.startswith("f") else f"{ln.doc}|{ln.para_id}")
+    return out
 
 
 class TransformModel:
-    """l0 P_I(w) + l1 pi[edge glyph] P_I(rest) + l2 rho[edge glyph] sum_h P_I(h + rest)."""
-
     def __init__(self, base: InteriorModel, edge: str):
         if edge not in ("F", "L"):
             raise ValueError(edge)
         self.base, self.edge = base, edge
         self.lam = np.array([0.8, 0.1, 0.1])
-        self.pi = {g: 1 / 26 for g in ALPHABET}
-        self.rho = {g: 1 / 26 for g in ALPHABET}
+        self.pi = np.full(26, 1 / 26)
+        self.rho = np.full(26, 1 / 26)
 
-    def _parts(self, w: str) -> tuple[str, str]:
-        return (w[0], w[1:]) if self.edge == "F" else (w[-1], w[:-1])
+    def _features(self, words: list[str]) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
+        p0 = np.empty(len(words))
+        add = np.empty(len(words))
+        sub = np.empty(len(words))
+        g = np.empty(len(words), dtype=int)
+        for k, w in enumerate(words):
+            if self.edge == "F":
+                gl, rest = w[0], w[1:]
+                s = sum(self.base.prob(h + rest) for h in ALPHABET)
+            else:
+                gl, rest = w[-1], w[:-1]
+                s = sum(self.base.prob(rest + h) for h in ALPHABET)
+            p0[k] = self.base.prob(w)
+            add[k] = self.base.prob(rest) if rest else 0.0
+            sub[k] = s
+            g[k] = ord(gl) - 97
+        return p0, add, sub, g
 
-    def components(self, w: str) -> tuple[float, float, str]:
-        g, rest = self._parts(w)
-        add = self.base.prob(rest) if rest else 0.0
-        if self.edge == "F":
-            sub = sum(self.base.prob(h + rest) for h in ALPHABET)
-        else:
-            sub = sum(self.base.prob(rest + h) for h in ALPHABET)
-        return add, sub, g
-
-    def fit(self, words: list[str], iters: int = EM_ITERS, tol: float = 1e-9) -> "TransformModel":
-        comps = [(self.base.prob(w),) + self.components(w) for w in words]
+    def fit(self, words: list[str], iters: int = EM_ITERS, tol: float = 1e-10) -> "TransformModel":
+        if not words:
+            raise ValueError("no tokens to fit the transformation model")
+        p0, add, sub, g = self._features(words)
         prev = -math.inf
         for _ in range(iters):
-            r = np.zeros((len(words), 3))
-            gl = []
-            for k, (p0, add, sub, g) in enumerate(comps):
-                v = np.array([self.lam[0] * p0, self.lam[1] * self.pi[g] * add, self.lam[2] * self.rho[g] * sub])
-                s = v.sum()
-                r[k] = v / s
-                gl.append(g)
+            v = np.stack([self.lam[0] * p0, self.lam[1] * self.pi[g] * add, self.lam[2] * self.rho[g] * sub], 1)
+            tot = v.sum(1)
+            r = v / tot[:, None]
             self.lam = r.mean(0)
-            pa, pr = Counter(), Counter()
-            for k, g in enumerate(gl):
-                pa[g] += r[k, 1]
-                pr[g] += r[k, 2]
-            za, zr = sum(pa.values()) + 0.1 * 26, sum(pr.values()) + 0.1 * 26
-            self.pi = {g: (pa[g] + 0.1) / za for g in ALPHABET}
-            self.rho = {g: (pr[g] + 0.1) / zr for g in ALPHABET}
-            ll = float(np.mean([math.log(self.prob(w)) for w in words]))
+            pa = np.bincount(g, weights=r[:, 1], minlength=26) + PSEUDO
+            pr = np.bincount(g, weights=r[:, 2], minlength=26) + PSEUDO
+            self.pi, self.rho = pa / pa.sum(), pr / pr.sum()
+            ll = float(np.mean(np.log(tot)))
             if ll - prev < tol:
                 break
             prev = ll
         return self
 
-    def prob(self, w: str) -> float:
-        p0 = self.base.prob(w)
-        add, sub, g = self.components(w)
+    def probs(self, words: list[str]) -> np.ndarray:
+        p0, add, sub, g = self._features(words)
         return self.lam[0] * p0 + self.lam[1] * self.pi[g] * add + self.lam[2] * self.rho[g] * sub
+
+    def prob(self, w: str) -> float:
+        return float(self.probs([w])[0])
+
+    def summary(self) -> dict:
+        top = lambda arr: [(chr(97 + i), round(float(arr[i]), 4)) for i in np.argsort(-arr)[:6]]  # noqa: E731
+        return {"lambda": [round(float(x), 4) for x in self.lam], "top_pi": top(self.pi), "top_rho": top(self.rho)}
 
 
 class MemoryModel:
-    """(c_E(w) + b * P_backoff(w)) / (N_E + b) with b chosen by leave-one-out likelihood on TRAIN."""
+    """(c_E(w) + b * P_backoff(w)) / (N_E + b), b chosen by leave-one-out likelihood on the training tokens."""
 
-    def __init__(self, words: list[str], backoff):
+    def __init__(self, words: list[str], backoff_probs: np.ndarray):
         self.c = Counter(words)
         self.N = len(words)
-        self.backoff = backoff
-        bp = np.array([backoff(w) for w in words])
         cnt = np.array([self.c[w] for w in words], dtype=float)
         best, best_ll = None, -math.inf
         for b in B_GRID:
-            ll = float(np.sum(np.log((cnt - 1 + b * bp) / (self.N - 1 + b))))
+            ll = float(np.sum(np.log((cnt - 1 + b * backoff_probs) / (self.N - 1 + b))))
             if ll > best_ll:
                 best, best_ll = b, ll
         self.b = best
 
-    def prob(self, w: str) -> float:
-        return (self.c.get(w, 0) + self.b * self.backoff(w)) / (self.N + self.b)
+    def probs(self, words: list[str], backoff_probs: np.ndarray) -> np.ndarray:
+        cnt = np.array([self.c.get(w, 0) for w in words], dtype=float)
+        return (cnt + self.b * backoff_probs) / (self.N + self.b)
 
 
 def run(train: Corpus, test: Corpus, edge: str, n_boot: int = N_BOOT) -> dict:
-    e_tr, i_tr, _ = edge_tokens(train, edge)
-    e_te, _, g_te = edge_tokens(test, edge)
-    base = InteriorModel(i_tr)
-    tr = TransformModel(base, edge).fit(e_tr)
-    voc = MemoryModel(e_tr, base.prob)
-    both = MemoryModel(e_tr, tr.prob)
-    lp = {
-        "M0": np.array([math.log2(base.prob(w)) for w in e_te]),
-        "M_voc": np.array([math.log2(voc.prob(w)) for w in e_te]),
-        "M_tr": np.array([math.log2(tr.prob(w)) for w in e_te]),
-        "M_both": np.array([math.log2(both.prob(w)) for w in e_te]),
-    }
-    lp_train = {
-        "M0": float(np.mean([math.log2(base.prob(w)) for w in e_tr])),
-        "M_voc": float(np.mean([math.log2(voc.prob(w)) for w in e_tr])),
-        "M_tr": float(np.mean([math.log2(tr.prob(w)) for w in e_tr])),
-        "M_both": float(np.mean([math.log2(both.prob(w)) for w in e_tr])),
-    }
-    d_tr_voc = lp["M_tr"] - lp["M_voc"]
-    d_both_tr = lp["M_both"] - lp["M_tr"]
-    groups = np.array(g_te, dtype=object)
+    tr = collect(train, edge)
+    te = collect(test, edge)
+    base = InteriorModel(tr["int_even"])
+    m0 = TransformModel(base, edge).fit(tr["int_odd"])
+    mtr = TransformModel(base, edge).fit(tr["edge"])
+    voc = MemoryModel(tr["edge"], m0.probs(tr["edge"]))
+    both = MemoryModel(tr["edge"], mtr.probs(tr["edge"]))
+
+    def scores(words):
+        p_m0 = m0.probs(words)
+        p_tr = mtr.probs(words)
+        return {"M0": np.log2(p_m0), "M_tr": np.log2(p_tr), "M_voc": np.log2(voc.probs(words, p_m0)),
+                "M_both": np.log2(both.probs(words, p_tr))}
+
+    lp = scores(te["edge"])
+    lp_train = {k: float(v.mean()) for k, v in scores(tr["edge"]).items()}
+    diffs = {"both_minus_voc": lp["M_both"] - lp["M_voc"], "tr_minus_voc": lp["M_tr"] - lp["M_voc"],
+             "tr_minus_M0": lp["M_tr"] - lp["M0"], "both_minus_tr": lp["M_both"] - lp["M_tr"]}
+    groups = np.array(te["group"], dtype=object)
     uniq = np.unique(groups)
     mem = {g: np.flatnonzero(groups == g) for g in uniq}
     rng = rng_for(f"H12|{edge}|{train.name}|{test.name}")
-    boots, boots2 = [], []
+    boots = {k: [] for k in diffs}
     for _ in range(n_boot):
         pick = rng.choice(uniq, size=len(uniq), replace=True)
         idx = np.concatenate([mem[g] for g in pick])
-        boots.append(d_tr_voc[idx].mean())
-        boots2.append(d_both_tr[idx].mean())
-    boots = np.array(boots)
-    top = lambda d: sorted(((g, round(v, 4)) for g, v in d.items()), key=lambda kv: -kv[1])[:6]  # noqa: E731
-    return {"edge": edge, "train": train.name, "test": test.name, "n_train_edge": len(e_tr), "n_test_edge": len(e_te),
-            "n_train_interior": len(i_tr),
+        for k, d in diffs.items():
+            boots[k].append(d[idx].mean())
+    primary = np.array(boots["both_minus_voc"])
+    return {"edge": edge, "train": train.name, "test": test.name,
+            "n_train_edge": len(tr["edge"]), "n_test_edge": len(te["edge"]),
+            "n_interior_base": len(tr["int_even"]), "n_interior_theta": len(tr["int_odd"]),
             "LL_test": {k: float(v.mean()) for k, v in lp.items()}, "LL_train": lp_train,
-            "dLL_tr_minus_voc": float(d_tr_voc.mean()), "dLL_ci": ci(boots),
-            "p": (1 + int(np.sum(boots <= 0))) / (1 + len(boots)),
-            "dLL_both_minus_tr": float(d_both_tr.mean()), "dLL_both_minus_tr_ci": ci(np.array(boots2)),
-            "lambda": [float(x) for x in tr.lam], "b_voc": voc.b, "b_both": both.b,
-            "top_pi_added_glyph": top(tr.pi), "top_rho_replacing_glyph": top(tr.rho)}
+            "dLL": float(diffs["both_minus_voc"].mean()), "dLL_ci": ci(primary),
+            "p": (1 + int(np.sum(primary <= 0))) / (1 + len(primary)),
+            "secondary": {k: {"mean": float(d.mean()), "ci": ci(np.array(boots[k]))} for k, d in diffs.items()
+                          if k != "both_minus_voc"},
+            "theta_interior": m0.summary(), "theta_edge": mtr.summary(), "b_voc": voc.b, "b_both": both.b}

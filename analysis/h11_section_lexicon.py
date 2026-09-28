@@ -71,7 +71,11 @@ def _tokens(corpus: Corpus) -> list[tuple[str, str]]:
     return [(w, ln.section) for ln in corpus.lines for w in ln.tokens if w != UNK]
 
 
-def random_lexicons(lex: dict[str, str], train: Corpus, rng: np.random.Generator, n: int) -> list[dict[str, str]]:
+def random_lexicons(lex: dict[str, str], train: Corpus, rng: np.random.Generator,
+                    n: int) -> tuple[list[dict[str, str]], float]:
+    """Frequency-matched random dictionaries. Each entry is replaced by an unused TRAIN type from the same
+    floor(log2 count) bin; when that bin is exhausted, from the nearest bin with unused types
+    (b+1, b-1, b+2, ...). Returns the dictionaries and the fraction of entries that needed a neighbouring bin."""
     _, total = section_counts(train)
     bins: dict[int, list[str]] = defaultdict(list)
     for w, c in total.items():
@@ -81,26 +85,35 @@ def random_lexicons(lex: dict[str, str], train: Corpus, rng: np.random.Generator
         bins[b].sort()
     entries = sorted(lex.items())
     out = []
+    widened = 0
     for _ in range(n):
         used: set[str] = set()
         rl = {}
         for w, s in entries:
-            pool = bins.get(int(math.floor(math.log2(total[w]))), [])
+            b0 = int(math.floor(math.log2(total[w])))
             cand = None
-            for _ in range(20):  # rejection sampling; exact fallback below keeps the draw uniform over unused
-                c = pool[rng.integers(len(pool))] if pool else None
-                if c is not None and c not in used:
-                    cand = c
+            for d in (0, 1, -1, 2, -2, 3, -3, 4, -4):
+                pool = bins.get(b0 + d, [])
+                if not pool:
+                    continue
+                for _ in range(20):  # rejection sampling; the exact fallback below keeps the draw uniform
+                    c = pool[rng.integers(len(pool))]
+                    if c not in used:
+                        cand = c
+                        break
+                if cand is None:
+                    free = [c for c in pool if c not in used]
+                    if free:
+                        cand = free[rng.integers(len(free))]
+                if cand is not None:
+                    widened += d != 0
                     break
             if cand is None:
-                free = [c for c in pool if c not in used]
-                if not free:
-                    raise ValueError(f"no unused frequency-matched candidate for {w}")
-                cand = free[rng.integers(len(free))]
+                raise ValueError(f"no unused frequency-matched candidate for {w} within 4 log2 bins")
             used.add(cand)
             rl[cand] = s
         out.append(rl)
-    return out
+    return out, widened / max(1, n * len(entries))
 
 
 def label_permutation(lex: dict[str, str], test: Corpus, rng: np.random.Generator, n: int) -> np.ndarray:
@@ -131,7 +144,7 @@ def run(train_full: Corpus, test_full: Corpus, n_random: int = N_RANDOM, hand: s
     rng = rng_for(f"H11|{train.name}|{test.name}|{hand}")
     acc_test, cov_test = accuracy(lex, _tokens(test))
     acc_train, cov_train = accuracy(lex, _tokens(train))
-    rls = random_lexicons(lex, train, rng, n_random)
+    rls, widened = random_lexicons(lex, train, rng, n_random)
     rand_test = np.array([accuracy(r, _tokens(test))[0] for r in rls])
     rand_train = np.array([accuracy(r, _tokens(train))[0] for r in rls])
     perm = label_permutation(lex, test, rng, n_random)
@@ -152,7 +165,7 @@ def run(train_full: Corpus, test_full: Corpus, n_random: int = N_RANDOM, hand: s
             "train_random_mean": float(np.nanmean(rand_train)),
             "test_accuracy": acc_test, "test_tokens_covered": cov_test,
             "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
-            "p_vs_random": perm_p(acc_test, rand_test, "greater"),
+            "p_vs_random": perm_p(acc_test, rand_test, "greater"), "random_entries_from_neighbour_bin": widened,
             "label_perm_mean": float(np.nanmean(perm)), "p_vs_label_perm": perm_p(acc_test, perm, "greater"),
             "test_folios_per_section": n_folios, "majority_token_share": majority,
             "lines_per_section_by_hand": {s: dict(c) for s, c in hands.items()},
