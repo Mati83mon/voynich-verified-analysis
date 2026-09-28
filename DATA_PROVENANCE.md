@@ -61,11 +61,16 @@ skróty zapisuje `data/controls/CONTROLS_SHA256SUMS`. Format: `doc<TAB>akapit<TA
 | `nai_p.tsv` | `NAI-P`: szyfrogram Greshko NH XVI, wiersz = wiersz |
 | `nai_v.tsv` | `NAI-V`: Naibbe (kod Greshko, ziarno 2025) wiersz po wierszu na wersetach Dantego |
 | `nai_r.tsv` | `NAI-R`: Naibbe (ziarno 2026) na strumieniu LAT-R, pocięty wg długości wierszy VMS TRAIN (ziarno 102) |
-| `random_dictionaries/` | losowe słowniki o dopasowanej częstości (H11), zapisywane przez `analysis/h11_section_lexicon.py` |
+| `vms_test_null_shuf.tsv`, `vms_test_banana.tsv` | kopie kontroli NULL-SHUF i BANANA dla VMS TEST (ziarna 103, 104) do wglądu; analizy generują je same z własnymi ziarnami |
+| `random_dictionaries/h11_VMS_test.json` | pierwsze 20 z 1000 losowych słowników o dopasowanej częstości użytych w H11 (pełny zbiór odtwarza deterministycznie `analysis/h11_section_lexicon.py`) |
+| `CONTROLS_SHA256SUMS` | skróty plików `.tsv` powyżej (sprawdzane przez `python -m tools.verify_data`) |
 
 ## Skany (H0)
 
 Beinecke Rare Book & Manuscript Library, Yale University, MS 408. IIIF manifest
-https://collections.library.yale.edu/manifests/2002046 . Skany **nie są** dołączone (prawa Yale);
-`tools/fetch_scans.py` pobiera pełną rozdzielczość czterech foliów H0, a do repo trafiają tylko wycinki krawędzi
-wierszy (`results/scan_check/crops/`) jako materiał do weryfikacji odczytów.
+https://collections.library.yale.edu/manifests/2002046 , pobrane 2026-09-28 między 18:03 a 18:10 UTC w pełnej rozdzielczości
+(`/full/full/0/default.jpg`): f2v (2771×3797), f26r (2727×3743), f111r (2622×3783), f113r (2582×3787) oraz f108r
+(folio TRAIN, tylko do kalibracji czytelnika). Skany **nie są** dołączone (warunki Yale); `tools/fetch_scans.py`
+pobiera je do `data/scans/` (ignorowane przez git). Do repo trafia tylko materiał odczytu w obniżonej jakości:
+pasy wierszy (`results/scan_check/strips/`), arkusze lewych krawędzi (`results/scan_check/sheets/`) i wycinek
+kalibracyjny (`results/scan_check/calibration/`).

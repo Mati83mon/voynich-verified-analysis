@@ -6,3 +6,37 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Surowe dane: ZL3b, IT2a (`data/raw/`), teksty źródłowe kontroli, kod Naibbe (Greshko, commit f2675ec).
 - Zamrożony podział foliów TRAIN/TEST (`tools/make_split.py`, ziarno 1912).
 - `PRE_REGISTRATIONS.md` R1: hipotezy H0–H12 z progami, zapisane przed napisaniem kodu analiz.
+
+## [0.2.0] — 2026-09-28 — poprawka R2 i korpusy kontrolne (`b9968a3`)
+- R2: w H12 wygładzanie M_voc wybierane przez leave-one-out, model M_both, kontrola NULL-SHUF — zapisane przed wynikami.
+  Commit o 17:32 UTC (tekst z 12:40 UTC; kilkugodzinna niedostępność powłoki, w tym czasie brak obliczeń).
+- `tools/build_controls.py`: LAT-R, LAT-P, ITA-V, NAI-P, NAI-V, NAI-R, NULL-SHUF, BANANA (deterministyczne ziarna).
+- Albertanus z Brescii wyłączony przed analizą (sklejone słowa w źródle).
+
+## [0.3.0] — 2026-09-28 — poprawka R3, kod analiz, testy (`66b9af5`)
+- R3: statystyka rozstrzygająca H12 zmieniona na ΔLL(M_both − M_voc) po tym, jak test jednostkowy wykazał, że kryterium
+  R1/R2 faworyzuje model przekształceń na danych bez efektu pozycji (+0,27 bita). Zapisane przed wynikami na VMS.
+- Moduły H1, H3, H4, H5–H7, H8, H10, H11, H12; 34 testy z wszczepionym efektem, „banana” i tasowaniem.
+- Bramka: etap TEST wymaga zacommitowanych wyników TRAIN z tym samym SHA-256 rejestracji.
+
+## [0.4.0] — 2026-09-28 — wyniki TRAIN i poprawka R4 (`f82357e`)
+- R4 (po TRAIN, przed TEST): przedział H4 z podpróbek 50% foliów bez zwracania (bootstrap ze zwracaniem dawał przedziały
+  nieobejmujące estymat punktowych), zaostrzony warunek ważności H4 (LAT-R), nieograniczone sąsiednie kosze częstości
+  w losowych słownikach H11. Progi i hipotezy bez zmian.
+- Uwaga o proweniencji: końcowe wyniki TRAIN policzono kodem z R4 przed jego commitem; kod i wyniki weszły razem do
+  `f82357e` (manifest TRAIN wskazuje poprzedni HEAD `66b9af5`).
+
+## [0.5.0] — 2026-09-28 — wyniki TEST (`61c36cc`)
+- `results/test/decisions.json`: pozytywne H1b, H1c, H3, H4, H5b-s, H11, H12a, H12b; negatywne H1a (kontrola BANANA),
+  H5a, H5b-d/o/q, H6, H7, H8. H9 i H10 spełnione; H2: żaden wariant Naibbe nie odtwarza H1a–c.
+
+## [0.6.0] — 2026-09-28 — analizy eksploracyjne (`fd791ab`)
+- E1: rozkład p kontroli BANANA dla 50 ziaren; E2: H5b-s bez słów sh-; E3: artefakt wygładzania w H8.
+
+## [0.7.0] — 2026-09-28 — H0: skany Beinecke (`fb9ce21` i następny)
+- Odczyty 123 wierszy z 4 foliów TEST zacommitowane przed porównaniem; kalibracja czytelnika na foliu TRAIN f108r.
+- Porównanie z ZL3b: zgodność 100% / 99,2% / 95,7% dla cech y / galgant / m.
+
+## [1.0.0] — 2026-09-28 — raport
+- `results/positive_findings.md`, `results/negative_findings.md`, `results/SUMMARY.md` (generowany przez
+  `tools/make_report.py`), README, errata starego repozytorium (`docs/`).

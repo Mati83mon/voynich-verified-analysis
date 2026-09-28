@@ -1,5 +1,5 @@
 numpy>=2.0
 scipy>=1.13
-pandas>=2.0
+pandas>=2.0          # required by the original Naibbe code (third_party/naibbe)
+opencv-python-headless>=4.9   # tools/scan_check.py only
 pytest>=8.0
-Pillow>=10.0
