@@ -286,7 +286,7 @@ ani nie usuwa hipotezy.
 
 # SERIA 2 — kontrola średniowieczna (luka N8), naprawa H8, Naibbe z regułami krawędzi, BANANA z wieloma ziarnami
 
-## Rejestracja R5 — 2026-09-28T23:10Z, **przed** policzeniem jakiejkolwiek statystyki pozycyjnej na korpusach dyplomatycznych
+## Rejestracja R5 — 2026-09-28T23:07Z (czas commitu a43f87e), **przed** policzeniem jakiejkolwiek statystyki pozycyjnej na korpusach dyplomatycznych
 
 Kolejność dowodzi historia gita: ten tekst trafia do repozytorium razem z danymi `data/controls/diplomatic/`
 (zbudowanymi przez `tools/build_diplomatic.py`) **przed** powstaniem kodu analiz serii 2. Etap TEST serii 2
