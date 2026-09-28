@@ -17,7 +17,7 @@ nie mają oparcia w żadnej niezależnej transliteracji.
 |---|---|---|
 | 1 | Pliki `data/v2/transcriptions/**/*_raw.txt` to transkrypcje folio | Wygenerowane przez modele wizyjne (Claude Vision, Gemini, Perplexity). Podobieństwo kosinusowe do deklarowanego folio 0,159; do losowego **innego** folio tej samej sekcji 0,339; niezależna transliteracja ludzka (IT2a) 0,912. Deklarowane folio jest najlepiej dopasowane w 3/60 plików. |
 | 2 | `ytedy` występuje 6421× (41,3% tekstu), „najczęstsze słowo receptur” | 24× w ZL3b i 24× w IT2a (ranga ok. 238); w sekcji receptur (11 586 tokenów) 1×. Liczba 6421 to wynik `grep -o -w ytedy …/voynich_1*_raw.txt \| wc -l` na plikach LLM dla f108r–f116v. |
-| 3 | Plik LLM ma 76–101 wierszy na stronę receptur | Na skanach 41–50 wierszy (pomiar obrazowy bez rozpoznawania glifów). |
+| 3 | Pliki LLM stron receptur mają 76–101 wierszy (f108r, f112v, f114v, f115r, f115v) | Na tych samych stronach ZL3b ma 41–50 wierszy, a pomiar obrazu bez rozpoznawania glifów 42–48 (błąd detektora ±3). |
 | 4 | „EVA zaniża `ytedy` przez reduplikację” | Nie potwierdzone: na skanach stron f108r–f116v nie ma ciągów `ytedy ytedy`; jedyne `ytedy ytedy` w całym MS (f81v w. 13) mają wszyscy transkrybenci. |
 | 5 | YSHEDY = 11% sekcji zodiakalnej (54 wystąpienia) | 0 wystąpień w zodiaku; 7 w całym MS (ZL3b), wszystkie na początku wiersza — co odpowiada ogólnemu wzbogaceniu słów na `y-` na początku wiersza. |
 | 6 | Słowniki pokrywają 85% tekstu | Wszystkie słowniki łącznie: 25,7% tokenów, 1,26% typów; 356 z 456 haseł nie występuje w ZL3b. Żaden słownik nie pokrywa więcej niż losowy słownik o tej samej częstości (p = 0,48–0,87). |
@@ -30,9 +30,11 @@ nie mają oparcia w żadnej niezależnej transliteracji.
 
 ## Co przetrwało
 
-Tylko ogólne, znane w literaturze regularności tekstu (efekty pozycji w wierszu, budowa słów z prefiksów i sufiksów).
-Zostały one ponownie sprawdzone na odseparowanych foliach, z pre-rejestracją i kontrolami, w nowym repozytorium
-`voynich-verified-analysis` (`results/positive_findings.md`). Nie wspierają żadnej konkretnej hipotezy odczytu.
+Tylko ogólne, znane w literaturze regularności tekstu: efekty pozycji w wierszu i akapicie. Zostały one ponownie
+sprawdzone na odseparowanych foliach, z pre-rejestracją i kontrolami, w nowym repozytorium `voynich-verified-analysis`
+(`results/positive_findings.md`). Proste hipotezy „przedrostek/przyrostek na krawędzi wiersza” (H5–H7) wypadły tam
+negatywnie; pozytywny jest tylko model podwyższonej częstości dopisywania/podmiany glifu brzegowego (H12). Żaden z tych
+wyników nie wspiera konkretnej hipotezy odczytu.
 
 ## Zalecenie
 

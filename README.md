@@ -24,8 +24,9 @@ Najważniejsze wyniki (szczegóły i wszystkie liczby: [`results/positive_findin
 | odczyt skanów vs ZL3b (H0) | zgodność 100% / 99,2% / 95,7% (y / galgant / m), 123 wiersze | | — |
 
 Wnioski w jednym akapicie: tekst VMS ma silną strukturę na poziomie wiersza — początek i koniec wiersza podnoszą
-częstość charakterystycznych glifów brzegowych (galganty, `y`, `d`, `s` na początku; `m`, `g` na końcu), a złamanie
-wiersza przerywa zależność między sąsiednimi słowami. Opublikowany szyfr Naibbe (Greshko 2025) tego nie odtwarza
+częstość charakterystycznych glifów brzegowych (na początku akapitu galganty; na początku zwykłego wiersza `p`, `y`, `t`,
+`d`, `s`, przy wyraźnym niedoborze `k`, `ch`, `sh`; na końcu wiersza `m` i `g`), a przejście do nowego wiersza przerywa
+zależność między sąsiednimi słowami. Opublikowany szyfr Naibbe (Greshko 2025) tego nie odtwarza
 w żadnym z trzech sprawdzonych ustawień, łacińska proza też nie; wersety Dantego odtwarzają część tych cech. To są
 ograniczenia dla każdej przyszłej hipotezy, nie odczytanie.
 
@@ -41,9 +42,9 @@ ograniczenia dla każdej przyszłej hipotezy, nie odczytanie.
 
 | commit | treść |
 |---|---|
-| `87ccba0` 12:11 UTC | dane surowe, zamrożony podział TRAIN/TEST, `PRE_REGISTRATIONS.md` R1 — przed napisaniem kodu analiz |
-| `b9968a3` | poprawka R2 (przed jakimkolwiek wynikiem), korpusy kontrolne |
-| `66b9af5` | poprawka R3 (wymuszona przez test jednostkowy, przed wynikami), kod i testy |
+| `87ccba0` 12:11 UTC | dane surowe, parser IVTFF (`analysis/corpus.py`), zamrożony podział TRAIN/TEST, `PRE_REGISTRATIONS.md` R1 — przed napisaniem jakiegokolwiek kodu statystycznego |
+| `b9968a3` 17:32 UTC | poprawka R2 (przed jakimkolwiek wynikiem), korpusy kontrolne, pierwsze moduły statystyczne (jeszcze nieuruchamiane) |
+| `66b9af5` 17:39 UTC | poprawka R3 (wymuszona przez test jednostkowy, przed wynikami), `run_all.py`, testy, poprawki H11/H12 |
 | `f82357e` | wyniki TRAIN + poprawka R4 (po TRAIN, przed TEST) |
 | `61c36cc` | wyniki TEST i rozstrzygnięcia — bez zmian w kodzie i progach |
 | `fd791ab` | analizy eksploracyjne E1–E3 (oznaczone, nie zmieniają rozstrzygnięć) |

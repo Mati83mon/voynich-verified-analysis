@@ -15,7 +15,7 @@ część była znana wcześniej (Currier 1976, Vogt 2012, Feaster 2022). Nie ma 
 
 ## N1. H1a — `y` na początku wiersza: efekt jest, ale test formalnie nie przeszedł
 
-TEST: E = 4,99 (258/1536), p = 1·10⁻⁴ (Holm 6·10⁻⁴); TRAIN E = 4,71; IT2a E = 5,07; każda z rąk 1–3 E ≥ 3,99; skany:
+TEST: E = 4,99 (258/1536), p = 1·10⁻⁴ (Holm 6·10⁻⁴); TRAIN E = 4,71; IT2a E = 5,07; każda z rąk 1–3 E ≥ 3,98; skany:
 zgodność 100% (19/19). **Ale** pre-rejestrowana kontrola `BANANA` dała p = 0,021 (E = 1,19), a reguła wymagała p > 0,05.
 Zgodnie z protokołem H1a trafia tutaj. Analiza eksploracyjna E1 (po TEST, bez wpływu na decyzję): przy 50 różnych
 ziarnach kontrola BANANA daje p < 0,05 w 2% przypadków i nigdy p < 0,01 — to zwykła fluktuacja przy jednym ziarnie.
@@ -50,8 +50,8 @@ ale ten prostszy test na zbiorze zamkniętych zamienników go nie potwierdza —
 
 ## N6. H8 — „ile informacji niesie pozycja”: test wadliwy
 
-VMS: G = 0,185 bita/token [0,173; 0,197], p = 1·10⁻⁴. Kryterium „G_VMS ≥ 2 × max(G kontroli prozy)” nie jest spełnione,
-bo łacina z wierszami drukowanymi dała G = 0,136. Analiza E3 (po TEST) pokazała przyczynę: model z wygładzaniem add-k
+VMS: G = 0,185 bita/token [0,173; 0,197], p = 1·10⁻⁴. Kryterium „G_VMS ≥ 2 × max(G) z LAT-P, NAI-P, NAI-R” nie jest
+spełnione, bo łacina z wierszami drukowanymi (LAT-P) dała G = 0,136. Analiza E3 (po TEST) pokazała przyczynę: model z wygładzaniem add-k
 przypisuje słowom nieznanym większe prawdopodobieństwo na rzadko obsadzonych pozycjach (F, L), więc korpusy z dużym
 odsetkiem słów nieznanych (łacina NH XVI: 42%) „zyskują” bez żadnej struktury wiersza. Na samych znanych tokenach:
 VMS G = 0,073 (null −0,075, p = 5·10⁻⁴), łacina LAT-P −0,050 (null −0,069), LAT-R −0,061 (null −0,064), Naibbe −0,032
@@ -63,7 +63,7 @@ przez wycofanie do rozkładu ogólnego (bez masy UNK zależnej od pozycji) — d
 
 Żaden z trzech wariantów (NH XVI z wierszami drukowanymi, Dante wersami, łacina pocięta losowo) nie odtwarza: końcowego
 `m` (E ≤ 1,28), galgantu na początku akapitu (E ≤ 0,89), `y` na początku wiersza (E ≤ 0,99), zerowania zależności na
-granicy wiersza (MI wewnątrz wiersza w Naibbe ≈ 0,002–0,004 bita, więc nie ma czego zerować), mechanizmu z P5
+granicy wiersza (MI wewnątrz wiersza w Naibbe od −0,002 do 0,005 bita, więc nie ma czego zerować), mechanizmu z P5
 (ΔLL ≤ 0), praw GL13–GL85. Naibbe na wersetach przenosi część struktury wiersza tekstu jawnego (U pierwszego glifu 0,023),
 ale nie tę, którą ma VMS. To nie obala hipotezy szyfru w ogóle — obala **opublikowaną** wersję Naibbe jako
 wystarczający model; każdy kandydat musi generować warianty glifów zależne od krawędzi wiersza.

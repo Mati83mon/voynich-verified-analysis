@@ -2,8 +2,8 @@
 
 Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 
-## [0.1.0] — 2026-09-28 — rejestracja
-- Surowe dane: ZL3b, IT2a (`data/raw/`), teksty źródłowe kontroli, kod Naibbe (Greshko, commit f2675ec).
+## [0.1.0] — 2026-09-28 — rejestracja (`87ccba0`)
+- Surowe dane: ZL3b, IT2a (`data/raw/`), teksty źródłowe kontroli, kod Naibbe (Greshko, commit f2675ec), parser IVTFF.
 - Zamrożony podział foliów TRAIN/TEST (`tools/make_split.py`, ziarno 1912).
 - `PRE_REGISTRATIONS.md` R1: hipotezy H0–H12 z progami, zapisane przed napisaniem kodu analiz.
 
@@ -11,12 +11,15 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - R2: w H12 wygładzanie M_voc wybierane przez leave-one-out, model M_both, kontrola NULL-SHUF — zapisane przed wynikami.
   Commit o 17:32 UTC (tekst z 12:40 UTC; kilkugodzinna niedostępność powłoki, w tym czasie brak obliczeń).
 - `tools/build_controls.py`: LAT-R, LAT-P, ITA-V, NAI-P, NAI-V, NAI-R, NULL-SHUF, BANANA (deterministyczne ziarna).
+- Pierwsze wersje modułów statystycznych (`stats.py`, `controls.py`, H1, H3, H4, H5, H8, H10, H11, H12) — napisane,
+  nieuruchomione na danych.
 - Albertanus z Brescii wyłączony przed analizą (sklejone słowa w źródle).
 
 ## [0.3.0] — 2026-09-28 — poprawka R3, kod analiz, testy (`66b9af5`)
 - R3: statystyka rozstrzygająca H12 zmieniona na ΔLL(M_both − M_voc) po tym, jak test jednostkowy wykazał, że kryterium
   R1/R2 faworyzuje model przekształceń na danych bez efektu pozycji (+0,27 bita). Zapisane przed wynikami na VMS.
-- Moduły H1, H3, H4, H5–H7, H8, H10, H11, H12; 34 testy z wszczepionym efektem, „banana” i tasowaniem.
+- `run_all.py`, poprawki H11 (sąsiednie kosze częstości) i H12 (projekt R3); 34 testy z wszczepionym efektem,
+  „banana” i tasowaniem.
 - Bramka: etap TEST wymaga zacommitowanych wyników TRAIN z tym samym SHA-256 rejestracji.
 
 ## [0.4.0] — 2026-09-28 — wyniki TRAIN i poprawka R4 (`f82357e`)

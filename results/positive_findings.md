@@ -1,8 +1,9 @@
 # Wyniki pozytywne
 
 Tu trafia **wyłącznie** to, co przeszło kryteria z `PRE_REGISTRATIONS.md` na zbiorze TEST (92 folia, które nie
-brały udziału w budowie żadnego modelu ani słownika): próg wielkości efektu, p po korekcie Holma < 0,01 oraz kontrolę
-negatywną właściwą dla testu. Wszystkie liczby pochodzą z `results/SUMMARY.md` (generowany z plików JSON).
+brały udziału w budowie żadnego modelu ani słownika). Dla H1–H12 oznacza to łącznie: próg wielkości efektu, p po korekcie
+Holma < 0,01 oraz kontrolę negatywną właściwą dla testu. H10 (P7) i H0 (P8) mają własne, pre-rejestrowane kryteria
+(replikacja z p < 0,01 i brak odtworzenia przez Naibbe; zgodność ze skanami ≥ 90%) — też spełnione. Wszystkie liczby pochodzą z `results/SUMMARY.md` (generowany z plików JSON).
 
 **Żaden z tych wyników nie jest odczytaniem manuskryptu ani znaczeniem choćby jednego słowa.** Są to właściwości
 statystyczne tekstu, które każda przyszła hipoteza (język, szyfr, mistyfikacja) musi odtworzyć.
@@ -21,7 +22,7 @@ ciągiem glifów tej samej długości; n — liczba pozycji w próbie TEST.
 | p (10 000 permutacji w wierszu) | 1·10⁻⁴ | 1·10⁻⁴ (Holm 6·10⁻⁴) | | |
 
 Odporność (H9, wszystkie warunki spełnione): IT2a E = 12,70; bez wierszy przerwanych rysunkiem E = 13,99; przecinek jako
-brak spacji E = 12,06; ręka 1 E = 4,76, ręka 2 E = 15,32, ręka 3 E = 26,78 (każde p = 5·10⁻⁴). Skany (H0): cecha
+brak spacji E = 12,06; ręka 1 E = 4,76, ręka 2 E = 15,32, ręka 3 E = 26,78 (IT2a p = 1·10⁻⁴, pozostałe p = 5·10⁻⁴). Skany (H0): cecha
 „ostatni glif = m” zgodna z ZL3b w 95,7% wierszy (n = 116, 4 folia TEST; 20 z 23 końcowych `m` z ZL3b odczytanych
 ze skanu jako `m`). Profil H1d: podobnie zachowuje się `g` (E = 22,3), słabiej `d` (E = 1,87).
 Żaden wariant szyfru Naibbe tego nie odtwarza (E = 0,67 / 1,28 / 0,94 dla NAI-P / NAI-V / NAI-R; próg odtworzenia 1,5).
@@ -62,7 +63,7 @@ Zależność „ostatni glif słowa → pierwszy glif następnego słowa”, TES
 | NULL-SHUF | 0,006 | 0,009 | — | 0,55 |
 | BANANA | −0,001 | 0,005 | — | 0,76 |
 | łacina pocięta losowo (LAT-R) | 0,030 | 0,022 | 0,73 [−0,63; 2,65] | 0,37 |
-| Dante (ITA-V) | 0,145 | 0,013 | 0,09 [−0,02; 0,25] | 5·10⁻⁴ |
+| Dante (ITA-V) | 0,145 | 0,013 | 0,09 [−0,02; 0,24] | 5·10⁻⁴ |
 
 Warunek ważności metody (przedział R zawiera 1 dla tekstu łamanego arbitralnie): spełniony dla LAT-R i NAI-R.
 W VMS słowo na końcu wiersza nie „przewiduje” pierwszego glifu następnego wiersza, choć wewnątrz wiersza zależność jest
@@ -78,14 +79,14 @@ część efektu to artefakt mojej tokenizacji apostrofów, np. `l'amor` → `l` 
 | początek wiersza (H12a) | −13,07 | −12,36 | −12,41 | −12,00 | **+0,36** [0,30; 0,44], p = 0,001 | +0,0002 (p = 0,48) |
 | koniec wiersza (H12b) | −14,13 | −13,61 | −13,62 | −13,35 | **+0,26** [0,19; 0,33], p = 0,001 | −0,005 (p = 0,94) |
 
-Naibbe (NAI-P, NAI-V, NAI-R): ΔLL od −0,035 do −0,002 — brak efektu.
+Naibbe (NAI-P, NAI-V, NAI-R): ΔLL od −0,035 do −0,001 — brak efektu.
 Nauczone parametry (TRAIN): na początku wiersza udział składnika „dopisany glif” rośnie z 0,03 (wnętrze) do 0,34, a
 dopisywane są głównie `y` (0,30), `d` (0,29), `s` (0,14), `t` (0,11); podmiana pierwszego glifu (0,10) — głównie na `s`
 (0,55) i `y` (0,26). Na końcu wiersza składnik „podmiana ostatniego glifu” rośnie z 0,04 do 0,21, a glifem podmieniającym
 jest prawie zawsze `m` (0,73); dopisywane jest głównie `y` (0,63).
 **Interpretacja dopuszczalna:** tokeny krawędzi są lepiej opisane jako zwykłe słowa z dodanym/zmienionym glifem
 brzegowym występującym z podwyższoną częstością, niż jako osobny słownik — przy czym oba składniki razem są najlepsze
-(sam M_tr ≈ sam M_voc: ΔLL = −0,05 [−0,16; 0,06]). **Niedopuszczalna:** cokolwiek o tym, co `y`, `m` czy galgant znaczą.
+(sam M_tr ≈ sam M_voc: ΔLL(M_tr − M_voc) = −0,05 [−0,16; 0,06] dla początku wiersza i −0,01 [−0,11; 0,10] dla końca). **Niedopuszczalna:** cokolwiek o tym, co `y`, `m` czy galgant znaczą.
 
 ## P6. Słownictwo zależy od sekcji — test „znaczenia” na ślepo (H11)
 
@@ -108,8 +109,9 @@ Port jego skryptu odtwarza jego ilorazy co do 0,001 (6,479 / 4,965 / 1,757 / 5,6
 p, którego oryginał nie ma: GL13 = 30,4, GL32 = 5,56, GL54 = 1,74, GL57 = 5,56, GL85 = 0,23 (każde p = 5·10⁻⁴); żaden
 z trzech wariantów Naibbe nie spełnia jego progów. GL13 jest u nas wyższy, bo liczymy tylko tekst akapitowy i początek
 akapitu wg znaczników `<%>`, a on wlicza etykiety (typ locus `@`/`*`).
-**Co z tego wynika:** te „prawa” to te same zjawiska co P1–P2 (galgant na początku akapitu, `am` na końcu wiersza,
-zubożenie `ch-` na początku wiersza). Ich replikacja nie wspiera w niczym jego odczytania (koło szyfrowe R = 14, język
+**Co z tego wynika:** GL13 to zjawisko z P2 (galgant `p` na początku akapitu), GL32 i GL57 — z P1 (`am` na końcu
+wiersza); GL85 (niedobór `ch-` na początku wiersza) i GL54 (`sh-` na drugiej pozycji) to drobniejsze efekty pozycyjne
+tej samej natury. Ich replikacja nie wspiera w niczym jego odczytania (koło szyfrowe R = 14, język
 mongolsko-tybetański) — w poprzednim audycie wykazałem, że test cribów R = 14 jest skonstruowany tak, że każda rotacja
 wychodzi „unikalna” z tym samym p.
 
@@ -118,8 +120,8 @@ wychodzi „unikalna” z tym samym p.
 4 folia TEST (f2v, f26r, f111r, f113r), 123 wiersze, odczyt ze skanów Beinecke **przed** porównaniem z ZL3b
 (commit `fb9ce21`, porównanie w następnym commicie). Liczba wierszy zgodna na wszystkich stronach (8/8, 10/10, 54/54, 51/51).
 Zgodność: pierwszy glif = `y` 100% (19/19 pozytywów wspólnych), pierwszy glif = galgant 99,2%, ostatni glif = `m` 95,7%;
-dokładny pierwszy glif 76% (rozbieżności to prawie wyłącznie tożsamość galgantu t/k/p/f i para r/s), dokładny ostatni
-glif 91%. Kryterium ≥ 90% dla każdej cechy — spełnione.
+dokładny pierwszy glif 76% (25 z 29 rozbieżności to tożsamość galgantu t/k/p/f albo para r/s; pozostałe 4: p/r, a/o,
+c/s, s/d), dokładny ostatni glif 91%. Kryterium ≥ 90% dla każdej cechy — spełnione.
 Zastrzeżenie: czytelnikiem jest model językowy znający hipotezę H1; wycinki są w `results/scan_check/` do weryfikacji
 przez człowieka.
 
