@@ -1,0 +1,162 @@
+{
+ "VMS_TRAIN": {
+  "corpus": "VMS:train",
+  "lines": 2218,
+  "tokens": 19136,
+  "unk_tokens": 126,
+  "paragraphs": 409,
+  "docs": 107,
+  "mean_line_len": 8.684,
+  "types": 4663
+ },
+ "VMS": {
+  "corpus": "VMS:train",
+  "lines": 2218,
+  "tokens": 19136,
+  "unk_tokens": 126,
+  "paragraphs": 409,
+  "docs": 107,
+  "mean_line_len": 8.684,
+  "types": 4663
+ },
+ "NULL-SHUF": {
+  "corpus": "NULL-SHUF",
+  "lines": 2218,
+  "tokens": 19136,
+  "unk_tokens": 126,
+  "paragraphs": 409,
+  "docs": 107,
+  "mean_line_len": 8.684,
+  "types": 4663
+ },
+ "BANANA": {
+  "corpus": "BANANA",
+  "lines": 2218,
+  "tokens": 19136,
+  "unk_tokens": 126,
+  "paragraphs": 409,
+  "docs": 107,
+  "mean_line_len": 8.684,
+  "types": 16859
+ },
+ "LAT-R:full": {
+  "corpus": "LAT-R",
+  "lines": 2731,
+  "tokens": 23567,
+  "unk_tokens": 0,
+  "paragraphs": 493,
+  "docs": 1,
+  "mean_line_len": 8.629,
+  "types": 5512
+ },
+ "LAT-R:train": {
+  "corpus": "LAT-R:train",
+  "lines": 1378,
+  "tokens": 11746,
+  "unk_tokens": 0,
+  "paragraphs": 247,
+  "docs": 1,
+  "mean_line_len": 8.524,
+  "types": 3624
+ },
+ "LAT-P:full": {
+  "corpus": "LAT-P",
+  "lines": 1019,
+  "tokens": 8954,
+  "unk_tokens": 0,
+  "paragraphs": 180,
+  "docs": 1,
+  "mean_line_len": 8.787,
+  "types": 4139
+ },
+ "LAT-P:train": {
+  "corpus": "LAT-P:train",
+  "lines": 516,
+  "tokens": 4514,
+  "unk_tokens": 0,
+  "paragraphs": 90,
+  "docs": 1,
+  "mean_line_len": 8.748,
+  "types": 2517
+ },
+ "ITA-V:full": {
+  "corpus": "ITA-V",
+  "lines": 6000,
+  "tokens": 43406,
+  "unk_tokens": 0,
+  "paragraphs": 2029,
+  "docs": 1,
+  "mean_line_len": 7.234,
+  "types": 7401
+ },
+ "ITA-V:train": {
+  "corpus": "ITA-V:train",
+  "lines": 3006,
+  "tokens": 21750,
+  "unk_tokens": 0,
+  "paragraphs": 1015,
+  "docs": 1,
+  "mean_line_len": 7.236,
+  "types": 4816
+ },
+ "NAI-P:full": {
+  "corpus": "NAI-P",
+  "lines": 1063,
+  "tokens": 34764,
+  "unk_tokens": 0,
+  "paragraphs": 224,
+  "docs": 1,
+  "mean_line_len": 32.704,
+  "types": 5600
+ },
+ "NAI-P:train": {
+  "corpus": "NAI-P:train",
+  "lines": 506,
+  "tokens": 16384,
+  "unk_tokens": 0,
+  "paragraphs": 112,
+  "docs": 1,
+  "mean_line_len": 32.379,
+  "types": 3920
+ },
+ "NAI-V:full": {
+  "corpus": "NAI-V",
+  "lines": 2400,
+  "tokens": 45024,
+  "unk_tokens": 0,
+  "paragraphs": 812,
+  "docs": 1,
+  "mean_line_len": 18.76,
+  "types": 5747
+ },
+ "NAI-V:train": {
+  "corpus": "NAI-V:train",
+  "lines": 1208,
+  "tokens": 22658,
+  "unk_tokens": 0,
+  "paragraphs": 406,
+  "docs": 1,
+  "mean_line_len": 18.757,
+  "types": 4431
+ },
+ "NAI-R:full": {
+  "corpus": "NAI-R",
+  "lines": 9552,
+  "tokens": 83212,
+  "unk_tokens": 0,
+  "paragraphs": 1810,
+  "docs": 1,
+  "mean_line_len": 8.711,
+  "types": 7226
+ },
+ "NAI-R:train": {
+  "corpus": "NAI-R:train",
+  "lines": 4828,
+  "tokens": 42289,
+  "unk_tokens": 0,
+  "paragraphs": 905,
+  "docs": 1,
+  "mean_line_len": 8.759,
+  "types": 5899
+ }
+}

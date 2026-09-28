@@ -1,0 +1,1532 @@
+{
+ "vocab_size": 436,
+ "H5a": {
+  "n_A": 286,
+  "hits_A": 191,
+  "rate_A": 0.6678321678321678,
+  "n_B": 492,
+  "hits_B": 318,
+  "rate_B": 0.6463414634146342,
+  "RR": 1.0332497690988256,
+  "p": 0.29878607626602366,
+  "top_A_hits": [
+   [
+    "ycheey",
+    9
+   ],
+   [
+    "yshey",
+    7
+   ],
+   [
+    "ychol",
+    7
+   ],
+   [
+    "ychor",
+    7
+   ],
+   [
+    "ycheol",
+    7
+   ],
+   [
+    "ykaiin",
+    7
+   ],
+   [
+    "ychey",
+    6
+   ],
+   [
+    "ykeey",
+    6
+   ],
+   [
+    "yteedy",
+    6
+   ],
+   [
+    "ytchedy",
+    5
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "yteey",
+    3
+   ],
+   [
+    "yto",
+    2
+   ],
+   [
+    "ytchor",
+    2
+   ],
+   [
+    "ykcho",
+    2
+   ],
+   [
+    "yteody",
+    2
+   ],
+   [
+    "ykeeor",
+    2
+   ],
+   [
+    "yteeody",
+    2
+   ],
+   [
+    "ycheain",
+    2
+   ],
+   [
+    "ydoin",
+    1
+   ],
+   [
+    "ytcheear",
+    1
+   ]
+  ],
+  "corpus": "VMS:train",
+  "glyph": "y"
+ },
+ "H5a|NULL-SHUF": {
+  "n_A": 100,
+  "hits_A": 73,
+  "rate_A": 0.73,
+  "n_B": 655,
+  "hits_B": 418,
+  "rate_B": 0.6381679389312978,
+  "RR": 1.1438995215311003,
+  "p": 0.044631747843939064,
+  "top_A_hits": [
+   [
+    "ykeedy",
+    6
+   ],
+   [
+    "ykaiin",
+    6
+   ],
+   [
+    "ykeey",
+    4
+   ],
+   [
+    "ytaiin",
+    4
+   ],
+   [
+    "ykeol",
+    4
+   ],
+   [
+    "ydaiin",
+    3
+   ],
+   [
+    "ykol",
+    2
+   ],
+   [
+    "ytchy",
+    2
+   ],
+   [
+    "ytal",
+    2
+   ],
+   [
+    "ychol",
+    2
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "ytoiin",
+    1
+   ],
+   [
+    "ytchor",
+    1
+   ],
+   [
+    "ykeeb",
+    1
+   ],
+   [
+    "ykoiin",
+    1
+   ],
+   [
+    "ykchody",
+    1
+   ],
+   [
+    "ykeeols",
+    1
+   ],
+   [
+    "ykeeodam",
+    1
+   ],
+   [
+    "ykieol",
+    1
+   ],
+   [
+    "ytoldy",
+    1
+   ],
+   [
+    "ykechod",
+    1
+   ]
+  ],
+  "corpus": "NULL-SHUF",
+  "glyph": "y"
+ },
+ "H5a|BANANA": {
+  "n_A": 154,
+  "hits_A": 4,
+  "rate_A": 0.025974025974025976,
+  "n_B": 1302,
+  "hits_B": 14,
+  "rate_B": 0.010752688172043012,
+  "RR": 2.4155844155844157,
+  "p": 0.11375290562434454,
+  "top_A_hits": [
+   [
+    "yqo",
+    1
+   ],
+   [
+    "yar",
+    1
+   ],
+   [
+    "ydo",
+    1
+   ],
+   [
+    "yky",
+    1
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "ych",
+    2
+   ],
+   [
+    "yyea",
+    1
+   ],
+   [
+    "yto",
+    1
+   ],
+   [
+    "yore",
+    1
+   ],
+   [
+    "yohp",
+    1
+   ],
+   [
+    "yhylao",
+    1
+   ],
+   [
+    "yeyq",
+    1
+   ],
+   [
+    "yanoay",
+    1
+   ],
+   [
+    "yroly",
+    1
+   ],
+   [
+    "yscesryoh",
+    1
+   ]
+  ],
+  "corpus": "BANANA",
+  "glyph": "y"
+ },
+ "H5b-d": {
+  "n_A": 322,
+  "hits_A": 275,
+  "rate_A": 0.8540372670807453,
+  "n_B": 909,
+  "hits_B": 762,
+  "rate_B": 0.8382838283828383,
+  "RR": 1.0187924878955348,
+  "p": 0.2839846617612526,
+  "top_A_hits": [
+   [
+    "daiin",
+    77
+   ],
+   [
+    "dain",
+    22
+   ],
+   [
+    "dar",
+    18
+   ],
+   [
+    "dshedy",
+    18
+   ],
+   [
+    "dor",
+    11
+   ],
+   [
+    "dchedy",
+    10
+   ],
+   [
+    "dair",
+    9
+   ],
+   [
+    "dchey",
+    8
+   ],
+   [
+    "dshor",
+    8
+   ],
+   [
+    "daiir",
+    7
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "dorchory",
+    1
+   ],
+   [
+    "daiidy",
+    1
+   ],
+   [
+    "doiiin",
+    1
+   ],
+   [
+    "doiir",
+    1
+   ],
+   [
+    "deeol",
+    1
+   ],
+   [
+    "dchorol",
+    1
+   ],
+   [
+    "dsholy",
+    1
+   ],
+   [
+    "dcheodaiin",
+    1
+   ],
+   [
+    "daiiithy",
+    1
+   ],
+   [
+    "daiis",
+    1
+   ]
+  ],
+  "corpus": "VMS:train",
+  "glyph": "d"
+ },
+ "H5b-s": {
+  "n_A": 309,
+  "hits_A": 165,
+  "rate_A": 0.5339805825242718,
+  "n_B": 1736,
+  "hits_B": 153,
+  "rate_B": 0.08813364055299538,
+  "RR": 6.058760073608732,
+  "p": 3.7657514980626e-68,
+  "top_A_hits": [
+   [
+    "saiin",
+    24
+   ],
+   [
+    "sol",
+    19
+   ],
+   [
+    "sor",
+    18
+   ],
+   [
+    "sar",
+    17
+   ],
+   [
+    "sain",
+    17
+   ],
+   [
+    "sair",
+    8
+   ],
+   [
+    "sal",
+    8
+   ],
+   [
+    "soiin",
+    7
+   ],
+   [
+    "sshey",
+    5
+   ],
+   [
+    "soraiin",
+    5
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "sho",
+    18
+   ],
+   [
+    "shor",
+    10
+   ],
+   [
+    "shol",
+    10
+   ],
+   [
+    "shedy",
+    6
+   ],
+   [
+    "shain",
+    5
+   ],
+   [
+    "sheor",
+    4
+   ],
+   [
+    "shar",
+    2
+   ],
+   [
+    "shoiin",
+    2
+   ],
+   [
+    "soiiin",
+    2
+   ],
+   [
+    "sheol",
+    2
+   ]
+  ],
+  "corpus": "VMS:train",
+  "glyph": "s"
+ },
+ "H5b-o": {
+  "n_A": 218,
+  "hits_A": 120,
+  "rate_A": 0.5504587155963303,
+  "n_B": 2637,
+  "hits_B": 1711,
+  "rate_B": 0.6488433826317785,
+  "RR": 0.8483691601563548,
+  "p": 0.9983963561271706,
+  "top_A_hits": [
+   [
+    "okaiin",
+    8
+   ],
+   [
+    "okeey",
+    8
+   ],
+   [
+    "okol",
+    4
+   ],
+   [
+    "okchy",
+    4
+   ],
+   [
+    "oaiin",
+    4
+   ],
+   [
+    "otchol",
+    3
+   ],
+   [
+    "okchey",
+    3
+   ],
+   [
+    "okar",
+    3
+   ],
+   [
+    "okchor",
+    3
+   ],
+   [
+    "oain",
+    3
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "oteey",
+    8
+   ],
+   [
+    "oees",
+    3
+   ],
+   [
+    "otchor",
+    2
+   ],
+   [
+    "okoiin",
+    2
+   ],
+   [
+    "olcheol",
+    2
+   ],
+   [
+    "oksho",
+    1
+   ],
+   [
+    "okolshol",
+    1
+   ],
+   [
+    "otochor",
+    1
+   ],
+   [
+    "okom",
+    1
+   ],
+   [
+    "okshodeeeb",
+    1
+   ]
+  ],
+  "corpus": "VMS:train",
+  "glyph": "o"
+ },
+ "H5b-q": {
+  "n_A": 242,
+  "hits_A": 177,
+  "rate_A": 0.731404958677686,
+  "n_B": 2484,
+  "hits_B": 1896,
+  "rate_B": 0.7632850241545893,
+  "RR": 0.9582330787739304,
+  "p": 0.8817885328419423,
+  "top_A_hits": [
+   [
+    "qokeey",
+    17
+   ],
+   [
+    "qokedy",
+    16
+   ],
+   [
+    "qokain",
+    15
+   ],
+   [
+    "qokeedy",
+    15
+   ],
+   [
+    "qokaiin",
+    14
+   ],
+   [
+    "qokchy",
+    8
+   ],
+   [
+    "qol",
+    7
+   ],
+   [
+    "qotor",
+    6
+   ],
+   [
+    "qokol",
+    6
+   ],
+   [
+    "qotol",
+    6
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "qokshedy",
+    4
+   ],
+   [
+    "qotchor",
+    3
+   ],
+   [
+    "qokeeo",
+    3
+   ],
+   [
+    "qokchor",
+    2
+   ],
+   [
+    "qotcho",
+    2
+   ],
+   [
+    "qokeed",
+    2
+   ],
+   [
+    "qotchoiin",
+    1
+   ],
+   [
+    "qocthol",
+    1
+   ],
+   [
+    "qoteeeo",
+    1
+   ],
+   [
+    "qokohor",
+    1
+   ]
+  ],
+  "corpus": "VMS:train",
+  "glyph": "q"
+ },
+ "H6": {
+  "n_A": 324,
+  "hits_A": 142,
+  "rate_A": 0.4382716049382716,
+  "n_B": 899,
+  "hits_B": 499,
+  "rate_B": 0.5550611790878754,
+  "RR": 0.7895915287364853,
+  "p": 0.9998807814722601,
+  "top_A_hits": [
+   [
+    "tchedy",
+    8
+   ],
+   [
+    "pchedar",
+    4
+   ],
+   [
+    "tol",
+    4
+   ],
+   [
+    "polchedy",
+    4
+   ],
+   [
+    "pchedy",
+    4
+   ],
+   [
+    "podaiin",
+    3
+   ],
+   [
+    "polaiin",
+    3
+   ],
+   [
+    "pcheol",
+    3
+   ],
+   [
+    "tar",
+    3
+   ],
+   [
+    "pchedaiin",
+    3
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "teeody",
+    2
+   ],
+   [
+    "polarar",
+    2
+   ],
+   [
+    "psheoldy",
+    2
+   ],
+   [
+    "pchdair",
+    2
+   ],
+   [
+    "pcheodar",
+    2
+   ],
+   [
+    "fachys",
+    1
+   ],
+   [
+    "kchsy",
+    1
+   ],
+   [
+    "potoy",
+    1
+   ],
+   [
+    "kydainy",
+    1
+   ],
+   [
+    "kydain",
+    1
+   ]
+  ],
+  "corpus": "VMS:train"
+ },
+ "H6|NULL-SHUF": {
+  "n_A": 54,
+  "hits_A": 32,
+  "rate_A": 0.5925925925925926,
+  "n_B": 1128,
+  "hits_B": 595,
+  "rate_B": 0.5274822695035462,
+  "RR": 1.1234360410830997,
+  "p": 0.21313594186303628,
+  "top_A_hits": [
+   [
+    "tchor",
+    2
+   ],
+   [
+    "podaiin",
+    2
+   ],
+   [
+    "tol",
+    2
+   ],
+   [
+    "kair",
+    2
+   ],
+   [
+    "polchedy",
+    2
+   ],
+   [
+    "tchey",
+    1
+   ],
+   [
+    "koaiin",
+    1
+   ],
+   [
+    "kchod",
+    1
+   ],
+   [
+    "fchol",
+    1
+   ],
+   [
+    "tshol",
+    1
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "keedy",
+    2
+   ],
+   [
+    "pydeey",
+    1
+   ],
+   [
+    "kydain",
+    1
+   ],
+   [
+    "kodalchy",
+    1
+   ],
+   [
+    "tochon",
+    1
+   ],
+   [
+    "tshokeody",
+    1
+   ],
+   [
+    "pcheoepchy",
+    1
+   ],
+   [
+    "pchotchy",
+    1
+   ],
+   [
+    "toy",
+    1
+   ],
+   [
+    "keody",
+    1
+   ]
+  ],
+  "corpus": "NULL-SHUF"
+ },
+ "H7": {
+  "n_A": 365,
+  "hits_A": 223,
+  "rate_A": 0.6109589041095891,
+  "n_B": 120,
+  "hits_B": 80,
+  "rate_B": 0.6666666666666666,
+  "RR": 0.9164383561643836,
+  "p": 0.8857750406803931,
+  "top_A_hits": [
+   [
+    "am",
+    39
+   ],
+   [
+    "dam",
+    35
+   ],
+   [
+    "otam",
+    18
+   ],
+   [
+    "qokam",
+    9
+   ],
+   [
+    "om",
+    9
+   ],
+   [
+    "okam",
+    8
+   ],
+   [
+    "ram",
+    7
+   ],
+   [
+    "olkam",
+    5
+   ],
+   [
+    "chom",
+    4
+   ],
+   [
+    "tam",
+    4
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "alam",
+    5
+   ],
+   [
+    "dalam",
+    3
+   ],
+   [
+    "dalom",
+    3
+   ],
+   [
+    "keam",
+    2
+   ],
+   [
+    "oldam",
+    2
+   ],
+   [
+    "daram",
+    2
+   ],
+   [
+    "lchedam",
+    2
+   ],
+   [
+    "otedam",
+    2
+   ],
+   [
+    "alkam",
+    2
+   ],
+   [
+    "cheokam",
+    2
+   ]
+  ],
+  "corpus": "VMS:train"
+ },
+ "H7|NULL-SHUF": {
+  "n_A": 53,
+  "hits_A": 34,
+  "rate_A": 0.6415094339622641,
+  "n_B": 376,
+  "hits_B": 241,
+  "rate_B": 0.6409574468085106,
+  "RR": 1.0008611915759806,
+  "p": 0.5618223826205364,
+  "top_A_hits": [
+   [
+    "am",
+    6
+   ],
+   [
+    "dam",
+    5
+   ],
+   [
+    "cthom",
+    2
+   ],
+   [
+    "dom",
+    2
+   ],
+   [
+    "chom",
+    2
+   ],
+   [
+    "otam",
+    2
+   ],
+   [
+    "daiim",
+    1
+   ],
+   [
+    "okedam",
+    1
+   ],
+   [
+    "okam",
+    1
+   ],
+   [
+    "shom",
+    1
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "qodom",
+    1
+   ],
+   [
+    "otytam",
+    1
+   ],
+   [
+    "pchom",
+    1
+   ],
+   [
+    "okeoam",
+    1
+   ],
+   [
+    "shodaim",
+    1
+   ],
+   [
+    "chotam",
+    1
+   ],
+   [
+    "aldam",
+    1
+   ],
+   [
+    "sheoctham",
+    1
+   ],
+   [
+    "dalam",
+    1
+   ],
+   [
+    "chokcom",
+    1
+   ]
+  ],
+  "corpus": "NULL-SHUF"
+ },
+ "H5a|NAI-P": {
+  "n_A": 18,
+  "hits_A": 9,
+  "rate_A": 0.5,
+  "n_B": 654,
+  "hits_B": 251,
+  "rate_B": 0.3837920489296636,
+  "RR": 1.302788844621514,
+  "p": 0.22370636632694937,
+  "top_A_hits": [
+   [
+    "ykal",
+    2
+   ],
+   [
+    "yches",
+    1
+   ],
+   [
+    "ytedy",
+    1
+   ],
+   [
+    "ykes",
+    1
+   ],
+   [
+    "ycheey",
+    1
+   ],
+   [
+    "ysheol",
+    1
+   ],
+   [
+    "yor",
+    1
+   ],
+   [
+    "ydy",
+    1
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "ytail",
+    1
+   ],
+   [
+    "ysheaiin",
+    1
+   ],
+   [
+    "ykcheos",
+    1
+   ],
+   [
+    "ytd",
+    1
+   ],
+   [
+    "ytedar",
+    1
+   ],
+   [
+    "yty",
+    1
+   ],
+   [
+    "ytr",
+    1
+   ],
+   [
+    "ykee",
+    1
+   ],
+   [
+    "ykchdal",
+    1
+   ]
+  ],
+  "corpus": "NAI-P:train",
+  "glyph": "y"
+ },
+ "H7|NAI-P": {
+  "n_A": 13,
+  "hits_A": 8,
+  "rate_A": 0.6153846153846154,
+  "n_B": 495,
+  "hits_B": 228,
+  "rate_B": 0.46060606060606063,
+  "RR": 1.3360323886639676,
+  "p": 0.20527404566215135,
+  "top_A_hits": [
+   [
+    "am",
+    4
+   ],
+   [
+    "dam",
+    1
+   ],
+   [
+    "opcham",
+    1
+   ],
+   [
+    "okom",
+    1
+   ],
+   [
+    "qokm",
+    1
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "oldam",
+    1
+   ],
+   [
+    "aiiredam",
+    1
+   ],
+   [
+    "ochm",
+    1
+   ],
+   [
+    "kshom",
+    1
+   ],
+   [
+    "qoedam",
+    1
+   ]
+  ],
+  "corpus": "NAI-P:train"
+ },
+ "H5a|NAI-V": {
+  "n_A": 30,
+  "hits_A": 9,
+  "rate_A": 0.3,
+  "n_B": 957,
+  "hits_B": 348,
+  "rate_B": 0.36363636363636365,
+  "RR": 0.825,
+  "p": 0.8169372213135859,
+  "top_A_hits": [
+   [
+    "ychal",
+    2
+   ],
+   [
+    "yor",
+    1
+   ],
+   [
+    "ypchor",
+    1
+   ],
+   [
+    "ychd",
+    1
+   ],
+   [
+    "yaiin",
+    1
+   ],
+   [
+    "ypchaiin",
+    1
+   ],
+   [
+    "yshdy",
+    1
+   ],
+   [
+    "ychoiin",
+    1
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "yeedal",
+    5
+   ],
+   [
+    "yeaiin",
+    3
+   ],
+   [
+    "yer",
+    2
+   ],
+   [
+    "yeeoy",
+    2
+   ],
+   [
+    "ysheor",
+    1
+   ],
+   [
+    "ykchol",
+    1
+   ],
+   [
+    "ypcheey",
+    1
+   ],
+   [
+    "yeedam",
+    1
+   ],
+   [
+    "ypchol",
+    1
+   ],
+   [
+    "ykeees",
+    1
+   ]
+  ],
+  "corpus": "NAI-V:train",
+  "glyph": "y"
+ },
+ "H7|NAI-V": {
+  "n_A": 54,
+  "hits_A": 28,
+  "rate_A": 0.5185185185185185,
+  "n_B": 768,
+  "hits_B": 365,
+  "rate_B": 0.4752604166666667,
+  "RR": 1.0910197869101979,
+  "p": 0.31736487039018707,
+  "top_A_hits": [
+   [
+    "am",
+    21
+   ],
+   [
+    "odedam",
+    2
+   ],
+   [
+    "qokaim",
+    1
+   ],
+   [
+    "shm",
+    1
+   ],
+   [
+    "chm",
+    1
+   ],
+   [
+    "qokm",
+    1
+   ],
+   [
+    "lchaim",
+    1
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "aredam",
+    2
+   ],
+   [
+    "olshedam",
+    2
+   ],
+   [
+    "araim",
+    2
+   ],
+   [
+    "dalaim",
+    1
+   ],
+   [
+    "ytchm",
+    1
+   ],
+   [
+    "kchaim",
+    1
+   ],
+   [
+    "dykm",
+    1
+   ],
+   [
+    "osedam",
+    1
+   ],
+   [
+    "qokedam",
+    1
+   ],
+   [
+    "opchaim",
+    1
+   ]
+  ],
+  "corpus": "NAI-V:train"
+ },
+ "H5a|NAI-R": {
+  "n_A": 166,
+  "hits_A": 91,
+  "rate_A": 0.5481927710843374,
+  "n_B": 1482,
+  "hits_B": 850,
+  "rate_B": 0.573549257759784,
+  "RR": 0.9557902197023389,
+  "p": 0.7611652601419325,
+  "top_A_hits": [
+   [
+    "yshdy",
+    3
+   ],
+   [
+    "ykam",
+    2
+   ],
+   [
+    "ypchdy",
+    2
+   ],
+   [
+    "ykeal",
+    2
+   ],
+   [
+    "yteey",
+    2
+   ],
+   [
+    "ykody",
+    2
+   ],
+   [
+    "ychody",
+    2
+   ],
+   [
+    "ykeeo",
+    2
+   ],
+   [
+    "ychedy",
+    2
+   ],
+   [
+    "ykor",
+    2
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "yeody",
+    2
+   ],
+   [
+    "yteeody",
+    2
+   ],
+   [
+    "ytar",
+    2
+   ],
+   [
+    "ysho",
+    2
+   ],
+   [
+    "yshain",
+    2
+   ],
+   [
+    "yeey",
+    2
+   ],
+   [
+    "ytedal",
+    2
+   ],
+   [
+    "yshed",
+    2
+   ],
+   [
+    "ychdol",
+    2
+   ],
+   [
+    "yteedar",
+    2
+   ]
+  ],
+  "corpus": "NAI-R:train",
+  "glyph": "y"
+ },
+ "H7|NAI-R": {
+  "n_A": 137,
+  "hits_A": 97,
+  "rate_A": 0.708029197080292,
+  "n_B": 1107,
+  "hits_B": 723,
+  "rate_B": 0.6531165311653117,
+  "RR": 1.0840778992640154,
+  "p": 0.11756917565862872,
+  "top_A_hits": [
+   [
+    "am",
+    8
+   ],
+   [
+    "dam",
+    7
+   ],
+   [
+    "kam",
+    5
+   ],
+   [
+    "opcheam",
+    4
+   ],
+   [
+    "ykam",
+    3
+   ],
+   [
+    "olcham",
+    3
+   ],
+   [
+    "opchom",
+    3
+   ],
+   [
+    "chdam",
+    3
+   ],
+   [
+    "otedam",
+    3
+   ],
+   [
+    "solm",
+    2
+   ]
+  ],
+  "top_A_misses": [
+   [
+    "yaim",
+    2
+   ],
+   [
+    "okchom",
+    2
+   ],
+   [
+    "lchedam",
+    2
+   ],
+   [
+    "ochedam",
+    2
+   ],
+   [
+    "cthedam",
+    2
+   ],
+   [
+    "rchm",
+    1
+   ],
+   [
+    "oleam",
+    1
+   ],
+   [
+    "redam",
+    1
+   ],
+   [
+    "yshm",
+    1
+   ],
+   [
+    "schm",
+    1
+   ]
+  ],
+  "corpus": "NAI-R:train"
+ }
+}

@@ -254,3 +254,30 @@ Pozostałe doprecyzowania wynikłe z testów jednostkowych:
   kosza z nieużytymi typami (b+1, b−1, b+2, …); raportuję odsetek takich haseł.
 - **H1/H2:** jeśli dana cecha nie występuje we wnętrzu wierszy korpusu (częstość I = 0), E jest nieokreślone —
   raportowane jako „nieokreślone”, nie jako wynik.
+
+---
+
+## Poprawka R4 — 2026-09-28T17:47Z, **po** obejrzeniu wyników TRAIN, **przed** jakimkolwiek obliczeniem na TEST
+
+Oznaczenie zgodne z protokołem: ta poprawka powstała po obejrzeniu wyników TRAIN (commit etapu TRAIN nastąpi
+po niej, bo zmiana pliku rejestracji wymusza ponowne policzenie TRAIN). Nie zmienia żadnego progu, nie dodaje
+ani nie usuwa hipotezy.
+
+1. **H4 — przedział niepewności.** Bootstrap z losowaniem ze zwracaniem dał na TRAIN przedziały, które nie
+   zawierały estymat punktowych (VMS: R = 0,029, przedział [0,111; 0,328]; `NULL-SHUF`: R = 1,02, przedział
+   [2,12; 8,28]; `LAT-R`: R = 1,07, przedział [2,48; 5,84]). Przyczyna: duplikaty par po losowaniu ze zwracaniem
+   zawyżają MI z próby (zwłaszcza dla nielicznych par granicznych), a odjęcie biasu tasowaniem tego nie usuwa.
+   Zamiast bootstrapu: 1 000 podpróbek 50% foliów (akapitów dla kontroli) **bez zwracania**; przedział =
+   kwantyle 2,5–97,5% estymat z podpróbek. Rozrzut podpróbek połówkowych jest ok. √2 większy niż rozrzut
+   estymaty z pełnych danych, więc przedział jest konserwatywny (utrudnia spełnienie „górna granica R < 0,8”).
+2. **H4 — warunek ważności metody zaostrzony.** Oprócz `NAI-R` wymagam, by przedział R dla `LAT-R` zawierał 1.
+   Powód: w `NAI-R` zależność glifów na styku słów wewnątrz wiersza praktycznie nie istnieje (MI ≈ 0,003 bita),
+   więc R jest tam ilorazem dwóch zer i sprawdzian jest pusty; `LAT-R` ma mierzalną zależność (≈ 0,025 bita)
+   i arbitralne łamanie wierszy, czyli jest właściwym sprawdzianem.
+3. **H11 — losowe słowniki.** Dodatkowa analiza w obrębie ręki 3 przerwała się błędem (wyczerpany kosz
+   częstości dla `qokeedy`). Usunięty limit 4 sąsiednich koszy — hasło bierze się z najbliższego kosza z
+   nieużytymi typami. Główny wynik H11 na TRAIN nie korzystał z sąsiednich koszy (0% haseł).
+4. **Interpretacja etapu TRAIN (bez wpływu na decyzje):** H8, H11 i H12 na etapie TRAIN są liczone
+   w próbie (model oceniany na danych, na których był uczony) i nie nadają się do wnioskowania — np. łacina
+   pocięta losowo (`LAT-R`) daje w próbie G = 0,106 bita/token, choć nie ma żadnej struktury wiersza.
+   Rozstrzyga wyłącznie TEST.

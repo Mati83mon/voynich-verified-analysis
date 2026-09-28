@@ -33,9 +33,9 @@ def rng_for(name: str) -> np.random.Generator:
 # ------------------------------------------------------------------------------------------------
 def perm_p(observed: float, null: np.ndarray, alternative: str = "greater") -> float:
     null = np.asarray(null, dtype=float)
-    null = null[np.isfinite(null)]
-    if null.size == 0:
-        raise ValueError("empty null distribution")
+    null = null[~np.isnan(null)]          # +inf is a legitimate value (feature absent from the interior)
+    if null.size == 0 or np.isnan(observed):
+        raise ValueError("statistic undefined: the feature does not occur in this population")
     if alternative == "greater":
         k = int(np.sum(null >= observed - 1e-12))
     elif alternative == "less":

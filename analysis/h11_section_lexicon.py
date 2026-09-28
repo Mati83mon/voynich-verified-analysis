@@ -75,7 +75,7 @@ def random_lexicons(lex: dict[str, str], train: Corpus, rng: np.random.Generator
                     n: int) -> tuple[list[dict[str, str]], float]:
     """Frequency-matched random dictionaries. Each entry is replaced by an unused TRAIN type from the same
     floor(log2 count) bin; when that bin is exhausted, from the nearest bin with unused types
-    (b+1, b-1, b+2, ...). Returns the dictionaries and the fraction of entries that needed a neighbouring bin."""
+    (b+1, b-1, b+2, ...; amendment R4 removed the original limit of 4 bins). Returns the dictionaries and the fraction of entries that needed a neighbouring bin."""
     _, total = section_counts(train)
     bins: dict[int, list[str]] = defaultdict(list)
     for w, c in total.items():
@@ -92,7 +92,7 @@ def random_lexicons(lex: dict[str, str], train: Corpus, rng: np.random.Generator
         for w, s in entries:
             b0 = int(math.floor(math.log2(total[w])))
             cand = None
-            for d in (0, 1, -1, 2, -2, 3, -3, 4, -4):
+            for d in sorted({b - b0 for b in bins}, key=lambda x: (abs(x), -x)):
                 pool = bins.get(b0 + d, [])
                 if not pool:
                     continue
@@ -109,7 +109,7 @@ def random_lexicons(lex: dict[str, str], train: Corpus, rng: np.random.Generator
                     widened += d != 0
                     break
             if cand is None:
-                raise ValueError(f"no unused frequency-matched candidate for {w} within 4 log2 bins")
+                raise ValueError(f"no unused candidate left for {w} in any frequency bin")
             used.add(cand)
             rl[cand] = s
         out.append(rl)

@@ -127,8 +127,8 @@ def run_h3(C, stage) -> dict:
 
 def run_h4(C, stage) -> dict:
     res = {"VMS": h4.run(C["VMS"], N_PERM_PRIMARY),
-           "NULL-SHUF": h4.run(C["NULL-SHUF"], N_PERM_SECONDARY, n_boot=200),
-           "BANANA": h4.run(C["BANANA"], N_PERM_SECONDARY, n_boot=200)}
+           "NULL-SHUF": h4.run(C["NULL-SHUF"], N_PERM_SECONDARY, n_rep=200),
+           "BANANA": h4.run(C["BANANA"], N_PERM_SECONDARY, n_rep=200)}
     for code in CONTROL_FILES:
         res[code] = h4.run(C[f"{code}:{stage}"], N_PERM_SECONDARY, group_by="para")
     return res
@@ -239,11 +239,13 @@ def decide(R: dict) -> dict:
               {"E": r["VMS"]["E"], "threshold": h1.THRESHOLDS[hyp], "p_raw": r["VMS"]["p"],
                "NULL-SHUF_p": r["NULL-SHUF"]["p"], "BANANA_p": r["BANANA"]["p"]})
     r4 = R["H4"]
-    valid = r4["NAI-R"]["R_ci"][0] <= 1 <= r4["NAI-R"]["R_ci"][1]
+    valid_nair = r4["NAI-R"]["R_ci"][0] <= 1 <= r4["NAI-R"]["R_ci"][1]
+    valid_latr = r4["LAT-R"]["R_ci"][0] <= 1 <= r4["LAT-R"]["R_ci"][1]          # added by amendment R4
+    valid = valid_nair and valid_latr
     entry("H4", r4["VMS"]["R"] < 0.5 and r4["VMS"]["R_ci"][1] < 0.8 and valid,
           r4["NULL-SHUF"]["p"] > 0.05 and r4["BANANA"]["p"] > 0.05,
-          {"R": r4["VMS"]["R"], "R_ci": r4["VMS"]["R_ci"], "D": r4["VMS"]["D"], "method_valid_NAI-R": valid,
-           "NAI-R_R_ci": r4["NAI-R"]["R_ci"]})
+          {"R": r4["VMS"]["R"], "R_ci": r4["VMS"]["R_ci"], "D": r4["VMS"]["D"], "method_valid_NAI-R": valid_nair,
+           "method_valid_LAT-R": valid_latr, "NAI-R_R_ci": r4["NAI-R"]["R_ci"], "LAT-R_R_ci": r4["LAT-R"]["R_ci"]})
     r5 = R["H5"]
     entry("H5a", r5["H5a"]["RR"] >= 1.5, r5["H5a|NULL-SHUF"]["RR"] < 1.2 and r5["H5a|BANANA"]["p"] > 0.05,
           {"RR": r5["H5a"]["RR"], "n_A": r5["H5a"]["n_A"], "n_B": r5["H5a"]["n_B"],

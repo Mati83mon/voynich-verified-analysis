@@ -98,14 +98,19 @@ def permutation_test(pr: dict, rng, n_perm: int) -> dict:
     return {"T_plugin": obs, "p": perm_p(obs, null, "greater"), "n_perm": n_perm}
 
 
-def bootstrap(pr: dict, rng, n_boot: int = N_BOOT, n_sub: int = 20, n_shuffle: int = 20) -> dict:
-    """CI for D and R by resampling folios/documents (groups) with replacement."""
+def half_sample_interval(pr: dict, rng, n_rep: int = N_BOOT, frac: float = 0.5, n_sub: int = 20,
+                         n_shuffle: int = 20) -> dict:
+    """Interval for D and R from subsamples of 50% of the groups (folios / paragraphs) drawn WITHOUT replacement
+    (amendment R4). Resampling with replacement duplicates pairs and inflates the plug-in MI of the small
+    across-line set; half-samples contain no duplicates. The half-sample spread is roughly sqrt(2) wider than
+    the sampling spread of the full-data estimate, so the interval is conservative."""
     groups = np.unique(np.concatenate([pr["wg"], pr["ag"]]))
     wmem = {g: np.flatnonzero(pr["wg"] == g) for g in groups}
     amem = {g: np.flatnonzero(pr["ag"] == g) for g in groups}
+    k = max(2, int(np.ceil(frac * len(groups))))
     Ds, Rs = [], []
-    for _ in range(n_boot):
-        pick = rng.choice(groups, size=len(groups), replace=True)
+    for _ in range(n_rep):
+        pick = rng.choice(groups, size=k, replace=False)
         wi = np.concatenate([wmem[g] for g in pick])
         ai = np.concatenate([amem[g] for g in pick])
         if len(ai) < 20 or len(wi) < len(ai):
@@ -114,14 +119,17 @@ def bootstrap(pr: dict, rng, n_boot: int = N_BOOT, n_sub: int = 20, n_shuffle: i
         es = effect_sizes(sub, rng, n_sub=n_sub, n_shuffle=n_shuffle)
         Ds.append(es["D"])
         Rs.append(es["R"])
-    return {"n_boot_used": len(Ds), "D_ci": ci(np.array(Ds)), "R_ci": ci(np.array(Rs))}
+    if not Ds:
+        raise ValueError("no usable half-samples (too few across-line pairs)")
+    return {"interval_method": f"{int(frac * 100)}% group subsamples without replacement", "n_rep_used": len(Ds),
+            "D_ci": ci(np.array(Ds)), "R_ci": ci(np.array(Rs))}
 
 
-def run(corpus: Corpus, n_perm: int, n_boot: int = N_BOOT, group_by: str = "folio") -> dict:
+def run(corpus: Corpus, n_perm: int, n_rep: int = N_BOOT, group_by: str = "folio") -> dict:
     rng = rng_for(f"H4|{corpus.name}")
     pr = pairs(corpus, group_by)
-    out = {"corpus": corpus.name, "bootstrap_unit": group_by}
+    out = {"corpus": corpus.name, "resampling_unit": group_by}
     out.update(effect_sizes(pr, rng))
     out.update(permutation_test(pr, rng, n_perm))
-    out.update(bootstrap(pr, rng, n_boot))
+    out.update(half_sample_interval(pr, rng, n_rep))
     return out

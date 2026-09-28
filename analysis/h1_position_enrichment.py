@@ -54,14 +54,16 @@ def profile(corpus: Corpus, n_perm: int = N_PERM_SECONDARY) -> dict:
     out = {"first_at_F": {}, "last_at_L": {}}
     pa_f = _population(corpus, "non_para_start")
     pa_l = _population(corpus, "all")
-    glyphs = sorted({ch for t in corpus.tokens() for ch in (t[0], t[-1])})
-    for g in glyphs:
-        r = enrichment_test(pa_f, lambda t, g=g: t[0] == g, "F", n_perm, rng_for(f"H1d|F|{g}|{corpus.name}"))
-        if r["k_pos"] + r["k_interior"] >= 20:
-            out["first_at_F"][g] = r
-        r = enrichment_test(pa_l, lambda t, g=g: t[-1] == g, "L", n_perm, rng_for(f"H1d|L|{g}|{corpus.name}"))
-        if r["k_pos"] + r["k_interior"] >= 20:
-            out["last_at_L"][g] = r
+    first = Counter(t[0] for t in pa_f.tokens if t != UNK)
+    last = Counter(t[-1] for t in pa_l.tokens if t != UNK)
+    for g in sorted(first):
+        if first[g] >= 20:
+            out["first_at_F"][g] = enrichment_test(pa_f, lambda t, g=g: t[0] == g, "F", n_perm,
+                                                   rng_for(f"H1d|F|{g}|{corpus.name}"))
+    for g in sorted(last):
+        if last[g] >= 20:
+            out["last_at_L"][g] = enrichment_test(pa_l, lambda t, g=g: t[-1] == g, "L", n_perm,
+                                                  rng_for(f"H1d|L|{g}|{corpus.name}"))
     for key in ("first_at_F", "last_at_L"):
         adj = holm({g: v["p"] for g, v in out[key].items()})
         for g, v in out[key].items():

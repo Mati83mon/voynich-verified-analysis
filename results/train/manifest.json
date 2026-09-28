@@ -1,0 +1,10 @@
+{
+ "stage": "train",
+ "finished_utc": "2026-09-28T17:55:32+00:00",
+ "prereg_sha256": "88d0bad59efa5b97ababf09f4edef2021666d70e2a6fd22fa7400df19d38bed0",
+ "git_head_at_run": "66b9af502cd1beb6b5d7394bdcad1fa4f4664d58",
+ "python": "3.11.15",
+ "numpy": "2.4.4",
+ "scipy": "1.17.1",
+ "runtime_s": 217.8
+}
