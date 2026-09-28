@@ -1,0 +1,296 @@
+{
+ "note": "exploratory, run after the pre-registered TEST stage; cannot change any decision",
+ "E1_banana_seed_sweep": {
+  "H1a": {
+   "hypothesis": "H1a",
+   "n_seeds": 50,
+   "frac_p_below_0.05": 0.02,
+   "frac_p_below_0.01": 0.0,
+   "p_min": 0.013493253373313344,
+   "p_median": 0.5014992503748126,
+   "E_median": 0.9948156947360836,
+   "E_max": 1.1950333688591148
+  },
+  "H1b": {
+   "hypothesis": "H1b",
+   "n_seeds": 50,
+   "frac_p_below_0.05": 0.06,
+   "frac_p_below_0.01": 0.0,
+   "p_min": 0.014492753623188406,
+   "p_median": 0.49275362318840576,
+   "E_median": 0.9762582629753255,
+   "E_max": 1.9610057282373934
+  },
+  "H1c": {
+   "hypothesis": "H1c",
+   "n_seeds": 50,
+   "frac_p_below_0.05": 0.04,
+   "frac_p_below_0.01": 0.0,
+   "p_min": 0.014992503748125937,
+   "p_median": 0.5679660169915043,
+   "E_median": 0.9648541106973094,
+   "E_max": 1.4746692250415259
+  }
+ },
+ "E2_s_prefix_without_sh": {
+  "TRAIN": {
+   "n_A": 204,
+   "hits_A": 165,
+   "rate_A": 0.8088235294117647,
+   "n_B": 189,
+   "hits_B": 153,
+   "rate_B": 0.8095238095238095,
+   "RR": 0.9991349480968859,
+   "p": 0.5576471887204888,
+   "top_A_hits": [
+    [
+     "saiin",
+     24
+    ],
+    [
+     "sol",
+     19
+    ],
+    [
+     "sor",
+     18
+    ],
+    [
+     "sar",
+     17
+    ],
+    [
+     "sain",
+     17
+    ],
+    [
+     "sair",
+     8
+    ],
+    [
+     "sal",
+     8
+    ],
+    [
+     "soiin",
+     7
+    ],
+    [
+     "sshey",
+     5
+    ],
+    [
+     "soraiin",
+     5
+    ]
+   ],
+   "top_A_misses": [
+    [
+     "soiiin",
+     2
+    ],
+    [
+     "sarar",
+     2
+    ],
+    [
+     "sory",
+     1
+    ],
+    [
+     "syaiir",
+     1
+    ],
+    [
+     "scharchy",
+     1
+    ],
+    [
+     "soydy",
+     1
+    ],
+    [
+     "saraiir",
+     1
+    ],
+    [
+     "saiis",
+     1
+    ],
+    [
+     "sokchor",
+     1
+    ],
+    [
+     "schesy",
+     1
+    ]
+   ],
+   "corpus": "VMS:train",
+   "share_sh_among_s_words_F": 0.334384858044164,
+   "share_sh_among_s_words_I": 0.8281167108753316
+  },
+  "TEST": {
+   "n_A": 173,
+   "hits_A": 138,
+   "rate_A": 0.7976878612716763,
+   "n_B": 128,
+   "hits_B": 97,
+   "rate_B": 0.7578125,
+   "RR": 1.0526190334306658,
+   "p": 0.24586851720737235,
+   "top_A_hits": [
+    [
+     "saiin",
+     30
+    ],
+    [
+     "sain",
+     17
+    ],
+    [
+     "sol",
+     16
+    ],
+    [
+     "sar",
+     13
+    ],
+    [
+     "sor",
+     12
+    ],
+    [
+     "soiin",
+     6
+    ],
+    [
+     "sair",
+     4
+    ],
+    [
+     "sshedy",
+     4
+    ],
+    [
+     "schedy",
+     3
+    ],
+    [
+     "solchedy",
+     3
+    ]
+   ],
+   "top_A_misses": [
+    [
+     "sarol",
+     2
+    ],
+    [
+     "soral",
+     2
+    ],
+    [
+     "soeom",
+     1
+    ],
+    [
+     "socthody",
+     1
+    ],
+    [
+     "scheaiin",
+     1
+    ],
+    [
+     "soy",
+     1
+    ],
+    [
+     "sotchaiin",
+     1
+    ],
+    [
+     "schodain",
+     1
+    ],
+    [
+     "schokey",
+     1
+    ],
+    [
+     "sshok",
+     1
+    ]
+   ],
+   "corpus": "VMS:test",
+   "share_sh_among_s_words_F": 0.2965779467680608,
+   "share_sh_among_s_words_I": 0.8035335689045936
+  }
+ },
+ "E3_h8_known_vs_unknown": {
+  "VMS": {
+   "train": "VMS:train",
+   "test": "VMS:test",
+   "G_known_tokens": 0.0726525008411161,
+   "G_unknown_tokens": 0.7459141451440386,
+   "share_unknown": 0.1669757626143122,
+   "p_known": 0.0004997501249375312,
+   "null_mean_known": -0.07544876366435789
+  },
+  "LAT-R": {
+   "train": "LAT-R:train",
+   "test": "LAT-R:test",
+   "G_known_tokens": -0.06107590651327101,
+   "G_unknown_tokens": 0.48110082523464776,
+   "share_unknown": 0.2001189161641043,
+   "p_known": 0.095952023988006,
+   "null_mean_known": -0.06401769786067014
+  },
+  "LAT-P": {
+   "train": "LAT-P:train",
+   "test": "LAT-P:test",
+   "G_known_tokens": -0.05045471595641842,
+   "G_unknown_tokens": 0.39303524518830796,
+   "share_unknown": 0.42108843537414964,
+   "p_known": 0.0004997501249375312,
+   "null_mean_known": -0.0691863769903377
+  },
+  "ITA-V": {
+   "train": "ITA-V:train",
+   "test": "ITA-V:test",
+   "G_known_tokens": 0.09863495701696008,
+   "G_unknown_tokens": 0.8479217182801503,
+   "share_unknown": 0.1411618027336535,
+   "p_known": 0.0004997501249375312,
+   "null_mean_known": -0.08999262573180539
+  },
+  "NAI-P": {
+   "train": "NAI-P:train",
+   "test": "NAI-P:test",
+   "G_known_tokens": -0.015551943640411897,
+   "G_unknown_tokens": 0.1439912297044501,
+   "share_unknown": 0.12493875551200392,
+   "p_known": 0.0004997501249375312,
+   "null_mean_known": -0.020910835172470294
+  },
+  "NAI-V": {
+   "train": "NAI-V:train",
+   "test": "NAI-V:test",
+   "G_known_tokens": 0.00817311470335408,
+   "G_unknown_tokens": 0.1819908636073301,
+   "share_unknown": 0.08615756058302781,
+   "p_known": 0.0004997501249375312,
+   "null_mean_known": -0.03283176992864843
+  },
+  "NAI-R": {
+   "train": "NAI-R:train",
+   "test": "NAI-R:test",
+   "G_known_tokens": -0.032437097151632906,
+   "G_unknown_tokens": 0.591135485400615,
+   "share_unknown": 0.046707409861816755,
+   "p_known": 0.35932033983008493,
+   "null_mean_known": -0.03280737730632516
+  }
+ }
+}
