@@ -132,3 +132,70 @@ Tokeny zaczynające się od `s` na początku wiersza częściej niż we wnętrzu
 `s` to słowa `sh-` (reszta `h…` nigdy nie jest słowem), na początku wiersza tylko 30%. Po wyłączeniu `sh-` RR = 1,05
 (p = 0,25). Prawdziwy wynik brzmi więc: **słowa `sh-` są na początku wiersza rzadsze** (zgodnie z GL85 dla `ch-`),
 a nie „`s` jest przedrostkiem”.
+
+---
+
+# SERIA 2 — kontrola na prawdziwych rękopisach średniowiecznych (rejestracje R5, R6)
+
+Dane: 111 rękopisów z transkrypcjami dyplomatycznymi (łamanie wierszy i skróty zachowane), w tym `LAT-DIPL`
+= 23 łacińskie rękopisy prozą z XIV–XV w.; pełna lista z sygnaturami: `results/series2/MANUSCRIPTS.md`.
+Wszystkie liczby: `results/series2/SUMMARY_S2.md` (generowany z JSON), wyniki rękopis po rękopisie:
+`results/series2/PER_MANUSCRIPT.md`. Kryterium „pozytywny” jak w serii 1: próg efektu + p Holma < 0,01 (rodzina 7 testów
+w każdym korpusie) + kontrola `NULL-SHUF` p > 0,05, a dla VMS i `LAT-DIPL` dodatkowo BANANA-50 (≤ 5 z 50 ziaren p < 0,05).
+**Nic z tego nie jest odczytaniem VMS.**
+
+## S2-1. Efekty brzegowe VMS przechodzą nową, symetryczną procedurę i kontrolę BANANA-50
+
+Znacznik wybierany na TRAIN tą samą procedurą co w rękopisach (R5.2), oceniany na 92 foliach TEST:
+
+| test | TEST [przedział z bootstrapu foliów] | p (Holm) | NULL-SHUF | BANANA-50 |
+|---|---|---|---|---|
+| P1-sel: znacznik końca wiersza | `g`: E = 22,30 (45/1852) [12,74; 49,73] | 1·10⁻⁴ (7·10⁻⁴) | E = 1,57, p = 0,17 | 1/50 |
+| P2-sel: znacznik początku akapitu | `p`: E = 22,44 (151/316) [16,86; 32,00] | 1·10⁻⁴ (7·10⁻⁴) | 1,16, p = 0,27 | 4/50 |
+| P3-first: U | 0,0603 [0,052; 0,067] | 5·10⁻⁴ (0,002) | p = 0,22 | 3/50 |
+| P3-last: U | 0,0331 [0,027; 0,042] | 5·10⁻⁴ (0,002) | p = 0,59 | 5/50 |
+| P4: R | −0,052 [−0,145; 0,074] | 1·10⁻⁴ (7·10⁻⁴) | p = 0,10 | 4/50 |
+| P5b: ΔLL krawędzi końcowej | +0,256 [0,188; 0,334] | 0,001 (0,002) | p = 0,85 | 0/50 |
+
+Selekcja wybrała `g`, nie przewidywane `m` (`g` jest rzadsze, ale silniej związane z końcem wiersza; `m` jako cecha stała:
+E = 12,36). P5a (dopisanie glifu na początku wiersza) ma efekt +0,364, ale **nie przeszedł** kontroli `NULL-SHUF`
+w serii 2 — zob. `negative_findings.md`, N10.
+
+## S2-2. Które efekty brzegowe mają prawdziwe rękopisy średniowieczne
+
+Korpusy zbiorcze (TEST), efekty pozytywne:
+
+| korpus | efekty pozytywne |
+|---|---|
+| `LAT-DIPL` (23 rkp., 3710 wierszy) | tylko P5b: ΔLL = +0,032 [0,016; 0,049], p_Holm = 0,004, BANANA-50 0/50 |
+| `ITA-DIPL` (8) | P1-sel (`r`, E = 3,90), P3-last (U = 0,0119), P5b (+0,111) |
+| `IBR-DIPL` (12) | P2-sel (`E`, E = 43,7; 5/15) |
+| `DEU-DIPL` (52) | P2-sel (`I`, E = 47,0; 49/358), P5a (+0,014), P5b (+0,040) |
+| `ALL-DIPL` (105) | P2-sel (`W`, E = 26,8), P5a (+0,020), P5b (+0,030) |
+| `MED-DIPL` (15, medycyna/astrologia/przyroda) | P5b (+0,045) |
+
+Pojedyncze rękopisy (96 kwalifikujących się; wartości w `PER_MANUSCRIPT.md`): P1-sel pozytywny w 29, P2-sel w 6 z 9
+(11 rękopisów, wszystkie niemieckie, spełnia próg akapitów; w 2 żaden glif nie osiąga progu 5 tokenów), P3-first w 10, P3-last w 32, P5a w 4, P5b w 13, **P4 w żadnym (0/93)**.
+Przykłady konwencji skrybalnych o sile porównywalnej z VMS lub większej:
+- skrót nosowy tylko na końcu wiersza: Hartlieb, *Buch aller verbotenen Künste* (Heidelberg, cpg 478, 1465) — `n̄`,
+  E = ∞ (w TEST nie występuje we wnętrzu wiersza); *Buch von den sechs Namen des Fronleichnams* (Nürnberg, Cent. IV 38) — `ē`, E = ∞;
+- inicjał/majuskuła na początku akapitu: 6 niemieckich rękopisów z E ≥ 70, w tym 4 z E = ∞ (np. Konrad von Megenberg, *Buch der Natur*,
+  cgm 38 — `D`);
+- informacja pozycyjna pierwszego i ostatniego glifu: księga handlowa *Runtingerbuch* (Regensburg, Stadtarchiv,
+  Histor. II,1; 1383–1407) — U = 0,095 / 0,095 (VMS: 0,060 / 0,033); wiersz = jeden wpis.
+
+## S2-3. Odpowiedź na pytanie główne (reguła R5.4, pre-rejestrowana)
+
+| test | S_VMS | REF-LAT (16 rkp. łac. + LAT-DIPL) | REF-ALL (92 rkp. + 6 korpusów) |
+|---|---|---|---|
+| P1-sel | E = 22,3 | NIEROZSTRZYGNIĘTY (max: BnF lat. 7720, `u`, E = 9,7 z 7/176, przedział [2,7; ∞]) | **NIEWYJĄTKOWY** (6 rkp. ≥ VMS i pozytywnych) |
+| P2-sel | E = 22,4 | NIEROZSTRZYGNIĘTY (tylko LAT-DIPL: E = 14,4, przedział [0; ∞]) | **NIEWYJĄTKOWY** (6 rkp. + IBR/DEU/ALL) |
+| P3-first | U = 0,060 | **WYJĄTKOWY** (max: AN LL 108A, 0,016 [0,001; 0,033]) | **NIEWYJĄTKOWY** (Runtingerbuch 0,095 [0,085; 0,106]) |
+| P3-last | U = 0,033 | NIEROZSTRZYGNIĘTY (Leipzig UB 758: 0,027 [0,012; 0,042]) | **NIEWYJĄTKOWY** (3 rkp.) |
+| P4 | R = −0,05 | NIEROZSTRZYGNIĘTY | NIEROZSTRZYGNIĘTY |
+| P5a | ΔLL = 0,364 | **WYJĄTKOWY** (max: AN LL 125, 0,099 [−0,034; 0,259]) | **WYJĄTKOWY** (max: BnF esp. 65, 0,125 [0,044; 0,207]) |
+| P5b | ΔLL = 0,256 | NIEROZSTRZYGNIĘTY (Berlin SBB Hdschr. 25: 0,111 [−0,064; 0,319]) | **NIEWYJĄTKOWY** (Nürnberg, Cent. IV 38, *Buch von den sechs Namen des Fronleichnams*: 0,278 [0,134; 0,419], p_Holm = 0,003) |
+| **werdykt** | | **mieszane** (2 / 0 / 5) | **niewyjątkowe** (1 / 5 / 1) |
+
+Werdykt pre-rejestrowany (wg REF-LAT) brzmi „mieszane”; na pełnym zbiorze rękopisów — „niewyjątkowe”.
+Interpretacja w `negative_findings.md` (N13–N16) i w README.

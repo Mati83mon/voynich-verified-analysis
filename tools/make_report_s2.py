@@ -36,7 +36,9 @@ def f(x, d=3) -> str:
         if math.isinf(x):
             return "∞" if x > 0 else "−∞"
         if x != 0 and abs(x) < 10 ** (-d):
-            return f"{x:.1e}".replace("e-0", "·10⁻").replace("e-", "·10⁻").replace(".", ",")
+            mant, exp = f"{x:.1e}".split("e")
+            sup = str(int(exp)).translate(str.maketrans("-0123456789", "⁻⁰¹²³⁴⁵⁶⁷⁸⁹"))
+            return f"{mant}·10{sup}".replace(".", ",").replace("-", "−", 1) if x < 0 else f"{mant}·10{sup}".replace(".", ",")
         return f"{x:.{d}f}".replace(".", ",").replace("-", "−")
     return str(x)
 
@@ -194,9 +196,54 @@ def main() -> None:
     L += ["", "H1a serii 1 według tej reguły (post hoc, reguła przyjęta po obejrzeniu E1): "
           f"{dec['H1a_post_hoc']['banana50']['n_p_below_0.05']}/50 ziaren p < 0,05 → kontrola "
           f"{'zaliczona' if dec['H1a_post_hoc']['banana50']['passes'] else 'niezaliczona'}.", ""]
+    L += exploratory_section()
     (S2 / "SUMMARY_S2.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     per_manuscript(ute, utr)
+    manuscripts_table()
     print(f"wrote {S2 / 'SUMMARY_S2.md'} and {S2 / 'PER_MANUSCRIPT.md'}")
+
+
+def exploratory_section() -> list[str]:
+    ex = S2 / "exploratory"
+    need = ["E4_null_shuf_50.json", "E5_p4_stable_units.json", "E6_vms_percentiles.json", "E7_length_by_position.json"]
+    for n in need:
+        if not (ex / n).exists():
+            raise FileNotFoundError(ex / n)
+    e4, e5, e6, e7 = (json.loads((ex / n).read_text(encoding="utf-8")) for n in need)
+    L = ["## 7. Analizy eksploracyjne E4–E7 (NIE pre-rejestrowane, po etapie TEST; nie zmieniają żadnej decyzji)", "",
+         "**E4 — NULL-SHUF z 50 ziarnami** (VMS; testy, których kontrola z jednym ziarnem nie przeszła):", "",
+         "| test | ziaren p < 0,05 | p < 0,01 | mediana p | średnia statystyki | 95. percentyl statystyki |",
+         "|---|---|---|---|---|---|"]
+    for k, v in e4.items():
+        L.append(f"| {k} | {v['n_p_below_0.05']}/{v['n_seeds']} | {v['n_p_below_0.01']} | {f(v['median_p'], 3)} | "
+                 f"{f(v['stat_mean'], 4)} | {f(v['stat_q95'], 4)} |")
+    L += ["", f"**E5 — P4 tylko w jednostkach z MI wewnątrz wiersza ≥ 0,05 bita:** {e5['n_with_mi_within_ge_0.05']} z "
+          f"{e5['n_units'] - 1} jednostek; R < 0,5 w {e5['n_R_below_0.5']}, górna granica przedziału R < 0,8 w "
+          f"**{e5['n_R_ci_upper_below_0.8']}**; kwantyle R (5/25/50/75/95%): "
+          f"{' / '.join(f(x, 2) for x in e5['R_quantiles'])}. VMS: R = {f(e5['VMS']['R'], 3)} {ci(e5['VMS']['R_ci'])}.",
+          "", "**E6 — położenie VMS w rozkładzie 96 rękopisów (TEST):**", "",
+          "| test | S_VMS | mediana rękopisów | odsetek rękopisów słabszych niż VMS | rękopisów pozytywnych | najsilniejsze rękopisy |",
+          "|---|---|---|---|---|---|"]
+    for k in TESTS:
+        v = e6[k]
+        if not v.get("n"):
+            L.append(f"| {k} | — | — | — | — | brak kwalifikujących się |")
+            continue
+        tops = "; ".join(f"{t['unit']} ({f(t['S'], 3)}{', ' + t['marker'] if t.get('marker') else ''})"
+                         for t in v["top_units"][:3])
+        L.append(f"| {k} | {f(v['S_VMS'], 3)} | {f(v['median_units'], 3)} | {f(v['share_units_below_VMS'], 3)} "
+                 f"(n = {v['n']}) | {v['n_units_positive']} | {tops} |")
+    jp = e6["joint_profile"]
+    L += ["", "Profil łączny — w ilu z 7 testów rękopis osiąga wartość VMS: "
+          + ", ".join(f"{k} testów: {v} rękopisów" for k, v in jp["distribution_of_counts"].items())
+          + f". Najwięcej: {jp['top'][0]['unit']} ({jp['top'][0]['content']}) — {jp['top'][0]['n_tests_at_or_above_VMS']} "
+            f"({', '.join(jp['top'][0]['tests'])}).", "",
+          "**E7 — długość tokenu i udział tokenów jednoglifowych wg pozycji (TEST):**", "",
+          "| korpus | pozycja | średnia długość | udział 1-glifowych | n |", "|---|---|---|---|---|"]
+    for c, d in e7.items():
+        for pos, v in d.items():
+            L.append(f"| {c} | {pos} | {f(v['mean_len'], 3)} | {f(v['share_len1'], 3)} | {v['n']} |")
+    return L + [""]
 
 
 def per_manuscript(ute: dict, utr: dict) -> None:
@@ -233,6 +280,31 @@ def per_manuscript(ute: dict, utr: dict) -> None:
         L.append(f"| {m} ({reg[m].shelfmark}, {reg[m].century}. w.) | {reg[m].lang} | {n_lines} | "
                  + " | ".join(cells) + f" | {abs_} |")
     (S2 / "PER_MANUSCRIPT.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+
+
+def manuscripts_table() -> None:
+    """results/series2/MANUSCRIPTS.md: every manuscript considered, from data/controls/diplomatic/manuscripts.csv."""
+    import csv
+    from analysis.paths import CONTROLS
+    rows = list(csv.DictReader(open(CONTROLS / "diplomatic" / "manuscripts.csv", encoding="utf-8")))
+    sets = lambda r: ", ".join(x for x, ok in ((  # noqa: E731
+        {"lat": "LAT", "ita": "ITA", "ibr": "IBR", "fra": "FRA", "deu": "DEU"}.get(r["lang"], r["lang"]) + "-DIPL",
+        r["primary_1415"] == "1"), ("MED-DIPL", r["med"] == "1")) if ok)
+    L = ["# MANUSCRIPTS — rękopisy serii 2 (wygenerowane z `data/controls/diplomatic/manuscripts.csv`)", "",
+         f"Rozpatrzonych: {len(rows)}; włączonych: {sum(r['included'] == '1' for r in rows)}. Metadane (wiek, typ, gatunek, "
+         "treść) pochodzą ze źródeł; `lines` = wiersze tekstu użyte (wszystkie długości).", "",
+         "## Włączone", "",
+         "| id | instytucja, sygnatura | wiek / data | język | gatunek / typ wg źródła | treść | wiersze | strony | zbiory | "
+         "zbiór danych (licencja) | link |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+    for r in sorted((r for r in rows if r["included"] == "1"), key=lambda r: (r["lang"], r["ms"])):
+        date = r["century"] + ". w." + (f" ({r['date'][:40]})" if r["date"] else "")
+        L.append(f"| {r['ms']} | {r['shelfmark']} | {date} | {r['lang']} | {r['genre'][:40]} / {r['type']} | "
+                 f"{r['content'][:110]} | {r['lines']} | {r['pages']} | {sets(r)} | {r['source']} ({r['license'][:12]}) | "
+                 f"{r['link'] or ('https://doi.org/10.5281/zenodo.5793616 (' + r['folder'] + ')' if r['source'] == 'ReF' else '—')} |")
+    L += ["", "## Wyłączone (z powodem)", "", "| id | sygnatura | wiek | typ | powód |", "|---|---|---|---|---|"]
+    for r in sorted((r for r in rows if r["included"] != "1"), key=lambda r: r["ms"]):
+        L.append(f"| {r['ms']} | {r['shelfmark']} | {r['century']} | {r['type']} | {r['reason']} |")
+    (S2 / "MANUSCRIPTS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

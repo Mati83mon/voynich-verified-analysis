@@ -1,0 +1,560 @@
+{
+ "P1-sel": {
+  "n": 96,
+  "S_VMS": 22.30374646951321,
+  "share_units_below_VMS": 0.9375,
+  "median_units": 2.026094258223187,
+  "n_units_positive": 29,
+  "top_units": [
+   {
+    "unit": "deu-ref-F137",
+    "S": Infinity,
+    "lang": "deu",
+    "genre": "RE (Realientexte: Alchemie/Magie/Mantik)",
+    "content": "Buch aller verbotenen Künste [Johannes Hartlieb, Buch aller verbotenen Künste (d",
+    "positive": true,
+    "marker": "n̄"
+   },
+   {
+    "unit": "deu-ref-F304",
+    "S": Infinity,
+    "lang": "deu",
+    "genre": "KT (Kirchlich-Theologisches Schrifttum)",
+    "content": "Buch von den sechs Namen des Fronleichnams",
+    "positive": true,
+    "marker": "ē"
+   },
+   {
+    "unit": "deu-ref-F004",
+    "S": 30.22461170848268,
+    "lang": "deu",
+    "genre": "KT",
+    "content": "Gebetbuch Johannes von Neumarkt (Dreifaltigkeitsgebete des Petrus Damiani in der",
+    "positive": true,
+    "marker": "i"
+   },
+   {
+    "unit": "ita-bnf-it-481",
+    "S": 30.090452261306535,
+    "lang": "ita",
+    "genre": "",
+    "content": "Boccaccio, Filocolo",
+    "positive": true,
+    "marker": "r"
+   },
+   {
+    "unit": "deu-ref-F308",
+    "S": 29.37534435261708,
+    "lang": "deu",
+    "genre": "KT (Kirchlich-theologisches Schrifttum)",
+    "content": "Laiendoktrinal",
+    "positive": true,
+    "marker": "i"
+   },
+   {
+    "unit": "deu-ref-F067",
+    "S": 24.612244897959187,
+    "lang": "deu",
+    "genre": "6 KT Kirchlich-Theologisches Schrifttum",
+    "content": "De Nabuchodonosor",
+    "positive": true,
+    "marker": "i"
+   }
+  ]
+ },
+ "P2-sel": {
+  "n": 9,
+  "S_VMS": 22.44012161826756,
+  "share_units_below_VMS": 0.0,
+  "median_units": Infinity,
+  "n_units_positive": 6,
+  "top_units": [
+   {
+    "unit": "deu-ref-F001",
+    "S": Infinity,
+    "lang": "deu",
+    "genre": "RE Realientexte/Wissenschaftstexte",
+    "content": "Buch der Natur [Konrad von Megenberg, Buch der Natur (natural history)]",
+    "positive": true,
+    "marker": "D"
+   },
+   {
+    "unit": "deu-ref-F002",
+    "S": Infinity,
+    "lang": "deu",
+    "genre": "RG: Handelsbuch, Handel, Münzwesen",
+    "content": "Runtingerbuch",
+    "positive": true,
+    "marker": "I"
+   },
+   {
+    "unit": "deu-ref-F070",
+    "S": Infinity,
+    "lang": "deu",
+    "genre": "CB Chronikalische und Berichtstexte (Chronik/Bericht)",
+    "content": "Chronik des Konzils zu Konstanz",
+    "positive": true,
+    "marker": "D"
+   },
+   {
+    "unit": "deu-ref-F091",
+    "S": Infinity,
+    "lang": "deu",
+    "genre": "Evangeliar",
+    "content": "Evangelienbuch",
+    "positive": true,
+    "marker": "I"
+   },
+   {
+    "unit": "deu-ref-F120",
+    "S": Infinity,
+    "lang": "deu",
+    "genre": "RE (Realientexte: Wundarznei)",
+    "content": "Ulmer Wundarznei [Ulmer Wundarznei (surgery)]",
+    "positive": false,
+    "marker": "W"
+   },
+   {
+    "unit": "deu-ref-F137",
+    "S": Infinity,
+    "lang": "deu",
+    "genre": "RE (Realientexte: Alchemie/Magie/Mantik)",
+    "content": "Buch aller verbotenen Künste [Johannes Hartlieb, Buch aller verbotenen Künste (d",
+    "positive": false,
+    "marker": "E"
+   }
+  ]
+ },
+ "P3-first": {
+  "n": 96,
+  "S_VMS": 0.06025758138000131,
+  "share_units_below_VMS": 0.9791666666666666,
+  "median_units": 0.006059235684284178,
+  "n_units_positive": 10,
+  "top_units": [
+   {
+    "unit": "deu-ref-F002",
+    "S": 0.09465492747105075,
+    "lang": "deu",
+    "genre": "RG: Handelsbuch, Handel, Münzwesen",
+    "content": "Runtingerbuch",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F281",
+    "S": 0.061991933923031435,
+    "lang": "deu",
+    "genre": "1. RG Rechts- und Geschäftstexte; Grundbuch",
+    "content": "Landregister Sorau",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F092",
+    "S": 0.02685485186773705,
+    "lang": "deu",
+    "genre": "CB (Chronikalische und Berichtstexte)",
+    "content": "Die Chronik Erhards von Appenwiler 1439-1471, mit ihren Fortsetzungen 1472, 1474",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "ita-rouen-leber-1158",
+    "S": 0.019328999716081388,
+    "lang": "ita",
+    "genre": "Treatises",
+    "content": "",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F262",
+    "S": 0.018013922783784306,
+    "lang": "deu",
+    "genre": "RG (Rechts- und Geschäftstexte: Stadtbuch/Rechtsbuch)",
+    "content": "Ältestes Stadtbuch Dresden",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F040",
+    "S": 0.01727038730940566,
+    "lang": "deu",
+    "genre": "RG Rechts- und Geschäftstexte (Urkunden)",
+    "content": "Herzog Rudolf der Stifter und die Tiroler Städte",
+    "positive": false,
+    "marker": null
+   }
+  ]
+ },
+ "P3-last": {
+  "n": 96,
+  "S_VMS": 0.033054047053449595,
+  "share_units_below_VMS": 0.96875,
+  "median_units": 0.009265632435439746,
+  "n_units_positive": 32,
+  "top_units": [
+   {
+    "unit": "deu-ref-F002",
+    "S": 0.09494958840517626,
+    "lang": "deu",
+    "genre": "RG: Handelsbuch, Handel, Münzwesen",
+    "content": "Runtingerbuch",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F281",
+    "S": 0.07752350359994586,
+    "lang": "deu",
+    "genre": "1. RG Rechts- und Geschäftstexte; Grundbuch",
+    "content": "Landregister Sorau",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F092",
+    "S": 0.03558087504536142,
+    "lang": "deu",
+    "genre": "CB (Chronikalische und Berichtstexte)",
+    "content": "Die Chronik Erhards von Appenwiler 1439-1471, mit ihren Fortsetzungen 1472, 1474",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "ita-bnf-it-590",
+    "S": 0.0312284667307343,
+    "lang": "ita",
+    "genre": "",
+    "content": "Virgil, Aeneid (volgarizzamento)",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "spa-bnf-esp-286",
+    "S": 0.030551579472148652,
+    "lang": "ibr",
+    "genre": "Treatises",
+    "content": "",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "lat-leipzig-ubl-758",
+    "S": 0.027174576924269455,
+    "lang": "lat",
+    "genre": "Eccl.",
+    "content": "In annuntiatione Mariae (sermon)",
+    "positive": true,
+    "marker": null
+   }
+  ]
+ },
+ "P4": {
+  "n": 93,
+  "S_VMS": 0.05192619729246736,
+  "share_units_below_VMS": 0.8817204301075269,
+  "median_units": -1.3850221154515427,
+  "n_units_positive": 0,
+  "top_units": [
+   {
+    "unit": "ita-bnf-it-481",
+    "S": 8.800742660443126,
+    "lang": "ita",
+    "genre": "",
+    "content": "Boccaccio, Filocolo",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "spa-bnf-esp-44",
+    "S": 3.9116264029460757,
+    "lang": "ibr",
+    "genre": "",
+    "content": "Legenda aurea",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "fra-bnf-fr-12554",
+    "S": 2.260225970640368,
+    "lang": "fra",
+    "genre": "Narratives",
+    "content": "roman",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "spa-bnf-esp-533",
+    "S": 1.3185149101882616,
+    "lang": "ibr",
+    "genre": "",
+    "content": "Bursario",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "lat-an-ll-125",
+    "S": 0.951369377108084,
+    "lang": "lat",
+    "genre": "Documents of practice",
+    "content": "Chapter register of Notre-Dame (AN LL 105-128 series, see e-NDP)",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F115",
+    "S": 0.7863538827171979,
+    "lang": "deu",
+    "genre": "KT (Kirchlich-Theologisches Schrifttum; theolog. lehrgedicht)",
+    "content": "Die Fuchsfalle",
+    "positive": false,
+    "marker": null
+   }
+  ]
+ },
+ "P5a": {
+  "n": 96,
+  "S_VMS": 0.3643289376772625,
+  "share_units_below_VMS": 1.0,
+  "median_units": 0.0072962551802490914,
+  "n_units_positive": 4,
+  "top_units": [
+   {
+    "unit": "spa-bnf-esp-65",
+    "S": 0.12517089109061624,
+    "lang": "ibr",
+    "genre": "",
+    "content": "Fors de Navarre",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "fra-bnf-fr-263",
+    "S": 0.11879396129623608,
+    "lang": "fra",
+    "genre": "",
+    "content": "Pierre Bersuire, French translation of Livy",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F175",
+    "S": 0.11434563086311642,
+    "lang": "deu",
+    "genre": "EB",
+    "content": "[Pickering] Christi Leiden in einer Vison geschaut (K)",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "fra-bnf-fr-12554",
+    "S": 0.10480017813877937,
+    "lang": "fra",
+    "genre": "Narratives",
+    "content": "roman",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "lat-bnf-lat-16204",
+    "S": 0.10289007398300072,
+    "lang": "lat",
+    "genre": "Treatises",
+    "content": "Albumasar, De revolutionibus annorum mundi; Flores (astrology)",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "fra-bnf-naf-27401",
+    "S": 0.10205635041438975,
+    "lang": "fra",
+    "genre": "",
+    "content": "Pierre Bersuire, French translation of Livy",
+    "positive": true,
+    "marker": null
+   }
+  ]
+ },
+ "P5b": {
+  "n": 96,
+  "S_VMS": 0.2559066072806404,
+  "share_units_below_VMS": 0.9791666666666666,
+  "median_units": 0.04280756316366757,
+  "n_units_positive": 13,
+  "top_units": [
+   {
+    "unit": "ita-bnf-it-590",
+    "S": 0.2833997361277169,
+    "lang": "ita",
+    "genre": "",
+    "content": "Virgil, Aeneid (volgarizzamento)",
+    "positive": false,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F304",
+    "S": 0.2782076889393552,
+    "lang": "deu",
+    "genre": "KT (Kirchlich-Theologisches Schrifttum)",
+    "content": "Buch von den sechs Namen des Fronleichnams",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F202",
+    "S": 0.2255251381649506,
+    "lang": "deu",
+    "genre": "5.3. Epik (UN: Erzählung/ Roman)",
+    "content": "Der Huge Scheppel der Gräfin Elisabeth von Nassau",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "ita-bnf-it-481",
+    "S": 0.22220994904035293,
+    "lang": "ita",
+    "genre": "",
+    "content": "Boccaccio, Filocolo",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F175",
+    "S": 0.1947362571321704,
+    "lang": "deu",
+    "genre": "EB",
+    "content": "[Pickering] Christi Leiden in einer Vison geschaut (K)",
+    "positive": true,
+    "marker": null
+   },
+   {
+    "unit": "deu-ref-F332",
+    "S": 0.18933629054061432,
+    "lang": "deu",
+    "genre": "RG (Rechts- und Geschäftstexte: Bergrecht)",
+    "content": "Bergrecht",
+    "positive": true,
+    "marker": null
+   }
+  ]
+ },
+ "joint_profile": {
+  "distribution_of_counts": {
+   "0": 70,
+   "1": 20,
+   "2": 5,
+   "3": 1
+  },
+  "top": [
+   {
+    "unit": "deu-ref-F002",
+    "n_tests_at_or_above_VMS": 3,
+    "tests": [
+     "P2-sel",
+     "P3-first",
+     "P3-last"
+    ],
+    "n_defined": 7,
+    "genre": "RG: Handelsbuch, Handel, Münzwesen",
+    "content": "Runtingerbuch"
+   },
+   {
+    "unit": "deu-ref-F137",
+    "n_tests_at_or_above_VMS": 2,
+    "tests": [
+     "P1-sel",
+     "P2-sel"
+    ],
+    "n_defined": 7,
+    "genre": "RE (Realientexte: Alchemie/Magie/Mantik)",
+    "content": "Buch aller verbotenen Künste [Johannes Hartlieb, Buch aller verbotenen Künste (d"
+   },
+   {
+    "unit": "deu-ref-F202",
+    "n_tests_at_or_above_VMS": 2,
+    "tests": [
+     "P2-sel",
+     "P4"
+    ],
+    "n_defined": 7,
+    "genre": "5.3. Epik (UN: Erzählung/ Roman)",
+    "content": "Der Huge Scheppel der Gräfin Elisabeth von Nassau"
+   },
+   {
+    "unit": "deu-ref-F281",
+    "n_tests_at_or_above_VMS": 2,
+    "tests": [
+     "P3-first",
+     "P3-last"
+    ],
+    "n_defined": 6,
+    "genre": "1. RG Rechts- und Geschäftstexte; Grundbuch",
+    "content": "Landregister Sorau"
+   },
+   {
+    "unit": "deu-ref-F304",
+    "n_tests_at_or_above_VMS": 2,
+    "tests": [
+     "P1-sel",
+     "P5b"
+    ],
+    "n_defined": 6,
+    "genre": "KT (Kirchlich-Theologisches Schrifttum)",
+    "content": "Buch von den sechs Namen des Fronleichnams"
+   },
+   {
+    "unit": "ita-bnf-it-481",
+    "n_tests_at_or_above_VMS": 2,
+    "tests": [
+     "P1-sel",
+     "P4"
+    ],
+    "n_defined": 6,
+    "genre": "",
+    "content": "Boccaccio, Filocolo"
+   },
+   {
+    "unit": "deu-ref-F001",
+    "n_tests_at_or_above_VMS": 1,
+    "tests": [
+     "P2-sel"
+    ],
+    "n_defined": 7,
+    "genre": "RE Realientexte/Wissenschaftstexte",
+    "content": "Buch der Natur [Konrad von Megenberg, Buch der Natur (natural history)]"
+   },
+   {
+    "unit": "deu-ref-F004",
+    "n_tests_at_or_above_VMS": 1,
+    "tests": [
+     "P1-sel"
+    ],
+    "n_defined": 6,
+    "genre": "KT",
+    "content": "Gebetbuch Johannes von Neumarkt (Dreifaltigkeitsgebete des Petrus Damiani in der"
+   },
+   {
+    "unit": "deu-ref-F067",
+    "n_tests_at_or_above_VMS": 1,
+    "tests": [
+     "P1-sel"
+    ],
+    "n_defined": 6,
+    "genre": "6 KT Kirchlich-Theologisches Schrifttum",
+    "content": "De Nabuchodonosor"
+   },
+   {
+    "unit": "deu-ref-F070",
+    "n_tests_at_or_above_VMS": 1,
+    "tests": [
+     "P2-sel"
+    ],
+    "n_defined": 7,
+    "genre": "CB Chronikalische und Berichtstexte (Chronik/Bericht)",
+    "content": "Chronik des Konzils zu Konstanz"
+   }
+  ]
+ }
+}

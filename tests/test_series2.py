@@ -267,3 +267,29 @@ def test_series2_test_stage_gate(tmp_path, monkeypatch):
     (tmp_path / "train" / "manifest.json").write_text(json.dumps({"prereg_sha256": "0" * 64}))
     with pytest.raises(RuntimeError, match="PRE_REGISTRATIONS.md changed"):
         rs.check_train_stage_done()
+
+
+def test_exploratory_s2_e5_e6_on_fake_units(monkeypatch):
+    from analysis import diplomatic as D
+    from analysis import exploratory_s2 as ex
+    ms = {f"m{i}": D.Manuscript(f"m{i}", "lat", f"S {i}", 15, "Treatises", "", True, False, "CC BY 4.0", "")
+          for i in range(3)}
+    monkeypatch.setattr(ex.D, "registry", lambda: ms)
+
+    def unit(e, u, r, mw, d):
+        return {"tests": {"P1-sel": {"E": e, "E_ci": (e - 1, e + 1), "positive_wo_banana": True, "marker": "m"},
+                          "P2-sel": {"undefined": "few paragraphs"},
+                          "P3-first": {"U": u, "U_ci": (u, u), "positive_wo_banana": False},
+                          "P3-last": {"U": u, "U_ci": (u, u), "positive_wo_banana": False},
+                          "P4": {"R": r, "R_ci": (r - 0.1, r + 0.1), "mi_within": mw, "mi_across": mw * r,
+                                 "n_across": 100, "p": 0.5, "positive_wo_banana": False},
+                          "P5a": {"dLL": d, "dLL_ci": (d, d), "positive_wo_banana": False},
+                          "P5b": {"dLL": d, "dLL_ci": (d, d), "positive_wo_banana": False}}}
+    units = {"VMS": unit(20, 0.06, -0.05, 0.18, 0.3), "m0": unit(30, 0.01, 1.2, 0.08, 0.01),
+             "m1": unit(2, 0.001, 0.3, 0.02, 0.0), "m2": unit(3, 0.07, 0.9, 0.06, 0.4)}
+    e5 = ex.e5(units)
+    assert e5["n_with_mi_within_ge_0.05"] == 2 and e5["n_R_below_0.5"] == 0
+    e6 = ex.e6(units)
+    assert e6["P1-sel"]["share_units_below_VMS"] == pytest.approx(2 / 3)
+    assert e6["joint_profile"]["top"][0]["unit"] == "m2" and e6["joint_profile"]["top"][0]["n_tests_at_or_above_VMS"] == 4
+    assert e6["P2-sel"]["n"] == 0
