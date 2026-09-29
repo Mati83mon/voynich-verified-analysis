@@ -1,0 +1,946 @@
+{
+ "per_corpus": {
+  "VMS": {
+   "P1-sel": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": true
+   },
+   "P2-sel": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": true
+   },
+   "P3-first": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": true
+   },
+   "P3-last": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": true
+   },
+   "P4": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": true
+   },
+   "P5a": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": true
+   },
+   "P5b": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": true
+   }
+  },
+  "LAT-DIPL": {
+   "P1-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": true
+   },
+   "P2-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": true
+   },
+   "P3-first": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": true
+   },
+   "P3-last": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": true
+   },
+   "P4": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": false
+   },
+   "P5a": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": true
+   },
+   "P5b": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": true
+   }
+  },
+  "ITA-DIPL": {
+   "P1-sel": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   },
+   "P2-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-first": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-last": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   },
+   "P4": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5a": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5b": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   }
+  },
+  "IBR-DIPL": {
+   "P1-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P2-sel": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   },
+   "P3-first": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-last": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P4": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5a": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5b": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   }
+  },
+  "FRA-DIPL": {
+   "P1-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P2-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-first": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-last": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P4": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5a": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5b": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   }
+  },
+  "DEU-DIPL": {
+   "P1-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P2-sel": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   },
+   "P3-first": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-last": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P4": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5a": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   },
+   "P5b": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   }
+  },
+  "ALL-DIPL": {
+   "P1-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P2-sel": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   },
+   "P3-first": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-last": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P4": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5a": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   },
+   "P5b": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   }
+  },
+  "MED-DIPL": {
+   "P1-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P2-sel": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-first": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P3-last": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P4": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5a": {
+    "positive": false,
+    "positive_without_banana50": false,
+    "banana50_passes": null
+   },
+   "P5b": {
+    "positive": true,
+    "positive_without_banana50": true,
+    "banana50_passes": null
+   }
+  }
+ },
+ "REF-LAT": {
+  "per_test": {
+   "P1-sel": {
+    "class": "NIEROZSTRZYGNIĘTY",
+    "S_VMS": 22.30374646951321,
+    "n_reference_units": 17,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [
+     "lat-arras-861",
+     "lat-bnf-lat-7720"
+    ],
+    "strongest_reference": {
+     "unit": "lat-bnf-lat-7720",
+     "point": 9.691287878787879,
+     "bound": Infinity,
+     "positive": true
+    },
+    "reference_points_quantiles": [
+     0.7495564754583087,
+     1.3014275444181984,
+     9.691287878787879
+    ]
+   },
+   "P2-sel": {
+    "class": "NIEROZSTRZYGNIĘTY",
+    "S_VMS": 22.44012161826756,
+    "n_reference_units": 1,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [
+     "LAT-DIPL"
+    ],
+    "strongest_reference": {
+     "unit": "LAT-DIPL",
+     "point": 14.37837837837838,
+     "bound": Infinity,
+     "positive": false
+    },
+    "reference_points_quantiles": [
+     14.37837837837838,
+     14.37837837837838,
+     14.37837837837838
+    ]
+   },
+   "P3-first": {
+    "class": "WYJĄTKOWY",
+    "S_VMS": 0.06025758138000131,
+    "n_reference_units": 17,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [],
+    "strongest_reference": {
+     "unit": "lat-an-ll-108a",
+     "point": 0.016131647675766653,
+     "bound": 0.03342641793789383,
+     "positive": true
+    },
+    "reference_points_quantiles": [
+     -0.0029235127844979354,
+     0.007629490766461876,
+     0.016131647675766653
+    ]
+   },
+   "P3-last": {
+    "class": "NIEROZSTRZYGNIĘTY",
+    "S_VMS": 0.033054047053449595,
+    "n_reference_units": 17,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [
+     "lat-leipzig-ubl-758"
+    ],
+    "strongest_reference": {
+     "unit": "lat-leipzig-ubl-758",
+     "point": 0.027174576924269455,
+     "bound": 0.041926457565243,
+     "positive": true
+    },
+    "reference_points_quantiles": [
+     -0.00208416771806374,
+     0.009649774090506932,
+     0.027174576924269455
+    ]
+   },
+   "P4": {
+    "class": "NIEROZSTRZYGNIĘTY",
+    "S_VMS": 0.05192619729246736,
+    "n_reference_units": 17,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [
+     "lat-an-ll-108a",
+     "lat-an-ll-125",
+     "lat-arras-861",
+     "lat-berlin-hdschr-25",
+     "lat-bis-193",
+     "lat-biu-sante-5119",
+     "lat-bnf-lat-7720",
+     "lat-bnf-nal-632",
+     "lat-bnf-nal-775",
+     "lat-laur-53-08",
+     "lat-leipzig-ubl-758",
+     "lat-lisboa-bn-il-134",
+     "lat-mazarine-915",
+     "lat-vat-pal-lat-373"
+    ],
+    "strongest_reference": {
+     "unit": "lat-an-ll-125",
+     "point": 0.951369377108084,
+     "bound": 19.267408655250758,
+     "positive": false
+    },
+    "reference_points_quantiles": [
+     -40.653429011964214,
+     -1.8909696922039776,
+     0.951369377108084
+    ]
+   },
+   "P5a": {
+    "class": "WYJĄTKOWY",
+    "S_VMS": 0.3643289376772625,
+    "n_reference_units": 17,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [],
+    "strongest_reference": {
+     "unit": "lat-an-ll-125",
+     "point": 0.09854877987314112,
+     "bound": 0.25850311290248074,
+     "positive": false
+    },
+    "reference_points_quantiles": [
+     -0.09991718448137765,
+     0.015160699128221163,
+     0.09854877987314112
+    ]
+   },
+   "P5b": {
+    "class": "NIEROZSTRZYGNIĘTY",
+    "S_VMS": 0.2559066072806404,
+    "n_reference_units": 17,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [
+     "lat-berlin-hdschr-25"
+    ],
+    "strongest_reference": {
+     "unit": "lat-berlin-hdschr-25",
+     "point": 0.11097899630413906,
+     "bound": 0.3187787277423931,
+     "positive": false
+    },
+    "reference_points_quantiles": [
+     -0.06079811208902333,
+     0.042661116893205085,
+     0.11097899630413906
+    ]
+   }
+  },
+  "n_WYJĄTKOWY": 2,
+  "n_NIEWYJĄTKOWY": 0,
+  "n_NIEROZSTRZYGNIĘTY": 5,
+  "verdict": "mieszane",
+  "units": [
+   "lat-an-ll-108a",
+   "lat-an-ll-125",
+   "lat-arras-861",
+   "lat-berlin-hdschr-25",
+   "lat-bis-193",
+   "lat-biu-sante-5119",
+   "lat-bnf-lat-15168",
+   "lat-bnf-lat-7720",
+   "lat-bnf-nal-632",
+   "lat-bnf-nal-775",
+   "lat-laur-53-08",
+   "lat-leipzig-ubl-758",
+   "lat-lisboa-bn-il-134",
+   "lat-lisboa-bn-il-135",
+   "lat-mazarine-915",
+   "lat-vat-pal-lat-373",
+   "LAT-DIPL"
+  ]
+ },
+ "REF-ALL": {
+  "per_test": {
+   "P1-sel": {
+    "class": "NIEWYJĄTKOWY",
+    "S_VMS": 22.30374646951321,
+    "n_reference_units": 98,
+    "units_at_least_as_strong_and_positive": [
+     "deu-ref-F004",
+     "deu-ref-F067",
+     "deu-ref-F137",
+     "deu-ref-F304",
+     "deu-ref-F308",
+     "ita-bnf-it-481"
+    ],
+    "units_with_bound_reaching_VMS": [
+     "deu-ref-F004",
+     "deu-ref-F005",
+     "deu-ref-F067",
+     "deu-ref-F137",
+     "deu-ref-F161",
+     "deu-ref-F202",
+     "deu-ref-F215",
+     "deu-ref-F304",
+     "deu-ref-F308",
+     "deu-ref-F332",
+     "ita-bnf-it-481",
+     "lat-arras-861",
+     "lat-bnf-lat-7720",
+     "spa-bnf-esp-36"
+    ],
+    "strongest_reference": {
+     "unit": "deu-ref-F137",
+     "point": Infinity,
+     "bound": Infinity,
+     "positive": true
+    },
+    "reference_points_quantiles": [
+     0.6209876543209876,
+     2.0558882235528944,
+     Infinity
+    ]
+   },
+   "P2-sel": {
+    "class": "NIEWYJĄTKOWY",
+    "S_VMS": 22.44012161826756,
+    "n_reference_units": 14,
+    "units_at_least_as_strong_and_positive": [
+     "deu-ref-F001",
+     "deu-ref-F002",
+     "deu-ref-F070",
+     "deu-ref-F091",
+     "deu-ref-F113",
+     "deu-ref-F283",
+     "IBR-DIPL",
+     "DEU-DIPL",
+     "ALL-DIPL"
+    ],
+    "units_with_bound_reaching_VMS": [
+     "deu-ref-F001",
+     "deu-ref-F002",
+     "deu-ref-F070",
+     "deu-ref-F091",
+     "deu-ref-F113",
+     "deu-ref-F120",
+     "deu-ref-F137",
+     "deu-ref-F202",
+     "deu-ref-F283",
+     "LAT-DIPL",
+     "IBR-DIPL",
+     "DEU-DIPL",
+     "ALL-DIPL"
+    ],
+    "strongest_reference": {
+     "unit": "deu-ref-F001",
+     "point": Infinity,
+     "bound": Infinity,
+     "positive": true
+    },
+    "reference_points_quantiles": [
+     2.5555555555555554,
+     275.0,
+     Infinity
+    ]
+   },
+   "P3-first": {
+    "class": "NIEWYJĄTKOWY",
+    "S_VMS": 0.06025758138000131,
+    "n_reference_units": 98,
+    "units_at_least_as_strong_and_positive": [
+     "deu-ref-F002"
+    ],
+    "units_with_bound_reaching_VMS": [
+     "deu-ref-F002",
+     "deu-ref-F281"
+    ],
+    "strongest_reference": {
+     "unit": "deu-ref-F002",
+     "point": 0.09465492747105075,
+     "bound": 0.10614819886609866,
+     "positive": true
+    },
+    "reference_points_quantiles": [
+     -0.011503190706593839,
+     0.005136458891540395,
+     0.09465492747105075
+    ]
+   },
+   "P3-last": {
+    "class": "NIEWYJĄTKOWY",
+    "S_VMS": 0.033054047053449595,
+    "n_reference_units": 98,
+    "units_at_least_as_strong_and_positive": [
+     "deu-ref-F002",
+     "deu-ref-F092",
+     "deu-ref-F281"
+    ],
+    "units_with_bound_reaching_VMS": [
+     "deu-ref-F002",
+     "deu-ref-F004",
+     "deu-ref-F040",
+     "deu-ref-F092",
+     "deu-ref-F281",
+     "ita-bnf-it-590",
+     "ita-rouen-leber-1158",
+     "lat-leipzig-ubl-758",
+     "spa-bnf-esp-286",
+     "spa-bnf-esp-458",
+     "spa-bnf-esp-533"
+    ],
+    "strongest_reference": {
+     "unit": "deu-ref-F002",
+     "point": 0.09494958840517626,
+     "bound": 0.10822278698179008,
+     "positive": true
+    },
+    "reference_points_quantiles": [
+     -0.00891660414705738,
+     0.008936549379249622,
+     0.09494958840517626
+    ]
+   },
+   "P4": {
+    "class": "NIEROZSTRZYGNIĘTY",
+    "S_VMS": 0.05192619729246736,
+    "n_reference_units": 98,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [
+     "cat-bnf-esp-98",
+     "deu-ref-F005",
+     "deu-ref-F007",
+     "deu-ref-F008",
+     "deu-ref-F022",
+     "deu-ref-F025",
+     "deu-ref-F040",
+     "deu-ref-F046",
+     "deu-ref-F064",
+     "deu-ref-F065",
+     "deu-ref-F070",
+     "deu-ref-F071",
+     "deu-ref-F088",
+     "deu-ref-F089",
+     "deu-ref-F091",
+     "deu-ref-F112",
+     "deu-ref-F113",
+     "deu-ref-F115",
+     "deu-ref-F116",
+     "deu-ref-F118",
+     "deu-ref-F133",
+     "deu-ref-F137",
+     "deu-ref-F154",
+     "deu-ref-F175",
+     "deu-ref-F181",
+     "deu-ref-F202",
+     "deu-ref-F203",
+     "deu-ref-F220",
+     "deu-ref-F245",
+     "deu-ref-F260",
+     "deu-ref-F262",
+     "deu-ref-F308",
+     "deu-ref-F310",
+     "fra-bnf-ars-3346",
+     "fra-bnf-fr-12554",
+     "fra-bnf-fr-13568",
+     "fra-bnf-fr-1357",
+     "fra-bnf-fr-2701",
+     "fra-bnf-fr-619",
+     "ita-bnf-it-481",
+     "ita-bnf-it-590",
+     "ita-bodl-canon-ital-260",
+     "ita-harvard-typ-316",
+     "ita-rouen-leber-1158",
+     "lat-an-ll-108a",
+     "lat-an-ll-125",
+     "lat-arras-861",
+     "lat-berlin-hdschr-25",
+     "lat-bis-193",
+     "lat-biu-sante-5119",
+     "lat-bnf-lat-7720",
+     "lat-bnf-nal-632",
+     "lat-bnf-nal-775",
+     "lat-laur-53-08",
+     "lat-leipzig-ubl-758",
+     "lat-lisboa-bn-il-134",
+     "lat-mazarine-915",
+     "lat-vat-pal-lat-373",
+     "spa-bnf-esp-285",
+     "spa-bnf-esp-286",
+     "spa-bnf-esp-33",
+     "spa-bnf-esp-36",
+     "spa-bnf-esp-44",
+     "spa-bnf-esp-440",
+     "spa-bnf-esp-458",
+     "spa-bnf-esp-533",
+     "spa-bnf-esp-563",
+     "spa-bnf-esp-65"
+    ],
+    "strongest_reference": {
+     "unit": "ita-bnf-it-481",
+     "point": 8.800742660443126,
+     "bound": 40.4569827223466,
+     "positive": false
+    },
+    "reference_points_quantiles": [
+     -40.653429011964214,
+     -1.3846678194051136,
+     8.800742660443126
+    ]
+   },
+   "P5a": {
+    "class": "WYJĄTKOWY",
+    "S_VMS": 0.3643289376772625,
+    "n_reference_units": 98,
+    "units_at_least_as_strong_and_positive": [],
+    "units_with_bound_reaching_VMS": [],
+    "strongest_reference": {
+     "unit": "spa-bnf-esp-65",
+     "point": 0.12517089109061624,
+     "bound": 0.20729414604986673,
+     "positive": true
+    },
+    "reference_points_quantiles": [
+     -0.31483100103605643,
+     0.012971480787877203,
+     0.12517089109061624
+    ]
+   },
+   "P5b": {
+    "class": "NIEWYJĄTKOWY",
+    "S_VMS": 0.2559066072806404,
+    "n_reference_units": 98,
+    "units_at_least_as_strong_and_positive": [
+     "deu-ref-F304"
+    ],
+    "units_with_bound_reaching_VMS": [
+     "deu-ref-F004",
+     "deu-ref-F137",
+     "deu-ref-F175",
+     "deu-ref-F202",
+     "deu-ref-F304",
+     "deu-ref-F332",
+     "ita-bnf-it-481",
+     "ita-bnf-it-590",
+     "ita-rouen-leber-1158",
+     "lat-berlin-hdschr-25",
+     "spa-bnf-esp-44"
+    ],
+    "strongest_reference": {
+     "unit": "ita-bnf-it-590",
+     "point": 0.2833997361277169,
+     "bound": 0.5157326599230134,
+     "positive": false
+    },
+    "reference_points_quantiles": [
+     -0.1936924365554456,
+     0.042661116893205085,
+     0.2833997361277169
+    ]
+   }
+  },
+  "n_WYJĄTKOWY": 1,
+  "n_NIEWYJĄTKOWY": 5,
+  "n_NIEROZSTRZYGNIĘTY": 1,
+  "verdict": "niewyjątkowe",
+  "units": [
+   "cat-bnf-esp-98",
+   "deu-ref-F001",
+   "deu-ref-F002",
+   "deu-ref-F004",
+   "deu-ref-F005",
+   "deu-ref-F007",
+   "deu-ref-F008",
+   "deu-ref-F019",
+   "deu-ref-F022",
+   "deu-ref-F025",
+   "deu-ref-F040",
+   "deu-ref-F046",
+   "deu-ref-F064",
+   "deu-ref-F065",
+   "deu-ref-F067",
+   "deu-ref-F070",
+   "deu-ref-F071",
+   "deu-ref-F088",
+   "deu-ref-F089",
+   "deu-ref-F091",
+   "deu-ref-F092",
+   "deu-ref-F112",
+   "deu-ref-F113",
+   "deu-ref-F115",
+   "deu-ref-F116",
+   "deu-ref-F118",
+   "deu-ref-F120",
+   "deu-ref-F133",
+   "deu-ref-F137",
+   "deu-ref-F154",
+   "deu-ref-F155",
+   "deu-ref-F161",
+   "deu-ref-F175",
+   "deu-ref-F181",
+   "deu-ref-F202",
+   "deu-ref-F203",
+   "deu-ref-F215",
+   "deu-ref-F218",
+   "deu-ref-F220",
+   "deu-ref-F241",
+   "deu-ref-F245",
+   "deu-ref-F259",
+   "deu-ref-F260",
+   "deu-ref-F262",
+   "deu-ref-F280",
+   "deu-ref-F281",
+   "deu-ref-F283",
+   "deu-ref-F286",
+   "deu-ref-F304",
+   "deu-ref-F308",
+   "deu-ref-F310",
+   "deu-ref-F329",
+   "deu-ref-F332",
+   "fra-bnf-ars-3346",
+   "fra-bnf-fr-12554",
+   "fra-bnf-fr-13568",
+   "fra-bnf-fr-1357",
+   "fra-bnf-fr-263",
+   "fra-bnf-fr-2701",
+   "fra-bnf-fr-619",
+   "fra-bnf-naf-27401",
+   "ita-bnf-it-481",
+   "ita-bnf-it-590",
+   "ita-bodl-canon-ital-260",
+   "ita-harvard-typ-316",
+   "ita-rouen-leber-1158",
+   "lat-an-ll-108a",
+   "lat-an-ll-125",
+   "lat-arras-861",
+   "lat-berlin-hdschr-25",
+   "lat-bis-193",
+   "lat-biu-sante-5119",
+   "lat-bnf-lat-15168",
+   "lat-bnf-lat-7720",
+   "lat-bnf-nal-632",
+   "lat-bnf-nal-775",
+   "lat-laur-53-08",
+   "lat-leipzig-ubl-758",
+   "lat-lisboa-bn-il-134",
+   "lat-lisboa-bn-il-135",
+   "lat-mazarine-915",
+   "lat-vat-pal-lat-373",
+   "spa-bnf-esp-285",
+   "spa-bnf-esp-286",
+   "spa-bnf-esp-33",
+   "spa-bnf-esp-36",
+   "spa-bnf-esp-44",
+   "spa-bnf-esp-440",
+   "spa-bnf-esp-458",
+   "spa-bnf-esp-533",
+   "spa-bnf-esp-563",
+   "spa-bnf-esp-65",
+   "LAT-DIPL",
+   "ITA-DIPL",
+   "IBR-DIPL",
+   "FRA-DIPL",
+   "DEU-DIPL",
+   "ALL-DIPL"
+  ]
+ },
+ "H8b": {
+  "G": 0.05021351924982661,
+  "G_ci": [
+   0.04082812877914572,
+   0.05927427736246322
+  ],
+  "p": 9.999000099990002e-05,
+  "max_control_G": 0.007558978818602842,
+  "NULL-SHUF_p": 0.0399800099950025,
+  "banana50_passes": true,
+  "positive": false
+ },
+ "Naibbe-L": {
+  "reproduces": {
+   "H1b": true,
+   "H1c": true,
+   "H4": false,
+   "H12a": true,
+   "H12b": true
+  },
+  "fit_preserved": false
+ },
+ "H1a_post_hoc": {
+  "banana50": {
+   "n_seeds": 50,
+   "n_p_below_0.05": 1,
+   "n_p_below_0.01": 0,
+   "min_p": 0.02048975512243878,
+   "median_p": 0.5847076461769116,
+   "passes": true,
+   "p_values": [
+    0.551224387806097,
+    0.6111944027986007,
+    0.383808095952024,
+    0.11544227886056972,
+    0.36231884057971014,
+    0.39430284857571213,
+    0.9570214892553723,
+    0.663168415792104,
+    0.3918040979510245,
+    0.4662668665667166,
+    0.41829085457271364,
+    0.5997001499250375,
+    0.1054472763618191,
+    0.7641179410294853,
+    0.7971014492753623,
+    0.7421289355322339,
+    0.559720139930035,
+    0.5697151424287856,
+    0.49975012493753124,
+    0.6371814092953523,
+    0.5232383808095952,
+    0.8335832083958021,
+    0.7141429285357321,
+    0.9365317341329336,
+    0.9890054972513743,
+    0.19640179910044978,
+    0.6026986506746627,
+    0.4352823588205897,
+    0.7531234382808596,
+    0.06046976511744128,
+    0.5307346326836582,
+    0.3798100949525237,
+    0.9650174912543729,
+    0.8620689655172413,
+    0.22088955522238882,
+    0.02048975512243878,
+    0.2513743128435782,
+    0.7346326836581709,
+    0.33883058470764615,
+    0.20839580209895053,
+    0.679160419790105,
+    0.9775112443778111,
+    0.6016991504247876,
+    0.7851074462768616,
+    0.975512243878061,
+    0.7166416791604198,
+    0.18990504747626186,
+    0.9930034982508745,
+    0.28285857071464265,
+    0.7896051974012993
+   ]
+  },
+  "note": "rule adopted after seeing E1 of series 1 - post hoc"
+ }
+}

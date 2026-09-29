@@ -1,0 +1,959 @@
+{
+ "units": [
+  "VMS",
+  "LAT-DIPL",
+  "ITA-DIPL",
+  "IBR-DIPL",
+  "FRA-DIPL",
+  "DEU-DIPL",
+  "ALL-DIPL",
+  "MED-DIPL",
+  "cat-bnf-esp-98",
+  "deu-ref-F001",
+  "deu-ref-F002",
+  "deu-ref-F004",
+  "deu-ref-F005",
+  "deu-ref-F007",
+  "deu-ref-F008",
+  "deu-ref-F019",
+  "deu-ref-F022",
+  "deu-ref-F025",
+  "deu-ref-F040",
+  "deu-ref-F046",
+  "deu-ref-F064",
+  "deu-ref-F065",
+  "deu-ref-F067",
+  "deu-ref-F070",
+  "deu-ref-F071",
+  "deu-ref-F088",
+  "deu-ref-F089",
+  "deu-ref-F091",
+  "deu-ref-F092",
+  "deu-ref-F112",
+  "deu-ref-F113",
+  "deu-ref-F115",
+  "deu-ref-F116",
+  "deu-ref-F118",
+  "deu-ref-F120",
+  "deu-ref-F133",
+  "deu-ref-F137",
+  "deu-ref-F154",
+  "deu-ref-F155",
+  "deu-ref-F161",
+  "deu-ref-F175",
+  "deu-ref-F181",
+  "deu-ref-F202",
+  "deu-ref-F203",
+  "deu-ref-F215",
+  "deu-ref-F218",
+  "deu-ref-F220",
+  "deu-ref-F241",
+  "deu-ref-F245",
+  "deu-ref-F259",
+  "deu-ref-F260",
+  "deu-ref-F262",
+  "deu-ref-F280",
+  "deu-ref-F281",
+  "deu-ref-F283",
+  "deu-ref-F286",
+  "deu-ref-F304",
+  "deu-ref-F308",
+  "deu-ref-F310",
+  "deu-ref-F329",
+  "deu-ref-F332",
+  "fra-bnf-ars-3346",
+  "fra-bnf-fr-12554",
+  "fra-bnf-fr-13568",
+  "fra-bnf-fr-1357",
+  "fra-bnf-fr-263",
+  "fra-bnf-fr-2701",
+  "fra-bnf-fr-619",
+  "fra-bnf-naf-27401",
+  "ita-bnf-it-481",
+  "ita-bnf-it-590",
+  "ita-bodl-canon-ital-260",
+  "ita-harvard-typ-316",
+  "ita-rouen-leber-1158",
+  "lat-an-ll-108a",
+  "lat-an-ll-125",
+  "lat-arras-861",
+  "lat-berlin-hdschr-25",
+  "lat-bis-193",
+  "lat-biu-sante-5119",
+  "lat-bnf-lat-15168",
+  "lat-bnf-lat-16195",
+  "lat-bnf-lat-16204",
+  "lat-bnf-lat-7720",
+  "lat-bnf-nal-632",
+  "lat-bnf-nal-775",
+  "lat-laur-53-08",
+  "lat-leipzig-ubl-758",
+  "lat-lisboa-bn-il-134",
+  "lat-lisboa-bn-il-135",
+  "lat-mazarine-915",
+  "lat-montpellier-h318",
+  "lat-munich-clm-13027",
+  "lat-vat-pal-lat-373",
+  "spa-bnf-esp-285",
+  "spa-bnf-esp-286",
+  "spa-bnf-esp-33",
+  "spa-bnf-esp-36",
+  "spa-bnf-esp-44",
+  "spa-bnf-esp-440",
+  "spa-bnf-esp-458",
+  "spa-bnf-esp-533",
+  "spa-bnf-esp-563",
+  "spa-bnf-esp-65"
+ ],
+ "corpora": {
+  "LAT-DIPL": {
+   "corpus": "LAT-DIPL:test",
+   "lines": 3747,
+   "tokens": 30644,
+   "unk_tokens": 13,
+   "paragraphs": 292,
+   "docs": 72,
+   "mean_line_len": 8.182,
+   "types": 12404
+  },
+  "ITA-DIPL": {
+   "corpus": "ITA-DIPL:test",
+   "lines": 837,
+   "tokens": 6469,
+   "unk_tokens": 8,
+   "paragraphs": 56,
+   "docs": 26,
+   "mean_line_len": 7.738,
+   "types": 2818
+  },
+  "IBR-DIPL": {
+   "corpus": "IBR-DIPL:test",
+   "lines": 1990,
+   "tokens": 16587,
+   "unk_tokens": 15,
+   "paragraphs": 175,
+   "docs": 34,
+   "mean_line_len": 8.343,
+   "types": 5507
+  },
+  "FRA-DIPL": {
+   "corpus": "FRA-DIPL:test",
+   "lines": 2011,
+   "tokens": 16196,
+   "unk_tokens": 16,
+   "paragraphs": 83,
+   "docs": 27,
+   "mean_line_len": 8.062,
+   "types": 4686
+  },
+  "DEU-DIPL": {
+   "corpus": "DEU-DIPL:test",
+   "lines": 25026,
+   "tokens": 195111,
+   "unk_tokens": 0,
+   "paragraphs": 1081,
+   "docs": 805,
+   "mean_line_len": 7.796,
+   "types": 37552
+  },
+  "ALL-DIPL": {
+   "corpus": "ALL-DIPL:test",
+   "lines": 33611,
+   "tokens": 265007,
+   "unk_tokens": 52,
+   "paragraphs": 1687,
+   "docs": 964,
+   "mean_line_len": 7.886,
+   "types": 60430
+  },
+  "MED-DIPL": {
+   "corpus": "MED-DIPL:test",
+   "lines": 3815,
+   "tokens": 28569,
+   "unk_tokens": 4,
+   "paragraphs": 231,
+   "docs": 101,
+   "mean_line_len": 7.49,
+   "types": 10497
+  }
+ },
+ "manuscripts": {
+  "cat-bnf-esp-98": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 98",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F001": {
+   "lang": "deu",
+   "shelfmark": "Bayerische Staatsbibliothek, München, cgm 38",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F002": {
+   "lang": "deu",
+   "shelfmark": "Regensburg, Stadtarchiv, Histor. II,1",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F004": {
+   "lang": "deu",
+   "shelfmark": "UB Freiburg, Hs. 1500,20",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F005": {
+   "lang": "deu",
+   "shelfmark": "Augsburg, Universitätsbibliothek, Cod. III.1.2° 4",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F007": {
+   "lang": "deu",
+   "shelfmark": "Staatsbibliothek München, CLM 14908",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F008": {
+   "lang": "deu",
+   "shelfmark": "Bayerische Staatsbibliothek, München, cgm 234",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F019": {
+   "lang": "deu",
+   "shelfmark": "Österr. Nationalbibliothek, Wien, CVP 2765 (Theol. 21)",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F022": {
+   "lang": "deu",
+   "shelfmark": "Österreichische Nationalbibliothek, Wien, Cod. 2920",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F025": {
+   "lang": "deu",
+   "shelfmark": "Bayerische Staatsbibliothek, München, cgm 227",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F040": {
+   "lang": "deu",
+   "shelfmark": "Bilddateien aus Edition (Faksimile), -",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F046": {
+   "lang": "deu",
+   "shelfmark": "Österreichichesche Nationalbibliothek Wien, Cod. Vindob. 2802",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F064": {
+   "lang": "deu",
+   "shelfmark": "Straßburg, National- und Universitätsbibliothek, ms. 2745 (früher L germ. 642.8°)",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F065": {
+   "lang": "deu",
+   "shelfmark": "National- und Universitätsbibliothek, Straßburg, ms. 2929 (früher L germ. 721.4°) [früher Berlin, Staatsbibl. mgq 840, davor Straßburg, Stadtbibl. Cod. B 139]",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F067": {
+   "lang": "deu",
+   "shelfmark": "Staatsbibliothek zu Berlin, Berlin Stabi mgq 193",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F070": {
+   "lang": "deu",
+   "shelfmark": "Konstanz, Rosengartenmuseum, HS 1 (Faksimileausgabe 2013)2013), -",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F071": {
+   "lang": "deu",
+   "shelfmark": "Berlin, Staatsbibliothek, mgq 1069",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F088": {
+   "lang": "deu",
+   "shelfmark": "Basel, Universitätsbibl., Cod. B VIII 27",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F089": {
+   "lang": "deu",
+   "shelfmark": "Stiftsbibliothek Engelberg, Cod. 339",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F091": {
+   "lang": "deu",
+   "shelfmark": "-, HW659; ZK(I); Bern, Burgerbibliothek Cod. A 63",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F092": {
+   "lang": "deu",
+   "shelfmark": "Universitätsbibliothek, Basel, Cod. E VI 26",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F112": {
+   "lang": "deu",
+   "shelfmark": "Württembergische Landesbibliothek Stuttgart, Cod. theol. et phil. 4° 74",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F113": {
+   "lang": "deu",
+   "shelfmark": "Staatsarchiv Ludwigsburg, B 207 Bü 49",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F115": {
+   "lang": "deu",
+   "shelfmark": "Karlsruhe, Badische Landesbibliothek, Donaueschingen 423",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F116": {
+   "lang": "deu",
+   "shelfmark": "Philadelphia (Pennsylvania), Univ. of Pennsyl., LJS 463",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F118": {
+   "lang": "deu",
+   "shelfmark": "Württembergische Landesbibliothek, HB.V.24a",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F120": {
+   "lang": "deu",
+   "shelfmark": "Stadtbibliothek Schaffhausen, Cod. Gen.26",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F133": {
+   "lang": "deu",
+   "shelfmark": "BSB München, cgm 702",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F137": {
+   "lang": "deu",
+   "shelfmark": "Heidelberg, Universitätsbibliothek, cpg 478",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F154": {
+   "lang": "deu",
+   "shelfmark": "Köln, Hist. Archiv d. Stadt, Best. 7030 (Chron. u. Darst.) 12",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F155": {
+   "lang": "deu",
+   "shelfmark": "München, Staatsbibl., Cgm 5235",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F161": {
+   "lang": "deu",
+   "shelfmark": "Köln, Historisches Archiv, MS. G.B. fol.23",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F175": {
+   "lang": "deu",
+   "shelfmark": "Bernkastel-Kues, Bibl. im St. Nikolaus Hospital, Hs. 115 (K)",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F181": {
+   "lang": "deu",
+   "shelfmark": "Dresden, Landesbiblibliothek, Mscr. M 211",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F202": {
+   "lang": "deu",
+   "shelfmark": "Hamburg, Staats- und Universitätsbibliothek, Cod. 12 in scrinio",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F203": {
+   "lang": "deu",
+   "shelfmark": "Kassel, Universitätsbibl., LMB, 4° Ms. hass. 115",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F215": {
+   "lang": "deu",
+   "shelfmark": "Freising, Dombibliothek, Hs. 20 (früher K Ia 17)",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F218": {
+   "lang": "deu",
+   "shelfmark": "Universitätsbibliothek Heidelberg, cpg 147",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F220": {
+   "lang": "deu",
+   "shelfmark": "Bayerische Staatsbibliothek, München, cgm 577",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F241": {
+   "lang": "deu",
+   "shelfmark": "Berlin, Staatsbibliothek, mgq 252",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F245": {
+   "lang": "deu",
+   "shelfmark": "Jena, Universitäts- und Landesbibliothek, Ms. Sag. q. 3",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F259": {
+   "lang": "deu",
+   "shelfmark": "Leipzig, Universitätsbibliothek, Ms. 760",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F260": {
+   "lang": "deu",
+   "shelfmark": "Zwickau, Stadtarchiv, Ms. III, X 1, Nr. 141b",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F262": {
+   "lang": "deu",
+   "shelfmark": "Stadtarchiv Dresden, RA, A.XXII.86",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F280": {
+   "lang": "deu",
+   "shelfmark": "Breslau / Wrocław, Universitätsbibl., Cod. I Q 237",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F281": {
+   "lang": "deu",
+   "shelfmark": "Universitätsbibliothek Bonn, Lf 452/150 (8.1)",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F283": {
+   "lang": "deu",
+   "shelfmark": "Berlin, Staatsbibliothek, mgf 789",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": true
+  },
+  "deu-ref-F286": {
+   "lang": "deu",
+   "shelfmark": "Breslau/Wroclaw, Universitätsbibliothek, Cod. IV. F 192",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F304": {
+   "lang": "deu",
+   "shelfmark": "Stadtbibliothek Nürnberg, Cod. Cent. IV, 38",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F308": {
+   "lang": "deu",
+   "shelfmark": "Landesbibliothek Dresden, Mscr. M 182",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F310": {
+   "lang": "deu",
+   "shelfmark": "Staatsbibliothek Bamberg, Msc. Lit. 176, fol.",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F329": {
+   "lang": "deu",
+   "shelfmark": "Forschungsbibliothek Gotha, Forschungsbibliothek, Cod. Chart. A 21",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "deu-ref-F332": {
+   "lang": "deu",
+   "shelfmark": "Kuttenberg / Kutná Hora (Tschechien), Staatl. Kreisarchiv, Fond AM Kutné Hory ohne Sign. (st. sign. IV d/8x), HW 675",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "fra-bnf-ars-3346": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, Arsenal, ms. 3346",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "fra-bnf-fr-11610": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, fr. 11610",
+   "century": 15,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "fra-bnf-fr-12554": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, fr. 12554",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "fra-bnf-fr-13568": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, fr. 13568",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "fra-bnf-fr-1357": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, fr. 1357",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "fra-bnf-fr-263": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, fr. 263",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "fra-bnf-fr-2701": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, fr. 2701",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "fra-bnf-fr-5024": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, fr. 5024",
+   "century": 14,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "fra-bnf-fr-619": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, fr. 619",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "fra-bnf-naf-27401": {
+   "lang": "fra",
+   "shelfmark": "Paris, BnF, NAF 27401",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "ita-bnf-it-434": {
+   "lang": "ita",
+   "shelfmark": "Paris, BnF, it. 434",
+   "century": 14,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "ita-bnf-it-481": {
+   "lang": "ita",
+   "shelfmark": "Paris, BnF, it. 481",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "ita-bnf-it-590": {
+   "lang": "ita",
+   "shelfmark": "Paris, BnF, it. 590",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "ita-bnf-it-783": {
+   "lang": "ita",
+   "shelfmark": "Paris, BnF, it. 783",
+   "century": 14,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "ita-bnf-it-912": {
+   "lang": "ita",
+   "shelfmark": "Paris, BnF, it. 912",
+   "century": 14,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "ita-bodl-canon-ital-260": {
+   "lang": "ita",
+   "shelfmark": "Oxford, Bodleian Library, MS. Canon. Ital. 260",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "ita-harvard-typ-316": {
+   "lang": "ita",
+   "shelfmark": "Cambridge (MA), Harvard University, Houghton Library, MS Typ 316",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "ita-rouen-leber-1158": {
+   "lang": "ita",
+   "shelfmark": "Rouen, Bibliothèque municipale, Ms. Leber 1158",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-an-ll-106b": {
+   "lang": "lat",
+   "shelfmark": "Paris, Archives nationales, LL 106B",
+   "century": 14,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-an-ll-108a": {
+   "lang": "lat",
+   "shelfmark": "Paris, Archives nationales, LL 108A",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-an-ll-108b": {
+   "lang": "lat",
+   "shelfmark": "Paris, Archives nationales, LL 108B",
+   "century": 14,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-an-ll-110": {
+   "lang": "lat",
+   "shelfmark": "Paris, Archives nationales, LL 110",
+   "century": 15,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-an-ll-125": {
+   "lang": "lat",
+   "shelfmark": "Paris, Archives nationales, LL 125",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-arras-861": {
+   "lang": "lat",
+   "shelfmark": "Arras, Bibliothèque municipale, 861",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-berlin-germ-oct-511": {
+   "lang": "lat",
+   "shelfmark": "Berlin, Staatsbibliothek, Germ. Oct. 511",
+   "century": 15,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-berlin-hdschr-25": {
+   "lang": "lat",
+   "shelfmark": "Berlin, Staatsbibliothek, Hdschr. 25",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-bis-193": {
+   "lang": "lat",
+   "shelfmark": "Paris, Bibliothèque interuniversitaire de la Sorbonne, 193",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-biu-sante-5119": {
+   "lang": "lat",
+   "shelfmark": "Paris, BIU Santé, Médecine, 5119",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-bl-egerton-821": {
+   "lang": "lat",
+   "shelfmark": "London, BL, Egerton MS 821",
+   "century": 12,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-bnf-fr-442": {
+   "lang": "lat",
+   "shelfmark": "Paris, BnF, fr. 442",
+   "century": 15,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-bnf-lat-15168": {
+   "lang": "lat",
+   "shelfmark": "Paris, BnF, lat. 15168",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-bnf-lat-16195": {
+   "lang": "lat",
+   "shelfmark": "Paris, BnF, lat. 16195",
+   "century": 13,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-bnf-lat-16204": {
+   "lang": "lat",
+   "shelfmark": "Paris, BnF, lat. 16204",
+   "century": 13,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-bnf-lat-16657": {
+   "lang": "lat",
+   "shelfmark": "Paris, BnF, lat. 16657",
+   "century": 13,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-bnf-lat-7720": {
+   "lang": "lat",
+   "shelfmark": "Paris, BnF, lat. 7720",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-bnf-nal-632": {
+   "lang": "lat",
+   "shelfmark": "Paris, BnF, NAL 632",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-bnf-nal-775": {
+   "lang": "lat",
+   "shelfmark": "Paris, BnF, NAL 775",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-laur-53-08": {
+   "lang": "lat",
+   "shelfmark": "Firenze, BML, Plut. 53.08",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-laur-53-09": {
+   "lang": "lat",
+   "shelfmark": "Firenze, BML, Plut. 53.09",
+   "century": 15,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-leipzig-ubl-758": {
+   "lang": "lat",
+   "shelfmark": "Leipzig, Universitätsbibliothek, Ms 758",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-lisboa-bn-il-134": {
+   "lang": "lat",
+   "shelfmark": "Lisboa, Biblioteca Nacional, mss. illum. 134",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-lisboa-bn-il-135": {
+   "lang": "lat",
+   "shelfmark": "Lisboa, Biblioteca Nacional, mss. illum. 135",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-mazarine-915": {
+   "lang": "lat",
+   "shelfmark": "Paris, Bibliothèque Mazarine, 915",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-montpellier-h318": {
+   "lang": "lat",
+   "shelfmark": "Montpellier, BIU Médecine, H 318",
+   "century": 12,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-munich-clm-13027": {
+   "lang": "lat",
+   "shelfmark": "München, BSB, Clm 13027",
+   "century": 13,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "lat-phil-cpp-10a135": {
+   "lang": "lat",
+   "shelfmark": "Philadelphia, College of Physicians, 10a 135",
+   "century": 14,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "lat-vat-pal-lat-373": {
+   "lang": "lat",
+   "shelfmark": "Città del Vaticano, BAV, Pal. lat. 373",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-110": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 110",
+   "century": 15,
+   "eligible": false,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-285": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 285",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-286": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 286",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-33": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 33",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-36": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 36",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-44": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 44",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-440": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 440",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-458": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 458",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-533": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 533",
+   "century": 15,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-563": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 563",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  },
+  "spa-bnf-esp-65": {
+   "lang": "ibr",
+   "shelfmark": "Paris, BnF, esp. 65",
+   "century": 14,
+   "eligible": true,
+   "eligible_P2": false
+  }
+ }
+}
