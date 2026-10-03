@@ -426,6 +426,7 @@ def main() -> None:
                 "numpy": np.__version__, "platform": platform.platform()})
     for st in stages:
         t0 = time.time()
+        head_start = git("rev-parse", "HEAD")
         log(f"=== stage {st}")
         if st == "structure":
             stage_structure(a.workers)
@@ -440,7 +441,8 @@ def main() -> None:
             from tools import make_report_s7
             make_report_s7.main()
         man["stages"][st] = {"finished_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                             "runtime_s": round(time.time() - t0, 1), "head": git("rev-parse", "HEAD")}
+                             "runtime_s": round(time.time() - t0, 1), "head_at_start": head_start,
+                             "head": git("rev-parse", "HEAD")}
         dump(man_path, man)
 
 
