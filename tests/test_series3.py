@@ -121,6 +121,23 @@ def test_stratified_shuffle_keeps_pair_masks_and_removes_count_imbalance():
     assert "shuffle" not in p4b.run(c, "folio", B=20, n_half=5)   # registered output unchanged
 
 
+def test_e8e_marginal_adjusted_dependence():
+    from analysis.exploratory_s3 import marginal_adjusted
+    tr, te = split_docs(make_corpus(51, juncture=True, n_paras=300))
+    r = marginal_adjusted(p4b.PairFrame(te, "folio"), np.random.default_rng(0), 300)
+    assert r["adj_w_marg"] > 0.1 and r["p_w_marg"] < 0.01 and r["rho_marg"] < 0.3
+    # formulaic line starts: every line begins with the same token -> no across-line dependence, plug-in bias removed
+    rng = np.random.default_rng(5)
+    rows = [["item"] + _juncture_stream(rng, int(rng.integers(4, 9))) for _ in range(800)]
+    f = marginal_adjusted(p4b.PairFrame(_lines_corpus(rows, "FORM"), "folio"), np.random.default_rng(1), 300)
+    assert f["share_top_line_initial_glyph_across"] == 1.0 and abs(f["adj_a_marg"]) < 1e-9 and f["adj_w_marg"] > 0.1
+    # shuffled inside lines: the adjacency effect is gone; what remains is dependence through the shared line context,
+    # which the marginal null does not remove (the reason E8e is only a bias check of adj_a, not an adjacency measure)
+    s = marginal_adjusted(p4b.PairFrame(shuffle_within_lines(te, np.random.default_rng(2), "s"), "folio"),
+                          np.random.default_rng(3), 300)
+    assert s["adj_w_marg"] < 0.1 * r["adj_w_marg"] and s["p_a_marg"] > 0.05
+
+
 def test_nullshuf50_rule_and_one_seed():
     per = [{"T": 0.01 if i < 6 else 0.5, "U": 0.3} for i in range(50)]
     s = ns.summarise(per)
