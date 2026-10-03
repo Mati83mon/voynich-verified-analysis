@@ -109,6 +109,54 @@ class PairFrame:
     def shuffle_order(self, rng: np.random.Generator) -> np.ndarray:
         return np.argsort(self.line_of + rng.random(self.line_of.size), kind="stable")
 
+    def shuffle_order_strat(self, rng: np.random.Generator) -> np.ndarray:
+        """Exploratory E8 (not R7.2): within every line, usable tokens (>= min_glyphs, readable) are permuted only among
+        usable slots and the rest among the rest, so ok[order] == ok and every shuffle has the observed pair masks."""
+        n = self.line_of.size
+        okc = self.ok.astype(np.int8)
+        slots = np.lexsort((np.arange(n), okc, self.line_of))
+        toks = np.lexsort((rng.random(n), okc, self.line_of))
+        order = np.empty(n, dtype=np.int64)
+        order[slots] = toks
+        return order
+
+    def shuffler(self, kind: str):
+        if kind == "line":
+            return self.shuffle_order
+        if kind == "strat":
+            return self.shuffle_order_strat
+        raise ValueError(kind)
+
+
+def pair_count_imbalance(pf: PairFrame, rng: np.random.Generator, n_shuffles: int = 200) -> dict:
+    """Exploratory E8a: usable within / across pairs in the observed order vs. the mean over plain within-line shuffles."""
+    _, _, mw, _, _, ma = pf.pairs()
+    nw, na = np.empty(n_shuffles), np.empty(n_shuffles)
+    for b in range(n_shuffles):
+        _, _, mw2, _, _, ma2 = pf.pairs(pf.shuffle_order(rng))
+        nw[b], na[b] = mw2.sum(), ma2.sum()
+    return {"n_within_obs": int(mw.sum()), "n_within_shuf_mean": float(nw.mean()),
+            "n_across_obs": int(ma.sum()), "n_across_shuf_mean": float(na.mean()),
+            "across_excess": float(ma.sum() / na.mean() - 1) if na.mean() > 0 else math.nan,
+            "within_excess": float(mw.sum() / nw.mean() - 1) if nw.mean() > 0 else math.nan}
+
+
+def perm_p(corpus: Corpus, group_by: str, B: int, rng: np.random.Generator, shuffle: str = "line",
+           min_glyphs: int = 2) -> dict:
+    """Exploratory E8c: permutation p_w and p_Delta only (no intervals), for a large B."""
+    pf = PairFrame(corpus, group_by, min_glyphs)
+    mi_w, mi_a, n_w, n_a = _mis(pf, pf.pairs())
+    shuf = pf.shuffler(shuffle)
+    null_w, null_a = np.empty(B), np.empty(B)
+    for b in range(B):
+        null_w[b], null_a[b], _, _ = _mis(pf, pf.pairs(shuf(rng)))
+    m_w, m_a = float(null_w.mean()), float(null_a.mean())
+    delta = (mi_w - m_w) - (mi_a - m_a)
+    delta_null = (null_w - m_w) - (null_a - m_a)
+    return {"B": B, "shuffle": shuffle, "n_within": n_w, "n_across": n_a, "delta": delta,
+            "p_w": (1 + int(np.sum(null_w >= mi_w - 1e-12))) / (1 + B),
+            "p_delta": (1 + int(np.sum(delta_null >= delta - 1e-12))) / (1 + B)}
+
 
 def _mis(pf: PairFrame, pr, sel_w=None, sel_a=None) -> tuple[float, float, int, int]:
     xw, yw, mw, xa, ya, ma = pr
@@ -119,20 +167,24 @@ def _mis(pf: PairFrame, pr, sel_w=None, sel_a=None) -> tuple[float, float, int, 
 
 
 def run(corpus: Corpus, group_by: str, B: int = 400, n_half: int = 200, b_inner: int = 20, min_glyphs: int = 2,
-        unit: str | None = None) -> dict:
+        unit: str | None = None, shuffle: str = "line") -> dict:
+    """shuffle="line" is the registered R7.2 baseline; "strat" is the exploratory E8 variant P4b-S."""
     unit = unit or corpus.name
     pf = PairFrame(corpus, group_by, min_glyphs)
     obs = pf.pairs()
     mi_w, mi_a, n_w, n_a = _mis(pf, obs)
     out = {"unit": unit, "min_glyphs": min_glyphs, "n_within": n_w, "n_across": n_a, "B": B,
            "group_by": group_by, "n_groups": pf.n_groups}
+    if shuffle != "line":                     # keep the registered output byte-identical
+        out["shuffle"] = shuffle
     if n_a < MIN_ACROSS:
         out.update({"evaluated": False, "reason": f"only {n_a} across-line pairs (< {MIN_ACROSS})", "reset": False})
         return out
-    rng = rng_for(f"P4b|{unit}|{min_glyphs}")
+    rng = rng_for(f"P4b|{unit}|{min_glyphs}" if shuffle == "line" else f"P4bS|{unit}|{min_glyphs}")
+    shuf = pf.shuffler(shuffle)
     null_w, null_a, keep = np.empty(B), np.empty(B), []
     for b in range(B):
-        pr = pf.pairs(pf.shuffle_order(rng))
+        pr = pf.pairs(shuf(rng))
         null_w[b], null_a[b], _, _ = _mis(pf, pr)
         if b < b_inner:
             keep.append(pr)

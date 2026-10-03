@@ -91,6 +91,36 @@ def test_shuffle_order_keeps_lines():
     assert sorted(o.tolist()) == list(range(len(o)))
 
 
+def _edge_long_rows(rng, n_lines=900, alphabet="abcdefghiklmnop"):
+    """No glyph dependence at all, but line-edge tokens are always >= 3 glyphs and inner tokens are often 1 glyph."""
+    rows = []
+    for _ in range(n_lines):
+        k = int(rng.integers(5, 9))
+        lens = [int(rng.integers(3, 6))] + [1 if rng.random() < 0.5 else int(rng.integers(2, 4)) for _ in range(k - 2)] \
+            + [int(rng.integers(3, 6))]
+        rows.append(["".join(rng.choice(list(alphabet), size=n)) for n in lens])
+    return rows
+
+
+def test_stratified_shuffle_keeps_pair_masks_and_removes_count_imbalance():
+    rng = np.random.default_rng(11)
+    c = _lines_corpus(_edge_long_rows(rng), "EDGE")
+    pf = p4b.PairFrame(c, "folio", 2)
+    o = pf.shuffle_order_strat(np.random.default_rng(0))
+    assert np.array_equal(pf.line_of[o], pf.line_of) and np.array_equal(pf.ok[o], pf.ok)
+    assert sorted(o.tolist()) == list(range(len(o)))
+    obs = pf.pairs()
+    sh = pf.pairs(o)
+    assert np.array_equal(obs[2], sh[2]) and np.array_equal(obs[5], sh[5])
+    imb = p4b.pair_count_imbalance(pf, np.random.default_rng(1), 50)
+    assert imb["across_excess"] > 0.3                    # the plain shuffle loses usable across-line pairs
+    r = p4b.run(c, "folio", B=100, n_half=20, shuffle="strat")
+    assert r["shuffle"] == "strat" and not r["reset"] and r["p_w"] > 0.01
+    pp = p4b.perm_p(c, "folio", 200, np.random.default_rng(2), "strat")
+    assert 0 < pp["p_delta"] <= 1 and pp["n_across"] == r["n_across"]
+    assert "shuffle" not in p4b.run(c, "folio", B=20, n_half=5)   # registered output unchanged
+
+
 def test_nullshuf50_rule_and_one_seed():
     per = [{"T": 0.01 if i < 6 else 0.5, "U": 0.3} for i in range(50)]
     s = ns.summarise(per)
