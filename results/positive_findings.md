@@ -290,5 +290,6 @@ p_D < 0,05 w 8 z 95 rękopisów (oczekiwane ok. 4,8; P(≥ 8 | 95; 0,05) ≈ 0,1
 # SERIA 5 — powtarzane zwroty w wierszu (rejestracja R9)
 
 Seria 5 nie dała wyniku pozytywnego w sensie rejestracji: usunięcie powtarzanych zwrotów nie zlikwidowało resetu
-w żadnym rejestrze (odpowiedź R9.4: NIEPOTWIERDZONA), a w VMS nie było czego usunąć. Pełny opis — z tą samą
+w żadnym rejestrze (odpowiedź R9.4: NIEPOTWIERDZONA), a w VMS nie było zwrotów o tej samej częstości do usunięcia.
+Pełny opis — z tą samą
 szczegółowością — w `negative_findings.md`, N23–N25; liczby: `results/series5/SUMMARY_S5.md`.

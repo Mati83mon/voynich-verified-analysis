@@ -153,12 +153,14 @@ Hipoteza pochodzi z opisowej korelacji serii 4 (post hoc).
 | VMS | 0% / 0% (brak zwrotów o tej częstości) | bez zmian | tak / tak | NIEINFORMATYWNY / NIEINFORMATYWNY |
 
 **Odpowiedź (TEST i TRAIN): NIEPOTWIERDZONA.** Usunięcie powtarzanych zwrotów obniża zależność w wierszu rejestrów
-o 16–26% (TEST) i spadek Δ jest większy niż przy losowym usunięciu tej samej liczby par, ale reset zostaje we wszystkich
-wariantach i w obu połówkach; losowe usunięcie nie zlikwidowało go w żadnym ze 100 losowań. Formalna klasa to „nie
-likwiduje”, a nie „osłabia”, przez wadę reguły swoistości (warunek na ρ jest ślepy na osłabienie przy adj_a ≤ 0) —
-opisane w N23. VMS nie ma ani jednego trigramu czy bigramu o częstości, przy której rejestry mają ich 20–25 typów,
-więc jego reset nie może pochodzić od stałych zwrotów. Po serii 4 (formuły na początku wiersza) i serii 5 (zwroty
-w wierszu) mechanizm resetu — w rejestrach i w VMS — pozostaje niewyjaśniony.
+o 16–26% (TEST, analizy z ≥ 1% usuniętych par), a spadek Δ jest większy niż w 95% losowych usunięć tej samej liczby
+par w 7 z 8 analiz (wyjątek: Landregister C1 TEST, 0,9% usuniętych par) — ale reset zostaje we wszystkich wariantach
+i w obu połówkach; losowe usunięcie nie zlikwidowało go w żadnym ze 100 losowań. Formalna klasa to „nie likwiduje”,
+a nie „osłabia”, bo zarejestrowane kryterium swoistości wymagało też wzrostu ρ, a przy adj_a ≤ 0 (TEST) osłabienie
+przesuwa ρ w dół — opisane w N23. VMS nie ma ani jednego trigramu czy bigramu o częstości, przy której rejestry mają
+20–25 typów bigramów i 1–6 typów trigramów, więc jego reset nie pochodzi od zwrotów o tej częstości (rzadszych
+powtórzeń, np. `or aiin` 23× w 1893 wierszach, nie testowano). Po serii 4 (formuły na początku wiersza) i serii 5
+(zwroty w wierszu) mechanizm resetu — w rejestrach i w VMS — pozostaje niewyjaśniony.
 
 Zaległe zadania (kontrola z pismem o alografii pozycyjnej, iluminowane zielniki, podział po składkach, Naibbe z regułą
 międzysłowną) — niewykonane, czekają na osobne zlecenie.
