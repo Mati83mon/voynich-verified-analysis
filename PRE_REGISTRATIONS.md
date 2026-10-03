@@ -555,3 +555,103 @@ pliku.
 H1a: NULL-SHUF-50 zaliczona (jednoziarnowe p = 0,81), BANANA-50 1/50 → H1a pozytywna wg R7. P5a i H8b: zaliczą
 NULL-SHUF-50 (E4) → pozytywne wg R7. Pozostałe pozytywy VMS: bez zmian. `LAT-DIPL` P4: NULL-SHUF-50 niezaliczona.
 P4b: VMS reset; ITA-V (wersety) może spełnić kryterium; LAT-R i NAI-R nie; dla rękopisów bez przewidywania liczby.
+
+---
+
+# SERIA 4 — formuły w wierszach a mechanizm zerowania zależności na granicy wiersza
+
+## Rejestracja R8 — 2026-10-03, zapisana i zacommitowana **przed** napisaniem kodu serii 4 i przed jakimkolwiek obliczeniem opisanym poniżej
+
+Pytanie zlecenia: czy rękopisy, które w serii 3 zerują zależność na granicy wiersza (P4b: Runtingerbuch `deu-ref-F002`,
+Algorismus Ratisbonensis `deu-ref-F007`, Landregister Sorau `deu-ref-F281`), mają wysoki odsetek formuł powtarzalnych
+w wierszach — jak „listowa” sekcja receptur VMS — i czy to **wyjaśnia mechanizm** resetu, a nie tylko go opisuje.
+
+### R8.0 Ujawnienia (co jest już znane)
+
+1. Wyniki P4b i P4b-S serii 3 dla wszystkich jednostek (w tym 96 rękopisów, TEST i TRAIN P4b) są znane.
+2. E8d: trzy najczęstsze pierwsze i ostatnie tokeny wiersza w TEST trzech rękopisów (`It̄` 41,1% wierszy F002,
+   `Jt̄` 37,6% F281, `Itm̄` 6,9% F007; ostatnie: `R③` 9,3% F002, `Jtem` 6,1% F281, `f③` 3,1% F007) i po trzy wiersze TEST.
+3. E8e: udział najczęstszego pierwszego glifu wśród par przez granicę dla wszystkich jednostek (np. VMS 0,190,
+   F002 0,377, F281 0,437, F007 0,121) oraz adj′_a całości par przez granicę.
+4. Liczby wierszy VMS w sekcjach (IVTFF `$I`/`$L`), policzone tylko jako rozmiar prób, przed tą rejestracją: TEST — H/A
+   620, S/B 506, B/B 344, H/B 208, P/A 122, S/A 39, T/B 32, C 18, A 12; TRAIN — H/A 605, S/B 578, B/B 401, H/B 169,
+   T/B 166, P/A 102, inne < 70.
+5. Wiedza strukturalna: sekcja receptur VMS (S/B) składa się z krótkich akapitów oznaczonych gwiazdkami; P4b nie bierze
+   par, w których wiersz j+1 zaczyna akapit — w VMS początki akapitów-„wpisów” nie wchodzą więc do par przez granicę.
+6. Nie policzyłem żadnej miary formułowości (R8.1) dla VMS, jego sekcji, kontroli ani pozostałych rękopisów, ani żadnej
+   wartości testu podziału (R8.2).
+7. Korekta przesłanki: F007 to podręcznik rachunków (*Rechenbuch*), nie tekst administracyjny; F002 (księga handlowa)
+   i F281 (rejestr gruntów) — teksty urzędowo-gospodarcze.
+
+### R8.1 Miary formułowości (każda jednostka osobno)
+
+- Tokeny jak w P4b; `UNK` pomijany. **Wiersz kwalifikowany:** ≥ 2 tokeny, pierwszy i ostatni czytelny. Tokeny wnętrza:
+  tokeny wierszy o ≥ 3 tokenach poza pierwszym i ostatnim.
+- **Formuły pozycyjne:** n_I(t) — liczba wierszy kwalifikowanych zaczynających się typem t; r_I(t) = n_I(t) / N_wierszy;
+  r_int(t) — udział t wśród tokenów wnętrza. **F_init** = {t: n_I(t) ≥ 5, r_I(t) ≥ 0,02, r_I(t) ≥ 3 · r_int(t)} (przy
+  r_int(t) = 0 warunek wzbogacenia spełniony). **F_fin** — tak samo dla ostatnich tokenów.
+- **Φ_init** = udział wierszy kwalifikowanych, których pierwszy token ∈ F_init; **Φ_fin** analogicznie;
+  **Top1_init** = max r_I(t) (opisowo).
+- **R3 (gęstość powtórzeń frazowych):** udział pozycji tokenów objętych co najmniej jednym trigramem tokenów (w obrębie
+  wiersza, bez `UNK`) występującym ≥ 3 razy w próbie; próba = 120 losowych wierszy o ≥ 3 tokenach, 20 losowań
+  (`rng_for("R8-R3|<jednostka>|<i>")`), średnia i zakres 2,5–97,5% losowań; jednostki z < 120 takimi wierszami — R3
+  nieoceniane.
+- **„Wysoki odsetek formuł”** = Φ_init na poziomie ≥ 90. percentyla 96 rękopisów (TEST).
+- **Kontrola negatywna detektora (NC-D):** dla F002, F007, F281 i VMS — 50 kopii z tokenami przetasowanymi w obrębie
+  wiersza (`rng_for("R8-NCD|<jednostka>|<i>")`), F_init i Φ_init wyznaczone na kopii od nowa. Detektor zaliczony, gdy
+  Φ_init(kopia) ≤ 0,05 w ≥ 45 z 50 kopii. Dodatkowo `LAT-R`, `NAI-R` (wiersze cięte arbitralnie): oczekiwane Φ_init ≤ 0,05.
+
+### R8.2 Test mechanizmu: podział par przez granicę na „formułowe” i „kontynuacje”
+
+- Pary dokładnie jak w P4b (oba tokeny ≥ 2 glify; reguła granicy z H4). Para przez granicę należy do **A_F**, gdy
+  pierwszy token wiersza j+1 ∈ F_init, w przeciwnym razie do **A_C**.
+- Dla s ∈ {A_F, A_C, wszystkie}: **adj′_a^s** = MI(X; Y | s) − średnia MI po 2000 permutacjach Y w obrębie s
+  (`rng_for("R8-M|<jednostka>|<s>")`) — zależność wobec niezależności przy rozkładach brzegowych podzbioru (przy stałym Y
+  dokładnie 0); p′_s = (1 + #{MI_perm ≥ MI}) / 2001.
+- **adj_w** — z P4b-S (linia bazowa warstwowa, B = 400, ziarna jak w E8b, wszystkie pary w wierszu).
+  **ρ*_s = adj′_a^s / adj_w** (jak E8e: licznik obejmuje każdą zależność przez granicę, więc ρ* nie zaniża ρ).
+- **D = adj′_a^{A_C} − adj′_a^{A_F}**; p_D z 1000 losowych przypisań par do podzbiorów o tych samych liczebnościach
+  (`rng_for("R8-D|<jednostka>")`), za każdym razem adj′ z 100 permutacji wewnętrznych; p_D = (1 + #{D_perm ≥ D}) / 1001.
+- Opisowo także adj_a^s z linią bazową P4b-S (te same pozycje, B = 400).
+- Minimum: oba podzbiory ≥ 30 par, inaczej „nieoceniany”.
+- **Reguła decyzji (TEST; TRAIN jako replikacja, raportowana obok):**
+  - **FORMUŁA WYJAŚNIA RESET:** Φ_init ≥ 0,2, D > 0 i p_D < 0,01, ρ*_{A_C} ≥ 0,5 (wiersze-kontynuacje nie zerują
+    zależności) i ρ*_{A_F} < 0,5;
+  - **FORMUŁA WYJAŚNIA CZĘŚĆ:** Φ_init ≥ 0,2, D > 0, p_D < 0,01, ale ρ*_{A_C} < 0,5 (kontynuacje też zerują);
+  - **BRAK MECHANIZMU FORMUŁOWEGO:** Φ_init < 0,2 albo nie (D > 0 i p_D < 0,01);
+  - **NIEOCENIANY:** podzbiór < 30 par.
+- **Kontrola negatywna testu (NC-S):** ten sam test z podziałem według parzystości numeru wiersza j+1 (cecha bez związku
+  z formułami); oczekiwane p_D > 0,05. Wynik z p_D < 0,01 w NC-S unieważnia decyzję mechanizmu dla tej jednostki
+  (raportowana jako nierozstrzygnięta).
+- **Jednostki z decyzją:** F002, F007, F281 (reset w P4b serii 3), VMS TEST, sekcja receptur VMS (S/B) i zielnik A (H/A)
+  na TEST. Opisowo: wszystkie pozostałe rękopisy z oboma podzbiorami ≥ 30, `ITA-V`, `LAT-R`, `NAI-R`.
+
+### R8.3 VMS: formuły, sekcje, reset
+
+- Miary R8.1 dla VMS TEST i sekcji TEST: H/A, H/B, S/B (receptury), B/B (balneologiczna), P/A (farmaceutyczna);
+  pozostałe za małe (tylko liczebności). Percentyl Φ_init i R3 względem 96 rękopisów.
+- **P4b-S w sekcjach VMS (TEST)**, grupowanie po foliach, kryterium reset jak R7.2; sekcja oceniana przy ≥ 150 parach
+  przez granicę (mniejsze — opisowo, oznaczone). TRAIN — replikacja.
+- **Reguły interpretacji:** (i) „reset VMS wyjaśniany formułami” — tylko gdy VMS TEST spełnia FORMUŁA WYJAŚNIA RESET;
+  (ii) „listowość sekcji receptur nie jest warunkiem resetu” — gdy co najmniej jedna sekcja inna niż S (H/A, H/B, B/B)
+  spełnia kryterium reset; (iii) „receptury bardziej formułowe niż zielnik” — gdy Φ_init(S/B) ≥ Φ_init(H/A) + 0,1 albo
+  przedziały R3 (zakres losowań) S/B i H/A są rozłączne z R3(S/B) większym.
+
+### R8.4 Związek w populacji rękopisów (opisowo)
+
+Korelacja rang Spearmana Φ_init (TEST) z Δ P4b-S (TEST, E8b) wśród rękopisów spełniających kryterium (1) P4b w TEST;
+p z 10 000 permutacji (`rng_for("R8-SP")`). To samo dla R3. Bez progu decyzyjnego.
+
+### R8.5 Przewidywania (przed obliczeniem)
+
+F002 i F281: Φ_init ≥ 0,3 (≥ 90. percentyla) i FORMUŁA WYJAŚNIA RESET (kontynuacje z ρ* ≥ 0,5). F007: Φ_init < 0,2 →
+BRAK MECHANIZMU FORMUŁOWEGO. VMS: Φ_init < 0,1 → BRAK MECHANIZMU FORMUŁOWEGO; reset także w zielniku H/A, więc
+„listowość receptur nie jest warunkiem resetu”. Kierunek różnicy formułowości S/B vs H/A — bez przewidywania. NC-D
+zaliczona dla wszystkich czterech jednostek, `LAT-R` i `NAI-R` z Φ_init ≤ 0,05; NC-S z p_D > 0,05 wszędzie. Spearman
+Φ_init–Δ dodatni, słaby.
+
+### R8.6 Etap i bramka
+
+Jeden etap (dane TEST i TRAIN tych jednostek były już oglądane w seriach 2–3 — ujawnione w R8.0). Uruchomienie odmawia
+pracy, gdy w pliku rejestracji nie ma tej sekcji albo gdy kod analiz ma niezacommitowane zmiany; manifest zapisuje
+skrót rejestracji i commit. Wyniki: `results/series4/`.
