@@ -851,3 +851,13 @@ i we wnętrzu). R10.3 zaliczona w obu pismach. Q1: NIE. Q2: P5b pozytywny w HEB-
 Jeden etap. Uruchomienie odmawia pracy, gdy: commit wprowadzający R10 nie jest przodkiem (różnym) commitu dodającego
 kod serii 6 (`analysis/allograph_text.py`); tekst rejestracji z tamtego commitu nie jest prefiksem obecnego pliku;
 kod ma niezacommitowane zmiany; skróty danych (`data/SHA256SUMS`) się nie zgadzają. Wyniki: `results/series6/`.
+
+---
+
+## Rejestracja R11 — 2026-10-03, zapisana i zacommitowana **przed** napisaniem kodu serii 7 i przed jakimkolwiek obliczeniem tej serii
+
+Pełna treść: **`R10_AI_DECIPHERMENT.md`** (nazwa pliku ze zlecenia; w numeracji repozytorium to seria 7 / rejestracja
+R11, bo seria 6 i R10 są zajęte przez alografię). Zakres: przegląd metod (`methods/REVIEW.md`), model struktury HMM bez
+języka docelowego (B), solver podstawieniowy z kalibracją na łacinie, włoskim, niemieckim, hebrajskim i arabskim (C),
+kontrole predykcyjne rodzin mechanizmów (D), moduł ilustracji z trzema poziomami twierdzeń (E). Zasady zmian jak dla
+R1–R10: tylko odchylenia dopisywane na końcu `R10_AI_DECIPHERMENT.md`.
