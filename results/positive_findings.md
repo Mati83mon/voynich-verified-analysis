@@ -141,7 +141,7 @@ Dane: 111 rękopisów z transkrypcjami dyplomatycznymi (łamanie wierszy i skró
 = 23 łacińskie rękopisy prozą z XIV–XV w.; pełna lista z sygnaturami: `results/series2/MANUSCRIPTS.md`.
 Wszystkie liczby: `results/series2/SUMMARY_S2.md` (generowany z JSON), wyniki rękopis po rękopisie:
 `results/series2/PER_MANUSCRIPT.md`. Kryterium „pozytywny” jak w serii 1: próg efektu + p Holma < 0,01 (rodzina 7 testów
-w każdym korpusie) + kontrola `NULL-SHUF` p > 0,05, a dla VMS i `LAT-DIPL` dodatkowo BANANA-50 (≤ 5 z 50 ziaren p < 0,05).
+w każdym korpusie; 6, gdy P2 jest nieokreślone — R6.4) + kontrola `NULL-SHUF` p > 0,05, a dla VMS i `LAT-DIPL` dodatkowo BANANA-50 (≤ 5 z 50 ziaren p < 0,05).
 **Nic z tego nie jest odczytaniem VMS.**
 
 ## S2-1. Efekty brzegowe VMS przechodzą nową, symetryczną procedurę i kontrolę BANANA-50
@@ -175,11 +175,12 @@ Korpusy zbiorcze (TEST), efekty pozytywne:
 | `MED-DIPL` (15, medycyna/astrologia/przyroda) | P5b (+0,045) |
 
 Pojedyncze rękopisy (96 kwalifikujących się; wartości w `PER_MANUSCRIPT.md`): P1-sel pozytywny w 29, P2-sel w 6 z 9
-(11 rękopisów, wszystkie niemieckie, spełnia próg akapitów; w 2 żaden glif nie osiąga progu 5 tokenów), P3-first w 10, P3-last w 32, P5a w 4, P5b w 13, **P4 w żadnym (0/93)**.
+(11 rękopisów, wszystkie niemieckie, spełnia próg akapitów; w jednym żaden glif nie osiąga progu 5 tokenów, w jednym
+znacznik wybrany na TRAIN — `A` — nie występuje w populacji TEST), P3-first w 10, P3-last w 32, P5a w 4, P5b w 13, **P4 w żadnym (0/93)**.
 Przykłady konwencji skrybalnych o sile porównywalnej z VMS lub większej:
 - skrót nosowy tylko na końcu wiersza: Hartlieb, *Buch aller verbotenen Künste* (Heidelberg, cpg 478, 1465) — `n̄`,
   E = ∞ (w TEST nie występuje we wnętrzu wiersza); *Buch von den sechs Namen des Fronleichnams* (Nürnberg, Cent. IV 38) — `ē`, E = ∞;
-- inicjał/majuskuła na początku akapitu: 6 niemieckich rękopisów z E ≥ 70, w tym 4 z E = ∞ (np. Konrad von Megenberg, *Buch der Natur*,
+- inicjał/majuskuła na początku akapitu: 6 niemieckich rękopisów z E od 69,9 do ∞ (4 z E = ∞) (np. Konrad von Megenberg, *Buch der Natur*,
   cgm 38 — `D`);
 - informacja pozycyjna pierwszego i ostatniego glifu: księga handlowa *Runtingerbuch* (Regensburg, Stadtarchiv,
   Histor. II,1; 1383–1407) — U = 0,095 / 0,095 (VMS: 0,060 / 0,033); wiersz = jeden wpis.

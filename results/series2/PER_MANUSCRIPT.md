@@ -1,6 +1,6 @@
 # PER_MANUSCRIPT — wyniki TEST dla każdego kwalifikującego się rękopisu (wygenerowane)
 
-Kolumny: w. = wiersze TEST o ≥ 3 tokenach; estymata TEST [przedział z wierszy]; `*` = efekt pozytywny w rękopisie (próg + p Holma < 0,01 w rodzinie 7 testów rękopisu + NULL-SHUF p > 0,05). P2 tylko dla rękopisów z ≥ 10 wierszami początkowymi akapitu w TRAIN i TEST.
+Kolumny: w. = wiersze TEST o ≥ 3 tokenach; estymata TEST [przedział z wierszy]; `*` = efekt pozytywny w rękopisie (próg + p Holma < 0,01 w rodzinie 7 testów rękopisu, 6 gdy P2 nieokreślone + NULL-SHUF p > 0,05). P2 tylko dla rękopisów z ≥ 10 wierszami początkowymi akapitu w TRAIN i TEST.
 
 | rękopis | jęz. | w. | P1-sel E (znacznik) | P2-sel E | P3-first U | P3-last U | P4 R | P5a ΔLL | P5b ΔLL | P1-abbr E |
 |---|---|---|---|---|---|---|---|---|---|---|

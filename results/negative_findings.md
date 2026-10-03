@@ -130,10 +130,12 @@ Lekcja na przyszłość: także `NULL-SHUF` powinien być wieloziarnowy.
 VMS TEST: G = 0,0502 bita/token [0,041; 0,059], p = 1·10⁻⁴, G ≥ 2 × max(`LAT-P`, `NAI-P`, `NAI-R`) = 0,015, BANANA-50 0/50 —
 ale `NULL-SHUF` p = 0,040 < 0,05, więc **negatywny** (E4: 2/50 ziaren p < 0,05 — znów fluktuacja jednego ziarna).
 Niezależnie od kontroli efekt leży na samym progu 0,05. Wygładzanie przez wycofanie usunęło artefakt E3 (test
-jednostkowy: stary H8 daje G = +0,046 na tekście bez struktury pozycji i z 20% słów nieznanych, H8b — 0,0006).
+jednostkowy `test_h8b_detects_positional_vocabulary_and_not_shuffled_or_unseen_words`: na tekście bez struktury pozycji
+i z ok. 20% słów nieznanych stary H8 daje G = +0,046, H8b G = 0,0006; test sprawdza progi G_H8 > 0,03 i G_H8b ≤ 0,005).
 Porównania (TEST): wersety Dantego `ITA-V` G = 0,113 (więcej niż VMS), `NAI-V` 0,054, `LAT-P` 0,001, `LAT-R` 0,001,
-**łacina z rękopisów `LAT-DIPL` 0,0005** [−0,002; 0,003] — w prawdziwych łacińskich rękopisach pozycja w wierszu nie
-niesie informacji o słowie. Dla `LAT-DIPL` BANANA-50 nie przechodzi (24/50): BANANA zachowuje długości tokenów,
+**łacina z rękopisów `LAT-DIPL` 0,0005** [−0,002; 0,003] — w prawdziwych łacińskich rękopisach pozycja w wierszu niesie
+znikomą informację o słowie (G ≈ 0, przedział obejmuje 0; permutacyjne p = 0,0005 jest niewiarygodne, bo BANANA-50
+dla tego korpusu nie przechodzi). Dla `LAT-DIPL` BANANA-50 nie przechodzi (24/50): BANANA zachowuje długości tokenów,
 a w rękopisach długość zależy od pozycji (E7: tokeny jednoglifowe to 13,6% wnętrza, ale 8,5% początku i 7,1% końca
 wiersza; w VMS 3,6% / 2,7% / 2,7%). BANANA nie jest więc czystą kontrolą w tekście, w którym długość słowa zależy od
 pozycji.
@@ -143,7 +145,7 @@ pozycji.
 Reguły z VMS TRAIN (dopisanie na początku wiersza z p = 0,34, głównie `y`, `d`; podmiana ostatniego glifu z p = 0,21,
 w 73% na `m`; dopisanie glifu na początku akapitu z p = 0,84, w 94% galgantu p/t/k/f). Na TEST Naibbe-L odtwarza H1b (E = 5,64), H1c (E = 11,05),
 H12a/H12b (ΔLL = 0,86 / 0,62), a także H1a (E = 3,01) i część P3 (U = 0,025 / 0,021) — **z konstrukcji**, bo parametry
-wzięto z VMS. **Nie odtwarza P4:** MI wewnątrz wiersza 0,0017 bita (VMS 0,182), R nieokreślone [−26; 11]. **Psuje
+wzięto z VMS. **Nie odtwarza P4:** MI wewnątrz wiersza 0,0017 bita (VMS 0,182), R = −0,24 [−26; 11] — bez znaczenia przy MI ≈ 0. **Psuje
 dotychczasowe dopasowanie:** TTR (10 000 tokenów) rośnie o 18,5%, udział hapaksów o 76% (h1, h2, średnia długość
 i nachylenie Zipfa zmieniają się ≤ 5%). Wniosek: minimalna reguła krawędzi nie wystarcza — model Naibbe musiałby
 jednocześnie wytworzyć zależność między sąsiednimi słowami wewnątrz wiersza, której nie ma. (Uwaga: hapaksy rosną
@@ -151,18 +153,19 @@ w stronę VMS — 0,68 — ale kryterium R5.7 mierzy zmianę względem `NAI-R`.)
 
 ## N13. Łacińskie rękopisy XIV–XV w. (`LAT-DIPL`) mają słabe efekty brzegowe; przewidywania częściowo chybione
 
-TEST (3710 wierszy, 23 rękopisy): P1-sel `u` E = 2,72 [1,90; 4,12] — poniżej progu 3; P2-sel E = 14,4, ale z 2 tokenów
-na 37 wierszy początkowych (p_Holm = 0,038); P3 U = 0,0044 / 0,0056 (VMS 0,060 / 0,033); P4 R = 2,56 [1,64; 4,46] —
+TEST (3710 wierszy, 23 rękopisy): P1-sel `u` E = 2,72 [1,90; 4,12] — poniżej progu 3; P2-sel E = 14,4, ale z 2 trafień na 37 ocenianych
+pozycji (49 wierszy początkowych, 12 z nieprzepisanym inicjałem; p_Holm = 0,038); P3 U = 0,0044 / 0,0056 (VMS 0,060 / 0,033); P4 R = 2,56 [1,64; 4,46] —
 zależność przez granicę wiersza **2,6 razy silniejsza** niż wewnątrz (słowa dzielone między wiersze; jawny łącznik
 tylko w 2,2% wierszy); P5a +0,015 (przedział zawiera 0). Pozytywny jest tylko P5b (+0,032).
 Przewidywania R5.8: P1-sel i P2-sel pozytywne — **chybione**; P5b pozytywny — trafione; P4 bez zerowania — trafione.
 Opisowo: w łacinie ostatni grafem wiersza **nie** jest częściej skrócony niż we wnętrzu (P1-abbr E = 0,92 [0,85; 0,99]);
-jest tak w niemieckim (1,66), francuskim (2,73) i włoskim (1,44).
+jest tak w niemieckim (1,66 [1,56; 1,76]) i francuskim (2,73 [2,06; 3,68]); we włoskim 1,44, ale przedział [0,94; 2,07]
+obejmuje 1.
 
 ## N14. P4 — porównanie nierozstrzygnięte; test P4 źle skalibrowany na rękopisach
 
-R = MI_granica / MI_wnętrze wybucha, gdy MI wewnątrz wiersza jest bliskie zeru — w pojedynczych rękopisach przedziały
-sięgają ±40 i reguła R5.4 daje NIEROZSTRZYGNIĘTY w obu zbiorach odniesienia. Żaden z 93 rękopisów nie ma pozytywnego P4.
+R = MI_granica / MI_wnętrze wybucha, gdy MI wewnątrz wiersza jest bliskie zeru — w pojedynczych rękopisach estymaty
+R sięgają ok. 40 (BnF lat. 7720: R = 40,7), a przedziały ponad 100 (BnF NAL 632: górna granica 186,8) i reguła R5.4 daje NIEROZSTRZYGNIĘTY w obu zbiorach odniesienia. Żaden z 93 rękopisów nie ma pozytywnego P4.
 Kontrole dla P4 zawodzą na danych średniowiecznych (`LAT-DIPL`: NULL-SHUF p = 0,010, BANANA-50 8/50; w `ALL-DIPL`
 NULL-SHUF p = 0,0015) — prawdopodobnie przez łańcuchy tokenów jednoglifowych (E7), które łamią wymienność par.
 E5 (post hoc): spośród 54 jednostek z MI wewnątrz wiersza ≥ 0,05 bita żadna nie ma górnej granicy R < 0,8 (VMS:
@@ -173,7 +176,9 @@ ale to obserwacja eksploracyjna, nie wynik pre-rejestrowany.
 
 Wykrywanie akapitów (¶, nagłówek, inicjał) daje w łacinie 49 wierszy początkowych w TEST; żaden łaciński rękopis nie ma
 ≥ 10 takich wierszy w obu połówkach, a 133 inicjały w całym zbiorze nie są przepisane (pierwszy token = `UNK`).
-Porównanie P2 opiera się na 9 rękopisach niemieckich (11 spełnia próg akapitów, w 2 żaden glif nie osiąga progu 5 tokenów; 6 pozytywnych z E ≥ 70, w tym 4 z E = ∞) i korpusach zbiorczych.
+Porównanie P2 opiera się na 9 rękopisach niemieckich (11 spełnia próg akapitów; w jednym żaden glif nie osiąga progu
+5 tokenów, w jednym znacznik z TRAIN nie występuje w TEST; 6 pozytywnych z E od 69,9 do ∞, w tym 4 z E = ∞) i korpusach
+zbiorczych.
 
 ## N16. Ograniczenia serii 2 (zmieniają wagę wyników)
 
@@ -184,7 +189,7 @@ Porównanie P2 opiera się na 9 rękopisach niemieckich (11 spełnia próg akapi
 3. **Reguła NIEWYJĄTKOWY** („istnieje choć jeden rękopis co najmniej tak silny i pozytywny”) jest łatwiejsza do spełnienia
    przy 92 rękopisach niż przy 16 — stąd różnica werdyktów REF-ALL („niewyjątkowe”) i REF-LAT („mieszane”). Wymóg
    pozytywności (p_Holm < 0,01 + NULL-SHUF) ogranicza, ale nie usuwa, tego efektu wielokrotnych porównań.
-4. **Małe próby rękopisów** (80–600 wierszy TEST, 2–30 stron): przedziały liczone z wierszy, nie ze stron, są węższe niż
+4. **Małe próby rękopisów** (81–613 wierszy TEST o ≥ 3 tokenach, 1–45 stron TEST): przedziały liczone z wierszy, nie ze stron, są węższe niż
    byłyby przy jednostce „strona”.
 5. **Gatunek:** tylko 15 rękopisów w `MED-DIPL` (medycyna/astrologia/przyroda); zielnik z ilustracjami — żaden.
 6. **Wykrywanie akapitów jest niepełne** (akapit bez ¶, inicjału ani rubryki jest niewidoczny) — dotyczy P2 i H4.

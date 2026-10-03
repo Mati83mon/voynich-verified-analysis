@@ -84,7 +84,7 @@ commity, SHA-256 archiwum ReF i na końcu skróty plików wynikowych z `data/SHA
 
 | Plik | Zawartość |
 |---|---|
-| `lines.tsv` | 70 721 wierszy tekstu w kolejności czytania: rękopis, język, strona, indeks strony, numer akapitu (pierwszego i ostatniego tokenu), flaga i powód początku akapitu (¶ / nagłówek / inicjał / inicjał ReF), jawny łącznik na końcu wiersza, tokeny (NFC) |
+| `lines.tsv` | 70 721 wierszy tekstu w kolejności czytania: rękopis, język, strona, indeks strony, indeks wiersza w rękopisie, numer akapitu (pierwszego i ostatniego tokenu), flaga i powód początku akapitu (¶ / nagłówek / inicjał / inicjał ReF), jawny łącznik na końcu wiersza, pozycje ¶ w środku wiersza (`midline_breaks`), tokeny (NFC) |
 | `manuscripts.csv` | rejestr 140 rozpatrzonych rękopisów: instytucja i sygnatura, wiek i data, typ i gatunek wg źródła, treść, licencja, URL źródła i commit, link do katalogu/digitalizacji, przynależność do zbiorów, powód wyłączenia (111 włączonych) |
 | `source_files.tsv` | SHA-256 każdego pliku XML, z którego pochodzą wiersze, i liczba użytych wierszy |
 | `build_summary.json` | liczebności (wiersze, tokeny na rękopis; statystyki parsera: inicjały, nagłówki, wiersze puste) — bez żadnej statystyki pozycyjnej |

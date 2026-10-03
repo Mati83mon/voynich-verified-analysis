@@ -53,12 +53,15 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - P1-sel/P2-sel (`analysis/s2_markers.py`), przedziały P3 (`s2_position_mi.py`), jednostki analizy (`s2_units.py`),
   H8b (`h8b_backoff_lm.py`), Naibbe-L (`naibbe_l.py`), BANANA-50 (`banana_multi.py`), runner z bramką TRAIN→TEST
   (`run_series2.py`). H12 uogólniony na dowolny alfabet (wyniki serii 1 odtworzone co do bitu); H4 obsługuje akapit
-  zaczynający się w środku wiersza. 15 nowych testów (tylko dane syntetyczne). Poprawka R6 przed wynikami.
+  zaczynający się w środku wiersza. 14 nowych testów (tylko dane syntetyczne). Poprawka R6 przed wynikami.
 - Poprawka obliczeniowa: kwantyle przedziału E z wartościami ∞ (przed zapisaniem jakiegokolwiek wyniku).
 
 ## [1.3.0] — 2026-09-28 — seria 2: wyniki TRAIN (`530fef9`)
+- Wyniki TRAIN (w próbie, tylko raport); w tym samym commicie: `tools/fetch_diplomatic.sh`, `tools/make_report_s2.py`,
+  sekcja serii 2 w `DATA_PROVENANCE.md`.
 
 ## [1.4.0] — 2026-09-29 — seria 2: wyniki TEST i raport (`2c22cae` i następne)
-- `results/series2/test/` (decyzje), E4–E7 (post hoc), `SUMMARY_S2.md`, `PER_MANUSCRIPT.md`, `MANUSCRIPTS.md`,
-  sekcje serii 2 w `positive_findings.md` i `negative_findings.md`, README, `DATA_PROVENANCE.md`, `tools/fetch_diplomatic.sh`.
+- `results/series2/test/` (decyzje), E4–E7 (post hoc, `analysis/exploratory_s2.py` + 1 test), `SUMMARY_S2.md`,
+  `PER_MANUSCRIPT.md`, `MANUSCRIPTS.md`, sekcje serii 2 w `positive_findings.md` i `negative_findings.md`, README.
+- Weryfikacja faktów (niezależny przegląd tylko do odczytu): 15 rozbieżności poprawionych w tekstach; liczby w JSON bez zmian.
 - Werdykt R5.4: „mieszane” (REF-LAT), „niewyjątkowe” (REF-ALL); H8b negatywny; Naibbe-L nie odtwarza P4.

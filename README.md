@@ -34,7 +34,8 @@ ograniczenia dla każdej przyszłej hipotezy, nie odczytanie.
 
 Te same testy P1–P5 na transkrypcjach dyplomatycznych (łamanie wierszy i skróty zachowane) 111 rękopisów łacińskich,
 włoskich, ibero-romańskich, francuskich i niemieckich; główny zbiór `LAT-DIPL` = 23 rękopisy łacińskie prozą
-z XIV–XV w. Rejestracja R5 zacommitowana przed napisaniem kodu analiz i przed jakąkolwiek statystyką na tych danych.
+z XIV–XV w. Rejestracja R5 zacommitowana przed napisaniem kodu analiz i przed jakąkolwiek statystyką pozycyjną na tych
+danych (wcześniej policzone były tylko liczebności — ujawnione w R5.0).
 Źródła i sygnatury: [`results/series2/MANUSCRIPTS.md`](results/series2/MANUSCRIPTS.md); liczby:
 [`results/series2/SUMMARY_S2.md`](results/series2/SUMMARY_S2.md); rękopis po rękopisie:
 [`results/series2/PER_MANUSCRIPT.md`](results/series2/PER_MANUSCRIPT.md).
@@ -49,11 +50,13 @@ z XIV–XV w. Rejestracja R5 zacommitowana przed napisaniem kodu analiz i przed 
 | P5a dopisanie glifu na początku wiersza | +0,364 | +0,015 (n.s.) | BnF esp. 65: +0,125 | **wyjątkowy** / **wyjątkowy** |
 | P5b zmiana glifu na końcu wiersza | +0,256 | **+0,032** | Nürnberg Cent. IV 38: +0,278 | nierozstrz. / **niewyjątkowy** |
 
-**Konkluzja serii 2 (jedno zdanie):** efekty brzegowe VMS nie są jakościowo obce średniowiecznym konwencjom
-skrybalnym — pięć z siedmiu ma w co najmniej jednym z 92 prawdziwych rękopisów XIV–XV w. odpowiednik równie silny
-i statystycznie potwierdzony (pre-rejestrowany werdykt: „niewyjątkowe” na pełnym zbiorze, „mieszane” na samej łacinie:
-2 wyjątkowe, 5 nierozstrzygniętych) — ale ich łączne natężenie jest skrajne: w P1, P3 i P5 VMS jest silniejszy niż
-94–100% z 96 rękopisów, a żaden nie dorównuje mu w więcej niż 3 z 7 testów (to ostatnie eksploracyjnie, E6).
+**Konkluzja serii 2 (jedno zdanie):** według pre-rejestrowanej reguły wynik jest **mieszany** — na tle łacińskich
+rękopisów XIV–XV w. dwa z siedmiu efektów VMS są wyjątkowe (P3-first, P5a), a pięć nierozstrzygniętych, a na tle
+wszystkich 92 rękopisów XIV–XV w. (werdykt raportowany obok: „niewyjątkowe”) pięć z siedmiu ma w co najmniej jednym
+prawdziwym rękopisie odpowiednik równie silny i statystycznie potwierdzony, więc pojedyncze efekty brzegowe VMS mieszczą
+się w średniowiecznych konwencjach skrybalnych, a nietypowe jest ich łączne natężenie (oba ostatnie stwierdzenia
+eksploracyjnie, E6: w P1, P3 i P5 VMS jest silniejszy niż 94–100% z 96 rękopisów, a żaden rękopis nie dorównuje mu
+w więcej niż 3 z 7 testów).
 
 Pozostałe zadania serii 2: **H8b** (naprawione H8, wygładzanie przez wycofanie) — negatywny (G = 0,050 na progu,
 kontrola NULL-SHUF p = 0,04); **Naibbe-L** (Naibbe + reguła krawędzi z parametrami z VMS TRAIN) — odtwarza końcowe
@@ -82,11 +85,13 @@ post hoc. Szczegóły: `results/positive_findings.md` (S2-1–S2-3), `results/ne
 | `61c36cc` | wyniki TEST i rozstrzygnięcia — bez zmian w kodzie i progach |
 | `fd791ab` | analizy eksploracyjne E1–E3 (oznaczone, nie zmieniają rozstrzygnięć) |
 | `fb9ce21` → następny | H0: odczyty ze skanów zacommitowane przed porównaniem z ZL3b |
-| `a43f87e` 23:07 UTC | **seria 2:** korpusy dyplomatyczne (111 rękopisów) + rejestracja R5 — przed kodem analiz serii 2 i przed jakąkolwiek statystyką na tych danych |
+| `a43f87e` 23:07 UTC | **seria 2:** korpusy dyplomatyczne (111 rękopisów) + rejestracja R5 — przed kodem analiz serii 2 i przed jakąkolwiek statystyką pozycyjną na tych danych |
+| `3825979` | R5: poprawka znacznika czasu na czas commitu (treść bez zmian) |
 | `dbea108` | kod serii 2, testy (tylko dane syntetyczne), poprawka R6 (przed wynikami) |
 | `07c29b5` | poprawka obliczeniowa (kwantyle z wartościami ∞), przed zapisaniem jakiegokolwiek wyniku |
 | `530fef9` | wyniki TRAIN serii 2 (zacommitowane przed TEST) |
 | `2c22cae` | wyniki TEST serii 2 i rozstrzygnięcia — bez zmian w kodzie i progach |
+| `6e86652` → następne | analizy eksploracyjne E4–E7 (post hoc), raport serii 2, poprawki po weryfikacji faktów |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się plik rejestracji.
 
