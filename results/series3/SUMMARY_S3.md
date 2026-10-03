@@ -284,3 +284,114 @@ TRAIN (w próbie, tylko raport):
 
 Rękopisy z resetem bez filtra: 3 (deu-ref-F002, deu-ref-F007, deu-ref-F281).
 
+## 4. E8 — analiza eksploracyjna po TEST (nie zmienia żadnej decyzji)
+
+Kod E8a–E8d zacommitowany przed uruchomieniem (`47d9625`), E8e dopisany po przeczytaniu E8a/E8b i też zacommitowany przed uruchomieniem (`d0dbfc3`). Opis i reguła interpretacji: docstring `analysis/exploratory_s3.py`.
+
+### E8a — liczba użytecznych par: porządek obserwowany vs tasowanie w wierszu (filtr ≥ 2 glify)
+
+| jednostka | par przez granicę: obserwowane | średnio po tasowaniu | nadwyżka | nadwyżka par w wierszu |
+|---|---|---|---|---|
+| VMS | 1456 | 1456,3 | −0,0% | +0,0% |
+| LAT-DIPL | 3083 | 2898,8 | +6,4% | −1,4% |
+| ITA-DIPL | 704 | 666,2 | +5,7% | −0,9% |
+| IBR-DIPL | 1656 | 1575,0 | +5,1% | −1,4% |
+| FRA-DIPL | 1803 | 1779,6 | +1,3% | −0,3% |
+| DEU-DIPL | 23635 | 23544,7 | +0,4% | +0,0% |
+| ALL-DIPL | 30881 | 30463,3 | +1,4% | −0,2% |
+| MED-DIPL | 3387 | 3259,8 | +3,9% | −1,0% |
+| ITA-V | 1672 | 1536,3 | +8,8% | −2,0% |
+| LAT-R | 1090 | 1089,0 | +0,1% | −0,0% |
+| NAI-R | 3793 | 3787,3 | +0,1% | −0,0% |
+| deu-ref-F002 | 446 | 412,0 | +8,2% | −0,1% |
+| deu-ref-F007 | 423 | 392,6 | +7,7% | +0,3% |
+| deu-ref-F281 | 453 | 429,3 | +5,5% | −0,9% |
+
+96 rękopisów: nadwyżka par przez granicę min −3,8%, mediana +0,4%, max +21,1%; > 5% w 24 rękopisach.
+
+### E8b — P4b-S (tasowanie warstwowe: tokeny ≥ 2 glify tylko między miejscami ≥ 2 glify)
+
+| jednostka (TEST) | adj_w | adj_a | Δ | ρ | p_w | p_Δ | par przez granicę | reset |
+|---|---|---|---|---|---|---|---|---|
+| VMS | 0,1572 [0,132; 0,180] | −0,0221 [−0,049; −9,5·10⁻⁴] | **0,1793** [0,147; 0,207] | −0,141 [−0,331; −0,006] | 0,0025 | 0,0025 | 1456 | **RESET** |
+| LAT-DIPL | 0,0243 [0,012; 0,036] | 0,1468 [0,086; 0,185] | **−0,1225** [−0,162; −0,058] | 6,037 [2,971; 12,423] | 0,0025 | 1,0000 | 3083 | nie |
+| ITA-DIPL | 0,0319 [0,008; 0,053] | 0,2402 [0,204; 0,357] | **−0,2083** [−0,323; −0,173] | 7,535 [4,668; 43,051] | 0,0025 | 1,0000 | 704 | nie |
+| IBR-DIPL | 0,0609 [0,040; 0,092] | 0,1360 [0,104; 0,214] | **−0,0751** [−0,153; −0,034] | 2,233 [1,415; 4,003] | 0,0025 | 1,0000 | 1656 | nie |
+| FRA-DIPL | 0,0366 [0,026; 0,047] | 0,1503 [0,129; 0,221] | **−0,1136** [−0,185; −0,098] | 4,104 [3,415; 6,773] | 0,0025 | 1,0000 | 1803 | nie |
+| DEU-DIPL | 0,0453 [0,040; 0,051] | 0,1010 [0,095; 0,116] | **−0,0556** [−0,073; −0,048] | 2,227 [2,016; 2,777] | 0,0025 | 1,0000 | 23635 | nie |
+| ALL-DIPL | 0,0364 [0,032; 0,041] | 0,0959 [0,090; 0,110] | **−0,0594** [−0,075; −0,053] | 2,633 [2,336; 3,239] | 0,0025 | 1,0000 | 30881 | nie |
+| MED-DIPL | 0,0584 [0,039; 0,074] | 0,0932 [0,067; 0,156] | **−0,0348** [−0,106; −0,004] | 1,597 [1,054; 3,516] | 0,0025 | 0,9601 | 3387 | nie |
+| LAT-R | 0,0296 [0,021; 0,038] | 0,0205 [−0,030; 0,057] | **0,0091** [−0,026; 0,059] | 0,692 [−1,093; 1,861] | 0,0025 | 0,2693 | 1090 | nie |
+| NAI-R | 0,0020 [5,6·10⁻⁴; 0,003] | −0,0011 [−0,009; 0,009] | **0,0030** [−0,008; 0,011] | −0,538 [−5,541; 5,985] | 0,0025 | 0,1521 | 3793 | nie |
+| LAT-P | 0,0180 [0,006; 0,035] | 0,0017 [−0,108; 0,107] | **0,0163** [−0,085; 0,130] | 0,094 [−10,643; 8,727] | 0,0025 | 0,2943 | 410 | nie |
+| ITA-V | 0,1175 [0,103; 0,124] | −0,0546 [−0,128; −0,086] | **0,1722** [0,194; 0,241] | −0,465 [−1,158; −0,747] | 0,0025 | 0,0025 | 1672 | **RESET** |
+| NAI-P | 0,0019 [−0,001; 0,004] | −0,0095 [−0,086; 0,019] | **0,0114** [−0,017; 0,085] | −5,055 [−245,460; ∞] | 0,0100 | 0,3167 | 437 | nie |
+| NAI-V | 0,0028 [4,8·10⁻⁴; 0,005] | −0,0201 [−0,076; 0,003] | **0,0229** [−2,8·10⁻⁴; 0,079] | −7,136 [−70,320; 1,536] | 0,0025 | 0,0374 | 757 | nie |
+| deu-ref-F002 | 0,4519 [0,378; 0,474] | −0,0961 [−0,424; −0,176] | **0,5480** [0,590; 0,856] | −0,213 [−0,985; −0,388] | 0,0025 | 0,0025 | 446 | **RESET** |
+| deu-ref-F007 | 0,2107 [0,126; 0,210] | 0,0048 [−0,168; 0,152] | **0,2060** [0,016; 0,338] | 0,023 [−1,061; 0,902] | 0,0025 | 0,0025 | 423 | nie |
+| deu-ref-F281 | 0,5256 [0,441; 0,539] | −0,0178 [−0,327; −0,097] | **0,5434** [0,567; 0,830] | −0,034 [−0,672; −0,213] | 0,0025 | 0,0025 | 453 | **RESET** |
+
+Rękopisy (96): zależność w wierszu (1) w 54, Δ > 0 z p < 0,01 w 3, **reset w 2** (deu-ref-F002, deu-ref-F281); P4b (rejestrowany): 3 (deu-ref-F002, deu-ref-F007, deu-ref-F281).
+
+**Kalibracja (B = 100, 50 ziaren; V2 = przetasowane kopie, V3 = BANANA; dane syntetyczne te same co w rejestrowanych przebiegach):**
+
+| warunek | korpus | linia bazowa | p_Δ < 0,05 | p_Δ < 0,01 | reset | reguła R7.2 |
+|---|---|---|---|---|---|---|
+| V2 | VMS | line (registered) | 4/50 | 1/50 | 0 | zaliczony |
+| V3 | VMS | line (registered) | 2/50 | 0/50 | 0 | zaliczony |
+| V2 | LAT-DIPL | line (registered) | 3/50 | 0/50 | 0 | zaliczony |
+| V3 | LAT-DIPL | line (registered) | 9/50 | 1/50 | 0 | **niezaliczony** |
+| V3 | LAT-DIPL | strat | 2/50 | 0/50 | 0 | zaliczony |
+| V3 | VMS | strat | 2/50 | 0/50 | 0 | zaliczony |
+| V3 | deu-ref-F002 | line | 12/50 | 5/50 | 0 | **niezaliczony** |
+| V3 | deu-ref-F002 | strat | 5/50 | 1/50 | 0 | zaliczony |
+| V3 | deu-ref-F007 | line | 14/50 | 1/50 | 0 | **niezaliczony** |
+| V3 | deu-ref-F007 | strat | 0/50 | 0/50 | 0 | zaliczony |
+| V3 | deu-ref-F281 | line | 4/50 | 1/50 | 0 | zaliczony |
+| V3 | deu-ref-F281 | strat | 0/50 | 0/50 | 0 | zaliczony |
+| V2 | LAT-DIPL | strat | 4/50 | 0/50 | 0 | zaliczony |
+| V2 | VMS | strat | 4/50 | 1/50 | 0 | zaliczony |
+
+V1 dla P4b-S: LAT-R reset = nie, NAI-R reset = nie.
+
+### E8c — p wysokiej rozdzielczości (B = 20 000) i korekta Holma między 96 rękopisami
+
+| jednostka | linia bazowa | Δ | p_w | p_Δ |
+|---|---|---|---|---|
+| VMS | line | 0,1798 | 0,00005 | 0,00005 |
+| VMS | strat | 0,1792 | 0,00005 | 0,00005 |
+| deu-ref-F002 | line | 0,5930 | 0,00005 | 0,00005 |
+| deu-ref-F002 | strat | 0,5454 | 0,00005 | 0,00005 |
+| deu-ref-F007 | line | 0,2744 | 0,00005 | 0,00010 |
+| deu-ref-F007 | strat | 0,2129 | 0,00005 | 0,00055 |
+| deu-ref-F281 | line | 0,5764 | 0,00005 | 0,00005 |
+| deu-ref-F281 | strat | 0,5465 | 0,00005 | 0,00005 |
+
+- P4b: reset 3, po Holmie (α = 0,01, 96 rękopisów): **3** (deu-ref-F002, deu-ref-F007, deu-ref-F281). deu-ref-F002: p_max = 0,00005 (B=20000), p_Holm = 0,0048; deu-ref-F007: p_max = 0,00010 (B=20000), p_Holm = 0,0094; deu-ref-F281: p_max = 0,00005 (B=20000), p_Holm = 0,0048.
+
+- P4b-S: reset 2, po Holmie (α = 0,01, 96 rękopisów): **2** (deu-ref-F002, deu-ref-F281). deu-ref-F002: p_max = 0,00005 (B=20000), p_Holm = 0,0048; deu-ref-F281: p_max = 0,00005 (B=20000), p_Holm = 0,0048.
+
+### E8e — obciążenie adj_a: zależność wobec niezależności przy obserwowanych rozkładach brzegowych
+
+| jednostka | par przez granicę | MI_a plug-in | średnia MI_a po permutacji Y | adj′_a | p′_a | adj_w (P4b) | ρ* = adj′_a / adj_w | MI_a plug-in / adj_w | udział najczęstszego 1. glifu wiersza |
+|---|---|---|---|---|---|---|---|---|---|
+| VMS | 1456 | 0,0560 | 0,0650 | −0,0090 | 0,9200 | 0,1572 | −0,057 | 0,356 | 0,190 |
+| ITA-V | 1672 | 0,0436 | 0,0276 | 0,0160 | 0,0020 | 0,1180 | 0,136 | 0,370 | 0,233 |
+| LAT-DIPL | 3083 | 0,6222 | 0,4979 | 0,1244 | 0,0005 | 0,0252 | 4,945 | 24,740 | 0,077 |
+| DEU-DIPL | 23635 | 0,2152 | 0,1135 | 0,1017 | 0,0005 | 0,0455 | 2,238 | 4,733 | 0,132 |
+| LAT-R | 1090 | 0,1943 | 0,1741 | 0,0203 | 0,0640 | 0,0297 | 0,683 | 6,550 | 0,120 |
+| deu-ref-F002 | 446 | 0,8043 | 0,6326 | 0,1716 | 0,0005 | 0,4507 | 0,381 | 1,784 | 0,377 |
+| deu-ref-F007 | 423 | 1,5300 | 1,5004 | 0,0296 | 0,2009 | 0,2109 | 0,140 | 7,256 | 0,121 |
+| deu-ref-F281 | 453 | 0,9503 | 0,6321 | 0,3182 | 0,0005 | 0,5275 | 0,603 | 1,801 | 0,437 |
+
+Rękopisy ze spełnionym kryterium (1) P4b: 57; z ρ* < 0,5: 18 (deu-ref-F002, deu-ref-F007, deu-ref-F022, deu-ref-F065, deu-ref-F070, deu-ref-F089, deu-ref-F113, deu-ref-F115, deu-ref-F154, deu-ref-F202, deu-ref-F262, fra-bnf-ars-3346, fra-bnf-fr-2701, lat-an-ll-125, lat-bis-193, lat-bnf-lat-16195, spa-bnf-esp-285, spa-bnf-esp-458); bez wykrywalnej zależności przez granicę (p′_a > 0,05): 22 (cat-bnf-esp-98, deu-ref-F007, deu-ref-F022, deu-ref-F040, deu-ref-F065, deu-ref-F070, deu-ref-F089, deu-ref-F113, deu-ref-F115, deu-ref-F154, deu-ref-F181, deu-ref-F202, deu-ref-F245, deu-ref-F262, fra-bnf-ars-3346, fra-bnf-fr-2701, lat-an-ll-125, lat-bis-193, lat-bnf-lat-16195, lat-munich-clm-13027, spa-bnf-esp-285, spa-bnf-esp-458).
+
+### E8d — czym są rękopisy z resetem
+
+- **deu-ref-F002** — Regensburg, Stadtarchiv, Histor. II,1 (deu, w. 14, RG: Handelsbuch, Handel, Münzwesen): Runtingerbuch. TEST: 484 wierszy, 10,1 tokenu/wiersz; najczęstsze pierwsze tokeny wiersza: `It̄` 41,1%, `vnd` 9,7%, `ſvma` 4,8%; ostatnie: `R③` 9,3%, `tag` 5,8%, `helb` 3,7%.
+  Przykładowe wiersze TEST: «It̄ ich Rait mit vlreich dem furttˢ meinē dienˢ ab» / «dez pfincz tag nach vnſsˢ heˢn leichn am tag» / «vmb waz er gelcz pey mir hat vnd vmb ſein»
+- **deu-ref-F007** — Staatsbibliothek München, CLM 14908 (deu, w. 15, Rechenbuch): Practica des Algorismus Ratisbonensis. TEST: 518 wierszy, 8,5 tokenu/wiersz; najczęstsze pierwsze tokeny wiersza: `Itm̄` 6,9%, `1` 2,3%, `vnd` 2,3%; ostatnie: `f③` 3,1%, `vn̄` 1,9%, `daz` 1,5%.
+  Przykładowe wiersze TEST: «Ain yeder zal iſt gelich oder vnge» / «lich vn̄ waz gelich iſt daz iſt glich» / «glich als alle zal dye gewachſen iſt»
+- **deu-ref-F281** — Universitätsbibliothek Bonn, Lf 452/150 (8.1) (deu, w. 14, 1. RG Rechts- und Geschäftstexte; Grundbuch): Landregister Sorau. TEST: 490 wierszy, 8,3 tokenu/wiersz; najczęstsze pierwsze tokeny wiersza: `Jt̄` 37,6%, `vnd` 5,9%, `welch` 2,7%; ostatnie: `Jtem` 6,1%, `hirſchaft` 4,5%, `doͤrffe` 3,7%.
+  Przykładowe wiersze TEST: «Czu dem erſtem hat di hirſchſchaft zu Sarawͤ den» / «czoͤl vnd daz geleyte alz her nach beschreben ſtet» / «Do iſt zu merkin daz Nicze piſtor dem got genade»
+

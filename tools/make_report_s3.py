@@ -55,6 +55,91 @@ def p4b_row(name: str, r: dict) -> str:
             f"{f(r['p_delta'], 4)} | {r['n_across']} | {'**RESET**' if r['reset'] else 'nie'} |")
 
 
+def _pct(x: float) -> str:
+    return f"{x * 100:+.1f}%".replace(".", ",").replace("-", "−")
+
+
+def e8_section(p_te: dict) -> list[str]:
+    s = load("exploratory", "E8_summary.json")
+    strat = load("exploratory", "E8b_P4bS.json")
+    imb = load("exploratory", "E8a_pair_count_imbalance.json")
+    marg = load("exploratory", "E8e_marginal_permutation.json")
+    ms = sorted(n for n, v in strat.items() if v.get("kind") == "ms")
+    check = sorted(set(s["P4b_registered_ms_resets"]) | set(s["P4bS_ms_resets"]))
+    q = s["imbalance_ms_quantiles_across_excess"]
+    L = ["## 4. E8 — analiza eksploracyjna po TEST (nie zmienia żadnej decyzji)", "",
+         "Kod E8a–E8d zacommitowany przed uruchomieniem (`47d9625`), E8e dopisany po przeczytaniu E8a/E8b i też "
+         "zacommitowany przed uruchomieniem (`d0dbfc3`). Opis i reguła interpretacji: docstring "
+         "`analysis/exploratory_s3.py`.", "",
+         "### E8a — liczba użytecznych par: porządek obserwowany vs tasowanie w wierszu (filtr ≥ 2 glify)", "",
+         "| jednostka | par przez granicę: obserwowane | średnio po tasowaniu | nadwyżka | nadwyżka par w wierszu |",
+         "|---|---|---|---|---|"]
+    for n in ["VMS", "LAT-DIPL", "ITA-DIPL", "IBR-DIPL", "FRA-DIPL", "DEU-DIPL", "ALL-DIPL", "MED-DIPL", "ITA-V",
+              "LAT-R", "NAI-R"] + check:
+        r = imb[n]
+        L.append(f"| {n} | {r['n_across_obs']} | {f(r['n_across_shuf_mean'], 1)} | {_pct(r['across_excess'])} | "
+                 f"{_pct(r['within_excess'])} |")
+    L += ["", f"96 rękopisów: nadwyżka par przez granicę min {_pct(q[0])}, mediana {_pct(q[len(q) // 2])}, "
+          f"max {_pct(q[-1])}; > 5% w {sum(1 for x in q if x > 0.05)} rękopisach.", "",
+          "### E8b — P4b-S (tasowanie warstwowe: tokeny ≥ 2 glify tylko między miejscami ≥ 2 glify)", "",
+          "| jednostka (TEST) | adj_w | adj_a | Δ | ρ | p_w | p_Δ | par przez granicę | reset |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for n in list(P4B_MAIN) + check:
+        L.append(p4b_row(n, strat[n]))
+    L += ["", f"Rękopisy (96): zależność w wierszu (1) w {s['P4bS_ms_meeting_within']}, Δ > 0 z p < 0,01 w "
+          f"{s['P4bS_ms_meeting_delta']}, **reset w {len(s['P4bS_ms_resets'])}** ({', '.join(s['P4bS_ms_resets']) or '—'}); "
+          f"P4b (rejestrowany): {len(s['P4b_registered_ms_resets'])} ({', '.join(s['P4b_registered_ms_resets'])}).", "",
+          "**Kalibracja (B = 100, 50 ziaren; V2 = przetasowane kopie, V3 = BANANA; dane syntetyczne te same co w "
+          "rejestrowanych przebiegach):**", "",
+          "| warunek | korpus | linia bazowa | p_Δ < 0,05 | p_Δ < 0,01 | reset | reguła R7.2 |", "|---|---|---|---|---|---|---|"]
+    for key, v in s["validity"].items():
+        if key.startswith("V1"):
+            continue
+        cond, corp, base = key.split("|")
+        rule = v["passes_V2_rule"] if cond == "V2" else v["passes_V3_rule"]
+        L.append(f"| {cond} | {corp} | {base} | {v['n_p_delta_below_0.05']}/{v['n_seeds']} | "
+                 f"{v['n_p_delta_below_0.01']}/{v['n_seeds']} | {v['n_reset']} | "
+                 f"{'zaliczony' if rule else '**niezaliczony**'} |")
+    v1 = s["validity"]["V1_strat"]
+    L += ["", f"V1 dla P4b-S: LAT-R reset = {f(v1['LAT-R'])}, NAI-R reset = {f(v1['NAI-R'])}.", "",
+          "### E8c — p wysokiej rozdzielczości (B = 20 000) i korekta Holma między 96 rękopisami", ""]
+    L += ["| jednostka | linia bazowa | Δ | p_w | p_Δ |", "|---|---|---|---|---|"]
+    for k, v in sorted(s["high_resolution"].items()):
+        n, base = k.split("|")
+        L.append(f"| {n} | {base} | {f(v['delta'], 4)} | {f(v['p_w'], 5)} | {f(v['p_delta'], 5)} |")
+    for base in ("line", "strat"):
+        h = s[f"holm_{base}"]
+        rows = "; ".join(f"{m}: p_max = {f(v['p_max'], 5)} ({v['p_source']}), p_Holm = {f(v['p_holm'], 4)}"
+                         for m, v in h["per_reset_unit"].items())
+        L += ["", f"- {'P4b' if base == 'line' else 'P4b-S'}: reset {len(h['resets'])}, po Holmie (α = 0,01, "
+              f"{h['n_tested']} rękopisów): **{len(h['resets_after_holm'])}** "
+              f"({', '.join(h['resets_after_holm']) or '—'}). {rows}."]
+    L += ["", "### E8e — obciążenie adj_a: zależność wobec niezależności przy obserwowanych rozkładach brzegowych", "",
+          "| jednostka | par przez granicę | MI_a plug-in | średnia MI_a po permutacji Y | adj′_a | p′_a | adj_w (P4b) | "
+          "ρ* = adj′_a / adj_w | MI_a plug-in / adj_w | udział najczęstszego 1. glifu wiersza |",
+          "|---|---|---|---|---|---|---|---|---|---|"]
+    mu = marg["units"]
+    for n in ["VMS", "ITA-V", "LAT-DIPL", "DEU-DIPL", "LAT-R"] + check:
+        r = mu[n]
+        L.append(f"| {n} | {r['n_across']} | {f(r['MI_a'], 4)} | {f(r['perm_mean_a'], 4)} | {f(r['adj_a_marg'], 4)} | "
+                 f"{f(r['p_a_marg'], 4)} | {f(r['adj_w_P4b'], 4)} | {f(r['rho_conservative_marg'], 3)} | "
+                 f"{f(r['conservative_rho_plugin'], 3)} | {f(r['share_top_line_initial_glyph_across'], 3)} |")
+    L += ["", f"Rękopisy ze spełnionym kryterium (1) P4b: {marg['ms_with_within_dependence_P4b']}; z ρ* < 0,5: "
+          f"{len(marg['ms_rho_conservative_marg_below_0.5'])} ({', '.join(marg['ms_rho_conservative_marg_below_0.5']) or '—'}); "
+          f"bez wykrywalnej zależności przez granicę (p′_a > 0,05): "
+          f"{len(marg['ms_no_across_dependence_p_a_marg_above_0.05'])} "
+          f"({', '.join(marg['ms_no_across_dependence_p_a_marg_above_0.05']) or '—'}).", "",
+          "### E8d — czym są rękopisy z resetem", ""]
+    for m, d in s["describe"].items():
+        ini = ", ".join(f"`{t}` {f(sh * 100, 1)}%" for t, _, sh in d["top_line_initial"][:3])
+        fin = ", ".join(f"`{t}` {f(sh * 100, 1)}%" for t, _, sh in d["top_line_final"][:3])
+        L += [f"- **{m}** — {d['shelfmark']} ({d['lang']}, w. {d['century']}, {d['genre']}): {d['content']}. "
+              f"TEST: {d['n_lines_test']} wierszy, {f(d['mean_tokens_per_line'], 1)} tokenu/wiersz; najczęstsze "
+              f"pierwsze tokeny wiersza: {ini}; ostatnie: {fin}.",
+              "  Przykładowe wiersze TEST: " + " / ".join(f"«{x}»" for x in d["sample_lines"])]
+    return L + [""]
+
+
 def main() -> None:
     dec = load("test", "decisions.json")
     p_te, p_tr = load("test", "P4b.json"), load("train", "P4b.json")
@@ -135,6 +220,7 @@ def main() -> None:
         L.append(p4b_row(n, p_te[f"{n}|1"]))
     n1 = [m for m in ms if p_te[f"{m}|1"]["evaluated"] and p_te[f"{m}|1"]["reset"]]
     L += ["", f"Rękopisy z resetem bez filtra: {len(n1)} ({', '.join(n1) or '—'}).", ""]
+    L += e8_section(p_te)
     (S3 / "SUMMARY_S3.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {S3 / 'SUMMARY_S3.md'}")
 
