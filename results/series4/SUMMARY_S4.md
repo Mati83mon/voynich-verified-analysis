@@ -96,7 +96,9 @@ Opisowo — adj_a w podzbiorach z linią bazową P4b-S (te same pozycje, B = 400
 | Landregister Sorau (F281) | TRAIN | −1,1079 | 0,1948 |
 | VMS receptury (S/B) | TEST | −0,4900 | −0,0493 |
 
-**Pozostałe rękopisy (opisowo, TEST):** test podziału oceniony w 3 z 96 (oba podzbiory ≥ 30 par); Φ_init ≥ 0,2 w 2 (deu-ref-F002, deu-ref-F281); D > 0 z p_D < 0,01 w 0 (—); NC-S p_D < 0,05 w 0 (—). Decyzje: BRAK MECHANIZMU FORMUŁOWEGO: 96.
+**Pozostałe rękopisy (opisowo, TEST):** test podziału oceniony w 3 z 96 (oba podzbiory ≥ 30 par); Φ_init ≥ 0,2 w 2 (deu-ref-F002, deu-ref-F281); D > 0 z p_D < 0,01 w 0 (—); NC-S p_D < 0,05 wśród tych 3: 0. Decyzje: BRAK MECHANIZMU FORMUŁOWEGO: 96.
+
+**NC-S we wszystkich rękopisach, w których policzony (95):** p_D < 0,05 w 8 (deu-ref-F001, deu-ref-F089, deu-ref-F202, fra-bnf-ars-3346, fra-bnf-fr-13568, lat-biu-sante-5119, lat-laur-53-08, spa-bnf-esp-533), p_D < 0,01 w 0 (oczekiwane przy poprawnej kalibracji: ok. 4,8 i 1,0).
 
 | kontrola (TEST) | par A_F / A_C | ρ* wszystkie | D | p_D | decyzja |
 |---|---|---|---|---|---|

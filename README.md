@@ -130,13 +130,15 @@ seria wyjaśnia znany wynik, nie jest niezależną replikacją.
 | VMS receptury (S/B) | 0,138 (`daiin`, `saiin`, `y`, `dain`) | 0,000 | D = 0,024, p = 0,42 | brak mechanizmu formułowego |
 
 **Odpowiedź:** tak — dwa rejestry z resetem mają najwyższy odsetek formuł wierszowych w całym zbiorze (90. percentyl
-populacji = 0,035), ale pre-rejestrowany test **nie potwierdził**, że formuła wytwarza reset: wiersze-kontynuacje też
-mają zależność przez granicę poniżej połowy zależności w wierszu, a różnica formuła/kontynuacja jest nieistotna
-i odwraca kierunek między TEST i TRAIN (przewidywanie chybione). VMS ma ten sam podpis bez formuł i bez powtarzanych
-fraz, a reset występuje w zielniku A, recepturach i balneologii (TEST i TRAIN) — „listowość” receptur nie jest jego
-warunkiem; zielnik B (159 par) nie resetuje. Eksploracyjnie Δ w rękopisach rośnie z gęstością powtórzeń fraz wewnątrz
-wiersza (Spearman 0,31, p = 0,023), nie z formułą początkową (0,12, p = 0,35) — kandydat na mechanizm w rejestrach,
-nietestowany.
+populacji = 0,035), ale pre-rejestrowany test **nie potwierdził**, że formuła wytwarza reset: na TEST wiersze-kontynuacje
+też mają zależność przez granicę poniżej połowy zależności w wierszu (ρ* = 0,31 i 0,29; na TRAIN w Landregister 0,51),
+a różnica formuła/kontynuacja jest nieistotna i odwraca kierunek między TEST i TRAIN (przewidywanie chybione). VMS
+jako całość i zielnik A nie mają formuł wierszowych (Φ_init = 0), receptury i balneologia mają ich niewiele (0,138
+i 0,110 — formalnie „wysoki odsetek” wg R8.1, bo 70 z 96 rękopisów ma zero, ale 3–4 razy mniej niż rejestry),
+powtarzanych fraz nie ma w żadnej sekcji. Reset występuje w zielniku A, recepturach i balneologii (TEST i TRAIN) —
+„listowość” receptur nie jest jego warunkiem; zielnik B (159 par) nie resetuje. Opisowo (R8.4, bez progu decyzyjnego)
+Δ w rękopisach rośnie z gęstością powtórzeń fraz wewnątrz wiersza (Spearman 0,31, p = 0,023), nie z formułą
+początkową (0,12, p = 0,35) — kandydat na mechanizm w rejestrach, nietestowany.
 
 Zaległe zadania (kontrola z pismem o alografii pozycyjnej, iluminowane zielniki, podział po składkach, Naibbe z regułą
 międzysłowną) — niewykonane, czekają na osobne zlecenie.
@@ -186,7 +188,8 @@ Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo z
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
 musi pozostać bajt w bajt prefiksem pliku (`analysis/paths.py: registration_intact`). Do 2026-10-03 bramka porównywała
 skrót całego pliku, więc po dopisaniu R7 ponowne uruchomienie etapów TEST serii 1 i 2 było blokowane — poprawione
-przed rejestracją R8.
+przed rejestracją R8. Seria 4 ma jeden etap; jej bramka (`run_series4.check_gate`) sprawdza obecność rejestracji R8
+i brak niezacommitowanych zmian w `analysis/`, `tools/`, `tests/`.
 
 ## Struktura
 

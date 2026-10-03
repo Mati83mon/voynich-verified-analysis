@@ -365,19 +365,23 @@ i na TRAIN):**
   kierunek różnicy odwraca się między połówkami TEST i TRAIN. Wiersze-kontynuacje też mają zależność przez granicę
   wyraźnie słabszą niż w wierszu (ρ*_A_C = 0,31 i 0,29 na TEST). Przewidywanie R8.5 „formuła wyjaśnia reset” —
   **chybione**.
-- Wiersz od formuły nie jest „ślepy” na poprzedni wiersz: w Landregister adj′_a = 0,26 bita (p = 0,0005) — to, czy
-  wiersz zaczyna `Jt̄`, `welch` czy `Jtem`, zależy od tego, czym kończy się wiersz poprzedni (koniec wpisu → nowa
-  formuła). To zależność strukturalna (wpis–wpis), nie złączeniowa.
-- Linia bazowa P4b-S liczona osobno dla podzbiorów pokazuje, skąd brał się silnie ujemny adj_a rejestrów w serii 3:
-  w wierszach od formuły adj_a = −1,31 (Runtingerbuch) i −0,98 (Landregister), w kontynuacjach −0,01 i 0,14 — to
-  obciążenie MI plug-in przy prawie stałym pierwszym glifie (porównanie obserwowanego wąskiego rozkładu z losowymi
-  tokenami po tasowaniu), nie „ujemna zależność”. Miara z permutacją Y (adj′_a) jest od tego wolna i ona rozstrzyga.
-- Wskazówka eksploracyjna (R8.4, bez progu decyzyjnego, bez korekty): w populacji rękopisów Δ rośnie z gęstością
-  powtórzeń frazowych w wierszu (Spearman R3–Δ = 0,31, p = 0,023, n = 54), nie z odsetkiem formuł początkowych
-  (Φ_init–Δ = 0,12, p = 0,35, n = 57). Kandydat na mechanizm w rejestrach: stałe zwroty **wewnątrz** wiersza
-  podnoszą zależność w wierszu (licznik), a nie formuła na granicy zeruje zależność przez granicę. **Nie testowane.**
+- W Landregister adj′_a w parach od formuły wynosi 0,26 bita (p = 0,0005), ale pierwszy glif przyjmuje tam tylko dwie
+  wartości: `J` (`Jt̄`, `Jtem` — 190 par) i `w` (`welch` — 13 par). Ta wartość mierzy więc tylko, czy po danym
+  zakończeniu wiersza następuje `welch` zamiast `J…`. Jak ją interpretować (np. zależność między wpisami czy złączeniowa) —
+  nie testowałem.
+- Linia bazowa P4b-S liczona osobno dla podzbiorów pokazuje, że ujemne wartości adj_a z linią bazową z tasowania biorą
+  się głównie z wierszy od formuły: tam adj_a = −1,31 (Runtingerbuch) i −0,98 (Landregister), w kontynuacjach −0,01
+  i 0,14 (wartości podzbiorów nie sumują się do wartości całości: −0,14 / −0,10 w Runtingerbuch, −0,05 / −0,02
+  w Landregister w P4b / P4b-S serii 3). To obciążenie MI plug-in przy prawie stałym pierwszym glifie (porównanie
+  obserwowanego wąskiego rozkładu z losowymi tokenami po tasowaniu), nie „ujemna zależność”. Miara z permutacją Y
+  (adj′_a) jest od tego wolna i ona rozstrzyga.
+- Opisowo (R8.4 — zarejestrowane bez progu decyzyjnego, bez korekty na dwa porównania): w populacji rękopisów Δ rośnie
+  z gęstością powtórzeń frazowych w wierszu (Spearman R3–Δ = 0,31, p = 0,023, n = 54), nie z odsetkiem formuł
+  początkowych (Φ_init–Δ = 0,12, p = 0,35, n = 57). Kandydat na mechanizm w rejestrach: stałe zwroty **wewnątrz**
+  wiersza podnoszą zależność w wierszu (adj_w — pierwszy składnik Δ i mianownik ρ), a nie formuła na granicy zeruje
+  zależność przez granicę. R8.4 korelowało R3 z Δ, nie z adj_w. **Nie testowane.**
 
-## N21. VMS nie ma formuł wierszowych ani powtarzanych fraz; receptury tylko nieznacznie „formułowe”
+## N21. VMS jako całość bez formuł wierszowych; receptury i balneologia z niewielkim ich odsetkiem; powtarzanych fraz brak
 
 - VMS TEST: Φ_init = 0 (żaden typ tokenu nie spełnia kryterium formuły początkowej), Φ_fin = 0; najczęstszy pierwszy
   token wiersza `daiin` otwiera 4,3% wierszy. R3 na TEST = 0,000 we wszystkich sekcjach z wyjątkiem balneologii (0,0007):
@@ -385,9 +389,13 @@ i na TRAIN):**
   przeciwieństwem rejestrów (R3 Runtingerbuch 0,117).
 - Receptury (S/B) TEST: Φ_init = 0,138 (`daiin` 5,1%, `saiin` 3,9%, `y` 2,8%, `dain` 2,0%) wobec 0 w zielniku A —
   reguła R8.3 (iii) „receptury bardziej formułowe niż zielnik A” formalnie **spełniona** (różnica ≥ 0,1), ale na TRAIN
-  różnica wynosi 0,069 (nie replikuje się wg tej samej reguły), a Φ_init < 0,2. Test podziału w recepturach: obie grupy
-  par bez zależności przez granicę (adj′_a = −0,037 i −0,014; D = 0,024, p_D = 0,42) → BRAK MECHANIZMU FORMUŁOWEGO.
-  Reset VMS nie jest wyjaśniany formułami (reguła R8.3 (i): nie) — przewidywanie trafione.
+  różnica wynosi 0,069 (nie replikuje się wg tej samej reguły). Balneologia (B/B): Φ_init = 0,110 (`daiin`, `sol`,
+  `dshedy`, `dain`), zielnik B 0,049. Wg definicji R8.1 („wysoki odsetek” = ≥ 90. percentyla populacji, 0,035) receptury,
+  balneologia i zielnik B mają **wysoki odsetek formuł** — próg jest niski, bo 70 z 96 rękopisów ma Φ_init = 0; to wciąż
+  3–4 razy mniej niż w rejestrach i poniżej progu mechanizmu 0,2.
+- Decyzja dla receptur (BRAK MECHANIZMU FORMUŁOWEGO) wynika już z Φ_init < 0,2; test podziału też nic nie pokazuje —
+  obie grupy par bez zależności przez granicę (adj′_a = −0,037 i −0,014; D = 0,024, p_D = 0,42). Reset VMS nie jest
+  wyjaśniany formułami (reguła R8.3 (i): nie) — przewidywanie trafione.
 - Ważne zastrzeżenie do analogii „receptury = lista”: P4b nie bierze par, w których wiersz j+1 zaczyna akapit, więc
   w VMS początki akapitów-„wpisów” (gwiazdki w recepturach) w ogóle nie wchodzą do testu — zerowanie mierzone jest
   między wierszami **wewnątrz** akapitu, czyli między kontynuacjami.
@@ -398,7 +406,7 @@ i na TRAIN):**
 
 1. **Wyjaśnianie znanego wyniku na oglądanych danych** (R8.0) — seria 4 nie jest niezależną replikacją.
 2. **Małe podzbiory par** (ok. 150–360 na podzbiór w rejestrach): kierunek różnicy A_F/A_C odwraca się między TEST
-   i TRAIN; wynik „brak mechanizmu formułowego” jest więc brakiem dowodu na mechanizm, z umiarkowaną mocą.
+   i TRAIN; wynik „brak mechanizmu formułowego” jest więc brakiem dowodu na mechanizm (moc testu nie była szacowana).
 3. **Formuły tylko na poziomie typu tokenu** (`It̄` ≠ `Jtem` ≠ `Item`); warianty zapisu, formuły dwuwyrazowe i formuły na
    poziomie glifów nie są łączone. W rejestrach A_F zawiera kilka typów o różnych pierwszych glifach, więc Y w A_F nie
    jest stały.
@@ -411,6 +419,13 @@ i na TRAIN):**
    nie przewagę.
 7. Bramka rejestracji porównywała dotąd skrót całego pliku, co po dopisaniu R7 blokowało ponowne uruchomienie etapów
    TEST serii 1 i 2; poprawione przed R8 (`2359dfc`, sprawdzenie „tekst zarejestrowany musi pozostać prefiksem pliku”).
+   Seria 4 ma jeden etap; jej bramka sprawdza tylko obecność R8 i brak niezacommitowanych zmian w kodzie.
+8. **Przewidywania R8.5:** Φ_init ≥ 0,3 w Runtingerbuch i Landregister — trafione (0,468 / 0,424; TRAIN 0,568 / 0,300);
+   „formuła wyjaśnia reset” w obu — **chybione**; Algorismus BRAK — trafione; VMS Φ_init < 0,1 i BRAK — trafione;
+   reset także w zielniku A — trafione; NC-D zaliczona, `LAT-R`/`NAI-R` Φ_init ≤ 0,05 — trafione; „NC-S z p_D > 0,05
+   wszędzie” — **chybione w 8 z 95 rękopisów** (p_D < 0,05; żaden < 0,01, więc żadne weto; wszystkie jednostki
+   decyzyjne > 0,05; oczekiwane przy poprawnej kalibracji ok. 4,8, P(≥ 8 | 95; 0,05) ≈ 0,10); Spearman Φ_init–Δ dodatni
+   i słaby — kierunek trafiony, nieistotny (0,12; p = 0,35).
 
 ## Wniosek serii 4 (bez nadinterpretacji)
 
@@ -418,7 +433,7 @@ Dwa rejestry, które zerują zależność na granicy wiersza, rzeczywiście są 
 (ok. 40% wierszy od „Item”, wysoka gęstość powtórzeń frazowych), ale pre-rejestrowany test nie potwierdził, że to
 formuła na początku wiersza wytwarza reset: na TEST wiersze-kontynuacje też mają zależność przez granicę poniżej
 połowy zależności w wierszu (ρ* = 0,31 i 0,29; na TRAIN w Landregister 0,51), a różnica między wierszami od formuły
-i kontynuacjami nie jest istotna i zmienia kierunek między połówkami. VMS ma ten sam podpis statystyczny
-przy braku formuł wierszowych i powtarzanych fraz, w zielniku A, recepturach i balneologii. Wspólny jest więc wynik
-miary, nie mechanizm widoczny na powierzchni tekstu; co go wytwarza w VMS — pozostaje otwarte. Manuskrypt pozostaje
-nieodczytany.
+i kontynuacjami nie jest istotna i zmienia kierunek między połówkami. VMS ma ten sam podpis statystyczny w zielniku A
+(Φ_init = 0), recepturach (0,138) i balneologii (0,110) — czyli także tam, gdzie formuł wierszowych nie ma wcale —
+a powtarzanych fraz praktycznie nie ma w żadnej sekcji (R3 ≤ 0,0007). Wspólny jest więc wynik miary, nie mechanizm
+widoczny na powierzchni tekstu; co go wytwarza w VMS — pozostaje otwarte. Manuskrypt pozostaje nieodczytany.

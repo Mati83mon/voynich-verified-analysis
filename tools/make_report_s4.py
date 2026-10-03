@@ -126,8 +126,14 @@ def main() -> None:
     L += ["", f"**Pozostałe rękopisy (opisowo, TEST):** test podziału oceniony w {d['n_split_evaluated']} z {d['n_ms']} "
           f"(oba podzbiory ≥ 30 par); Φ_init ≥ 0,2 w {d['n_phi_ge_0.2']} ({', '.join(d['ms_phi_ge_0.2']) or '—'}); "
           f"D > 0 z p_D < 0,01 w {d['n_D_positive_p_lt_0.01']} ({', '.join(d['ms_D_sig']) or '—'}); NC-S p_D < 0,05 "
-          f"w {d['n_NC_S_p_lt_0.05']} ({', '.join(d['ms_NC_S_p_lt_0.05']) or '—'}). Decyzje: "
-          + "; ".join(f"{k}: {v}" for k, v in sorted(d["decision_counts"].items())) + ".", "",
+          f"wśród tych {d['n_split_evaluated']}: {d['n_NC_S_p_lt_0.05']}. Decyzje: "
+          + "; ".join(f"{k}: {v}" for k, v in sorted(d["decision_counts"].items())) + ".", ""]
+    nc_all = {k[:-5]: v["NC_S"]["p_D"] for k, v in mech.items() if k.endswith("|test") and k[:-5] in ms
+              and v.get("evaluated") and v["NC_S"].get("evaluated")}
+    n5 = sorted(m for m, pv in nc_all.items() if pv < 0.05)
+    L += [f"**NC-S we wszystkich rękopisach, w których policzony ({len(nc_all)}):** p_D < 0,05 w {len(n5)} "
+          f"({', '.join(n5) or '—'}), p_D < 0,01 w {sum(1 for pv in nc_all.values() if pv < 0.01)} "
+          f"(oczekiwane przy poprawnej kalibracji: ok. {f(0.05 * len(nc_all), 1)} i {f(0.01 * len(nc_all), 1)}).", "",
           "| kontrola (TEST) | par A_F / A_C | ρ* wszystkie | D | p_D | decyzja |", "|---|---|---|---|---|---|"]
     for c in ("ITA-V", "LAT-R", "NAI-R"):
         m = mech[f"{c}|test"]

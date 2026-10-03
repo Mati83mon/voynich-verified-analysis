@@ -270,8 +270,8 @@ P4b-S (tasowanie warstwowe) w sekcjach VMS, kryterium reset z R7.2, sekcja oceni
 | sekcja | TEST: Δ [bity], ρ, reset | TRAIN (replikacja) |
 |---|---|---|
 | zielnik A (H/A, 482 / 476 par) | 0,140 [0,073; 0,190], ρ = −0,78, **reset** | 0,065, ρ = 0,24 [górna granica 0,60], **reset** |
-| receptury (S/B, 341 / 389) | 0,264 [0,200; 0,350], ρ = −0,22, **reset** | 0,286, ρ = −0,19, **reset** |
-| balneologia (B/B, 298 / 319) | 0,256 [0,122; 0,313], ρ = 0,02, **reset** | 0,253, ρ = −0,02, **reset** |
+| receptury (S/B, 341 / 389) | 0,264 [0,200; 0,350], ρ = −0,21, **reset** | 0,286, ρ = −0,19, **reset** |
+| balneologia (B/B, 298 / 319) | 0,256 [0,122; 0,313], ρ = 0,01, **reset** | 0,253, ρ = −0,02, **reset** |
 | zielnik B (H/B, 159 / 133) | 0,085 [−0,025; 0,205], ρ = 0,52, p_Δ = 0,062 — **brak resetu** | za mało par (133 < 150) |
 
 Reguła R8.3 (ii) „listowość sekcji receptur nie jest warunkiem resetu” — **spełniona** (zielnik A i balneologia
@@ -282,4 +282,5 @@ resetują na TEST i na TRAIN). Wyjątek — zielnik B — opisany w N21.
 Na 50 kopiach z tokenami przetasowanymi w wierszu detektor nie znajduje formuł (Φ_init ≤ 0,05 w 50/50 kopiach
 Runtingerbuch, Algorismus, Landregister i VMS; maksimum 0,031); tekst cięty na wiersze arbitralnie (`LAT-R`, `NAI-R`)
 ma Φ_init = 0. Kontrola testu podziału (podział po parzystości wiersza, NC-S) nie dała p_D < 0,01 w żadnej jednostce;
-p_D < 0,05 w 8 z 95 rękopisów (oczekiwane ok. 4,8; P(≥ 8 | 95; 0,05) ≈ 0,10) i w żadnej jednostce decyzyjnej.
+p_D < 0,05 w 8 z 95 rękopisów (oczekiwane ok. 4,8; P(≥ 8 | 95; 0,05) ≈ 0,10) i w żadnej jednostce decyzyjnej
+(sekcja 2 `SUMMARY_S4.md`). Przewidywanie R8.5 „NC-S p_D > 0,05 wszędzie” było więc za mocne — zob. N22.

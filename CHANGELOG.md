@@ -99,8 +99,12 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 
 ## [2.0.0] — 2026-10-03 — seria 4: formuły wierszowe a mechanizm resetu (`025fab6`, `9158b6c`, `630fa24` i następny)
 - Rejestracja R8 przed kodem; `analysis/formula_lines.py` (formuły pozycyjne Φ_init/Φ_fin, powtórzenia frazowe R3,
-  test podziału par przez granicę formuła/kontynuacja z permutacją etykiet, kontrole NC-D i NC-S),
-  `analysis/run_series4.py` (bramka: R8 obecna, kod zacommitowany), `tools/make_report_s4.py`; 6 testów (razem 70).
+  test podziału par przez granicę formuła/kontynuacja z permutacją etykiet, reguła decyzji),
+  `analysis/run_series4.py` (bramka: R8 obecna, kod zacommitowany; kontrole NC-D — kopie tasowane w wierszu — i NC-S —
+  podział po parzystości), `tools/make_report_s4.py`; 6 testów (razem 70).
 - Wynik: Runtingerbuch i Landregister Sorau mają najwyższy odsetek formuł w zbiorze, ale formuła nie wyjaśnia resetu
-  (BRAK MECHANIZMU FORMUŁOWEGO we wszystkich jednostkach decyzyjnych, TEST i TRAIN); VMS bez formuł i powtórzeń,
-  reset w zielniku A, recepturach i balneologii.
+  (BRAK MECHANIZMU FORMUŁOWEGO we wszystkich jednostkach decyzyjnych, TEST i TRAIN); VMS jako całość i zielnik A bez
+  formuł, receptury i balneologia z niewielkim ich odsetkiem, powtarzanych fraz brak; reset w zielniku A, recepturach
+  i balneologii.
+- Poprawki po niezależnej weryfikacji faktów (13 pozycji w tekstach; liczby w JSON bez zmian); `SUMMARY_S4.md` podaje
+  teraz NC-S dla wszystkich rękopisów.
