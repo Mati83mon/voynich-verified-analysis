@@ -1,0 +1,422 @@
+{
+ "positive": {
+  "HEB-AL": {
+   "P5a": {
+    "dLL": 0.02816446830069104,
+    "dLL_ci": [
+     0.018807332620952032,
+     0.03770373340660665
+    ],
+    "p": 0.000999000999000999,
+    "p_holm": 0.001998001998001998,
+    "effect": true,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 16,
+     "passes": false
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 50,
+     "passes": false
+    },
+    "positive": false
+   },
+   "P5b": {
+    "dLL": 0.1039868958354821,
+    "dLL_ci": [
+     0.01710299544911197,
+     0.2027885209638852
+    ],
+    "p": 0.006993006993006993,
+    "p_holm": 0.006993006993006993,
+    "effect": true,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 4,
+     "passes": true
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 23,
+     "passes": false
+    },
+    "positive": false
+   }
+  },
+  "HEB-L": {
+   "P5a": {
+    "dLL": 0.019099994074886065,
+    "dLL_ci": [
+     0.00971183615390098,
+     0.028172593853007525
+    ],
+    "p": 0.000999000999000999,
+    "p_holm": 0.001998001998001998,
+    "effect": true,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 25,
+     "passes": false
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 17,
+     "passes": false
+    },
+    "positive": false
+   },
+   "P5b": {
+    "dLL": 0.0012624652754342376,
+    "dLL_ci": [
+     -0.006205673627836269,
+     0.010218396172597956
+    ],
+    "p": 0.38161838161838163,
+    "p_holm": 0.38161838161838163,
+    "effect": false,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 3,
+     "passes": true
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 19,
+     "passes": false
+    },
+    "positive": false
+   }
+  },
+  "HEB-0": {
+   "P5a": {
+    "dLL": 0.018670742714189333,
+    "dLL_ci": [
+     0.009890933534491666,
+     0.027977568179023873
+    ],
+    "p": 0.000999000999000999,
+    "p_holm": 0.001998001998001998,
+    "effect": true,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 20,
+     "passes": false
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 24,
+     "passes": false
+    },
+    "positive": false
+   },
+   "P5b": {
+    "dLL": 0.004756079863125683,
+    "dLL_ci": [
+     -0.003399424708146318,
+     0.012714011579357596
+    ],
+    "p": 0.11288711288711288,
+    "p_holm": 0.11288711288711288,
+    "effect": false,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 5,
+     "passes": true
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 27,
+     "passes": false
+    },
+    "positive": false
+   }
+  },
+  "ARA-AL": {
+   "P5a": {
+    "dLL": 0.015318716798067055,
+    "dLL_ci": [
+     0.0062751048571353715,
+     0.024954630399851803
+    ],
+    "p": 0.000999000999000999,
+    "p_holm": 0.001998001998001998,
+    "effect": true,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 0,
+     "passes": true
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 0,
+     "passes": true
+    },
+    "positive": true
+   },
+   "P5b": {
+    "dLL": -0.0028401766141956442,
+    "dLL_ci": [
+     -0.008651263083154032,
+     0.003253135120894354
+    ],
+    "p": 0.8271728271728271,
+    "p_holm": 0.8271728271728271,
+    "effect": false,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 1,
+     "passes": true
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 6,
+     "passes": false
+    },
+    "positive": false
+   }
+  },
+  "ARA-0": {
+   "P5a": {
+    "dLL": 0.018303326167458365,
+    "dLL_ci": [
+     0.008706979216525884,
+     0.02793867965254338
+    ],
+    "p": 0.000999000999000999,
+    "p_holm": 0.001998001998001998,
+    "effect": true,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 1,
+     "passes": true
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 0,
+     "passes": true
+    },
+    "positive": true
+   },
+   "P5b": {
+    "dLL": 0.008494584322464407,
+    "dLL_ci": [
+     0.0008199564715456985,
+     0.016998834156587244
+    ],
+    "p": 0.015984015984015984,
+    "p_holm": 0.015984015984015984,
+    "effect": true,
+    "NULL-SHUF-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 0,
+     "passes": true
+    },
+    "BANANA-50": {
+     "n_seeds": 50,
+     "n_requested": 50,
+     "n_p_below_0.05": 46,
+     "passes": false
+    },
+    "positive": false
+   }
+  }
+ },
+ "NULL-SHUF-50": {
+  "HEB-AL": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 16,
+    "passes": false
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 4,
+    "passes": true
+   }
+  },
+  "HEB-L": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 25,
+    "passes": false
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 3,
+    "passes": true
+   }
+  },
+  "HEB-0": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 20,
+    "passes": false
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 5,
+    "passes": true
+   }
+  },
+  "ARA-AL": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 0,
+    "passes": true
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 1,
+    "passes": true
+   }
+  },
+  "ARA-0": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 1,
+    "passes": true
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 0,
+    "passes": true
+   }
+  }
+ },
+ "BANANA-50": {
+  "HEB-AL": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 50,
+    "passes": false
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 23,
+    "passes": false
+   }
+  },
+  "HEB-L": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 17,
+    "passes": false
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 19,
+    "passes": false
+   }
+  },
+  "HEB-0": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 24,
+    "passes": false
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 27,
+    "passes": false
+   }
+  },
+  "ARA-AL": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 0,
+    "passes": true
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 6,
+    "passes": false
+   }
+  },
+  "ARA-0": {
+   "P5a": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 0,
+    "passes": true
+   },
+   "P5b": {
+    "n_seeds": 50,
+    "n_requested": 50,
+    "n_p_below_0.05": 46,
+    "passes": false
+   }
+  }
+ },
+ "positive_control_passes": {
+  "HEB-L": true,
+  "ARA-AL": true
+ },
+ "classes": {
+  "HEB": {
+   "P5a": "BRAK EFEKTU",
+   "P5b": "BRAK EFEKTU"
+  },
+  "ARA": {
+   "P5a": "EFEKT NIEALOGRAFICZNY",
+   "P5b": "BRAK EFEKTU"
+  }
+ },
+ "Q1": "NIE",
+ "Q2": {
+  "P5a": {
+   "HEB-AL_positive": false,
+   "HEB-L_positive": false,
+   "fillers_produce_edge_effect": false,
+   "dLL_HEB-AL": 0.02816446830069104,
+   "VMS_lower_bound": 0.3,
+   "reaches_VMS_scale": false
+  },
+  "P5b": {
+   "HEB-AL_positive": false,
+   "HEB-L_positive": false,
+   "fillers_produce_edge_effect": false,
+   "dLL_HEB-AL": 0.1039868958354821,
+   "VMS_lower_bound": 0.188,
+   "reaches_VMS_scale": false
+  }
+ },
+ "n_manuscript_units": 36
+}
