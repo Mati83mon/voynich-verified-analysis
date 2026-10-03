@@ -323,7 +323,7 @@ reset spełniają 3 z 96 rękopisów (przy 57 z wykrywalną zależnością w wie
 5. **Warunki ważności sprawdzane w rejestracji tylko na VMS i `LAT-DIPL`;** dla niemieckiego materiału — dopiero w E8 i
    tylko na trzech rękopisach z resetem.
 6. Bez zmian z serii 2: jeden podział TRAIN/TEST (parzystość stron), dominacja niemieckiego ReF, brak zielników
-   z ilustracjami, brak pisma z alografią pozycyjną.
+   z ilustracjami, brak pisma z alografią pozycyjną (uzupełnione w serii 6: hebrajski i arabski, S6-1).
 
 ## Wniosek serii 3 (bez nadinterpretacji)
 
