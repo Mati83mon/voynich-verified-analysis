@@ -72,8 +72,16 @@ def part_c(cal: dict, sol: dict) -> list[str]:
     return L
 
 
+B_ORDER = ("VMS-ZL3b", "VMS-IT2a", "LAT-R", "LAT-P", "ITA-V", "NAI-R", "NAI-L", "BANANA-V", "MONO-LAT")
+
+
+def cell(x: str) -> str:
+    """Pipes inside table cells break Markdown tables."""
+    return x.replace("|", "·")
+
+
 def part_b(st: dict) -> list[str]:
-    cor = st["corpora"]
+    cor = {k: st["corpora"][k] for k in B_ORDER}
     dec = st["decision"]
     L = ["## B. Model struktury (HMM klas słów) — TEST", "",
          "bit/token na TEST; Δ dodatnie = poprawa; przedział: bootstrap 1000 (strony; akapity dla korpusów jednodokumentowych, D1).",
@@ -124,21 +132,30 @@ def part_b(st: dict) -> list[str]:
 def part_d(pp: dict) -> list[str]:
     from methods.ppc import FEATURE_NAMES, FEATURES
     L = ["## D. Kontrole predykcyjne rodzin mechanizmów (VMS ZL3b TEST)", "",
-         f"Parametr S (typy glifów EVA ≥ 0,1% w VMS TRAIN) = {pp['S_symbols']}; D6 dopasowany na TRAIN: "
-         f"p₀ = {pp['d6_fit']['p0']}, g_line = {pp['d6_fit']['g_line']}.", ""]
+         f"Parametr S (typy glifów EVA ≥ 0,1% w VMS TRAIN) = {pp['S_symbols']} (D3/D4/D7 wg odchylenia D2); D6 "
+         f"dopasowany na TRAIN: p₀ = {f(pp['d6_fit']['p0'], 2)}, g_line = {f(pp['d6_fit']['g_line'], 2)}.", ""]
     if pp["skipped"]:
         L += ["Pominięte konfiguracje: " + "; ".join(f"{k}: {v}" for k, v in pp["skipped"].items()), ""]
     keys = list(pp["per_config"])
-    L += ["| cecha | VMS ZL3b | VMS IT2a | " + " | ".join(keys) + " |", "|---|---|---|" + "---|" * len(keys)]
+    L += ["| cecha | VMS ZL3b TEST | VMS IT2a TEST |", "|---|---|---|"]
     for ft in FEATURES:
-        row = [f"{ft} {FEATURE_NAMES[ft]}", f(pp["vms_features"]["ZL3b"][ft], 4), f(pp["vms_features"]["IT2a"][ft], 4)]
-        for k in keys:
-            x = pp["per_config"][k]["features"][ft]
-            row.append(("✔ " if x["reproduced"] else "✘ ") + f"[{f(x['q025'], 3)}; {f(x['q975'], 3)}]")
-        L.append("| " + " | ".join(row) + " |")
-    L += ["", "| konfiguracja | odtworzone cechy / 16 |", "|---|---|"]
+        L.append(f"| {ft} {FEATURE_NAMES[ft]} | {f(pp['vms_features']['ZL3b'][ft], 4)} | "
+                 f"{f(pp['vms_features']['IT2a'][ft], 4)} |")
+    L += ["", "Odtworzenie cech (✔ = wartość VMS ZL3b w przedziale 2,5–97,5% z 40 replikacji):", "",
+          "| konfiguracja | " + " | ".join(FEATURES) + " | razem |", "|---|" + "---|" * (len(FEATURES) + 1)]
     for k in keys:
-        L.append(f"| {k} | {pp['per_config'][k]['n_reproduced']} |")
+        fx = pp["per_config"][k]["features"]
+        L.append(f"| {cell(k)} | " + " | ".join("✔" if fx[ft]["reproduced"] else "✘" for ft in FEATURES) +
+                 f" | {pp['per_config'][k]['n_reproduced']} |")
+    best_keys = [f"{fam}|{pp['best_lang'][fam]}" for fam in pp["scores"]]
+    L += ["", "Przedziały replikacji [2,5%; 97,5%] dla najlepszej konfiguracji każdej rodziny:", "",
+          "| cecha | VMS | " + " | ".join(cell(k) for k in best_keys) + " |", "|---|---|" + "---|" * len(best_keys)]
+    for ft in FEATURES:
+        row = [ft, f(pp["vms_features"]["ZL3b"][ft], 3)]
+        for k in best_keys:
+            x = pp["per_config"][k]["features"][ft]
+            row.append(f"[{f(x['q025'], 3)}; {f(x['q975'], 3)}]")
+        L.append("| " + " | ".join(row) + " |")
     d = pp["decision"]
     L += ["", "| rodzina | wynik S (najlepszy język) | złożoność c |", "|---|---|---|"]
     for fam, s in sorted(pp["scores"].items(), key=lambda kv: -kv[1]):
@@ -154,8 +171,8 @@ def part_es7(x: dict) -> list[str]:
     rep = [k for k, v in x["features"].items() if v["reproduced"]]
     return ["## ES7-1 (post hoc, poza rejestracją): self-citation z kontrolą długości (D6b)", "",
             f"Zarejestrowany D6 dryfuje (średnia długość tokenu ok. 20 glifów na TRAIN wobec 4,99 w VMS). D6b dodaje regułę "
-            f"skracania do L95 = {x['L95']} glifów; dopasowanie na TRAIN: p₀ = {x['chosen']['p0']}, "
-            f"g_line = {x['chosen']['g_line']}. Odtworzone cechy VMS ZL3b TEST: **{x['n_reproduced']}/16** "
+            f"skracania do L95 = {x['L95']} glifów; dopasowanie na TRAIN: p₀ = {f(x['chosen']['p0'], 2)}, "
+            f"g_line = {f(x['chosen']['g_line'], 2)}. Odtworzone cechy VMS ZL3b TEST: **{x['n_reproduced']}/16** "
             f"({', '.join(rep) or 'żadna'}). Rozstrzygnięcie D, gdyby D6b zastąpił D6 (tylko informacyjnie): "
             f"{d['verdict']}" + (f", zwycięzca {d['winner']}" if d["winner"] else f" ({d['reason']})") + ". "
             "Zarejestrowane rozstrzygnięcie D się nie zmienia.", "",
@@ -243,7 +260,7 @@ def claims(st, cal, sol, pp, ill, dec) -> list[str]:
     L = ["## Tabela: twierdzenie → wymagany dowód → uzyskany dowód → werdykt", "",
          "| # | twierdzenie | wymagany dowód | uzyskany dowód | werdykt |", "|---|---|---|---|---|"]
     for r in rows:
-        L.append("| " + " | ".join(r) + " |")
+        L.append("| " + " | ".join(cell(x) for x in r) + " |")
     return L
 
 
