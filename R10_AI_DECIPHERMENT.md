@@ -427,3 +427,16 @@ TRAIN = 18), policzony przez test generatora.
   Unicode NFD, a wyrażenie regularne puli było w NFC. Przerwałem przebieg w trakcie liczenia cech (żadna statystyka E nie
   została policzona ani obejrzana), dodałem normalizację NFC tytułów i test regresyjny, usunąłem `pools.json` i
   uruchomiłem moduł od nowa. Opis w `negative_results/IMPLEMENTATION_ERRORS_S7.md`.
+
+---
+
+## Analiza eksploracyjna ES7-1 (post hoc, poza rejestracją) — zapisana po obejrzeniu wyłącznie dopasowania D6 na TRAIN, **przed** obejrzeniem jakiegokolwiek wyniku części D na TEST
+
+Dopasowanie D6 na VMS TRAIN (`results/series7/d6_fit.json`) pokazało, że zarejestrowany generator self-citation dryfuje:
+średnia długość tokenu ok. 20 glifów wobec 4,99 w VMS TRAIN (dodawanie glifów przeważa nad usuwaniem, a tokeny są
+kopiowane pokolenie po pokoleniu). To wada mojej minimalnej implementacji, nie test hipotezy Timma i Schinnera.
+**Rozstrzygnięcie D pozostaje liczone z zarejestrowanym D6.** Osobno, jako eksploracja: D6b = D6 + reguła „dopóki token
+jest dłuższy niż L95 (95. percentyl długości tokenu VMS TRAIN), usuń pierwszą lub ostatnią grupę glifów (reguła III)”;
+ta sama siatka (p₀ × g_line) i funkcja celu na TRAIN, 40 replikacji, te same cechy i reguła odtworzenia. Raportuję liczbę
+odtworzonych cech D6b i — wyłącznie informacyjnie — jakie byłoby rozstrzygnięcie D, gdyby D6b zastąpił D6.
+Kod: `methods/exploratory_s7.py`; wynik: `results/series7/exploratory_d6b.json`.

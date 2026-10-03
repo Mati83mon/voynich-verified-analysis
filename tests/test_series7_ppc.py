@@ -106,3 +106,15 @@ def test_self_citation_copies_locally(ctx):
     sc = G.generate("D6", None, 2, ctx, {"p0": 0.2, "g_line": 0.2})
     lat = G.generate("D1/2", "LAT", 2, ctx)
     assert P.features(sc, "sc")["F16"] < P.features(lat, "lat")["F16"]
+
+
+def test_length_controlled_self_citation(ctx):
+    """ES7-1 (post hoc): the length-controlled generator keeps tokens <= L95 (+1 for a prefix glyph) and stays shorter
+    than the registered, drifting D6 (synthetic control of the drift fix)."""
+    from methods import exploratory_s7 as X
+    lmax = X.l95(ctx)
+    c = X.generate_lc(ctx, 0.2, 0.3, lmax, 3000, "t-lc")
+    lens = [len(t) for t in c.tokens()]
+    assert max(lens) <= lmax + 1
+    d6 = G.generate("D6", None, 3, ctx, {"p0": 0.2, "g_line": 0.3}, n=3000)
+    assert np.mean(lens) < np.mean([len(t) for t in d6.tokens()])
