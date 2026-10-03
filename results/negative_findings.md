@@ -335,3 +335,90 @@ w wariancie rejestrowanym, podręcznik rachunków (Algorismus), a także wersety
 93 rękopisów ani żaden korpus zbiorczy. VMS zachowuje się pod tym względem jak wersy i rejestry, a nie jak tekst łamany
 mechanicznie w środku zdań; czym są jego wiersze — test nie rozstrzyga.
 Manuskrypt pozostaje nieodczytany.
+
+---
+
+# SERIA 4 — wyniki negatywne i ograniczenia (R8)
+
+Liczby: `results/series4/SUMMARY_S4.md`; decyzje: `results/series4/decisions.json`.
+
+## N20. Formuła na początku wiersza nie wyjaśnia zerowania zależności w niemieckich rejestrach
+
+**Formuły są:** Runtingerbuch i Landregister Sorau to dwa rękopisy o najwyższym odsetku wierszy otwieranych formułą
+spośród 96 (Φ_init = 0,468 i 0,424 na TEST, 0,568 i 0,300 na TRAIN; 90. percentyl populacji = 0,035; Φ_init > 0
+tylko w 26 rękopisach, ≥ 0,2 tylko w tych dwóch). Formuły: `It̄` (42% wierszy) i `ſvma` w Runtingerbuch, `Jt̄` (38%),
+`welch`, `Jtem` w Landregister; do tego formuły końcowe (Φ_fin 0,23 i 0,19: `R③`, `tag`, `helb`; `Jtem`, `hirſchaft`,
+`doͤrffe`). Mają też wysoką gęstość powtórzeń frazowych (R3 = 0,117 i 0,055 — 1. i 5. miejsce z 84 ocenianych). Algorismus:
+Φ_init = 0,070 (`Itm̄`, formalnie ≥ 90. percentyla, ale daleko poniżej progu 0,2), R3 = 0,007.
+
+**Ale nie one zerują zależność (decyzja pre-rejestrowana: BRAK MECHANIZMU FORMUŁOWEGO we wszystkich trzech, na TEST
+i na TRAIN):**
+
+| | pary A_F / A_C | adj′_a: wiersz od formuły | adj′_a: kontynuacja | D (p_D) | ρ*_A_C |
+|---|---|---|---|---|---|
+| Runtingerbuch TEST | 190 / 256 | 0,045 | 0,142 | 0,097 (0,13) | 0,31 |
+| Runtingerbuch TRAIN | 265 / 225 | 0,136 | 0,075 | −0,061 (0,76) | 0,22 |
+| Landregister TEST | 203 / 250 | 0,262 | 0,151 | −0,111 (0,91) | 0,29 |
+| Landregister TRAIN | 153 / 362 | 0,115 | 0,244 | 0,129 (0,22) | 0,51 |
+
+- Zależność przez granicę nie jest systematycznie mniejsza w parach, w których następny wiersz zaczyna się formułą;
+  kierunek różnicy odwraca się między połówkami TEST i TRAIN. Wiersze-kontynuacje też mają zależność przez granicę
+  wyraźnie słabszą niż w wierszu (ρ*_A_C = 0,31 i 0,29 na TEST). Przewidywanie R8.5 „formuła wyjaśnia reset” —
+  **chybione**.
+- Wiersz od formuły nie jest „ślepy” na poprzedni wiersz: w Landregister adj′_a = 0,26 bita (p = 0,0005) — to, czy
+  wiersz zaczyna `Jt̄`, `welch` czy `Jtem`, zależy od tego, czym kończy się wiersz poprzedni (koniec wpisu → nowa
+  formuła). To zależność strukturalna (wpis–wpis), nie złączeniowa.
+- Linia bazowa P4b-S liczona osobno dla podzbiorów pokazuje, skąd brał się silnie ujemny adj_a rejestrów w serii 3:
+  w wierszach od formuły adj_a = −1,31 (Runtingerbuch) i −0,98 (Landregister), w kontynuacjach −0,01 i 0,14 — to
+  obciążenie MI plug-in przy prawie stałym pierwszym glifie (porównanie obserwowanego wąskiego rozkładu z losowymi
+  tokenami po tasowaniu), nie „ujemna zależność”. Miara z permutacją Y (adj′_a) jest od tego wolna i ona rozstrzyga.
+- Wskazówka eksploracyjna (R8.4, bez progu decyzyjnego, bez korekty): w populacji rękopisów Δ rośnie z gęstością
+  powtórzeń frazowych w wierszu (Spearman R3–Δ = 0,31, p = 0,023, n = 54), nie z odsetkiem formuł początkowych
+  (Φ_init–Δ = 0,12, p = 0,35, n = 57). Kandydat na mechanizm w rejestrach: stałe zwroty **wewnątrz** wiersza
+  podnoszą zależność w wierszu (licznik), a nie formuła na granicy zeruje zależność przez granicę. **Nie testowane.**
+
+## N21. VMS nie ma formuł wierszowych ani powtarzanych fraz; receptury tylko nieznacznie „formułowe”
+
+- VMS TEST: Φ_init = 0 (żaden typ tokenu nie spełnia kryterium formuły początkowej), Φ_fin = 0; najczęstszy pierwszy
+  token wiersza `daiin` otwiera 4,3% wierszy. R3 na TEST = 0,000 we wszystkich sekcjach z wyjątkiem balneologii (0,0007):
+  w próbach po 120 wierszy praktycznie żaden trigram tokenów nie powtarza się 3 razy. VMS jest pod tym względem
+  przeciwieństwem rejestrów (R3 Runtingerbuch 0,117).
+- Receptury (S/B) TEST: Φ_init = 0,138 (`daiin` 5,1%, `saiin` 3,9%, `y` 2,8%, `dain` 2,0%) wobec 0 w zielniku A —
+  reguła R8.3 (iii) „receptury bardziej formułowe niż zielnik A” formalnie **spełniona** (różnica ≥ 0,1), ale na TRAIN
+  różnica wynosi 0,069 (nie replikuje się wg tej samej reguły), a Φ_init < 0,2. Test podziału w recepturach: obie grupy
+  par bez zależności przez granicę (adj′_a = −0,037 i −0,014; D = 0,024, p_D = 0,42) → BRAK MECHANIZMU FORMUŁOWEGO.
+  Reset VMS nie jest wyjaśniany formułami (reguła R8.3 (i): nie) — przewidywanie trafione.
+- Ważne zastrzeżenie do analogii „receptury = lista”: P4b nie bierze par, w których wiersz j+1 zaczyna akapit, więc
+  w VMS początki akapitów-„wpisów” (gwiazdki w recepturach) w ogóle nie wchodzą do testu — zerowanie mierzone jest
+  między wierszami **wewnątrz** akapitu, czyli między kontynuacjami.
+- Zielnik B (H/B) na TEST nie resetuje (159 par; adj_a = 0,092, ρ = 0,52, p_Δ = 0,062); na TRAIN za mało par do oceny.
+  Mała próba — nie wiem, czy to różnica sekcji, czy brak mocy.
+
+## N22. Ograniczenia serii 4
+
+1. **Wyjaśnianie znanego wyniku na oglądanych danych** (R8.0) — seria 4 nie jest niezależną replikacją.
+2. **Małe podzbiory par** (ok. 150–360 na podzbiór w rejestrach): kierunek różnicy A_F/A_C odwraca się między TEST
+   i TRAIN; wynik „brak mechanizmu formułowego” jest więc brakiem dowodu na mechanizm, z umiarkowaną mocą.
+3. **Formuły tylko na poziomie typu tokenu** (`It̄` ≠ `Jtem` ≠ `Item`); warianty zapisu, formuły dwuwyrazowe i formuły na
+   poziomie glifów nie są łączone. W rejestrach A_F zawiera kilka typów o różnych pierwszych glifach, więc Y w A_F nie
+   jest stały.
+4. **adj′ obejmuje zależność przez wspólny kontekst** sąsiednich wierszy (nie tylko złączeniową) — dlatego ρ* jest
+   zachowawcze dla resetu i nie jest identyczne z ρ z P4b.
+5. **Reguła R8.2 nie określała kolejności klas** — w kodzie: Φ_init < 0,2 → BRAK przed NIEOCENIANY (Algorismus i VMS
+   mają podzbiór A_F < 30 albo pusty); przypadek „ρ*_A_F ≥ 0,5 i ρ*_A_C ≥ 0,5” nie był objęty regułą (oznaczany jako
+   „poza regułą”; nie wystąpił w jednostkach decyzyjnych).
+6. **Percentyle przy remisach:** 70 z 96 rękopisów ma Φ_init = 0; percentyl jednostki z zerem (0,729) oznacza remis,
+   nie przewagę.
+7. Bramka rejestracji porównywała dotąd skrót całego pliku, co po dopisaniu R7 blokowało ponowne uruchomienie etapów
+   TEST serii 1 i 2; poprawione przed R8 (`2359dfc`, sprawdzenie „tekst zarejestrowany musi pozostać prefiksem pliku”).
+
+## Wniosek serii 4 (bez nadinterpretacji)
+
+Dwa rejestry, które zerują zależność na granicy wiersza, rzeczywiście są najbardziej „formułowe” w całym zbiorze
+(ok. 40% wierszy od „Item”, wysoka gęstość powtórzeń frazowych), ale pre-rejestrowany test nie potwierdził, że to
+formuła na początku wiersza wytwarza reset: na TEST wiersze-kontynuacje też mają zależność przez granicę poniżej
+połowy zależności w wierszu (ρ* = 0,31 i 0,29; na TRAIN w Landregister 0,51), a różnica między wierszami od formuły
+i kontynuacjami nie jest istotna i zmienia kierunek między połówkami. VMS ma ten sam podpis statystyczny
+przy braku formuł wierszowych i powtarzanych fraz, w zielniku A, recepturach i balneologii. Wspólny jest więc wynik
+miary, nie mechanizm widoczny na powierzchni tekstu; co go wytwarza w VMS — pozostaje otwarte. Manuskrypt pozostaje
+nieodczytany.

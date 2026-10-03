@@ -115,6 +115,29 @@ z formułowymi początkami wierszy, nie ma go żaden z korpusów zbiorczych (we 
 rejestrów brakiem wykrywalnej zależności przez granicę (p = 0,92 względem niezależności; rejestry p = 0,0005) — brak
 wykrycia przy 1456 parach, nie dowód braku.
 
+## Seria 4 (2026-10-03): czy reset w rejestrach wyjaśniają formuły wierszowe? (rejestracja R8)
+
+Rejestracja R8 (`025fab6`) przed kodem i obliczeniami; liczby: [`results/series4/SUMMARY_S4.md`](results/series4/SUMMARY_S4.md);
+omówienie: `positive_findings.md` (S4-1, S4-2), `negative_findings.md` (N20–N22). Dane były oglądane w seriach 2–3 —
+seria wyjaśnia znany wynik, nie jest niezależną replikacją.
+
+| TEST | Φ_init (wiersze od formuły) | R3 (powtórzenia fraz) | test podziału: formuła vs kontynuacja | decyzja R8.2 |
+|---|---|---|---|---|
+| Runtingerbuch | **0,468** (`It̄` 42%) — 1. z 96 | 0,117 — 1. z 84 | D = 0,097, p = 0,13; ρ*_kontynuacji 0,31 | brak mechanizmu formułowego |
+| Landregister Sorau | **0,424** (`Jt̄` 38%) — 2. z 96 | 0,055 — 5. z 84 | D = −0,111, p = 0,91; ρ*_kontynuacji 0,29 | brak mechanizmu formułowego |
+| Algorismus | 0,070 | 0,007 | podzbiór formułowy < 30 par | brak mechanizmu formułowego |
+| VMS | **0** | **0,000** | brak formuł | brak mechanizmu formułowego |
+| VMS receptury (S/B) | 0,138 (`daiin`, `saiin`, `y`, `dain`) | 0,000 | D = 0,024, p = 0,42 | brak mechanizmu formułowego |
+
+**Odpowiedź:** tak — dwa rejestry z resetem mają najwyższy odsetek formuł wierszowych w całym zbiorze (90. percentyl
+populacji = 0,035), ale pre-rejestrowany test **nie potwierdził**, że formuła wytwarza reset: wiersze-kontynuacje też
+mają zależność przez granicę poniżej połowy zależności w wierszu, a różnica formuła/kontynuacja jest nieistotna
+i odwraca kierunek między TEST i TRAIN (przewidywanie chybione). VMS ma ten sam podpis bez formuł i bez powtarzanych
+fraz, a reset występuje w zielniku A, recepturach i balneologii (TEST i TRAIN) — „listowość” receptur nie jest jego
+warunkiem; zielnik B (159 par) nie resetuje. Eksploracyjnie Δ w rękopisach rośnie z gęstością powtórzeń fraz wewnątrz
+wiersza (Spearman 0,31, p = 0,023), nie z formułą początkową (0,12, p = 0,35) — kandydat na mechanizm w rejestrach,
+nietestowany.
+
 Zaległe zadania (kontrola z pismem o alografii pozycyjnej, iluminowane zielniki, podział po składkach, Naibbe z regułą
 międzysłowną) — niewykonane, czekają na osobne zlecenie.
 
@@ -154,6 +177,10 @@ międzysłowną) — niewykonane, czekają na osobne zlecenie.
 | `1553b85` | generator raportu i `SUMMARY_S3.md` (wyniki rejestrowane) |
 | `47d9625`, `d0dbfc3` | kod E8 / E8e (post hoc) zacommitowany przed uruchomieniem |
 | `3ce4b57` → następne | wyniki E8, sekcja 4 raportu, dokumentacja serii 3 |
+| `2359dfc` | bramka rejestracji „tylko dopisywanie” (naprawa blokady ponownego uruchomienia serii 1–2) — przed R8 |
+| `025fab6` | **seria 4:** rejestracja R8 — przed kodem i obliczeniami serii 4 |
+| `9158b6c` | kod serii 4 i testy (tylko dane syntetyczne) |
+| `630fa24` → następne | wyniki serii 4, raport, dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -166,7 +193,7 @@ przed rejestracją R8.
 ```
 voynich-verified-analysis/
 ├── README.md, LICENSE, CHANGELOG.md
-├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7
+├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8
 ├── DATA_PROVENANCE.md           źródło, URL, data pobrania i SHA-256 każdego pliku danych
 ├── data/
 │   ├── raw/                     ZL3b-n.txt, IT2a-n.txt (jedyne dane manuskryptu)
@@ -175,7 +202,7 @@ voynich-verified-analysis/
 │   ├── split/folio_split.json   zamrożony podział foliów
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
-├── tests/                       62 testy pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
+├── tests/                       70 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
 ├── docs/ERRATA_voynich-morphemic-decryption.md
@@ -188,8 +215,10 @@ voynich-verified-analysis/
     ├── scan_check/              H0: pasy i wycinki skanów, odczyty, porównanie
     ├── series2/                 seria 2: train/, test/ (JSON + manifest), exploratory/ (E4–E7),
     │                            SUMMARY_S2.md, PER_MANUSCRIPT.md, MANUSCRIPTS.md
-    └── series3/                 seria 3: train/, test/ (P4b, NULL-SHUF-50, decyzje, manifest), exploratory/ (E8),
-                                 SUMMARY_S3.md
+    ├── series3/                 seria 3: train/, test/ (P4b, NULL-SHUF-50, decyzje, manifest), exploratory/ (E8),
+    │                            SUMMARY_S3.md
+    └── series4/                 seria 4: profiles, mechanism, sections_P4bS, nc_detector, decisions, manifest (JSON),
+                                 SUMMARY_S4.md
 ```
 
 ## Odtworzenie
@@ -197,7 +226,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 62 testy, ok. 5 min
+python -m pytest -q                          # 70 testów, ok. 6 min
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN
@@ -222,6 +251,10 @@ python -m analysis.run_series3 --stage test  # ok. 35 min (P4b, kalibracja, NULL
 python -m analysis.exploratory_s3            # E8a-E8d (post hoc), ok. 25 min
 python -m analysis.exploratory_s3 --part e8e # E8e, ok. 1 min
 python -m tools.make_report_s3               # SUMMARY_S3.md
+
+# seria 4
+python -m analysis.run_series4               # ok. 20 min na 2 rdzeniach (wymaga zacommitowanego kodu)
+python -m tools.make_report_s4               # SUMMARY_S4.md
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

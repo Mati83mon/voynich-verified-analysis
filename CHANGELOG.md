@@ -90,3 +90,17 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   kalibracje i daje 2 z 96 rękopisów z resetem (Runtingerbuch, Landregister Sorau); „0 po Holmie” w wyniku rejestrowanym było
   artefaktem rozdzielczości (B = 400). Dokumentacja: `positive_findings.md` S3-1–S3-2, `negative_findings.md`
   N17–N19, README.
+
+## [1.9.0] — 2026-10-03 — bramka rejestracji „tylko dopisywanie” (`2359dfc`)
+- `analysis/paths.py: registration_intact` — tekst zapisany przy TRAIN musi pozostać bajt w bajt prefiksem
+  `PRE_REGISTRATIONS.md`. Poprzednie porównanie skrótu całego pliku blokowało ponowne uruchomienie etapów TEST serii 1
+  i 2 po dopisaniu R7. 2 testy (dopisanie dozwolone, edycja i obcięcie wykrywane; skróty wszystkich trzech serii
+  zgodne).
+
+## [2.0.0] — 2026-10-03 — seria 4: formuły wierszowe a mechanizm resetu (`025fab6`, `9158b6c`, `630fa24` i następny)
+- Rejestracja R8 przed kodem; `analysis/formula_lines.py` (formuły pozycyjne Φ_init/Φ_fin, powtórzenia frazowe R3,
+  test podziału par przez granicę formuła/kontynuacja z permutacją etykiet, kontrole NC-D i NC-S),
+  `analysis/run_series4.py` (bramka: R8 obecna, kod zacommitowany), `tools/make_report_s4.py`; 6 testów (razem 70).
+- Wynik: Runtingerbuch i Landregister Sorau mają najwyższy odsetek formuł w zbiorze, ale formuła nie wyjaśnia resetu
+  (BRAK MECHANIZMU FORMUŁOWEGO we wszystkich jednostkach decyzyjnych, TEST i TRAIN); VMS bez formuł i powtórzeń,
+  reset w zielniku A, recepturach i balneologii.
