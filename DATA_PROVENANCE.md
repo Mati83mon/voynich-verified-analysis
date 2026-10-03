@@ -159,3 +159,22 @@ ICDAR 2021 Workshops (ASAR).
 Konwencje: BiblIA — spółgłoskowa transkrypcja z formami końcowymi (osobne znaki Unicode), wypełniacze wiersza
 w nawiasach kwadratowych, wstawki w okrągłych, znaki `'` `˙` `/` `:`; RASAM — litery bazowe Unicode (formy kontekstowe
 nie są kodowane, wyprowadzane z typów łączenia), `#` = nieczytelne.
+
+## Seria 7 (rejestracja R11) — źródła bez nowych plików danych tekstowych
+
+Seria 7 nie dodaje danych tekstowych: korzysta z ZL3b, IT2a, korpusów kontrolnych (`data/controls/`), korpusu
+dyplomatycznego (niemiecki, seria 2) i korpusu `allograph` (hebrajski, arabski, seria 6). Podziały tekstów jawnych
+i korpusów modeli języka: `controls/languages.py` i R11 §1. Żadnych danych z `voynich-morphemic-decryption`, z Vision API
+ani słowników YSHEDY.
+
+**Obrazy (tylko część E; pobierane na żądanie, nieredystrybuowane, pamięć podręczna `data/illustrations_cache/` poza git):**
+
+| źródło | dostęp | co zapisano w repozytorium |
+|---|---|---|
+| Beinecke MS 408 (Yale), manifest IIIF 2002046 | https://collections.library.yale.edu/manifests/2002046 | identyfikatory stron, adresy IIIF, wektory cech |
+| Heidelberg, Cod. Pal. germ. 311 i 583 | https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg311/manifest.json, …/cpg583/manifest.json | jw. |
+| Wellcome Collection, Catalogue API (obrazy) | https://api.wellcomecollection.org/catalogue/v2/images (zapytania w `illustration_analysis/sources.py`) | identyfikatory, tytuły źródeł, etykiety z tytułów, adresy IIIF, wektory cech |
+| Model `facebook/dinov2-small` (Hugging Face) | rewizja `ed25f3a31f…` (pełny skrót w `results/series7/illustrations/features_meta.json`) | tylko nazwa i rewizja; wagi w lokalnej pamięci podręcznej HF |
+
+Stan pul z chwili uruchomienia (2026-10-03): `results/series7/illustrations/pools.json`. API Wellcome może w przyszłości
+zwrócić inne rekordy — odtworzenie wymaga wtedy użycia zapisanego `pools.json` (runner używa go, jeśli istnieje).

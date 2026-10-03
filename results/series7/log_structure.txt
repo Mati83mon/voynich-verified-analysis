@@ -1,0 +1,3 @@
+[21:21:22] === stage structure
+[21:21:23] B: corpus evaluations
+[21:46:51] B: NULL-SHUF-10 and BANANA-10

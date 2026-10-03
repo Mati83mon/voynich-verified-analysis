@@ -1,0 +1,18 @@
+{
+ "conclusion_number": 2,
+ "conclusion": "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
+ "applied_pairs": [
+  "V1|LAT",
+  "V1|ITA",
+  "V1|DEU",
+  "V1|HEB",
+  "V1|ARA",
+  "V2|ITA",
+  "V2|DEU",
+  "V2|HEB",
+  "V2|ARA",
+  "V3|ITA",
+  "V3|HEB"
+ ],
+ "candidates_all_criteria": []
+}

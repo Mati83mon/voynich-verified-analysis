@@ -6,7 +6,8 @@ zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Nastę
 
 ## Status (2026-10-03)
 
-**Manuskrypt nie został odczytany.** Nie ustalono znaczenia żadnego słowa, języka ani szyfru. Repozytorium dokumentuje,
+**Manuskrypt nie został odczytany.** Nie ustalono znaczenia żadnego słowa, języka ani szyfru. Seria 7 (metody AI
+i kryptoanalizy, rejestracja R11) kończy się wnioskiem **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**. Repozytorium dokumentuje,
 które właściwości tekstu są realne (przetrwały test na odłożonych foliach, korektę na wielokrotne porównania i kontrole
 negatywne), a które nie.
 
@@ -189,6 +190,26 @@ przechodzą BANANA-50 (Q2: nie, N28). Jedyny wynik pozytywny serii: bardzo mały
 Zaległe zadania (iluminowane zielniki, podział po składkach, Naibbe z regułą międzysłowną) — niewykonane, czekają na
 osobne zlecenie.
 
+## Seria 7 (2026-10-03): metody AI i kryptoanalizy (rejestracja R11, plik `R10_AI_DECIPHERMENT.md`)
+
+Zlecenie nazywało tę fazę „serią 6” i plikiem `R10_AI_DECIPHERMENT.md`; w numeracji repozytorium to seria 7 / R11.
+Rejestracja (`48fab9e`) przed kodem (`cd25481`) i obliczeniami; odchylenia D1–D9 zapisane przed obliczeniami, których
+dotyczą; ES7-1 post hoc. Liczby: [`results/series7/SUMMARY_S7.md`](results/series7/SUMMARY_S7.md); wnioski:
+[`results/series7/CONCLUSIONS_S7.md`](results/series7/CONCLUSIONS_S7.md); wyniki negatywne:
+[`negative_results/`](negative_results/); przegląd metod: [`methods/REVIEW.md`](methods/REVIEW.md); kolekcje ilustracji:
+[`illustration_analysis/COLLECTIONS.md`](illustration_analysis/COLLECTIONS.md).
+
+| część | metoda | wynik |
+|---|---|---|
+| A | przegląd metod (odczyt nienadzorowany, MCMC/wyżarzanie, CipherGAN, seq2seq, języki zaginione, HMM, PCFG, VAE/MLM, modele generatywne) | wybrane 2: HMM klas słów (B) i solver podstawieniowy z wyżarzaniem (C) |
+| B | HMM klas słów bez języka docelowego (pozycja w wierszu, sekcja, ręka) | wykryte: klasy (Δ 1,317 bita/token), pozycja w wierszu (0,107), ręka (0,068); niewykryte: kolejność sąsiadów (NULL-SHUF-10 10/10), sekcja; klasy niestabilne |
+| C | solver: monoalfabetyczny, homofoniczny, pozycyjny × LM łaciny, włoskiego, niemieckiego, hebrajskiego, arabskiego | kalibracja zaliczona dla 11 z 15 par; na VMS **0/22** konfiguracji przekracza próg „solve-like” |
+| D | kontrole predykcyjne 7 rodzin mechanizmów (język, homofonia, reguła pozycyjna, Naibbe, Naibbe-L, self-citation, hybryda) | **nierozstrzygnięte** — najlepiej 4/16 cech; efektów wiersza VMS nie odtwarza żaden model |
+| E | ilustracje (DINOv2): 3 poziomy twierdzeń, kontrola losowych niepowiązanych roślin | poziom 2 zablokowany (kalibracja przednowoczesna niewykonalna); poziom 1 = podobieństwo układu strony, nie roślin |
+
+**Wniosek końcowy R11 (jeden z trzech zarejestrowanych): 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje
+odczytu”.** Szczegóły „co model wykrył / czego nie wykrył / czego nie wolno wnioskować”: `CONCLUSIONS_S7.md`.
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -199,6 +220,9 @@ osobne zlecenie.
 - Projekt H12 i przedział w H4 poprawiono (R2–R4); R4 powstała po obejrzeniu wyników TRAIN (przed TEST).
 - Odczyt skanów (H0) wykonał model językowy znający hipotezę; wycinki są w `results/scan_check/` do weryfikacji.
 - Jeden losowy podział foliów (ziarno 1912); H11 miesza sekcję z ręką pisarską tam, gdzie się pokrywają.
+- Seria 7: TEST VMS był wcześniej używany do ewaluacji (nie do dopasowania); progi ARI a priori; K HMM na górnej granicy
+  siatki; generatory D6 i D7 obciążone wadami implementacji; najważniejsze zielniki referencyjne niedostępne z tej sesji
+  (pełna lista: `negative_results/NEGATIVE_RESULTS_S7.md`, N38).
 
 ## Jak to jest zbudowane (chronologia w historii gita)
 
@@ -235,6 +259,11 @@ osobne zlecenie.
 | `dc4f18e` | **seria 6:** dane hebrajskie i arabskie (tylko wybór wierszy i liczności) + rejestracja R10 — przed kodem analiz |
 | `5e152b3` | kod serii 6 i testy (tylko dane syntetyczne) |
 | `b80d84a` → następne | wyniki serii 6, raport, dokumentacja |
+| `48fab9e` 18:36 UTC | **seria 7:** rejestracja R11 (`R10_AI_DECIPHERMENT.md`), przegląd metod, inwentarz kolekcji — przed kodem i obliczeniami |
+| `cd25481` 20:18 UTC | kod serii 7 i testy (tylko dane syntetyczne) + odchylenia D1–D8 zapisane przed obliczeniami |
+| `3adac99` | naprawa błędu E1 (pula ilustracji) przed jakąkolwiek statystyką E; odchylenie D9 |
+| `7b938f6` | ES7-1 (post hoc) zapisana po dopasowaniu D6 na TRAIN, przed obejrzeniem wyników D na TEST |
+| następne | wyniki serii 7, raport, dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -248,7 +277,8 @@ i brak niezacommitowanych zmian w `analysis/`, `tools/`, `tests/`.
 ```
 voynich-verified-analysis/
 ├── README.md, LICENSE, CHANGELOG.md
-├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10
+├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10; seria 7: odsyłacz R11
+├── R10_AI_DECIPHERMENT.md       seria 7: rejestracja R11 (metody AI i kryptoanalizy) + odchylenia D1–D9 + ES7-1
 ├── DATA_PROVENANCE.md           źródło, URL, data pobrania i SHA-256 każdego pliku danych
 ├── data/
 │   ├── raw/                     ZL3b-n.txt, IT2a-n.txt (jedyne dane manuskryptu)
@@ -258,6 +288,11 @@ voynich-verified-analysis/
 │   ├── split/folio_split.json   zamrożony podział foliów
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
+├── methods/                     seria 7: przegląd metod (REVIEW.md), HMM klas słów, model języka KN, solver, generatory, PPC
+├── controls/                    seria 7: normalizacja tekstów 5 języków, BANANA-V, MONO-LAT, NAI-L, pseudo-sekcje
+├── calibration/                 seria 7: szyfry o znanym kluczu K1–K4, protokół kalibracji i kryteria C1–C6
+├── illustration_analysis/       seria 7: moduł obrazów (oddzielny), COLLECTIONS.md, pule IIIF/Wellcome, DINOv2, 3 poziomy twierdzeń
+├── negative_results/            seria 7: wyniki negatywne i błędy implementacji
 ├── tests/                       84 testy pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
@@ -276,8 +311,11 @@ voynich-verified-analysis/
     ├── series4/                 seria 4: profiles, mechanism, sections_P4bS, nc_detector, decisions, manifest (JSON),
     │                            SUMMARY_S4.md
     ├── series5/                 seria 5: removal, controls, population, decisions, manifest (JSON), SUMMARY_S5.md
-    └── series6/                 seria 6: p5_main, positive_control, controls_runs, p5_manuscripts, decisions, manifest,
-                                 SUMMARY_S6.md
+    ├── series6/                 seria 6: p5_main, positive_control, controls_runs, p5_manuscripts, decisions, manifest,
+    │                            SUMMARY_S6.md
+    └── series7/                 seria 7: structure, calibration, solve_vms, ppc, d6_fit, exploratory_d6b, decisions, manifest
+                                 (JSON), cache/ (każdy przebieg), illustrations/ (pule, wektory cech, wyniki),
+                                 SUMMARY_S7.md, CONCLUSIONS_S7.md
 ```
 
 ## Odtworzenie
@@ -323,6 +361,10 @@ python -m tools.make_report_s5               # SUMMARY_S5.md
 bash tools/fetch_allograph.sh /tmp/allo      # RASAM (przypięty commit), BiblIA (MD5 z Zenodo), ArabicShaping 15.1
 python -m analysis.run_series6               # ok. 56 min na 2 rdzeniach (w tym NULL-SHUF-50 i BANANA-50)
 python -m tools.make_report_s6               # SUMMARY_S6.md
+
+# seria 7 — jedno polecenie (bramka: R10_AI_DECIPHERMENT.md przed kodem w git; przebiegi w results/series7/cache/)
+bash tools/reproduce_series7.sh              # calibrate (ok. 56 min) → structure (31 min) → solve (9 min) → ppc (29 min)
+                                             # → ilustracje (sieć + torch CPU, ok. 16 min) → ES7-1 (5 min) → raport
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

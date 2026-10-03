@@ -625,3 +625,66 @@ przechodzi kontrole) nie jest więc zwykłą alografią słowną — w obu spraw
 wiersza. Wypełniacze i znaki końca wiersza w rękopisach hebrajskich dają efekt widoczny punktowo, ale nieodróżnialny
 od artefaktu długości tokenów i mniejszy niż w VMS. Ujawnione przy okazji: P5 bywa źle skalibrowany na nowych
 korpusach (kontrole w hebrajskim i BANANA-50 dla P5b niezaliczone). Manuskrypt pozostaje nieodczytany.
+
+---
+
+# Seria 7 (rejestracja R11, `R10_AI_DECIPHERMENT.md`): metody AI i kryptoanalizy
+
+Pełne opisy: [`negative_results/NEGATIVE_RESULTS_S7.md`](../negative_results/NEGATIVE_RESULTS_S7.md); liczby:
+[`results/series7/SUMMARY_S7.md`](series7/SUMMARY_S7.md); błędy implementacji:
+[`negative_results/IMPLEMENTATION_ERRORS_S7.md`](../negative_results/IMPLEMENTATION_ERRORS_S7.md).
+
+## N30. Solver podstawieniowy: żadna z 22 konfiguracji nie osiąga na VMS progu „solve-like” (C1: 0/22)
+
+Najbliżej: wariant pozycyjny z modelem hebrajskim, mediana G_TEST 0,513 (U2) i 0,419 (U1) wobec τ = 0,681; 14 z 22
+median jest ujemnych. Kandydackiej hipotezy odszyfrowania nie ma; kryteria C5–C7 nie były uruchamiane.
+
+## N31. Kalibracja: V2·LAT, V3·LAT, V3·DEU, V3·ARA niezaliczone — te hipotezy pozostają nietestowane
+
+V2/V3 z łacińskim LM: przebiegi zerowe przewyższają prawdziwe szyfry (G do 3,285 i 2,038); V3·DEU i V3·ARA: odzysk klucza
+0,779 i 0,037 (mediany).
+
+## N32. Miara G jest podatna na zdegenerowane klucze wiele-do-jednego
+
+Tekst losowy odszyfrowany jako same `x` dostaje z LM Pliniusza (liczby rzymskie) G = 3,284. Próg musi pochodzić z
+przebiegów zerowych; sama wartość G nie świadczy o odczycie.
+
+## N33. „Zależność sąsiednia” HMM to współwystępowanie klas w wierszu, nie kolejność
+
+Δ_dep = 0,160 [0,124; 0,202], ale po tasowaniu w wierszach zostaje 0,105–0,146 w 10/10 ziarnach (NULL-SHUF-10 niezaliczona).
+
+## N34. Sekcja nie zmienia wykrywalnie następstwa klas (ZL3b 0,022 [−0,008; 0,050], p_Holm 0,076)
+
+## N35. Klasy HMM niestabilne (ARI_seed 0,481, ARI_half 0,275); K = 16 na górnej granicy siatki
+
+Opisy klas w `structure.json` (np. klasa wzbogacona 36× na początku akapitu) nie są wynikiem tej serii.
+
+## N36. Żaden mechanizm nie odtwarza VMS (część D): najlepiej 4/16 cech; rozstrzygnięcie „nierozstrzygnięte”
+
+Cech F2, F8, F9, F10, F12, F16 nie odtworzyła żadna z 26 konfiguracji. Zarejestrowany generator self-citation dryfuje
+(wada implementacji); wersja z kontrolą długości (ES7-1, post hoc) — 2/16. D7 zawyża efekty krawędzi przez mieszanie
+alfabetów.
+
+## N37. Ilustracje: poziom 2 zablokowany (E-CAL-2 niewykonalna), poziom 1 = układ strony, nie rośliny
+
+Poziom 1 istotny tylko przy statystyce marginesu (odchylenie D8, p = 0,002); statystyka zarejestrowana pierwotnie
+p = 0,360, cechy HSV + HOG p = 0,255; strony VMS spoza sekcji zielnikowej trafiają w 100% do tej samej puli.
+Najważniejsze zielniki referencyjne były z tej sesji niedostępne.
+
+## N38. Ograniczenia serii 7
+
+1. TEST VMS używany do ewaluacji w seriach 1–6 (nigdy do dopasowania modeli tej serii).
+2. Progi ARI ustalone a priori bez kalibracji; bootstrap kontrol jednodokumentowych po akapitach (D1).
+3. D3/D4/D7 z liczbą symboli kalibracji, nie z S = 18 (D2); D6 i D7 obciążone wadami implementacji (N36).
+4. Mały korpus LM łaciny (Pliniusz NH XVI) z liczbami rzymskimi.
+5. Brak przewidywań zapisanych przed obliczeniem (R11 ich nie zawiera) — nie da się ocenić trafności oczekiwań.
+6. Manifest etapu `calibrate` zapisał HEAD z końca etapu (błąd E2; bez wpływu na liczby).
+
+## Wniosek serii 7 (bez nadinterpretacji)
+
+Najlepiej zbadana metoda nienadzorowanego odczytu (wyżarzanie z modelem języka) działa na szyfrach tej długości w pięciu
+językach — i nie znajduje w VMS prostego podstawienia żadnego z nich. Model struktury bez języka docelowego potwierdza,
+że pozycja w wierszu i etykieta ręki zmieniają statystykę następstwa słów, ale klasy słów są niestabilne i nie mają
+interpretacji. Żaden minimalny model mechanizmu (język, szyfr, Naibbe, kopiowanie) nie odtwarza cech wiersza VMS.
+Analiza obrazów nie wychodzi poza podobieństwo układu strony. Wniosek R11: **„Metoda wykrywa strukturę/statystykę,
+ale nie daje odczytu”**. Manuskrypt pozostaje nieodczytany.

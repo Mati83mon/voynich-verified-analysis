@@ -1,0 +1,183 @@
+{
+ "primary_dino": {
+  "calibration": {
+   "E-CAL-1": {
+    "n_labelled": 400,
+    "n_queries": 193,
+    "n_labels": 277,
+    "recall_at_10": 0.5077720207253886,
+    "MRR": 0.3177190169613619,
+    "null_recall_mean": 0.05439454195263543,
+    "null_recall_q95": 0.08808290155440414,
+    "p": 0.000999000999000999,
+    "feasible": true,
+    "passes": true,
+    "t_precision_0.5": 0.7971073389053345,
+    "n_positive_pairs": 219,
+    "n_near_duplicate_positive_pairs": 1,
+    "label": "E-CAL-1"
+   },
+   "E-CAL-2": {
+    "n_labelled": 52,
+    "n_queries": 0,
+    "n_labels": 52,
+    "feasible": false,
+    "passes": false
+   }
+  },
+  "level1": {
+   "pools": [
+    "EUR-MS",
+    "EUR-PRINT",
+    "CHN",
+    "MOD-BOT"
+   ],
+   "assignment_share": {
+    "EUR-MS": 0.7310924369747899,
+    "EUR-PRINT": 0.058823529411764705,
+    "CHN": 0.05042016806722689,
+    "MOD-BOT": 0.15966386554621848
+   },
+   "top_pool": "EUR-MS",
+   "top_margin": 0.025317118448369643,
+   "margins": {
+    "EUR-MS": 0.025317118448369643,
+    "EUR-PRINT": -0.05852427652903965,
+    "CHN": -0.057761058837425806,
+    "MOD-BOT": -0.0852736404963902
+   },
+   "top_share": 0.7310924369747899,
+   "p": 0.001998001998001998,
+   "significant": true,
+   "p_registered_share_statistic": 0.3596403596403596,
+   "positive_control_share_MOD_BOT": 1.0,
+   "positive_control_passes": true,
+   "layout_control_assignment": {
+    "EUR-MS": 1.0,
+    "EUR-PRINT": 0.0,
+    "CHN": 0.0,
+    "MOD-BOT": 0.0
+   },
+   "claim_allowed": true,
+   "mean_pool_scores": {
+    "EUR-MS": 0.6075939779021159,
+    "EUR-PRINT": 0.5592937962848599,
+    "CHN": 0.5604432390517547,
+    "MOD-BOT": 0.5272385926306749
+   }
+  },
+  "level2": {
+   "status": "zablokowany — kalibracja E-CAL-1 i/lub E-CAL-2 niezaliczona lub niewykonalna",
+   "candidates": []
+  },
+  "level3": {
+   "status": "niewykonywany w tej serii (R11 §E.4)"
+  }
+ },
+ "auxiliary_classical": {
+  "calibration": {
+   "E-CAL-1": {
+    "n_labelled": 400,
+    "n_queries": 193,
+    "n_labels": 277,
+    "recall_at_10": 0.18134715025906736,
+    "MRR": 0.08399143421078614,
+    "null_recall_mean": 0.0550160323359466,
+    "null_recall_q95": 0.08808290155440414,
+    "p": 0.000999000999000999,
+    "feasible": true,
+    "passes": true,
+    "t_precision_0.5": Infinity,
+    "n_positive_pairs": 219,
+    "n_near_duplicate_positive_pairs": 10,
+    "label": "E-CAL-1"
+   },
+   "E-CAL-2": {
+    "n_labelled": 52,
+    "n_queries": 0,
+    "n_labels": 52,
+    "feasible": false,
+    "passes": false
+   }
+  },
+  "level1": {
+   "pools": [
+    "EUR-MS",
+    "EUR-PRINT",
+    "CHN",
+    "MOD-BOT"
+   ],
+   "assignment_share": {
+    "EUR-MS": 0.36134453781512604,
+    "EUR-PRINT": 0.008403361344537815,
+    "CHN": 0.008403361344537815,
+    "MOD-BOT": 0.6218487394957983
+   },
+   "top_pool": "MOD-BOT",
+   "top_margin": 0.0026648390192945464,
+   "margins": {
+    "EUR-MS": -0.003484365319003578,
+    "EUR-PRINT": -0.015043334800656102,
+    "CHN": -0.04628008002994441,
+    "MOD-BOT": 0.0026648390192945464
+   },
+   "top_share": 0.6218487394957983,
+   "p": 0.2547452547452547,
+   "significant": false,
+   "p_registered_share_statistic": 0.8111888111888111,
+   "positive_control_share_MOD_BOT": 1.0,
+   "positive_control_passes": true,
+   "layout_control_assignment": {
+    "EUR-MS": 0.5666666666666667,
+    "EUR-PRINT": 0.13333333333333333,
+    "CHN": 0.23333333333333334,
+    "MOD-BOT": 0.06666666666666667
+   },
+   "claim_allowed": false,
+   "mean_pool_scores": {
+    "EUR-MS": 0.9219241327598315,
+    "EUR-PRINT": 0.9125537361417498,
+    "CHN": 0.8812947508667698,
+    "MOD-BOT": 0.925285652905953
+   }
+  },
+  "level2": {
+   "status": "zablokowany — kalibracja E-CAL-1 i/lub E-CAL-2 niezaliczona lub niewykonalna",
+   "candidates": []
+  },
+  "level3": {
+   "status": "niewykonywany w tej serii (R11 §E.4)"
+  }
+ },
+ "counts": {
+  "VMS-H": 119,
+  "VMS-OTHER": 30,
+  "level": {
+   "EUR-MS": 150,
+   "EUR-PRINT": 69,
+   "CHN": 60,
+   "MOD-BOT": 150
+  },
+  "calibration": {
+   "CHN": 60,
+   "MOD-BOT": 400
+  },
+  "modbot_holdout": 50,
+  "full": {
+   "EUR-MS": 253,
+   "EUR-PRINT": 69,
+   "CHN": 60,
+   "MOD-BOT": 591
+  },
+  "cropped_share": 0.8797327394209354
+ },
+ "model": {
+  "id": "facebook/dinov2-small",
+  "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+ },
+ "registration_commit": "48fab9ea2a4133851b5a2ab1d1e8a00c3af02457",
+ "code_commit": "cd25481458625cedb21b236428984f886a5dc641",
+ "git_head_at_run": "3adac9947587dc0923c76d250cd278e9eed3cf80",
+ "finished_utc": "2026-10-03T20:40:51+00:00",
+ "runtime_s": 950.2
+}

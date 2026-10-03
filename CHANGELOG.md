@@ -131,3 +131,22 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   niealograficzny; kontrole P5 na tych korpusach często niezaliczone (P5a w hebrajskim, BANANA-50 dla P5b we wszystkich
   wariantach); wypełniacze i znaki BiblIA P5b 0,104, BANANA-50 niezaliczona (Q2: nie). Poprawki po niezależnej
   weryfikacji faktów (16 pozycji w tekstach; liczby bez zmian).
+
+## [3.0.0] — 2026-10-03 — seria 7: metody AI i kryptoanalizy (rejestracja R11, `R10_AI_DECIPHERMENT.md`; `48fab9e`, `cd25481` i następne)
+- Zadanie A: `methods/REVIEW.md` — źródłowy przegląd metod i wybór dwóch do implementacji; `illustration_analysis/COLLECTIONS.md`
+  — inwentarz kolekcji ze statusem dostępności. Rejestracja R11 przed jakimkolwiek kodem; odsyłacz w `PRE_REGISTRATIONS.md`.
+- Nowe katalogi: `methods/` (HMM klas słów z jądrem forward–backward w numbie, model języka Kneser–Neya, solver
+  z wyżarzaniem V1/V2/V3, generatory D0–D7, cechy F1–F16 i reguła PPC), `controls/` (normalizacja LAT/ITA/DEU/HEB/ARA,
+  BANANA-V, MONO-LAT, NAI-L, pseudo-sekcje), `calibration/` (szyfry K1–K4, protokół i kryteria C1–C6),
+  `illustration_analysis/` (moduł obrazów: pule IIIF/Wellcome, DINOv2-small, kalibracja retrieval, poziomy 1–3),
+  `negative_results/`. `analysis/run_series7.py` (bramka chronologii git, cache przebiegów), `tools/make_report_s7.py`,
+  `tools/reproduce_series7.sh`, `methods/exploratory_s7.py` (ES7-1, post hoc). 50 testów (razem 134).
+- Odchylenia D1–D9 zapisane przed obliczeniami, których dotyczą (m.in. D2: S = 18 < każdy alfabet → D3/D4/D7 z liczbą
+  symboli kalibracji; D8: statystyka poziomu 1 zmieniona po teście syntetycznym wykazującym brak mocy zarejestrowanej).
+- Wyniki: kalibracja solvera zaliczona dla 11 z 15 par; na VMS 0/22 konfiguracji „solve-like”; HMM wykrywa klasy,
+  pozycję w wierszu i rękę, ale klasy są niestabilne, a „zależność sąsiednia” to współwystępowanie (NULL-SHUF-10 10/10);
+  PPC nierozstrzygnięte (najlepiej 4/16 cech); ilustracje: poziom 2 zablokowany, poziom 1 = układ strony. Wniosek
+  R11: **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**.
+- Błędy implementacji (opisane w `negative_results/IMPLEMENTATION_ERRORS_S7.md`): E1 — tytuły Wellcome w NFD (naprawione
+  przed jakąkolwiek statystyką E); E2 — manifest etapu `calibrate` zapisał HEAD z końca etapu (bez wpływu na liczby;
+  runner zapisuje teraz `head_at_start`). Test DINOv2 korzysta z rewizji zapisanej przez przebieg E.

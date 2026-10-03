@@ -1,0 +1,368 @@
+{
+ "corpus": "LAT-P",
+ "unit": "paragraph",
+ "n_train": 4514,
+ "n_test": 4440,
+ "K_selection": {
+  "cv_bits": {
+   "2": 22.99671757791267,
+   "4": 22.663935887415708,
+   "8": 22.53410642750396,
+   "12": 22.58470370098561,
+   "16": 22.36831911221801
+  },
+  "K": 16
+ },
+ "K": 16,
+ "bits": {
+  "M0": 22.829342757003868,
+  "B1": 21.141466698299276,
+  "B0": 21.009375593560748,
+  "B1ind": 20.864290543632197,
+  "B2s": 21.18517819785863,
+  "B2h": 21.167671545576674
+ },
+ "deltas": {
+  "class": {
+   "delta": 1.6878760587045925,
+   "ci": [
+    1.5440468032686978,
+    1.838354268948819
+   ],
+   "p": 0.000999000999000999,
+   "lower_gt0": true
+  },
+  "pos": {
+   "delta": -0.13209110473852803,
+   "ci": [
+    -0.2068548858326345,
+    -0.05915963667143211
+   ],
+   "p": 0.999000999000999,
+   "lower_gt0": false
+  },
+  "dep": {
+   "delta": -0.2771761546670781,
+   "ci": [
+    -0.3471133237046723,
+    -0.2025785621194447
+   ],
+   "p": 1.0,
+   "lower_gt0": false
+  },
+  "sec": {
+   "delta": -0.04371149955935394,
+   "ci": [
+    -0.06648969270272138,
+    -0.018656083631187762
+   ],
+   "p": 1.0,
+   "lower_gt0": false
+  },
+  "hand": {
+   "delta": -0.026204847277398358,
+   "ci": [
+    -0.049196166761857896,
+    -0.004024821247265554
+   ],
+   "p": 0.99000999000999,
+   "lower_gt0": false
+  }
+ },
+ "fits": {
+  "M0": [
+   {
+    "init": "random0",
+    "objective": -72977.95617338312,
+    "n_iter": 2
+   }
+  ],
+  "B1": [
+   {
+    "init": "random0",
+    "objective": -69307.07020676634,
+    "n_iter": 168
+   },
+   {
+    "init": "random1",
+    "objective": -69366.4017481272,
+    "n_iter": 240
+   },
+   {
+    "init": "random2",
+    "objective": -69220.73631819549,
+    "n_iter": 127
+   },
+   {
+    "init": "random3",
+    "objective": -69311.76028632019,
+    "n_iter": 155
+   },
+   {
+    "init": "random4",
+    "objective": -69264.9772607118,
+    "n_iter": 96
+   }
+  ],
+  "B0": [
+   {
+    "init": "random0",
+    "objective": -68716.3006988498,
+    "n_iter": 155
+   },
+   {
+    "init": "random1",
+    "objective": -68809.91608447873,
+    "n_iter": 160
+   },
+   {
+    "init": "random2",
+    "objective": -68835.25624984675,
+    "n_iter": 230
+   },
+   {
+    "init": "random3",
+    "objective": -68823.45789273987,
+    "n_iter": 164
+   },
+   {
+    "init": "random4",
+    "objective": -68764.96894496097,
+    "n_iter": 111
+   },
+   {
+    "init": "derived0",
+    "objective": -68719.60213989593,
+    "n_iter": 52
+   }
+  ],
+  "B1ind": [
+   {
+    "init": "random0",
+    "objective": -68626.22006247417,
+    "n_iter": 96
+   },
+   {
+    "init": "random1",
+    "objective": -68653.29435118906,
+    "n_iter": 104
+   },
+   {
+    "init": "random2",
+    "objective": -68390.18810941483,
+    "n_iter": 104
+   },
+   {
+    "init": "random3",
+    "objective": -68809.48490991995,
+    "n_iter": 127
+   },
+   {
+    "init": "random4",
+    "objective": -68645.92524825998,
+    "n_iter": 249
+   },
+   {
+    "init": "derived0",
+    "objective": -68562.94676995362,
+    "n_iter": 99
+   }
+  ],
+  "B2s": [
+   {
+    "init": "random0",
+    "objective": -73283.46036610335,
+    "n_iter": 158
+   },
+   {
+    "init": "random1",
+    "objective": -73442.35189416158,
+    "n_iter": 126
+   },
+   {
+    "init": "random2",
+    "objective": -73435.00014251466,
+    "n_iter": 100
+   },
+   {
+    "init": "random3",
+    "objective": -73433.393755322,
+    "n_iter": 112
+   },
+   {
+    "init": "random4",
+    "objective": -73299.03626915284,
+    "n_iter": 221
+   },
+   {
+    "init": "derived0",
+    "objective": -73068.51509387065,
+    "n_iter": 70
+   }
+  ],
+  "B2h": [
+   {
+    "init": "random0",
+    "objective": -74694.65585532936,
+    "n_iter": 114
+   },
+   {
+    "init": "random1",
+    "objective": -74367.20624799539,
+    "n_iter": 172
+   },
+   {
+    "init": "random2",
+    "objective": -74333.50354887304,
+    "n_iter": 140
+   },
+   {
+    "init": "random3",
+    "objective": -74612.0382177699,
+    "n_iter": 113
+   },
+   {
+    "init": "random4",
+    "objective": -74315.31945286933,
+    "n_iter": 102
+   },
+   {
+    "init": "derived0",
+    "objective": -74237.52502982393,
+    "n_iter": 46
+   }
+  ]
+ },
+ "stability": {
+  "ARI_seed_median": 0.1571012162867138,
+  "ARI_seed_pairs": [
+   0.18667600955050348,
+   0.15599933155080214,
+   0.1424490759927452,
+   0.17574547643945876,
+   0.15820310102262544,
+   0.15144043353755504,
+   0.26607148470654807,
+   0.25230780937645153,
+   0.15160033869602033,
+   0.13821599746973
+  ],
+  "ARI_half": 0.14096385542168674,
+  "n_types_half": 31
+ },
+ "classes_best": {
+  "arbores": 14,
+  "et": 2,
+  "ab": 0,
+  "etiam": 2,
+  "quae": 8,
+  "ac": 0,
+  "sine": 6,
+  "arbore": 14,
+  "aut": 0,
+  "ad": 6,
+  "ita": 4,
+  "cum": 2,
+  "uero": 5,
+  "circa": 5,
+  "non": 12,
+  "his": 0,
+  "ut": 5,
+  "ne": 7,
+  "quidem": 0,
+  "omni": 14,
+  "quod": 8,
+  "fuit": 2,
+  "magis": 12,
+  "ex": 2,
+  "est": 2,
+  "tantum": 1,
+  "nec": 3,
+  "quoniam": 8,
+  "in": 4,
+  "esse": 7,
+  "semper": 6,
+  "quoque": 8,
+  "genera": 3,
+  "sunt": 11,
+  "alia": 13,
+  "robur": 7,
+  "nasci": 7,
+  "ubi": 5,
+  "folia": 8,
+  "a": 13,
+  "quibusdam": 9,
+  "quam": 8,
+  "ea": 2,
+  "nisi": 15,
+  "aliis": 0,
+  "sicut": 11,
+  "qui": 8,
+  "sed": 6,
+  "atque": 12,
+  "e": 7,
+  "ipsa": 4,
+  "fieri": 5,
+  "autem": 0,
+  "cupressus": 15,
+  "diximus": 15,
+  "arbor": 14,
+  "cortex": 2,
+  "fructu": 6,
+  "usus": 3,
+  "eius": 14,
+  "maxime": 15,
+  "nascitur": 7,
+  "pro": 15,
+  "genus": 3,
+  "picea": 12,
+  "uocant": 5,
+  "larix": 10,
+  "folio": 11,
+  "piceae": 12,
+  "abieti": 0,
+  "materie": 12,
+  "totum": 13,
+  "iam": 2,
+  "haec": 3,
+  "ceteris": 12,
+  "item": 0,
+  "colore": 14,
+  "si": 6,
+  "alii": 0,
+  "inter": 1,
+  "sit": 6,
+  "materies": 12,
+  "genere": 3,
+  "foliis": 8,
+  "enim": 7,
+  "buxo": 9,
+  "de": 14,
+  "materiae": 12,
+  "arborum": 14,
+  "quaedam": 8,
+  "quibus": 9,
+  "modo": 7,
+  "sic": 11,
+  "oleae": 14,
+  "hederae": 3,
+  "ante": 9,
+  "mirum": 4,
+  "apud": 6,
+  "arboribus": 14,
+  "tamen": 4,
+  "ideo": 0,
+  "omnibus": 14,
+  "earum": 2,
+  "ob": 4,
+  "id": 4,
+  "hoc": 3,
+  "omnia": 14,
+  "natura": 7,
+  "facile": 11,
+  "qua": 8,
+  "propter": 1,
+  "pars": 12
+ },
+ "runtime_s": 60.7
+}

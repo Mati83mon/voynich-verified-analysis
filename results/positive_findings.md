@@ -319,3 +319,43 @@ i niezwiązany z formami liter. **Zastrzeżenie:** widać go tylko w korpusie zb
 nie ma P5a z dolną granicą > 0 w żadnym wariancie, a 11 z 16 estymat ARA-AL jest ujemnych (w tym dwóch największych
 rękopisów, MS.ARA.1977 i 609: −0,009); dopasowania pojedynczych rękopisów mają mniejsze próby i inne alfabety, więc nie
 są wprost porównywalne. Źródła efektu nie badałem.
+
+---
+
+# Seria 7 (rejestracja R11, `R10_AI_DECIPHERMENT.md`): metody AI i kryptoanalizy
+
+Liczby: [`results/series7/SUMMARY_S7.md`](series7/SUMMARY_S7.md); wnioski i zastrzeżenia:
+[`results/series7/CONCLUSIONS_S7.md`](series7/CONCLUSIONS_S7.md). **Żaden z tych wyników nie jest odczytem.**
+Wniosek R11: „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.
+
+## S7-1. Solver podstawieniowy jest skalibrowany dla 11 par (wariant|język) na tekstach długości VMS
+
+Wyżarzanie z 4-gramowym modelem Kneser–Neya odzyskuje znany klucz na TEST (kluczem z TRAIN) i oddziela prawdziwe szyfry od
+przebiegów zerowych (tekst losowy, Naibbe, Naibbe-L): V1 (monoalfabetyczny) — łacina, włoski, niemiecki, hebrajski,
+arabski (acc_TEST 1,000 we wszystkich ziarnach); V2 (homofoniczny) — włoski, niemiecki, hebrajski, arabski (≥ 0,994);
+V3 (pozycyjny) — włoski, hebrajski (0,990 i 0,993). Na szyfrze Naibbe łaciny i włoskiego żaden zaliczony wariant nie
+przekracza progu (brak fałszywie pozytywnych). To wynik metodologiczny: negatywny wynik na VMS (N30) nie wynika z
+niesprawności solvera ani z długości tekstu — w granicach tych 11 par.
+
+## S7-2. Klasy słów i pozycja w wierszu poprawiają przewidywanie tekstu TEST (HMM bez języka docelowego)
+
+Δ_class = 1,317 bita/token [1,256; 1,380], Δ_pos = 0,107 [0,074; 0,136] (ZL3b; p_Holm 0,005); w IT2a 1,387 i 0,078
+(dolne granice > 0); kontrole BANANA-10 i NULL-SHUF-10: 0/10. **Nie są specyficzne dla VMS:** Δ_class występuje w każdym
+tekście poza losowym, Δ_pos — także w wersetach Dantego (0,107) i w Naibbe z regułą krawędzi (0,037); nie występuje w
+łacińskiej prozie ani w zwykłym Naibbe. Test niezmienniczości implementacji (szyfr monoalfabetyczny łaciny daje
+identyczne bity co łacina): różnica 0,000.
+
+## S7-3. Etykieta ręki pisarskiej zmienia następstwo klas słów
+
+Δ_hand = 0,068 bita/token [0,047; 0,093] (ZL3b; p_Holm 0,005), IT2a 0,038 [0,012; 0,067]; permutacja etykiet rąk
+między stronami 0/10. W kontrolach z pseudo-rękami (ciągłe bloki o proporcjach VMS) efekt jest ujemny — w tym zestawie
+kontroli jedyny efekt specyficzny dla VMS. Zastrzeżenie: ręce (z transliteracji) pokrywają się częściowo z sekcjami i
+językami Currier; to statystyka, nie dowód różnych autorów czy języków.
+
+## S7-4. (formalnie spełnione, interpretacja ograniczona) Strony zielnikowe VMS najbliższe stronom zielników europejskich
+
+Poziom 1 (układ/styl) w cechach DINOv2: najbliższa pula EUR-MS (głównie Heidelberg Cod. Pal. germ. 311 i 583), średni
+margines 0,025, p = 0,002; kontrola dodatnia 100%. Ale: (1) wynik zależy od statystyki marginesu przyjętej w odchyleniu
+D8 (zarejestrowana pierwotnie: p = 0,36); (2) cechy pomocnicze HSV + HOG: p = 0,25; (3) strony VMS **bez roślin** trafiają
+do tej samej puli w 100% — to podobieństwo układu strony rękopisu, nie rysunków roślin. Nie wolno z tego wnioskować o
+pochodzeniu, datowaniu ani gatunkach.

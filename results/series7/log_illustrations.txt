@@ -1,0 +1,12 @@
+[20:25:01] E: building pools from manifests/APIs
+[20:25:24] E: 898 images, facebook/dinov2-small@ed25f3a31f
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 20744.54it/s]
+[20:25:31]    images 100/898
+[20:25:37]    images 200/898
+[20:26:53]    images 300/898
+[20:28:16]    images 400/898
+[20:29:38]    images 500/898
+[20:30:21]    images 600/898
+[20:31:05]    images 700/898
+[20:31:57]    images 800/898
+[20:40:51] {"E-CAL-1": true, "E-CAL-2": false}
