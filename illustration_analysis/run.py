@@ -75,8 +75,14 @@ def run_statistics(F: dict, meta: list[dict], pools: dict, kind: str) -> dict:
         out["level2"]["t05"] = t05
         out["level2"]["status"] = "wykonany"
     else:
-        out["level2"] = {"status": "zablokowany — kalibracja E-CAL-1 i/lub E-CAL-2 niezaliczona lub niewykonalna",
-                         "candidates": []}
+        why = []
+        for name in ("E-CAL-1", "E-CAL-2"):
+            c = cal[name]
+            if not c["feasible"]:
+                why.append(f"{name} niewykonalna ({c['n_queries']} zapytań z parą dodatnią)")
+            elif not c["passes"]:
+                why.append(f"{name} niezaliczona")
+        out["level2"] = {"status": "zablokowany — " + "; ".join(why), "candidates": []}
     out["level3"] = {"status": "niewykonywany w tej serii (R11 §E.4)"}
     return out
 

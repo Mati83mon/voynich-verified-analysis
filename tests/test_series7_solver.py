@@ -164,3 +164,30 @@ def test_job_labels_unique():
     labels = [CP.job_label(j) for j in jobs]
     assert len(labels) == len(set(labels))
     assert len(jobs) == 5 * 3 * 5 * 3 + 2 * 5 * 3 + 5 * 3 * 5 * 3
+
+
+def test_evaluate_calibration_criteria():
+    """(a) recovery, (b) separation of successful runs from null runs (independent of (a)), (c) Naibbe, application rule."""
+    rows = []
+    for v in S.VARIANTS:
+        for lang in L.LANGS:
+            for s in range(1, 6):
+                ok = not (v == "V3" and lang == "DEU" and s > 1)          # V3·DEU: only 1/5 seeds recover the key
+                rows.append({"kind": "cal", "what": CP.MATCH[v], "lang": lang, "variant": v, "seed": s,
+                             "acc_test": 0.99 if ok else 0.3, "G_test": 1.5 if ok else 0.2})
+                for fam in ("K1", "K2", "K3"):
+                    if fam != CP.MATCH[v]:
+                        rows.append({"kind": "cal", "what": fam, "lang": lang, "variant": v, "seed": s,
+                                     "acc_test": 0.5, "G_test": 0.1})
+                if lang in CP.NAIBBE_LANGS:
+                    rows.append({"kind": "cal", "what": "K4", "lang": lang, "variant": v, "seed": s, "G_test":
+                                 3.0 if (v == "V2" and lang == "LAT") else -0.2})
+                for nul in CP.NULLS:
+                    rows.append({"kind": "null", "what": nul, "lang": lang, "variant": v, "seed": s, "G_test": 0.4})
+    ev = CP.evaluate_calibration(rows)["per_variant_language"]
+    d = ev["V3|DEU"]
+    assert not d["a_recovery"] and d["b_separation"] and not d["passes"] and not d["applied_to_vms"]
+    lat = ev["V2|LAT"]
+    assert lat["a_recovery"] and lat["b_separation"] and lat["c_no_naibbe_fp"] is False and not lat["passes"]
+    assert ev["V2|ITA"]["passes"] and ev["V2|ITA"]["applied_to_vms"]
+    assert ev["V1|HEB"]["tau"] == pytest.approx((1.5 + 0.4) / 2)

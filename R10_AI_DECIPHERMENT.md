@@ -440,3 +440,20 @@ jest dłuższy niż L95 (95. percentyl długości tokenu VMS TRAIN), usuń pierw
 ta sama siatka (p₀ × g_line) i funkcja celu na TRAIN, 40 replikacji, te same cechy i reguła odtworzenia. Raportuję liczbę
 odtworzonych cech D6b i — wyłącznie informacyjnie — jakie byłoby rozstrzygnięcie D, gdyby D6b zastąpił D6.
 Kod: `methods/exploratory_s7.py`; wynik: `results/series7/exploratory_d6b.json`.
+
+---
+
+## Uwagi zapisane **po** obliczeniach (wynik niezależnej weryfikacji faktów, 2026-10-03) — nie zmieniają żadnej reguły
+
+- **Erratum do §8.** Zdanie „Słów … „odczyt” … używam tylko przy wniosku 1” powstało przed przenumerowaniem wniosków na
+  numerację zlecenia; zgodnie z intencją dotyczy wniosku **3** („Kandydacka hipoteza odszyfrowania przeszła…”).
+- **Chronologia ES7-1.** `ppc.json` (wszystkie wyniki części D na TEST) został zapisany o 22:30:45 UTC, a sekcja ES7-1
+  zacommitowana o 22:33:32 UTC. Oświadczam, że wyników D na TEST nie oglądałem przed zapisaniem ES7-1 (obejrzałem je w
+  tym samym poleceniu, które uruchomiło ES7-1, po commicie) — git tego nie dowodzi.
+- **D9** powstało po przerwanym przebiegu E, który zdążył zbudować pule i zacząć liczyć cechy (bez żadnej statystyki).
+- **Doprecyzowania kodu bez odchylenia od wyników:** „remis” w D.4 = rodziny z wynikiem ≥ najlepszy − 1 (interpretacja
+  z kodu `methods/ppc.py`; przy ścisłej równości D7 byłby sam na szczycie, ale z wynikiem 4/16 < 13 i tak bez zwycięzcy);
+  macierz dyskryminacji rodzin obejmuje K1–K3 (K4 nie ma acc_TEST; jego G jest w tabeli kalibracji); rozmiary kontrol
+  B po obcięciu: LAT-R i MONO-LAT 11 746 / 11 821, LAT-P 4 514 / 4 440, ITA-V 19 144 / 15 710, NAI-R i NAI-L
+  19 166 / 15 814 (całe akapity, ostatni przekracza próg) — teraz w tabeli B raportu.
+- Błędy implementacji E3–E7: `negative_results/IMPLEMENTATION_ERRORS_S7.md`.

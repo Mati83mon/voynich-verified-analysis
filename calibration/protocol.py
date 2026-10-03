@@ -195,7 +195,7 @@ def evaluate_calibration(results: list[dict]) -> dict:
                 raise RuntimeError(f"missing null runs for {v} {lang}")
             max_null = max(r["G_test"] for r in nulls)
             min_true = min(r["G_test"] for r in ok_runs) if ok_runs else None
-            b_ok = bool(a_ok and min_true is not None and min_true > max_null)
+            b_ok = bool(min_true is not None and min_true > max_null)      # R11 §C.5(b): separation of successful runs
             tau = (min_true + max_null) / 2 if b_ok else None
             c_ok = True
             k4 = []

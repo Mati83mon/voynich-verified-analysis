@@ -22,6 +22,18 @@ DELTA_PL = {"class": "Δ_class (M0 − B1: klasy)", "pos": "Δ_pos (B0 − B1: p
             "hand": "Δ_hand (B1 − B2h: ręka)"}
 
 
+def stage_line(name: str, v: dict) -> str:
+    if v.get("head_at_start"):
+        return f"{name} {v['runtime_s']} s (HEAD na starcie `{v['head_at_start'][:7]}`)"
+    return f"{name} {v['runtime_s']} s (HEAD zapisany na końcu `{v['head'][:7]}`; start — zob. błąd E2)"
+
+
+def cfg(key: str) -> str:
+    """'D1/2|LAT' -> 'D1/2·LAT', 'D0|None' -> 'D0'."""
+    fam, _, lang = key.partition("|")
+    return fam if lang in ("None", "") else f"{fam}·{lang}"
+
+
 def load(rel: str):
     p = S7 / rel
     if not p.exists():
@@ -49,7 +61,9 @@ def part_c(cal: dict, sol: dict) -> list[str]:
         L.append(f"| {v['variant']} | {LANG_PL[v['lang']]} | " + " | ".join(f(max(v["null_G"][n]), 3)
                                                                       for n in ("BANANA-V", "NAI-R", "NAI-L")) + " |")
     disc = cal["evaluation"]["family_discrimination"]
-    L += ["", "Dyskryminacja rodzin (opisowo): mediana acc_TEST wariantu na szyfrze (liczba ziaren z sukcesem / 5).", "",
+    L += ["", "Dyskryminacja rodzin (opisowo): mediana acc_TEST wariantu na szyfrze (liczba ziaren z sukcesem / 5). "
+          "K4 (Naibbe) nie ma acc_TEST — szyfr słowo → 1–2 litery nie ma klucza na poziomie znaków; jego G jest w tabeli "
+          "kalibracji (kolumna „G na K4”).", "",
           "| język | szyfr | V1 | V2 | V3 |", "|---|---|---|---|---|"]
     for lang in LANG_PL:
         for fam in ("K1", "K2", "K3"):
@@ -85,11 +99,12 @@ def part_b(st: dict) -> list[str]:
     dec = st["decision"]
     L = ["## B. Model struktury (HMM klas słów) — TEST", "",
          "bit/token na TEST; Δ dodatnie = poprawa; przedział: bootstrap 1000 (strony; akapity dla korpusów jednodokumentowych, D1).",
-         "", "| korpus | jednostka | K | M0 | B0 | B1 | B1ind | B2s | B2h |", "|---|---|---|---|---|---|---|---|---|"]
+         "", "| korpus | jednostka | tokeny TRAIN / TEST | K | M0 | B0 | B1 | B1ind | B2s | B2h |",
+         "|---|---|---|---|---|---|---|---|---|---|"]
     for name, r in cor.items():
         b = r["bits"]
-        L.append(f"| {name} | {r['unit']} | {r['K']} | " + " | ".join(f(b[v], 4) for v in
-                                                                      ("M0", "B0", "B1", "B1ind", "B2s", "B2h")) + " |")
+        L.append(f"| {name} | {r['unit']} | {r['n_train']} / {r['n_test']} | {r['K']} | " +
+                 " | ".join(f(b[v], 4) for v in ("M0", "B0", "B1", "B1ind", "B2s", "B2h")) + " |")
     L += ["", "| korpus | " + " | ".join(DELTA_PL[k].split(" (")[0] for k in DELTA_PL) + " |",
           "|---|" + "---|" * len(DELTA_PL)]
     for name, r in cor.items():
@@ -113,7 +128,7 @@ def part_b(st: dict) -> list[str]:
           f"{f(max(dec['invariance_MONO_LAT']['abs_diff_bits'].values()), 3)} → "
           f"{'zaliczony' if dec['invariance_MONO_LAT']['passes'] else '**NIEZALICZONY (błąd implementacji)**'}.", "",
           "Ta sama zależność (dolna granica > 0) w kontrolach:", "", "| kontrola | " +
-          " | ".join(k for k in DELTA_PL) + " |", "|---|" + "---|" * len(DELTA_PL)]
+          " | ".join(DELTA_PL[k].split(" (")[0] for k in DELTA_PL) + " |", "|---|" + "---|" * len(DELTA_PL)]
     for name, v in dec["same_dependency_in_controls"].items():
         L.append(f"| {name} | " + " | ".join(f(v[k]) for k in DELTA_PL) + " |")
     zl = cor["VMS-ZL3b"]
@@ -145,11 +160,11 @@ def part_d(pp: dict) -> list[str]:
           "| konfiguracja | " + " | ".join(FEATURES) + " | razem |", "|---|" + "---|" * (len(FEATURES) + 1)]
     for k in keys:
         fx = pp["per_config"][k]["features"]
-        L.append(f"| {cell(k)} | " + " | ".join("✔" if fx[ft]["reproduced"] else "✘" for ft in FEATURES) +
+        L.append(f"| {cfg(k)} | " + " | ".join("✔" if fx[ft]["reproduced"] else "✘" for ft in FEATURES) +
                  f" | {pp['per_config'][k]['n_reproduced']} |")
     best_keys = [f"{fam}|{pp['best_lang'][fam]}" for fam in pp["scores"]]
     L += ["", "Przedziały replikacji [2,5%; 97,5%] dla najlepszej konfiguracji każdej rodziny:", "",
-          "| cecha | VMS | " + " | ".join(cell(k) for k in best_keys) + " |", "|---|---|" + "---|" * len(best_keys)]
+          "| cecha | VMS | " + " | ".join(cfg(k) for k in best_keys) + " |", "|---|---|" + "---|" * len(best_keys)]
     for ft in FEATURES:
         row = [ft, f(pp["vms_features"]["ZL3b"][ft], 3)]
         for k in best_keys:
@@ -166,11 +181,13 @@ def part_d(pp: dict) -> list[str]:
     return L
 
 
-def part_es7(x: dict) -> list[str]:
+def part_es7(x: dict, d6: dict) -> list[str]:
     d = x["decision_if_D6_replaced_by_D6b"]
     rep = [k for k, v in x["features"].items() if v["reproduced"]]
+    ch = next(r for r in d6["grid"] if r["p0"] == d6["chosen"]["p0"] and r["g_line"] == d6["chosen"]["g_line"])
     return ["## ES7-1 (post hoc, poza rejestracją): self-citation z kontrolą długości (D6b)", "",
-            f"Zarejestrowany D6 dryfuje (średnia długość tokenu ok. 20 glifów na TRAIN wobec 4,99 w VMS). D6b dodaje regułę "
+            f"Zarejestrowany D6 dryfuje (średnia długość tokenu {f(ch['detail']['F1']['mean'], 2)} glifu w replikacjach "
+            f"wielkości TRAIN wobec {f(ch['detail']['F1']['vms_train'], 2)} w VMS TRAIN). D6b dodaje regułę "
             f"skracania do L95 = {x['L95']} glifów; dopasowanie na TRAIN: p₀ = {f(x['chosen']['p0'], 2)}, "
             f"g_line = {f(x['chosen']['g_line'], 2)}. Odtworzone cechy VMS ZL3b TEST: **{x['n_reproduced']}/16** "
             f"({', '.join(rep) or 'żadna'}). Rozstrzygnięcie D, gdyby D6b zastąpił D6 (tylko informacyjnie): "
@@ -243,7 +260,7 @@ def claims(st, cal, sol, pp, ill, dec) -> list[str]:
          f"Δ_sec: {f(det['sec'])}; Δ_hand: {f(det['hand'])}",
          "spełnione" if det["sec"] or det["hand"] else "niespełnione"),
         ("T6", "Zależności T3–T5 specyficzne dla VMS", "dolne granice w kontrolach ≤ 0",
-         "; ".join(f"{k}: {'tak' if spec[k] else 'nie'}" for k in spec), "częściowo" if any(spec.values()) and not
+         "; ".join(f"{k}: {('tak' if spec[k] else 'nie') if det[k] else 'n/d (niewykryte w VMS)'}" for k in spec), "częściowo" if any(spec.values()) and not
          all(spec[k] for k in det if det[k]) else ("spełnione" if any(spec.values()) else "niespełnione")),
         ("T7", "Mechanizm X najlepiej wyjaśnia VMS", "reguła D.4", f"{pp['decision']['verdict']}; najlepszy wynik "
          f"{pp['decision']['best_score']}/16", "spełnione" if pp["decision"]["winner"] else "nierozstrzygnięte"),
@@ -269,16 +286,19 @@ def main() -> None:
     pp, dec, man = load("ppc.json"), load("decisions.json"), load("manifest.json")
     ill = load("illustrations/results.json")
     es7 = load("exploratory_d6b.json")
+    d6 = load("d6_fit.json")
     L = ["# SUMMARY_S7 — seria 7 (rejestracja R11, `R10_AI_DECIPHERMENT.md`): metody AI i kryptoanalizy "
          "(wygenerowane przez `tools/make_report_s7.py`)", "",
-         f"Rejestracja `{man['registration_commit'][:7]}` → kod `{man['code_commit'][:7]}`; etapy: " +
-         ", ".join(f"{k} {v['runtime_s']} s (HEAD `{v['head'][:7]}`)" for k, v in man["stages"].items()) +
-         f"; ilustracje: HEAD `{ill['git_head_at_run'][:7]}`, {ill['runtime_s']} s.", "",
+         f"Rejestracja `{man['registration_commit'][:7]}` → kod `{man['code_commit'][:7]}`. Etapy (ostatnie "
+         "uruchomienie): " + "; ".join(stage_line(k, v) for k, v in man["stages"].items()) +
+         (". Wcześniejsze uruchomienia: " + "; ".join(stage_line(h["stage"], h) for h in man["history"])
+          if man.get("history") else "") +
+         f". Ilustracje: HEAD `{ill['git_head_at_run'][:7]}`, {ill['runtime_s']} s.", "",
          f"## Wniosek końcowy (R11 §8): **{dec['conclusion_number']} — „{dec['conclusion']}”**", "",
          f"Pary (wariant|język) zastosowane do VMS po kalibracji: {', '.join(dec['applied_pairs']) or 'brak'}; "
          f"trójki spełniające wszystkie C1–C6: {', '.join(dec['candidates_all_criteria']) or 'brak'}.", ""]
     L += claims(st, cal, sol, pp, ill, dec) + [""]
-    L += part_c(cal, sol) + [""] + part_b(st) + [""] + part_d(pp) + [""] + part_es7(es7) + [""] + part_e(ill)
+    L += part_c(cal, sol) + [""] + part_b(st) + [""] + part_d(pp) + [""] + part_es7(es7, d6) + [""] + part_e(ill)
     (S7 / "SUMMARY_S7.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {S7 / 'SUMMARY_S7.md'}")
 

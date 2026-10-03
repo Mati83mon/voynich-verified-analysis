@@ -26,3 +26,40 @@ Każdy błąd wykryty w kodzie serii 7 jest tu opisany: kiedy, czego dotyczył, 
   `structure`, `solve`, `ppc` ruszyły przy HEAD `1ca8c69` (zgodnie z manifestem).
 - **Naprawa:** runner zapisuje teraz także `head_at_start`; manifest pozostawiony bez ręcznej edycji, ta notatka jest
   jego erratą.
+
+## Pozycje wykryte przez niezależną weryfikację faktów (2026-10-03, po obliczeniach)
+
+### E3 — kryterium (b) kalibracji było w kodzie sprzężone z (a)
+
+`calibration/protocol.py` liczył `b_ok = a_ok and min_true > max_null`, choć R11 §C.5(b) definiuje separację niezależnie
+od (a). **Wpływ na decyzje: żaden** — „zalicza” wymaga (a) i (b) jednocześnie. Zmieniły się tylko pola `b_separation`
+i `tau` dla V3·DEU (1,521 > 0,642) i V3·ARA (1,137 > 0,411), które teraz pokazują separację „tak” przy (a) „nie”.
+Naprawione; `calibration.json` przeliczony z zapisanych przebiegów (`results/series7/cache/C/`, bez ponownego liczenia
+solvera); poprzedni wpis etapu jest w `manifest.json` → `history`. Test: `test_evaluate_calibration_criteria`.
+
+### E4 — pula VMS-H ma 119 stron, nie „wszystkie strony z sekcją H” (R11 §E.1)
+
+ZL3b ma 129 nagłówków stron z `$I=H`. Pominięte: f65r i f94v (brak tekstu akapitowego, więc `load_ivtff(units="P")`
+ich nie zwraca) oraz 8 podpanelów foliałów rozkładanych f90r1, f90r2, f90v1, f90v2, f95r1, f95r2, f95v1, f95v2 (w manifeście
+Beinecke nie mają osobnych płócien). Ten sam filtr wyznacza ramę losowania VMS-OTHER. Nie naprawiane (zmiana pul po
+obliczeniach) — ujawnione.
+
+### E5 — D0 losuje glify z rozkładu wylosowanego bloku, nie całego VMS TRAIN (R11 §D.1)
+
+`methods/generators.py` wywołuje `banana()` na bloku wierszy wielkości TEST, więc rozkład unigramów glifów pochodzi z
+tego bloku (ok. 80% TRAIN). Wpływ: D0 jest odniesieniem i nie startuje w rozstrzygnięciu. Nie naprawiane — ujawnione.
+
+### E6 — C7 i `--all`
+
+C7 (odtwarzalność jednym poleceniem) był ustawiany automatycznie na wartość „wszystkie C1–C6”; wyniki powstały z
+osobnych wywołań etapów oraz osobnych przebiegów E i ES7-1, a `--all` z zimnego stanu nie mógł dojść do raportu (raport
+wymaga wyników E i ES7-1). Wpływ: żaden (C1 = 0/22, C7 nie był rozstrzygający). Naprawione: `--all` = etapy tekstowe,
+pełne odtworzenie — `bash tools/reproduce_series7.sh`; C7 wskazuje ten skrypt tylko dla kandydata spełniającego C1–C6.
+
+### E7 — drobne niezgodności z zapisem rejestracji (kosmetyczne)
+
+- Etykiety ziaren: rejestracja podaje `R11|C|SA|<wejście>|<V>|<ℓ>|<U>|<s>|<r>`, kod używa `R11|C|SA|<rodzaj>-<wejście>|<V>|<ℓ>|-|<s>`
+  (+ `|<r>` dla restartów; U jest częścią „wejścia” dla VMS); NULL-SHUF dodaje `train|`/`test|`. Ziarna są nadal
+  deterministyczne i jednoznaczne.
+- Generator raportu wypisywał stan manifestu sprzed zapisu etapu `report` (stary czas i HEAD) — naprawione (wpis
+  manifestu przed generowaniem raportu).

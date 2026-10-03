@@ -1,8 +1,9 @@
 """Series 7 runner (registration R11, file R10_AI_DECIPHERMENT.md): structure model (B), substitution solver with
 calibration (C), posterior predictive checks of mechanism families (D).
 
-    python -m analysis.run_series7 --all [--workers 2]
+    python -m analysis.run_series7 --all [--workers 2]          # calibrate, structure, solve, ppc
     python -m analysis.run_series7 --stage structure|calibrate|solve|ppc|report [--workers 2]
+    bash tools/reproduce_series7.sh                              # everything, including part E, ES7-1 and the report
 
 The gate refuses to run unless the commit that introduced R10_AI_DECIPHERMENT.md is a strict ancestor of the commit
 that added this file, the registration text of that commit is still a byte prefix of the current file, the code has no
@@ -276,7 +277,7 @@ def stage_solve(workers: int) -> dict:
                 cand["C6"] = _c6(best_zl, lang, v, inp)
             cand["all_C1_C6"] = bool(c1 and c2 and c3 and c4 and cand["C5"] and cand["C5"]["passes"]
                                      and cand["C6"] and cand["C6"]["passes"])
-            cand["C7"] = cand["all_C1_C6"]
+            cand["C7"] = None if not cand["all_C1_C6"] else "tools/reproduce_series7.sh"
             out["candidates"][f"{v}|{lang}|{un}"] = cand
     out["runs"] = [{k: val for k, val in r.items() if k != "key"} for r in runs]
     dump(OUT / "solve_vms.json", out)
@@ -419,7 +420,9 @@ def main() -> None:
     gate = check_gate()
     verify_hashes()
     OUT.mkdir(parents=True, exist_ok=True)
-    stages = ["structure", "calibrate", "solve", "ppc", "report"] if a.all else [a.stage]
+    # --all = the text stages; part E (illustration_analysis.run), ES7-1 (methods.exploratory_s7) and the report follow
+    # separately (tools/reproduce_series7.sh runs everything in the registered order)
+    stages = ["calibrate", "structure", "solve", "ppc"] if a.all else [a.stage]
     man_path = OUT / "manifest.json"
     man = load(man_path) if man_path.exists() else {"stages": {}}
     man.update({**gate, "git_head_at_run": git("rev-parse", "HEAD"), "python": sys.version.split()[0],
@@ -438,12 +441,15 @@ def main() -> None:
             stage_ppc(a.workers)
         elif st == "report":
             dump(OUT / "decisions.json", final_conclusion())
+        entry = {"finished_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+                 "runtime_s": round(time.time() - t0, 1), "head_at_start": head_start, "head": git("rev-parse", "HEAD")}
+        if st in man["stages"]:
+            man.setdefault("history", []).append({"stage": st, **man["stages"][st]})
+        man["stages"][st] = entry
+        dump(man_path, man)
+        if st == "report":
             from tools import make_report_s7
             make_report_s7.main()
-        man["stages"][st] = {"finished_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-                             "runtime_s": round(time.time() - t0, 1), "head_at_start": head_start,
-                             "head": git("rev-parse", "HEAD")}
-        dump(man_path, man)
 
 
 if __name__ == "__main__":
