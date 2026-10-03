@@ -469,3 +469,89 @@ syntetyczne). Żaden próg ani żadna hipoteza się nie zmienia.
 7. **Etap TRAIN serii 2:** te same analizy z TEST zastąpionym przez TRAIN (ocena w próbie, tylko raport — jak
    w serii 1); BANANA-50 tylko na etapie TEST.
 8. **Opisowe P1-abbr, P2-class, P4-nohyph i cechy H1 serii 1 (VMS):** 2 000 permutacji.
+
+---
+
+# SERIA 3 — naprawa kontroli jednoziarnowych i testu P4
+
+## Rejestracja R7 — 2026-10-03, zapisana i zacommitowana **przed** jakimkolwiek obliczeniem opisanym poniżej
+
+Kolejność dowodzi historia gita (commit z tym tekstem poprzedza kod serii 3 i wszystkie jej wyniki). Etap TEST serii 3
+(`python -m analysis.run_series3 --stage test`) odmawia pracy bez zacommitowanych wyników TRAIN z tym samym SHA-256 tego
+pliku.
+
+### R7.0 Ujawnienie — co wiedziałem przed rejestracją
+
+1. **Sprostowanie przesłanki zlecenia:** H1a (seria 1) przegrała przez **jednoziarnową kontrolę BANANA** (p = 0,021),
+   nie przez NULL-SHUF (jej NULL-SHUF: E = 0,97, p = 0,81). Przez jednoziarnowy NULL-SHUF przegrały P5a (seria 2,
+   p = 0,0066) i H8b (seria 2, p = 0,040).
+2. Znane wyniki wieloziarnowe: E1 (BANANA dla H1a, 50 ziaren: 2% p < 0,05), BANANA-50 serii 2 (wszystkie testy VMS
+   zaliczone; H1a 1/50), E4 (NULL-SHUF, 50 ziaren `E4|i`: P5a 3/50, P5b 0/50, H8b 2/50). Wynik reklasyfikacji P5a
+   i H8b jest więc w dużej mierze przewidywalny — reguła powstała **po** obejrzeniu tych porażek (pochodzenie post hoc),
+   choć jest zarejestrowana przed przeliczeniem na nowych ziarnach.
+3. Znane wyniki P4 serii 2: R VMS = −0,05; w rękopisach R niestabilne; E5 (9 z 54 jednostek z MI_w ≥ 0,05 ma R < 0,5,
+   żadna nie ma górnej granicy R < 0,8); E7 (tokeny jednoglifowe: 13,6% wnętrza w `LAT-DIPL`, 3,6% w VMS).
+4. **Żeby nie ratować wyników jednostronnie**, reguła R7.1 obowiązuje dla **wszystkich** decyzji z kontrolą p-wartościową
+   (także dla wyników dziś pozytywnych, które mogą ją stracić).
+5. Uwaga statystyczna: przy poprawnej kontroli reguła jednoziarnowa odrzuca ją w 5% przypadków, reguła „≤ 5 z 50”
+   w 3,8% — fałszywych porażek jest podobnie dużo. Zysk z 50 ziaren to **moc wykrycia naprawdę zepsutej kontroli**
+   (np. przy 20% p < 0,05 na ziarno reguła 50-ziarnowa odrzuca w ok. 98%, jednoziarnowa w 20%).
+
+### R7.1 Reguła MS-50 (standard dla kontroli negatywnych od tej rejestracji)
+
+- **NULL-SHUF-50:** 50 ziaren `rng_for("NULLSHUF50|<jednostka>|<i>")` (rodzina rozłączna z E4). W każdym ziarnie
+  tokeny TEST tasowane w obrębie wierszy (TRAIN także, gdy test uczy model: H12/P5, H8b — jak R2; P1-sel/P2-sel: znacznik
+  z prawdziwego TRAIN, ocena na przetasowanym TEST — jak R6.2). Statystyka i p jak w oryginalnym teście; liczba permutacji
+  2 000 (H12/P5: bootstrap 300).
+- **Kontrola zaliczona**, jeśli co najwyżej 5 z 50 ziaren daje p < 0,05 (P(≥ 6 | 50; 0,05) = 0,038). To samo kryterium
+  co BANANA-50 (R5.6), które zostaje bez zmian i zastępuje jednoziarnową BANANA wszędzie, gdzie BANANA należała do reguły.
+- **Nowa decyzja (oznaczana „wg R7”)** = kryterium efektu i p Holma z pierwotnej rejestracji (bez zmian) + NULL-SHUF-50
+  zaliczona + BANANA-50 zaliczona (tam, gdzie BANANA była częścią reguły). Pierwotne decyzje zostają w zapisie.
+- **Zakres:**
+  (a) seria 1, VMS TEST: H1a, H1b, H1c, H3-first, H3-last, H4, H12a, H12b (H8 i H5–H7 są negatywne z powodu kryterium
+      efektu albo mają kontrolę opartą na RR — R7 ich nie dotyczy);
+  (b) seria 2, VMS TEST: P1-sel, P2-sel, P3-first, P3-last, P4, P5a, P5b, H8b (P3/P4/P5 to te same statystyki co
+      H3/H4/H12 — jedno przeliczenie służy obu nazwom);
+  (c) seria 2, `LAT-DIPL` TEST: 7 testów (BANANA-50 już policzona);
+  (d) reguła R5.4: dla każdego testu oprócz P4 — jednostki REF-LAT i REF-ALL, których estymata punktowa jest co najmniej
+      tak silna jak S_VMS (tylko one mogą zmienić klasę NIEWYJĄTKOWY/NIEROZSTRZYGNIĘTY); ich pozytywność przeliczona
+      z NULL-SHUF-50 zamiast jednego ziarna; klasy R5.4 i werdykty przeliczone. P4 w R5.4 zastępuje P4b (R7.2).
+
+### R7.2 P4b — zerowanie zależności na granicy wiersza bez ilorazu niestabilnego przy MI ≈ 0
+
+- **Pary:** sąsiednie tokeny w wierszu oraz pary przez granicę (ostatni token wiersza j, pierwszy j+1; ta sama strona
+  i akapit, jak H4); **oba tokeny czytelne i o długości ≥ 2 glify** (usuwa łańcuchy tokenów jednoglifowych, w których
+  ten sam glif jest jednocześnie X jednej pary i Y następnej). X = ostatni glif lewego, Y = pierwszy glif prawego.
+- **Linia bazowa z tasowania:** B = 400 tasowań w obrębie wierszy (`rng_for("P4b|<jednostka>|<b>")`), te same reguły par
+  → MI_w^b, MI_a^b (MI „plug-in”; ta sama liczebność par, więc obciążenie estymatora się znosi).
+  **adj_w** = MI_w − średnia MI_w^b; **adj_a** = MI_a − średnia MI_a^b (zależność „przyległości” ponad wspólny kontekst
+  wiersza/strony, który tasowanie zachowuje).
+- **Efekt główny: Δ = adj_w − adj_a [bity]** (różnica, nie iloraz). p_w = (1 + #{MI_w^b ≥ MI_w}) / (1 + B);
+  p_Δ = (1 + #{Δ^b ≥ Δ}) / (1 + B), Δ^b = (MI_w^b − m_w) − (MI_a^b − m_a).
+- **Udział zachowany ρ = adj_a / adj_w** — raportowany tylko gdy adj_w > 0; w podpróbkach z adj_w ≤ 0 ρ = +∞ (iloraz nie
+  może „wybuchnąć” na korzyść zerowania).
+- **Przedziały:** 200 podpróbek 50% grup bez zwracania (folio/strona dla VMS i korpusów zbiorczych, wiersz dla pojedynczych
+  rękopisów); linia bazowa w podpróbce z 20 pierwszych tasowań ograniczonych do tych samych grup; kwantyle 2,5–97,5%.
+- **Minimum:** ≥ 50 par przez granicę (po filtrze ≥ 2 glify), inaczej jednostka „nieoceniana”.
+- **Kryterium „zeruje zależność jak VMS” (reset):** (1) adj_w > 0, p_w < 0,01 i dolna granica adj_w > 0 (jest co zerować);
+  (2) Δ > 0 i p_Δ < 0,01; (3) ρ < 0,5 i górna granica ρ < 0,8 (progi R z serii 1). α = 0,01 na jednostkę **bez korekty**
+  między rękopisami (konserwatywne dla tezy o wyjątkowości VMS); liczba resetów po Holmie między rękopisami raportowana obok.
+- **Jednostki:** VMS TEST; wszystkie 96 kwalifikujących się rękopisów (połówki TEST); korpusy zbiorcze `LAT/ITA/IBR/FRA/
+  DEU/ALL/MED-DIPL`; kontrole serii 1 `LAT-R`, `NAI-R` (ważność metody), `ITA-V`, `LAT-P`, `NAI-P`, `NAI-V` (opisowo).
+- **Warunki ważności metody:** (V1) `LAT-R` i `NAI-R` (wiersze cięte arbitralnie) **nie** spełniają kryterium reset;
+  (V2) kalibracja: P4b na 50 przetasowanych kopiach VMS TEST i `LAT-DIPL` TEST (B = 100) — p_Δ < 0,05 w ≤ 5/50
+  i reset w 0/50; (V3) BANANA-50 (B = 100): p_Δ < 0,05 w ≤ 5/50. Niespełnienie dla danego korpusu = P4b nieważne na
+  tym korpusie (wynik raportowany jako nierozstrzygnięty).
+- **Odpowiedź na pytanie zlecenia:** „0 z N rękopisów zeruje zależność jak VMS” **utrzymuje się**, jeśli VMS spełnia
+  kryterium reset, a żaden kwalifikujący się i oceniany rękopis go nie spełnia; jeśli spełnia ≥ 1 — **nie utrzymuje się**
+  (z listą); jeśli VMS go nie spełnia — wniosek upada z tego powodu.
+- **P4b w R5.4:** WYJĄTKOWY — VMS reset, żadna jednostka zbioru odniesienia nie reset; NIEWYJĄTKOWY — co najmniej jedna
+  jednostka reset; NIEROZSTRZYGNIĘTY — VMS nie reset albo metoda nieważna na korpusie odniesienia.
+- **Wrażliwość (opisowo):** P4b bez filtra ≥ 2 glify (wszystkie pary), żeby rozdzielić wpływ obu zmian.
+- **Etapy:** TRAIN (połówki TRAIN, tylko raport) zacommitowany przed TEST; NULL-SHUF-50 tylko na TEST.
+
+### R7.3 Przewidywania (przed obliczeniem)
+
+H1a: NULL-SHUF-50 zaliczona (jednoziarnowe p = 0,81), BANANA-50 1/50 → H1a pozytywna wg R7. P5a i H8b: zaliczą
+NULL-SHUF-50 (E4) → pozytywne wg R7. Pozostałe pozytywy VMS: bez zmian. `LAT-DIPL` P4: NULL-SHUF-50 niezaliczona.
+P4b: VMS reset; ITA-V (wersety) może spełnić kryterium; LAT-R i NAI-R nie; dla rękopisów bez przewidywania liczby.
