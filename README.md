@@ -140,6 +140,26 @@ powtarzanych fraz nie ma w żadnej sekcji. Reset występuje w zielniku A, recept
 Δ w rękopisach rośnie z gęstością powtórzeń fraz wewnątrz wiersza (Spearman 0,31, p = 0,023), nie z formułą
 początkową (0,12, p = 0,35) — kandydat na mechanizm w rejestrach, nietestowany.
 
+## Seria 5 (2026-10-03): czy reset w rejestrach wytwarzają stałe zwroty w wierszu? (rejestracja R9)
+
+Rejestracja R9 (`eba8523`) przed kodem (`5bb44e9`; bramka sprawdza tę kolejność w historii git) i obliczeniami;
+liczby: [`results/series5/SUMMARY_S5.md`](results/series5/SUMMARY_S5.md); omówienie: `negative_findings.md` (N23–N25).
+Hipoteza pochodzi z opisowej korelacji serii 4 (post hoc).
+
+| TEST | usunięto par w wierszu (C1 trigramy / C2 bigramy) | Δ przed → po (C1 / C2) | reset po usunięciu | klasa R9.4 (C1 / C2) |
+|---|---|---|---|---|
+| Runtingerbuch | 6,3% / 12,9% | 0,548 → 0,474 / 0,455 | **tak / tak** | NIE LIKWIDUJE / NIE LIKWIDUJE |
+| Landregister Sorau | 0,9% / 9,2% | 0,543 → 0,542 / 0,409 | **tak / tak** | NIEINFORMATYWNY / NIE LIKWIDUJE |
+| VMS | 0% / 0% (brak zwrotów o tej częstości) | bez zmian | tak / tak | NIEINFORMATYWNY / NIEINFORMATYWNY |
+
+**Odpowiedź (TEST i TRAIN): NIEPOTWIERDZONA.** Usunięcie powtarzanych zwrotów obniża zależność w wierszu rejestrów
+o 16–26% (TEST) i spadek Δ jest większy niż przy losowym usunięciu tej samej liczby par, ale reset zostaje we wszystkich
+wariantach i w obu połówkach; losowe usunięcie nie zlikwidowało go w żadnym ze 100 losowań. Formalna klasa to „nie
+likwiduje”, a nie „osłabia”, przez wadę reguły swoistości (warunek na ρ jest ślepy na osłabienie przy adj_a ≤ 0) —
+opisane w N23. VMS nie ma ani jednego trigramu czy bigramu o częstości, przy której rejestry mają ich 20–25 typów,
+więc jego reset nie może pochodzić od stałych zwrotów. Po serii 4 (formuły na początku wiersza) i serii 5 (zwroty
+w wierszu) mechanizm resetu — w rejestrach i w VMS — pozostaje niewyjaśniony.
+
 Zaległe zadania (kontrola z pismem o alografii pozycyjnej, iluminowane zielniki, podział po składkach, Naibbe z regułą
 międzysłowną) — niewykonane, czekają na osobne zlecenie.
 
@@ -183,6 +203,9 @@ międzysłowną) — niewykonane, czekają na osobne zlecenie.
 | `025fab6` | **seria 4:** rejestracja R8 — przed kodem i obliczeniami serii 4 |
 | `9158b6c` | kod serii 4 i testy (tylko dane syntetyczne) |
 | `630fa24` → następne | wyniki serii 4, raport, dokumentacja |
+| `eba8523` | **seria 5:** rejestracja R9 — przed kodem i obliczeniami serii 5 |
+| `5bb44e9` | kod serii 5 i testy (tylko dane syntetyczne); bramka sprawdza kolejność rejestracja → kod w git |
+| `5b84596` → następne | wyniki serii 5, raport, dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -196,7 +219,7 @@ i brak niezacommitowanych zmian w `analysis/`, `tools/`, `tests/`.
 ```
 voynich-verified-analysis/
 ├── README.md, LICENSE, CHANGELOG.md
-├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8
+├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9
 ├── DATA_PROVENANCE.md           źródło, URL, data pobrania i SHA-256 każdego pliku danych
 ├── data/
 │   ├── raw/                     ZL3b-n.txt, IT2a-n.txt (jedyne dane manuskryptu)
@@ -205,7 +228,7 @@ voynich-verified-analysis/
 │   ├── split/folio_split.json   zamrożony podział foliów
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
-├── tests/                       70 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
+├── tests/                       77 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
 ├── docs/ERRATA_voynich-morphemic-decryption.md
@@ -220,8 +243,9 @@ voynich-verified-analysis/
     │                            SUMMARY_S2.md, PER_MANUSCRIPT.md, MANUSCRIPTS.md
     ├── series3/                 seria 3: train/, test/ (P4b, NULL-SHUF-50, decyzje, manifest), exploratory/ (E8),
     │                            SUMMARY_S3.md
-    └── series4/                 seria 4: profiles, mechanism, sections_P4bS, nc_detector, decisions, manifest (JSON),
-                                 SUMMARY_S4.md
+    ├── series4/                 seria 4: profiles, mechanism, sections_P4bS, nc_detector, decisions, manifest (JSON),
+    │                            SUMMARY_S4.md
+    └── series5/                 seria 5: removal, controls, population, decisions, manifest (JSON), SUMMARY_S5.md
 ```
 
 ## Odtworzenie
@@ -229,7 +253,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 70 testów, ok. 6 min
+python -m pytest -q                          # 77 testów, ok. 7 min
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN
@@ -258,6 +282,10 @@ python -m tools.make_report_s3               # SUMMARY_S3.md
 # seria 4
 python -m analysis.run_series4               # ok. 20 min na 2 rdzeniach (wymaga zacommitowanego kodu)
 python -m tools.make_report_s4               # SUMMARY_S4.md
+
+# seria 5
+python -m analysis.run_series5               # ok. 12 min na 2 rdzeniach (bramka: rejestracja R9 przed kodem w git)
+python -m tools.make_report_s5               # SUMMARY_S5.md
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

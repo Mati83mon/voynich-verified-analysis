@@ -284,3 +284,11 @@ Runtingerbuch, Algorismus, Landregister i VMS; maksimum 0,031); tekst cięty na 
 ma Φ_init = 0. Kontrola testu podziału (podział po parzystości wiersza, NC-S) nie dała p_D < 0,01 w żadnej jednostce;
 p_D < 0,05 w 8 z 95 rękopisów (oczekiwane ok. 4,8; P(≥ 8 | 95; 0,05) ≈ 0,10) i w żadnej jednostce decyzyjnej
 (sekcja 2 `SUMMARY_S4.md`). Przewidywanie R8.5 „NC-S p_D > 0,05 wszędzie” było więc za mocne — zob. N22.
+
+---
+
+# SERIA 5 — powtarzane zwroty w wierszu (rejestracja R9)
+
+Seria 5 nie dała wyniku pozytywnego w sensie rejestracji: usunięcie powtarzanych zwrotów nie zlikwidowało resetu
+w żadnym rejestrze (odpowiedź R9.4: NIEPOTWIERDZONA), a w VMS nie było czego usunąć. Pełny opis — z tą samą
+szczegółowością — w `negative_findings.md`, N23–N25; liczby: `results/series5/SUMMARY_S5.md`.

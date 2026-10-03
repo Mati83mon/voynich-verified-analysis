@@ -437,3 +437,81 @@ i kontynuacjami nie jest istotna i zmienia kierunek między połówkami. VMS ma 
 (Φ_init = 0), recepturach (0,138) i balneologii (0,110) — czyli także tam, gdzie formuł wierszowych nie ma wcale —
 a powtarzanych fraz praktycznie nie ma w żadnej sekcji (R3 ≤ 0,0007). Wspólny jest więc wynik miary, nie mechanizm
 widoczny na powierzchni tekstu; co go wytwarza w VMS — pozostaje otwarte. Manuskrypt pozostaje nieodczytany.
+
+---
+
+# SERIA 5 — usunięcie powtarzanych zwrotów w wierszu nie likwiduje zerowania zależności (R9)
+
+Rejestracja R9 (`eba8523`) przed kodem (`5bb44e9`) i obliczeniami; wyniki `5b84596`. Bramka sprawdziła w historii git,
+że commit rejestracji jest przodkiem commitu kodu. Liczby: `results/series5/SUMMARY_S5.md`; decyzje:
+`results/series5/decisions.json`. Hipoteza pochodzi z opisowej korelacji serii 4 (pochodzenie post hoc, R9.0); dane
+były oglądane w seriach 2–4.
+
+## N23. Hipoteza „stałe zwroty w wierszu wytwarzają reset” — NIEPOTWIERDZONA (TEST i TRAIN)
+
+Zwroty powtarzane mierzone z tą samą częstością co R3 (≥ 3 wystąpienia na 120 wierszy, przeliczone na całą połówkę:
+θ = 12–14 wystąpień w rejestrach, 47–55 w VMS). C1 — trigramy, C2 — bigramy; usuwane są złącza w wierszu.
+
+| TEST | usunięto par w wierszu | adj_w przed → po | Δ przed → po | reset po | Δ^R < 5. percentyl losowego usunięcia | klasa R9.4 |
+|---|---|---|---|---|---|---|
+| Runtingerbuch C1 (`It̄ ich gab` 47×, `ich gab ym` 39×, …) | 6,3% | 0,452 → 0,381 (−16%) | 0,548 → 0,474 (−14%) | **tak** | tak | NIE LIKWIDUJE |
+| Runtingerbuch C2 (`It̄ ich` 66×, `ich gab` 57×, `lb R③` 44×, …) | 12,9% | 0,452 → 0,359 (−21%) | 0,548 → 0,455 (−17%) | **tak** | tak | NIE LIKWIDUJE |
+| Landregister C1 (`zu ſenthe michils` 15×) | 0,9% | 0,526 → 0,522 | 0,543 → 0,542 | tak | nie | NIEINFORMATYWNY (< 1%) |
+| Landregister C2 (`j̲ hwͤbe` 53×, `der hirſchaft` 36×, …) | 9,2% | 0,526 → 0,391 (−26%) | 0,543 → 0,409 (−25%) | **tak** | tak | NIE LIKWIDUJE |
+| VMS C1 / C2 | **0%** (żaden trigram ani bigram nie osiąga progu) | bez zmian | bez zmian | tak | — | NIEINFORMATYWNY |
+
+- **Reset przetrwał każde usunięcie** w obu rejestrach, na TEST i na TRAIN (TRAIN: usunięto 2,8–9,8% par, spadek Δ
+  6–17%), we wszystkich wariantach, także symetrycznym (S: usunięcie także par przez granicę o bigramie zwrotu).
+  p_Δ po usunięciu = 0,0025 (minimum przy B = 400). Losowe usunięcie tej samej liczby par nie zlikwidowało resetu w żadnym
+  ze 100 losowań w żadnej jednostce.
+- **Zwroty niosą jednak swoistą część zależności w wierszu:** spadek Δ po usunięciu zwrotów jest większy niż w 95%
+  losowych usunięć tej samej liczby par w 7 z 8 analiz rejestrów (wyjątek — Landregister C1 TEST, gdzie usunięto 0,9%),
+  także względem usunięcia dopasowanego częstością tokenów tam, gdzie dało się je ocenić. Ich usunięcie obniża zależność
+  w wierszu (adj_w) o 16–26% na TEST i o 7–16% na TRAIN (w analizach z ≥ 1% usuniętych par) — za mało, by zlikwidować
+  reset.
+- **Klasa formalna to NIE LIKWIDUJE, a nie OSŁABIA — przez wadę reguły R9.2:** swoistość wymagała jednocześnie
+  ρ^R > 95. percentyla kontroli. W rejestrach adj_a ≤ 0 (lub ≈ 0), więc osłabienie zależności w wierszu przesuwa
+  ρ = adj_a / adj_w w dół (bardziej ujemne), a nie w górę — warunek na ρ nie mógł wykryć osłabienia. Rozstrzygnięcie
+  pozostaje zgodne z rejestracją; odpowiedź (NIEPOTWIERDZONA) od tej wady nie zależy, bo reset w ogóle nie zniknął.
+- **Miara pomocnicza ρ* (R9.3):** Runtingerbuch TEST 0,38 → 0,45 (C1) → 0,48 (C2) — nadal < 0,5; Landregister już przed
+  usunięciem 0,60 (≥ 0,5), po C2 0,81.
+- **Populacja (R9.5, opisowo):** w 44 z 57 rękopisów żaden trigram nie osiąga progu C1 (mediana usuniętych par 0%); spadek Δ
+  rośnie z R3 (Spearman 0,33, p = 0,013) i z odsetkiem usuniętych par (0,39, p = 0,003) — zwroty podnoszą zależność
+  w wierszu tam, gdzie występują, ale w rejestrach nie wytwarzają resetu.
+- **Przewidywania R9.6:** „NIEPOTWIERDZONA” — trafione; „OSŁABIA” w rejestrach — formalnie chybione (klasa NIE
+  LIKWIDUJE przez wadę reguły; według samego Δ osłabienie jest); „kilka–kilkanaście procent usuniętych par” — chybione
+  dla Landregister C1 (0,9%); VMS C1 NIEINFORMATYWNY — trafione; VMS C2 „NIE LIKWIDUJE albo OSŁABIA” — chybione
+  (NIEINFORMATYWNY: brak częstych bigramów); ρ*^R w Runtingerbuch > 0,5 — chybione (0,45 / 0,48); spadek Δ rośnie z R3
+  — trafione.
+
+## N24. VMS: drugiej części hipotezy nie da się sprawdzić usunięciem — VMS nie ma zwrotów do usunięcia
+
+W VMS TEST (1856 wierszy) żaden trigram nie występuje ≥ 47 razy i żaden bigram ≥ 48 razy (TRAIN: ≥ 55) — przy tej
+samej częstości, przy której rejestry mają 20–25 typów bigramów i 1–6 typów trigramów. Usunięcie niczego nie zmienia,
+więc wynik jest NIEINFORMATYWNY i formalny warunek R9.4 dla VMS („C2: NIE LIKWIDUJE albo OSŁABIA”) nie jest spełniony.
+Merytorycznie to właśnie jest kontrast: reset VMS **nie może** pochodzić od powtarzanych zwrotów, bo ich nie ma.
+Dante (`ITA-V`) też nie ma zwrotów (2 częste bigramy z jednoglifowym `l`, niebrane do par) i resetuje; Algorismus nie
+resetuje w P4b-S, więc go to nie dotyczy (C2 usuwa 1,0% par: `1 3`, `1 2`, `wie uil`).
+
+## N25. Ograniczenia serii 5
+
+1. **Pochodzenie post hoc i oglądane dane** (R9.0).
+2. **Wada reguły swoistości** (N23): warunek na ρ jest ślepy na osłabienie, gdy adj_a ≤ 0. W przyszłej rejestracji
+   swoistość powinna opierać się na Δ i adj_w.
+3. **Próg zwrotu (częstość R3)** jest jeden; zwroty rzadsze niż 2,5 na 100 wierszy i warianty zapisu (`It̄` / `Jt̄` / `Item`)
+   nie są usuwane. Usunięcie „wszystkich” powtórzeń (np. ≥ 3 wystąpień bez skalowania) usunęłoby w VMS część par — ale
+   taki wariant nie był zarejestrowany i nie został policzony.
+4. **NC-F nie dało się ocenić** dla Runtingerbuch C2 (niedobór 58% TEST, 20% TRAIN): pary zwrotów zajmują większość
+   komórek najczęstszych tokenów.
+5. **Kontrole liczone taniej** (B = 100, 50 podpróbek) niż wynik po usunięciu (B = 400, 200 podpróbek); porównanie
+   swoistości używa estymat punktowych, na które to wpływa tylko przez precyzję linii bazowej.
+6. Wariant „przed” odtwarza P4b-S serii 3 (E8b) bit w bit — sprawdzane w trakcie uruchomienia (warunek przerwania).
+
+## Wniosek serii 5 (bez nadinterpretacji)
+
+Usunięcie powtarzanych zwrotów wewnątrz wiersza osłabia zależność w wierszu rejestrów (o 16–26% na TEST), swoiście
+względem losowego usunięcia, ale **nie likwiduje** zerowania zależności na granicy wiersza — ani w Runtingerbuch, ani
+w Landregister Sorau, ani na TEST, ani na TRAIN. Trop z serii 4 się nie potwierdził: po formule na początku wiersza
+(seria 4) także stałe zwroty w wierszu (seria 5) nie wyjaśniają resetu w rejestrach. VMS nie ma ani jednego, ani
+drugiego, więc jego reset nie pochodzi od żadnego z tych dwóch mechanizmów; co go wytwarza — pozostaje otwarte.
+Manuskrypt pozostaje nieodczytany.

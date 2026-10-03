@@ -108,3 +108,12 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   i balneologii.
 - Poprawki po niezależnej weryfikacji faktów (13 pozycji w tekstach; liczby w JSON bez zmian); `SUMMARY_S4.md` podaje
   teraz NC-S dla wszystkich rękopisów.
+
+## [2.1.0] — 2026-10-03 — seria 5: powtarzane zwroty w wierszu a reset (`eba8523`, `5bb44e9`, `5b84596` i następne)
+- Rejestracja R9 przed kodem; `analysis/collocations.py` (zbiory zwrotów C1/C2 z progiem częstości R3, maski usunięcia,
+  P4b-S na pozostałych pozycjach — wariant „przed” odtwarza E8b bit w bit, kontrole NC-R i NC-F, reguły decyzji
+  i odpowiedzi), `analysis/run_series5.py` (bramka: commit rejestracji jest przodkiem commitu kodu, tekst rejestracji
+  nietknięty, kod zacommitowany), `tools/make_report_s5.py`; 7 testów (razem 77).
+- Wynik: odpowiedź R9.4 NIEPOTWIERDZONA (TEST i TRAIN) — usunięcie zwrotów obniża zależność w wierszu rejestrów
+  o 16–26% (TEST), ale reset zostaje; VMS nie ma zwrotów o tej częstości (NIEINFORMATYWNY). Ujawniona wada reguły
+  swoistości (warunek na ρ przy adj_a ≤ 0).
