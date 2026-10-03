@@ -1,0 +1,11 @@
+{
+ "stage": "train",
+ "finished_utc": "2026-10-03T10:58:59+00:00",
+ "prereg_sha256": "996f9a8cf9388b99cab77a0693e7e593a43d6f16b39920b49743c528f68032b9",
+ "git_head_at_run": "d5008f8a7187776d348e9b6080876f405a8a81c2",
+ "python": "3.11.15",
+ "numpy": "2.4.4",
+ "scipy": "1.17.1",
+ "runtime_s": 168.3,
+ "n_p4b_jobs": 110
+}
