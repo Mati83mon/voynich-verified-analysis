@@ -131,3 +131,31 @@ brak rozróżnienia s długiego i okrągłego — **formy końcowe liter nie są
 | TITUS, Corpus Corporum, Internet Archive | teksty z wydań krytycznych / skany wydań | nie są transkrypcjami rękopisów (łamanie wierszy wydania) |
 | DEAF, ARLIMA, manuscripts.org.uk, Sexy Codicology (DMMapp) | bibliografie, katalogi, katalog linków | nie są korpusami tekstu |
 | Cambridge Digital Library (Curious Cures), Leiden, Bologna | CUDL: 1 179 transkrypcji tekstów medycznych do oglądania; Leiden/Bologna: obrazy | CUDL nie udostępnia eksportu hurtowego (stan na 2026-09-28) |
+
+## data/controls/allograph/ — seria 6: pisma z alografią pozycyjną (hebrajski, arabski)
+
+Zbudowane przez `python -m tools.build_allograph --rasam DIR --biblia ZIP --shaping FILE` (pobranie i przebudowa:
+`bash tools/fetch_allograph.sh DIR`; skrypt sprawdza commit RASAM, MD5 archiwum BiblIA z rekordu Zenodo i na końcu
+skróty plików wynikowych z `data/SHA256SUMS`). Pobrano 2026-10-03, 16:40–16:45 UTC.
+
+| Plik | Zawartość |
+|---|---|
+| `lines.tsv` | 22 875 wierszy tekstu głównego w kolejności czytania: pismo, rękopis, strona, indeks strony w rękopisie, indeks bloku, indeks wiersza w bloku, flaga początku bloku, tekst dokładnie jak w transkrypcji (tylko znaki sterujące i tabulatory usunięte) |
+| `manuscripts.tsv` | 112 rękopisów: sygnatura, strony, wiersze, typ pisma, gatunek, data (wg katalogu BiblIA), źródło, licencja |
+| `ArabicShaping.txt` | Unicode 15.1.0, typy łączenia liter arabskich (do form pozycyjnych) |
+| `build_summary.json` | liczebności (rękopisy, strony, wiersze) — bez żadnej statystyki pozycyjnej |
+
+| Źródło | Repozytorium / DOI | Wersja | Licencja | Zawartość |
+|---|---|---|---|---|
+| RASAM 1+2 (GIS MOMM, Calfa, BULAC) | https://github.com/calfa-co/rasam-dataset | `c670eb6e` | Apache-2.0 | 18 rękopisów arabskich pismem magrebijskim, 547 stron PAGE XML; regiony `text`/`MainZone` |
+| BiblIA (Stökl Ben Ezra, Brown-DeVost, Jablonski, Kiessling, Lolli, Lapin 2021) | https://doi.org/10.5281/zenodo.5167263 (`BiblIA_dataset.zip`, MD5 `8cef38c1…bf05`) | 1.0 | CC BY-NC-SA 4.0 | 94 rękopisy hebrajskie BnF/BAV, 202 strony ALTO 4.2; bloki `Main` |
+| Unicode Character Database | https://www.unicode.org/Public/15.1.0/ucd/ArabicShaping.txt | 15.1.0 | Unicode License | typy łączenia |
+
+Wiersze HEB w `lines.tsv` są utworem zależnym BiblIA i podlegają CC BY-NC-SA 4.0 (użycie niekomercyjne, z uznaniem
+autorstwa, na tych samych warunkach); wiersze ARA — Apache-2.0. Cytowania: Stökl Ben Ezra D. i in., „BiblIA — a General
+Model for Medieval Hebrew Manuscripts and an Open Annotated Dataset”, HIP@ICDAR 2021; Vidal-Gorène C., Lucas N., Salah C.,
+Decours-Perez A., Dupin B., „RASAM — A Dataset for the Recognition and Analysis of Scripts in Arabic Maghrebi”,
+ICDAR 2021 Workshops (ASAR).
+Konwencje: BiblIA — spółgłoskowa transkrypcja z formami końcowymi (osobne znaki Unicode), wypełniacze wiersza
+w nawiasach kwadratowych, wstawki w okrągłych, znaki `'` `˙` `/` `:`; RASAM — litery bazowe Unicode (formy kontekstowe
+nie są kodowane, wyprowadzane z typów łączenia), `#` = nieczytelne.

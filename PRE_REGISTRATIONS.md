@@ -757,3 +757,97 @@ powtarzanych trigramów). C2: w rejestrach OSŁABIA, w VMS NIE LIKWIDUJE albo OS
 Jeden etap. Uruchomienie odmawia pracy, gdy: (a) w historii git nie ma commitu wprowadzającego tę rejestrację albo
 nie jest on przodkiem commitu dodającego kod serii 5; (b) tekst pliku rejestracji z tamtego commitu nie jest prefiksem
 obecnego pliku; (c) kod analiz ma niezacommitowane zmiany. Wyniki: `results/series5/`.
+
+---
+
+# SERIA 6 — pismo z alografią pozycyjną (hebrajski, arabski) jako kontrola mechanizmu P5
+
+## Rejestracja R10 — 2026-10-03, zapisana i zacommitowana razem z danymi **przed** napisaniem kodu analiz serii 6 i przed jakimkolwiek obliczeniem opisanym poniżej
+
+Pytanie (zaległe zadanie z kolejki; luka N16/N22 „brak pisma z alografią pozycyjną”): czy pismo, w którym kształt
+litery zależy od pozycji **w słowie** (hebrajskie formy końcowe ך ם ן ף ץ; arabskie formy początkowa / środkowa /
+końcowa / izolowana), wytwarza w teście P5 (H12) efekt krawędzi **wiersza** podobny do VMS (P5a +0,364
+[0,300; 0,440], formalnie negatywny przez NULL-SHUF-50 6/50; P5b +0,256 [0,188; 0,334], pozytywny)? Jeśli tak,
+efekt P5 VMS mógłby być zwykłą alografią słowną; jeśli nie — jest zjawiskiem poziomu wiersza.
+
+### R10.0 Ujawnienia
+
+1. Przed rejestracją przejrzałem: README, katalogi i specyfikacje źródeł; strukturę ALTO/PAGE; liczby wierszy według
+   typu regionu (RASAM: `text` 6993, `MainZone` 5651, marginesy 1127, kustosze 190, tabele 113, tytuły 11, pieczęcie 5;
+   BiblIA: `Main` 12 452, `Illustration` 5, bez znacznika 4); inwentarz znaków z licznościami; po ok. 4 przykładowe
+   wiersze BiblIA z każdym znakiem specjalnym i po 2 z RASAM.
+2. Z tych przykładów wiem, że BiblIA zapisuje **wypełniacze wiersza** w nawiasach kwadratowych (np. `[הכר']`, `[א/]`,
+   `[/]`, `˙˙ [/]`) — w obejrzanych przykładach na końcu wiersza — oraz litery wstawione w nawiasach okrągłych
+   (`י(ו)שב`). RASAM: `#` = nieczytelne, cyfry, rzadkie znaki diakrytyczne (≈ 1200 na 1 mln znaków), tatwil 4 razy.
+3. Policzyłem tylko rozmiary: HEB 94 rękopisy, 202 strony, 12 451 wierszy (TRAIN 7465 / TEST 4986 przy podziale
+   R10.1); ARA 18 rękopisów, 547 stron, 10 424 wierszy z transkrypcją (5180 / 5244). Żadnej statystyki zależnej od
+   pozycji w wierszu (P1–P5, liczności na krawędziach) nie liczyłem.
+4. Dane zbudowane przed rejestracją (`tools/build_allograph.py`: tylko wybór wierszy i liczności) i zacommitowane
+   razem z nią.
+
+### R10.1 Dane, warianty tokenów, podział
+
+- **ARA:** RASAM 1+2 (calfa-co/rasam-dataset @ c670eb6, Apache-2.0), 18 rękopisów magrebijskich BULAC; regiony
+  `text` i `MainZone`. **HEB:** BiblIA (Zenodo 5167263, CC-BY-NC-SA 4.0), 94 rękopisy hebrajskie BnF/BAV (aszkenazyjskie,
+  sefardyjskie, włoskie; 178 stron biblijnych, 24 rabiniczne); bloki `Main`. Tokeny = ciągi rozdzielone spacją.
+- **HEB-AL („jak zapisano”):** znaki `[` `]` `(` `)` usunięte, ich zawartość zachowana (wypełniacze i wstawki napisał
+  skryba); glify: litery U+05D0–U+05EA (formy końcowe osobno), ligatura U+FB4F, znaki `'` (APOS), `˙` (DOT), `/`
+  (SLASH), `:` i `׃` (COLON); pozostałe znaki (punktacja masorecka, łacińskie) usunięte.
+- **HEB-L (wariant alograficzny główny):** segmenty `[…]` usunięte razem z zawartością (bez wypełniaczy); nawiasy okrągłe
+  usunięte, zawartość zachowana; tylko litery i ligatura.
+- **HEB-0 (bez alografii):** HEB-L z formami końcowymi zamienionymi na zwykłe (ך→כ, ם→מ, ן→נ, ף→פ, ץ→צ).
+- **ARA:** usunięte znaki diakrytyczne U+064B–U+065F, U+0670, tatwil U+0640 i interpunkcja; token z `#` albo cyfrą →
+  `UNK` (nieczytelny / liczba). **ARA-AL (wariant alograficzny):** każda litera U+0621–U+064A jako glif (litera,
+  forma), forma z typów łączenia Unicode 15.1 (`ArabicShaping.txt`: U, R, D) w obrębie tokenu: łączy się z poprzednią,
+  gdy poprzednia jest D, a bieżąca D lub R; z następną, gdy bieżąca jest D, a następna D lub R; forma = środkowa / końcowa
+  / początkowa / izolowana. Ligatura lam-alif nie jest osobnym glifem. **ARA-0:** same litery bazowe.
+- Wiersze z pustym tekstem pominięte; początek akapitu = pierwszy wiersz bloku tekstu (kolumny / regionu).
+- **Podział TRAIN/TEST:** parzystość indeksu strony w obrębie rękopisu (jak seria 2; strony w kolejności nazw plików);
+  rękopisy jednostronicowe tylko w TRAIN.
+- **Jednostki:** `HEB` i `ARA` zbiorczo (rozstrzygające); pojedyncze rękopisy z ≥ 80 wierszami o ≥ 3 tokenach w obu
+  połówkach (opisowo).
+
+### R10.2 Testy
+
+- **P5a / P5b** dokładnie jak w serii 2 (`run_h12`: grafemy rzadsze niż 20 w TRAIN → RARE; ΔLL = LL(M_both) − LL(M_voc)
+  na tokenach krawędzi TEST; bootstrap 1000 po stronach dla jednostek zbiorczych, po wierszach dla rękopisów).
+- **Pozytywny:** ΔLL > 0, dolna granica > 0, p_Holm < 0,01 (rodzina {P5a, P5b} w danej jednostce i wariancie),
+  NULL-SHUF-50 zaliczona (≤ 5 z 50 ziaren p < 0,05; bootstrap 300) i BANANA-50 zaliczona (to samo kryterium; BANANA
+  z rozkładu glifów TRAIN+TEST danego wariantu). Kontrole liczone na jednostkach zbiorczych.
+- **Opisowo:** P1-sel, P3-first, P3-last (kod serii 2) na jednostkach zbiorczych wszystkich wariantów.
+
+### R10.3 Kontrola pozytywna (moc testu na tych tekstach)
+
+Na HEB-L i ARA-AL (obie połówki) wszczepiam efekt krawędzi wiersza o natężeniu VMS z istniejących glifów: ostatni glif
+ostatniego tokenu wiersza (wiersze ≥ 3 tokeny) zamieniany z p = 0,21 na glif częsty na końcu słowa (HEB: ם; ARA: ه
+w formie końcowej); do pierwszego tokenu wiersza niebędącego początkiem akapitu dopisywany z p = 0,34 glif (HEB: ו;
+ARA: و w formie izolowanej). Ziarna `rng_for("R10-PC|<wariant>|<połówka>")`. **Kontrola zaliczona** dla pisma, gdy
+P5a i P5b na danych z wszczepem mają ΔLL > 0, dolną granicę > 0 i p < 0,01. Niezaliczona → wyniki tego pisma
+NIEROZSTRZYGNIĘTE (brak mocy).
+
+### R10.4 Reguły decyzji (TEST, jednostki zbiorcze)
+
+Dla pisma i krawędzi: A = wariant alograficzny (HEB-L / ARA-AL), Z = bez alografii (HEB-0 / ARA-0).
+- **BRAK EFEKTU:** P5 w A niepozytywny.
+- **EFEKT ALOGRAFICZNY:** P5 pozytywny w A i niepozytywny w Z.
+- **EFEKT NIEALOGRAFICZNY:** pozytywny w A i w Z (efekt krawędzi wiersza niezależny od form liter).
+- **INNY:** pozytywny tylko w Z.
+
+**Odpowiedź Q1 („czy alografia słowna wytwarza P5 jak w VMS?”):** NIE — żadne pismo i krawędź z EFEKTEM
+ALOGRAFICZNYM (wśród pism z zaliczoną R10.3); TAK, W SKALI VMS — EFEKT ALOGRAFICZNY z ΔLL ≥ dolnej granicy VMS dla
+tej krawędzi (P5a 0,300; P5b 0,188); CZĘŚCIOWO — EFEKT ALOGRAFICZNY mniejszy; NIEROZSTRZYGNIĘTY — R10.3 niezaliczona
+w obu pismach.
+**Q2 (wypełniacze wiersza w BiblIA):** „wypełniacze wytwarzają efekt krawędzi” dla krawędzi, na której P5 jest
+pozytywny w HEB-AL i niepozytywny w HEB-L; ΔLL porównane z dolną granicą VMS.
+
+### R10.5 Przewidywania (przed obliczeniem)
+
+HEB-L, HEB-0, ARA-AL, ARA-0: P5a i P5b — BRAK EFEKTU (formy końcowe i kontekstowe są takie same na krawędzi wiersza
+i we wnętrzu). R10.3 zaliczona w obu pismach. Q1: NIE. Q2: P5b pozytywny w HEB-AL i niepozytywny w HEB-L
+(wypełniacze), P5a negatywny w obu; wielkości efektu nie przewiduję. P3-last w wariantach A ≈ 0.
+
+### R10.6 Etap i bramka
+
+Jeden etap. Uruchomienie odmawia pracy, gdy: commit wprowadzający R10 nie jest przodkiem (różnym) commitu dodającego
+kod serii 6 (`analysis/allograph_text.py`); tekst rejestracji z tamtego commitu nie jest prefiksem obecnego pliku;
+kod ma niezacommitowane zmiany; skróty danych (`data/SHA256SUMS`) się nie zgadzają. Wyniki: `results/series6/`.
