@@ -655,3 +655,105 @@ zaliczona dla wszystkich czterech jednostek, `LAT-R` i `NAI-R` z Φ_init ≤ 0,0
 Jeden etap (dane TEST i TRAIN tych jednostek były już oglądane w seriach 2–3 — ujawnione w R8.0). Uruchomienie odmawia
 pracy, gdy w pliku rejestracji nie ma tej sekcji albo gdy kod analiz ma niezacommitowane zmiany; manifest zapisuje
 skrót rejestracji i commit. Wyniki: `results/series4/`.
+
+---
+
+# SERIA 5 — powtarzane zwroty wewnątrz wiersza a zerowanie zależności na granicy wiersza
+
+## Rejestracja R9 — 2026-10-03, zapisana i zacommitowana **przed** napisaniem kodu serii 5 i przed jakimkolwiek obliczeniem opisanym poniżej
+
+Pytanie zlecenia (zatwierdzone przez użytkownika): czy usunięcie powtarzanych zwrotów **wewnątrz wiersza** likwiduje
+zerowanie zależności na granicy wiersza (reset) w Runtingerbuch (`deu-ref-F002`) i Landregister Sorau
+(`deu-ref-F281`), a w VMS nie. Mechanizm-kandydat: stałe zwroty podnoszą zależność między sąsiednimi słowami
+w wierszu (adj_w — pierwszy składnik Δ i mianownik ρ), co wytwarza reset bez szczególnej roli granicy wiersza.
+
+### R9.0 Ujawnienia
+
+1. **Pochodzenie post hoc:** hipoteza powstała z opisowej korelacji serii 4 (R8.4: Spearman R3–Δ = 0,31, p = 0,023,
+   n = 54; Φ_init–Δ = 0,12, p = 0,35). Dane TEST i TRAIN wszystkich jednostek były oglądane w seriach 2–4.
+2. Znane: R3 (seria 4, próby 120 wierszy) — Runtingerbuch 0,117, Landregister 0,055, VMS 0,000 (TEST); P4b i P4b-S
+   (seria 3, E8b) — reset na TEST w F002, F281, VMS; E8e — adj′_a całości par przez granicę (F002 0,172, F281 0,318,
+   VMS −0,009) i ρ* (0,38; 0,60; −0,06); seria 4 — wyniki testu formuła/kontynuacja i ujemne obciążenie adj_a
+   linii bazowej P4b-S w wierszach od formuły.
+3. **Nie policzyłem** zbiorów zwrotów C1/C2 na pełnych połówkach, odsetka par do usunięcia ani żadnej wartości
+   po usunięciu.
+4. Znane ograniczenie miary: w rejestrach adj_a z linią bazową P4b-S jest ujemny głównie przez obciążenie w wierszach
+   od formuły (seria 4, N20). Usunięcie zwrotów w wierszu tego nie zmienia; dlatego obok kryterium R7.2 raportuję
+   ρ* z miarą przez granicę wolną od tego obciążenia (R9.3).
+
+### R9.1 Zwroty powtarzane (dla każdej jednostki i połówki osobno)
+
+- Tokeny jak w P4b; n-gramy tylko w obrębie wiersza, bez `UNK`.
+- **C1 (główna; zwrot = trigram, jak R3):** T = typy trigramów o liczności ≥ θ3 = max(3, ⌈3 · N3 / 120⌉), gdzie N3 —
+  liczba wierszy o ≥ 3 tokenach w danej połówce (ta sama częstość co „≥ 3 razy na 120 wierszy” w R3). Do usunięcia:
+  oba złącza (k, k+1) i (k+1, k+2) każdego **wystąpienia** trigramu z T.
+- **C2 (druga; zwrot = bigram):** typy bigramów o liczności ≥ θ2 = max(3, ⌈3 · N2 / 120⌉), N2 — wiersze o ≥ 2
+  tokenach; do usunięcia: złącze każdego wystąpienia.
+- Usuwane są tylko **pary w wierszu** (sformułowanie zlecenia); pary przez granicę bez zmian.
+- **Wrażliwość S (opisowo):** symetrycznie — usunięte także pary przez granicę, których bigram (ostatni token wiersza,
+  pierwszy następnego) jest typem z C2 albo jednym z dwóch bigramów trigramu z T (C1).
+- Raportowane: θ, liczba typów, odsetek użytecznych par w wierszu (oba tokeny ≥ 2 glify) usuniętych.
+- **Informatywność:** usunięcie < 1% użytecznych par w wierszu → wynik dla tej jednostki i wariantu NIEINFORMATYWNY.
+
+### R9.2 Estymacja po usunięciu
+
+- P4b-S (linia bazowa warstwowa, R7.2 + E8) liczone na **pozycjach** par pozostałych po usunięciu: obserwowane MI
+  na tych pozycjach, linia bazowa — MI tasowań warstwowych na tych samych pozycjach (liczby par równe), B = 400;
+  przedziały z 200 podpróbek połówkowych (grupy: wiersz dla rękopisów, folio dla VMS; 20 tasowań wewnętrznych).
+  Ziarna `rng_for("R9|<jednostka>:<połówka>|<wariant>")`; wariant „pełny” (nic nie usunięte) używa ziaren E8b
+  (`P4bS|<jednostka>:<połówka>|2`), więc na TEST odtwarza E8b.
+- **Kryterium reset** bez zmian (R7.2: (1) adj_w > 0, p_w < 0,01, dolna granica > 0; (2) Δ > 0, p_Δ < 0,01;
+  (3) ρ < 0,5 i górna granica ρ < 0,8).
+- **Kontrola NC-R (usunięcie losowe):** 100 losowań; za każdym razem usuwa się tyle samo losowych użytecznych par
+  w wierszu (bez zwracania); P4b-S z B = 100, 50 podpróbek, 10 tasowań wewnętrznych; zapisywane Δ, ρ, adj_w, reset.
+  Ziarna `rng_for("R9-NCR|<jednostka>:<połówka>|<wariant>|<i>")`.
+- **Kontrola NC-F (usunięcie dopasowane częstością):** jak NC-R, ale pary losowane spośród par **niebędących** zwrotami,
+  w tych samych komórkach częstości: liczność tokenu lewego i prawego w połówce → 5 przedziałów kwantylowych każdy
+  (25 komórek); w każdej komórce tyle par, ile usunięto zwrotów; brak par w komórce → bierze się wszystkie dostępne,
+  niedobór zapisywany. NC-F oceniana, gdy średni niedobór ≤ 10% liczby usuwanych par. Ziarna `R9-NCF|…`.
+- **Swoistość:** usunięcie zwrotów jest swoiste względem kontroli, gdy ρ^R > 95. percentyl ρ w kontroli **i**
+  Δ^R < 5. percentyl Δ w kontroli (ρ = +∞ przy adj_w ≤ 0 traktowane jako największe).
+
+### R9.3 Miara pomocnicza (opisowo)
+
+ρ*^R = adj′_a / adj_w^R, gdzie adj′_a — zależność przez granicę wobec niezależności przy rozkładach brzegowych
+(2000 permutacji Y, jak E8e; pary przez granicę bez zmian), adj_w^R — P4b-S w wierszu po usunięciu. Oraz adj′_w
+(permutacja Y) przed i po usunięciu. Bez progu decyzyjnego; raportowane obok decyzji.
+
+### R9.4 Reguła decyzji (na jednostkę, połówkę i wariant C1 / C2; TEST rozstrzyga, TRAIN — replikacja obok)
+
+- **NIE DOTYCZY:** brak resetu P4b-S przed usunięciem.
+- **NIEINFORMATYWNY:** usunięto < 1% użytecznych par w wierszu.
+- **LIKWIDUJE SWOIŚCIE:** po usunięciu brak resetu **i** swoistość względem NC-R **i** (gdy oceniana) względem NC-F.
+- **LIKWIDUJE NIESWOIŚCIE:** po usunięciu brak resetu, ale bez swoistości względem NC-R lub NC-F.
+- **OSŁABIA:** reset pozostaje, ale swoistość względem NC-R spełniona (istotne osłabienie bez utraty resetu).
+- **NIE LIKWIDUJE:** reset pozostaje i brak swoistości względem NC-R.
+
+**Odpowiedź na pytanie zlecenia (TEST):**
+- **POTWIERDZONA:** F002 i F281 — LIKWIDUJE SWOIŚCIE w C1; VMS — w C2 NIE LIKWIDUJE albo OSŁABIA, w C1 NIE LIKWIDUJE,
+  OSŁABIA albo NIEINFORMATYWNY.
+- **CZĘŚCIOWO POTWIERDZONA:** co najmniej jeden rejestr LIKWIDUJE SWOIŚCIE w C1 lub C2, warunek dla VMS jak wyżej,
+  ale nie wszystkie warunki POTWIERDZONEJ.
+- **NIEPOTWIERDZONA:** żaden rejestr nie jest LIKWIDUJE SWOIŚCIE ani w C1, ani w C2.
+- Niezależnie: jeśli VMS w C2 jest LIKWIDUJE (swoiście lub nie) — raportowane jako „reset VMS zależy od częstych
+  bigramów” (sprzeczne z drugą częścią hipotezy).
+
+### R9.5 Jednostki opisowe
+
+Algorismus (`deu-ref-F007`) i `ITA-V` (TEST): C1 i C2, P4b-S i reset po usunięciu, bez kontroli. Populacja: rękopisy
+spełniające kryterium (1) P4b w TEST — P4b-S (B = 200, bez przedziałów) przed i po usunięciu C1; Spearman spadku Δ
+z R3 (seria 4) i z odsetkiem usuniętych par (10 000 permutacji, `rng_for("R9-SP|…")`).
+
+### R9.6 Przewidywania (przed obliczeniem)
+
+C1: w rejestrach usunięcie obejmie kilka–kilkanaście procent par w wierszu i **osłabi** reset (OSŁABIA), ale go nie
+zlikwiduje, bo Δ w rejestrach jest duże (0,55) i podparte ujemnym adj_a; w VMS C1 — NIEINFORMATYWNY (prawie brak
+powtarzanych trigramów). C2: w rejestrach OSŁABIA, w VMS NIE LIKWIDUJE albo OSŁABIA. Odpowiedź: NIEPOTWIERDZONA
+(przewiduję, że hipoteza w ostrej postaci się nie utrzyma). ρ*^R w F002 przekroczy 0,5 po C1 lub C2. Populacja: spadek
+Δ rośnie z R3.
+
+### R9.7 Etap i bramka
+
+Jeden etap. Uruchomienie odmawia pracy, gdy: (a) w historii git nie ma commitu wprowadzającego tę rejestrację albo
+nie jest on przodkiem commitu dodającego kod serii 5; (b) tekst pliku rejestracji z tamtego commitu nie jest prefiksem
+obecnego pliku; (c) kod analiz ma niezacommitowane zmiany. Wyniki: `results/series5/`.
