@@ -388,3 +388,37 @@ syntetycznych kształtach z kontrolą losową, bramki poziomów 2–3.
 Wszystkie liczby iteracji, restartów i replikacji są zamrożone powyżej. Jeżeli budżet okaże się niewykonalny w środowisku
 (2 CPU), zmiana jest dopuszczalna tylko jako odchylenie zapisane **przed** obliczeniem części, której dotyczy, i musi
 dotyczyć jednakowo VMS i wszystkich kontroli.
+
+---
+
+## Odchylenia i doprecyzowania zapisane przy implementacji — 2026-10-03, **przed** jakimkolwiek obliczeniem rejestrowanym (VMS, kontrole, kalibracja, obrazy)
+
+Powstały podczas pisania kodu i testów jednostkowych na danych syntetycznych. Jedyne liczby z danych, które widziałem
+przed ich zapisaniem: rozmiary korpusów (§0) oraz parametr S z D.1 (liczba typów glifów EVA o częstości ≥ 0,1% w VMS
+TRAIN = 18), policzony przez test generatora.
+
+- **D1 (B, jednostka bootstrapu i fałd CV).** Korpusy kontrolne LAT-R, LAT-P, ITA-V, NAI-R, NAI-L i MONO-LAT mają jeden
+  dokument (brak stron). Dla korpusów, których TEST ma < 20 dokumentów, jednostką bootstrapu, fałd wyboru K i połówek
+  ARI_half jest **akapit** (jak w H8 serii 1); dla VMS i BANANA-V — strona, jak zarejestrowano.
+- **D2 (D, zbiory symboli D3/D4/D7).** S = 18 jest mniejsze od każdego alfabetu tekstu jawnego (LAT 24, ITA 26, DEU 26,
+  HEB 22, ARA 41), więc szyfr homofoniczny lub pozycyjny bez scalania liter na S symbolach nie istnieje. Zamiast
+  wyłączać te rodziny: D3 używa reguły K2 (S₂ = max(40, ⌈1,5·V⌉) symboli), D4 i D7 reguły K3 (V symboli). S jest raportowane.
+  Tabela złożoności c zostaje bez zmian (D3, D4: 2; D7: 5), choć S nie jest już dopasowywane — to zawyża złożoność tych
+  rodzin o 1 i działa na ich niekorzyść w regule oszczędności. Rodziny „ze scalaniem liter” nie są dodawane (nie były zarejestrowane).
+- **D3 (C, tokeny UNK).** Nieczytelne tokeny VMS (`UNK`) są usuwane ze strumienia słów solvera (TRAIN i TEST); dla
+  przebiegów zerowych i kalibracji nie występują.
+- **D4 (E, cechy w kalibracji).** E-CAL-1 i E-CAL-2 liczone są na **wycinkach roślin** (te same cechy co poziom 2, który
+  kalibracja ma uprawomocnić); poziom 1 — na pełnych stronach, jak zarejestrowano.
+- **D5 (E, „dzieło źródłowe”).** = `source.id` rekordu obrazu w API Wellcome. Wiele rekordów Wellcome Images to osobne
+  „dzieła” nawet dla ilustracji z tej samej książki, więc warunek „różne dzieło” nie gwarantuje niezależnego przedstawienia;
+  raportuję liczbę par dodatnich o podobieństwie > 0,95 (prawie duplikaty) jako ograniczenie.
+- **D6 (E, wektor CLS).** Używam `pooler_output` modelu DINOv2 z `transformers` = token CLS po końcowej normalizacji warstwy.
+- **D7 (B, LABEL-PERM).** Model B1 bez etykiet jest wspólny dla danych z permutacją i bez (B1 nie zależy od sekcji/rąk);
+  ponownie dopasowywany jest tylko B2.
+- **D8 (E, statystyka poziomu 1).** Test syntetyczny (`tests/test_series7_illustrations.py`) pokazał, że zarejestrowana
+  statystyka „odsetek stron VMS-H w najczęstszej puli” ma bardzo małą moc dla jednorodnego zbioru zapytań: przy permutacji
+  etykiet pul podobne strony często i tak trafiają razem do jednej puli (w teście syntetycznym z wyraźnie rozdzielonymi
+  pulami p = 0,020 > 0,01, czyli wynik nieistotny mimo prawdziwego podobieństwa). Statystyka testu
+  zastąpiona przez **średni margines** pmax: dla puli X średnia po stronach VMS-H z [wynik(X) − najlepszy wynik innej
+  puli]; obserwowana = maksimum po pulach; zerowa = to samo przy 1000 permutacjach etykiet pul. Statystyka zarejestrowana
+  jest nadal liczona i raportowana (`p_registered_share_statistic`). Kontrola dodatnia i warunek p < 0,01 bez zmian.

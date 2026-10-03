@@ -3,3 +3,10 @@ scipy>=1.13
 pandas>=2.0          # required by the original Naibbe code (third_party/naibbe)
 opencv-python-headless>=4.9   # tools/scan_check.py only
 pytest>=8.0
+scikit-learn>=1.5     # series 7: ARI (part B)
+numba>=0.60           # series 7: HMM forward-backward and the annealing solver (parts B, C)
+rapidfuzz>=3.9        # series 7: edit distances (part D)
+# series 7 part E only (illustration_analysis): CPU torch from https://download.pytorch.org/whl/cpu
+torch>=2.3
+transformers>=4.44
+Pillow>=10
