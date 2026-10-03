@@ -166,22 +166,25 @@ Wątek mechanizmu resetu zamknięty po serii 5 (decyzja użytkownika): mechanizm
 
 ## Seria 6 (2026-10-03): pismo z alografią pozycyjną (hebrajski, arabski) jako kontrola P5 (rejestracja R10)
 
-Rejestracja R10 razem z danymi (`dc4f18e`) przed kodem (`5e152b3`) i obliczeniami; liczby:
+Rejestracja R10 razem z danymi (`dc4f18e`) przed commitem kodu analiz (`5e152b3`) i obliczeniami; liczby:
 [`results/series6/SUMMARY_S6.md`](results/series6/SUMMARY_S6.md); omówienie: `positive_findings.md` (S6-1, S6-2),
-`negative_findings.md` (N26–N28). Dane: 94 rękopisy hebrajskie (BiblIA, CC BY-NC-SA 4.0) i 18 arabskich pismem
+`negative_findings.md` (N26–N29). Dane: 94 rękopisy hebrajskie (BiblIA, CC BY-NC-SA 4.0) i 18 arabskich pismem
 magrebijskim (RASAM, Apache-2.0); formy końcowe / kontekstowe zachowane albo wyprowadzone z typów łączenia Unicode.
 
 | ΔLL na TEST | z alografią | bez alografii | VMS |
 |---|---|---|---|
-| P5a (początek wiersza) | HEB 0,019 / ARA 0,015 | HEB 0,019 / ARA 0,018 | 0,364 |
-| P5b (koniec wiersza) | HEB 0,001 / ARA −0,003 | HEB 0,005 / ARA 0,009 | 0,256 |
+| P5a (początek wiersza) | HEB 0,019 / ARA 0,015 | HEB 0,019 / ARA 0,018 | 0,364 (formalnie negatywny) |
+| P5b (koniec wiersza) | HEB 0,001 / ARA −0,003 | HEB 0,005 / ARA 0,008 | 0,256 (pozytywny) |
 | kontrola pozytywna (wszczep o natężeniu VMS) | P5a 0,445 / 0,603; P5b 0,276 / 0,543 | — | — |
 
 **Odpowiedź Q1: NIE** — alografia słowna nie wytwarza efektu P5: z formami końcowymi i bez nich ΔLL jest praktycznie taki
-sam (różnica ≤ 0,011 bita), a ten sam test wykrywa na tych tekstach wszczepiony efekt o natężeniu VMS. Efekt P5 VMS jest
-zjawiskiem poziomu wiersza, nie form liter zależnych od pozycji w słowie. Przy okazji: kontrole NULL-SHUF-50 i BANANA-50
-dla P5a w hebrajskim zawodzą masowo (16–50 z 50 ziaren) — P5a bywa antykonserwatywny (N26); skrybalne wypełniacze końca
-wiersza (BiblIA) dają P5b 0,104, ale nie przechodzą BANANA-50 (Q2: nie, N27).
+sam (różnica co do wartości bezwzględnej ≤ 0,012 bita), a ten sam test wykrywa na tych tekstach wszczepiony efekt
+o natężeniu VMS. Efekt P5b VMS (jedyny z pary P5, który w VMS przechodzi kontrole) nie jest więc alografią słowną —
+w obu sprawdzonych pismach; jest zjawiskiem poziomu wiersza. Przy okazji: kontrole P5 na tych korpusach zawodzą często
+(NULL-SHUF-50 i BANANA-50 dla P5a w hebrajskim 16–50 z 50 ziaren; BANANA-50 dla P5b we wszystkich wariantach) — P5 bywa
+antykonserwatywny na nowych korpusach (N27); wypełniacze i znaki końca wiersza w BiblIA dają P5b 0,104, ale nie
+przechodzą BANANA-50 (Q2: nie, N28). Jedyny wynik pozytywny serii: bardzo mały P5a w zbiorczym korpusie arabskim
+(0,015–0,018), niezależny od alografii i niewidoczny w pojedynczych rękopisach (S6-2).
 
 Zaległe zadania (iluminowane zielniki, podział po składkach, Naibbe z regułą międzysłowną) — niewykonane, czekają na
 osobne zlecenie.

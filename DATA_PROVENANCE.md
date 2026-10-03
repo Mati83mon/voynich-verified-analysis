@@ -140,14 +140,14 @@ skróty plików wynikowych z `data/SHA256SUMS`). Pobrano 2026-10-03, 16:40–16:
 
 | Plik | Zawartość |
 |---|---|
-| `lines.tsv` | 22 875 wierszy tekstu głównego w kolejności czytania: pismo, rękopis, strona, indeks strony w rękopisie, indeks bloku, indeks wiersza w bloku, flaga początku bloku, tekst dokładnie jak w transkrypcji (tylko znaki sterujące i tabulatory usunięte) |
+| `lines.tsv` | 22 875 wierszy tekstu głównego w kolejności regionów/bloków i wierszy w pliku XML (bez elementu ReadingOrder PAGE): pismo, rękopis, strona, indeks strony w rękopisie, indeks bloku, indeks wiersza w bloku, flaga początku bloku, tekst transkrypcji (znaki sterujące i tabulatory zamienione na spacje, ciągi spacji skrócone, końce przycięte; BiblIA: wiersz złożony z elementów `String` ALTO połączonych spacją) |
 | `manuscripts.tsv` | 112 rękopisów: sygnatura, strony, wiersze, typ pisma, gatunek, data (wg katalogu BiblIA), źródło, licencja |
 | `ArabicShaping.txt` | Unicode 15.1.0, typy łączenia liter arabskich (do form pozycyjnych) |
 | `build_summary.json` | liczebności (rękopisy, strony, wiersze) — bez żadnej statystyki pozycyjnej |
 
 | Źródło | Repozytorium / DOI | Wersja | Licencja | Zawartość |
 |---|---|---|---|---|
-| RASAM 1+2 (GIS MOMM, Calfa, BULAC) | https://github.com/calfa-co/rasam-dataset | `c670eb6e` | Apache-2.0 | 18 rękopisów arabskich pismem magrebijskim, 547 stron PAGE XML; regiony `text`/`MainZone` |
+| RASAM 1+2 (GIS MOMM, Calfa, BULAC) | https://github.com/calfa-co/rasam-dataset | `c670eb6e` | Apache-2.0 | 18 rękopisów arabskich pismem magrebijskim, 547 plików PAGE XML (463 strony z transkrybowanymi wierszami tekstu głównego); regiony `text`/`MainZone` |
 | BiblIA (Stökl Ben Ezra, Brown-DeVost, Jablonski, Kiessling, Lolli, Lapin 2021) | https://doi.org/10.5281/zenodo.5167263 (`BiblIA_dataset.zip`, MD5 `8cef38c1…bf05`) | 1.0 | CC BY-NC-SA 4.0 | 94 rękopisy hebrajskie BnF/BAV, 202 strony ALTO 4.2; bloki `Main` |
 | Unicode Character Database | https://www.unicode.org/Public/15.1.0/ucd/ArabicShaping.txt | 15.1.0 | Unicode License | typy łączenia |
 
