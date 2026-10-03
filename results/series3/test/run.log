@@ -1,0 +1,29 @@
+[11:06:42] test P4b done for 220 unit-variants
+[11:18:46] test P4b validity done
+[11:21:58] NULL-SHUF-50 VMS done
+[11:22:22] NULL-SHUF-50 ALL-DIPL (P2-sel) done
+[11:22:40] NULL-SHUF-50 DEU-DIPL (P2-sel) done
+[11:22:41] NULL-SHUF-50 IBR-DIPL (P2-sel) done
+/usr/local/lib/python3.11/dist-packages/numpy/lib/_function_base_impl.py:4596: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+/usr/local/lib/python3.11/dist-packages/numpy/lib/_function_base_impl.py:4596: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+[11:33:37] NULL-SHUF-50 LAT-DIPL (P1-sel, P2-sel, P3-first, P3-last, P4, P5a, P5b) done
+[11:33:38] NULL-SHUF-50 deu-ref-F001 (P2-sel) done
+[11:34:23] NULL-SHUF-50 deu-ref-F002 (P2-sel, P3-first, P3-last) done
+[11:34:24] NULL-SHUF-50 deu-ref-F004 (P1-sel) done
+[11:34:26] NULL-SHUF-50 deu-ref-F067 (P1-sel) done
+[11:34:27] NULL-SHUF-50 deu-ref-F070 (P2-sel) done
+[11:34:27] NULL-SHUF-50 deu-ref-F091 (P2-sel) done
+[11:34:51] NULL-SHUF-50 deu-ref-F092 (P3-last) done
+[11:34:52] NULL-SHUF-50 deu-ref-F113 (P2-sel) done
+[11:34:52] NULL-SHUF-50 deu-ref-F120 (P2-sel) done
+[11:34:54] NULL-SHUF-50 deu-ref-F137 (P1-sel, P2-sel) done
+[11:34:54] NULL-SHUF-50 deu-ref-F202 (P2-sel) done
+[11:35:41] NULL-SHUF-50 deu-ref-F281 (P3-first, P3-last) done
+[11:35:41] NULL-SHUF-50 deu-ref-F283 (P2-sel) done
+[11:35:48] NULL-SHUF-50 deu-ref-F304 (P1-sel, P5b) done
+[11:35:50] NULL-SHUF-50 deu-ref-F308 (P1-sel) done
+[11:35:50] NULL-SHUF-50 ita-bnf-it-481 (P1-sel) done
+[11:35:53] NULL-SHUF-50 ita-bnf-it-590 (P5b) done
+[11:35:53] test series 3 finished in 2082.3s
