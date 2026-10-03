@@ -2,7 +2,7 @@
 
     python -m tools.make_report_s7
 
-Requires structure.json, calibration.json, solve_vms.json, ppc.json, decisions.json and
+Requires structure.json, calibration.json, solve_vms.json, ppc.json, decisions.json, exploratory_d6b.json and
 illustrations/results.json (fail-fast if any is missing).
 """
 from __future__ import annotations
@@ -149,6 +149,21 @@ def part_d(pp: dict) -> list[str]:
     return L
 
 
+def part_es7(x: dict) -> list[str]:
+    d = x["decision_if_D6_replaced_by_D6b"]
+    rep = [k for k, v in x["features"].items() if v["reproduced"]]
+    return ["## ES7-1 (post hoc, poza rejestracją): self-citation z kontrolą długości (D6b)", "",
+            f"Zarejestrowany D6 dryfuje (średnia długość tokenu ok. 20 glifów na TRAIN wobec 4,99 w VMS). D6b dodaje regułę "
+            f"skracania do L95 = {x['L95']} glifów; dopasowanie na TRAIN: p₀ = {x['chosen']['p0']}, "
+            f"g_line = {x['chosen']['g_line']}. Odtworzone cechy VMS ZL3b TEST: **{x['n_reproduced']}/16** "
+            f"({', '.join(rep) or 'żadna'}). Rozstrzygnięcie D, gdyby D6b zastąpił D6 (tylko informacyjnie): "
+            f"{d['verdict']}" + (f", zwycięzca {d['winner']}" if d["winner"] else f" ({d['reason']})") + ". "
+            "Zarejestrowane rozstrzygnięcie D się nie zmienia.", "",
+            "| cecha | VMS | D6b [2,5%; 97,5%] | odtworzona |", "|---|---|---|---|"] + [
+            f"| {k} | {f(v['vms'], 4)} | [{f(v['q025'], 3)}; {f(v['q975'], 3)}] | {f(v['reproduced'])} |"
+            for k, v in x["features"].items()]
+
+
 def part_e(ill: dict) -> list[str]:
     p = ill["primary_dino"]
     cnt = ill["counts"]
@@ -236,6 +251,7 @@ def main() -> None:
     st, cal, sol = load("structure.json"), load("calibration.json"), load("solve_vms.json")
     pp, dec, man = load("ppc.json"), load("decisions.json"), load("manifest.json")
     ill = load("illustrations/results.json")
+    es7 = load("exploratory_d6b.json")
     L = ["# SUMMARY_S7 — seria 7 (rejestracja R11, `R10_AI_DECIPHERMENT.md`): metody AI i kryptoanalizy "
          "(wygenerowane przez `tools/make_report_s7.py`)", "",
          f"Rejestracja `{man['registration_commit'][:7]}` → kod `{man['code_commit'][:7]}`; etapy: " +
@@ -245,7 +261,7 @@ def main() -> None:
          f"Pary (wariant|język) zastosowane do VMS po kalibracji: {', '.join(dec['applied_pairs']) or 'brak'}; "
          f"trójki spełniające wszystkie C1–C6: {', '.join(dec['candidates_all_criteria']) or 'brak'}.", ""]
     L += claims(st, cal, sol, pp, ill, dec) + [""]
-    L += part_c(cal, sol) + [""] + part_b(st) + [""] + part_d(pp) + [""] + part_e(ill)
+    L += part_c(cal, sol) + [""] + part_b(st) + [""] + part_d(pp) + [""] + part_es7(es7) + [""] + part_e(ill)
     (S7 / "SUMMARY_S7.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"wrote {S7 / 'SUMMARY_S7.md'}")
 
