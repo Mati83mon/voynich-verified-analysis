@@ -13,6 +13,7 @@ from __future__ import annotations
 import json
 import re
 import subprocess
+import unicodedata
 import urllib.parse
 
 from analysis.corpus import load_ivtff
@@ -105,7 +106,8 @@ def _wellcome_record(r: dict, pool: str) -> dict | None:
         return None
     src = r.get("source") or {}
     return {"pool": pool, "id": f"wellcome:{r['id']}", "url": iiif_url(info[: -len("/info.json")]),
-            "source": "Wellcome Collection", "source_id": src.get("id"), "title": src.get("title") or "",
+            "source": "Wellcome Collection", "source_id": src.get("id"),
+            "title": unicodedata.normalize("NFC", src.get("title") or ""),          # the API returns some titles in NFD
             "label": None}
 
 

@@ -107,6 +107,15 @@ def test_level2_reports_candidates_only_above_thresholds():
     assert all(x["similarity"] >= 0.5 and "bez identyfikacji gatunku" in x["status"] for x in res["candidates"])
 
 
+def test_wellcome_titles_are_nfc_normalised():
+    """Regression test: the Wellcome API returns 'Livre des simples médecines' in NFD; the pool regex is NFC."""
+    import unicodedata
+    title = unicodedata.normalize("NFD", "Livre des simples médecines, in French")
+    rec = SRC._wellcome_record({"id": "x", "locations": [{"url": "https://i/image/L1/info.json"}],
+                                "source": {"id": "w", "title": title}}, "EUR-MS")
+    assert SRC.POOL_QUERIES["EUR-MS"][1].search(rec["title"])
+
+
 def test_source_helpers():
     assert SRC.chn_label("Chinese Materia Medica illustration, Ming: Oenanthe javanica") == "oenanthe javanica"
     assert SRC.chn_label("Bencao Gangmu -- shellfish") is None

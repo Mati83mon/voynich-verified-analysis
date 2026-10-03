@@ -422,3 +422,8 @@ TRAIN = 18), policzony przez test generatora.
   zastąpiona przez **średni margines** pmax: dla puli X średnia po stronach VMS-H z [wynik(X) − najlepszy wynik innej
   puli]; obserwowana = maksimum po pulach; zerowa = to samo przy 1000 permutacjach etykiet pul. Statystyka zarejestrowana
   jest nadal liczona i raportowana (`p_registered_share_statistic`). Kontrola dodatnia i warunek p < 0,01 bez zmian.
+- **D9 (E, błąd implementacji naprawiony przed obliczeniem jakiejkolwiek statystyki E).** Pierwsze uruchomienie modułu
+  zbudowało pule bez 11 obrazów Wellcome „Livre des simples médecines, in French”, bo API zwraca ten tytuł w postaci
+  Unicode NFD, a wyrażenie regularne puli było w NFC. Przerwałem przebieg w trakcie liczenia cech (żadna statystyka E nie
+  została policzona ani obejrzana), dodałem normalizację NFC tytułów i test regresyjny, usunąłem `pools.json` i
+  uruchomiłem moduł od nowa. Opis w `negative_results/IMPLEMENTATION_ERRORS_S7.md`.
