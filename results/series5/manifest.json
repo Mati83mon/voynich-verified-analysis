@@ -1,0 +1,11 @@
+{
+ "finished_utc": "2026-10-03T16:02:29+00:00",
+ "prereg_sha256": "62142b4468fff04591fb4a86abf988855382794c9cd9e764fec52fc42dcb753b",
+ "git_head_at_run": "5bb44e985c50e40a80b5a2a915fe22127d8cef79",
+ "registration_commit": "eba85234ef8e14f2a2b2359d42c15af74fdf30fa",
+ "code_commit": "5bb44e985c50e40a80b5a2a915fe22127d8cef79",
+ "python": "3.11.15",
+ "numpy": "2.4.4",
+ "scipy": "1.17.1",
+ "runtime_s": 696.9
+}
