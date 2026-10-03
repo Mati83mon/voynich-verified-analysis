@@ -128,10 +128,16 @@ def test_source_helpers():
 
 @pytest.mark.skipif(importlib.util.find_spec("transformers") is None, reason="transformers not installed")
 def test_dino_embedding_unit_norm_if_model_cached():
+    import json
+    from analysis.paths import RESULTS
     from huggingface_hub import try_to_load_from_cache
-    if not isinstance(try_to_load_from_cache(E.MODEL_ID, "config.json"), str):
-        pytest.skip("DINOv2 weights not in the local cache (downloaded by illustration_analysis.run)")
-    d = E.Dino("main")
+    meta = RESULTS / "series7" / "illustrations" / "features_meta.json"
+    if not meta.exists():
+        pytest.skip("part E has not been run (no recorded model revision)")
+    rev = json.loads(meta.read_text(encoding="utf-8"))["revision"]
+    if not isinstance(try_to_load_from_cache(E.MODEL_ID, "config.json", revision=rev), str):
+        pytest.skip("DINOv2 weights of the recorded revision are not in the local cache")
+    d = E.Dino(rev)
     a = np.full((224, 224, 3), 200, dtype=np.uint8)
     b = a.copy()
     b[50:150, 50:150] = (30, 140, 30)
