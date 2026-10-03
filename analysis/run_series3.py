@@ -27,7 +27,7 @@ from analysis import p4b_reset as p4b
 from analysis import s2_units as su
 from analysis.banana_multi import MAX_FAILS
 from analysis.controls import CONTROL_FILES, banana, control_split, load_control, shuffle_within_lines, vms
-from analysis.paths import RESULTS, ROOT, sha256, verify_hashes, write_json
+from analysis.paths import RESULTS, ROOT, registration_intact, sha256, verify_hashes, write_json
 from analysis.run_all import git, log
 from analysis.run_series2 import POOLED, REF_ALL_POOLED, classify
 from analysis.stats import rng_for
@@ -49,7 +49,7 @@ def check_train_stage_done() -> dict:
     if not man_path.exists():
         raise RuntimeError("results/series3/train/manifest.json missing: run --stage train and commit it first")
     man = json.loads(man_path.read_text(encoding="utf-8"))
-    if man["prereg_sha256"] != sha256(PREREG):
+    if not registration_intact(PREREG, man["prereg_sha256"]):
         raise RuntimeError("PRE_REGISTRATIONS.md changed after the series-3 train stage")
     if git("status", "--porcelain", "--", "results/series3/train"):
         raise RuntimeError("results/series3/train has uncommitted changes")

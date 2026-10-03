@@ -34,6 +34,25 @@ def sha256(path: Path) -> str:
     return h.hexdigest()
 
 
+def registration_intact(path: Path, recorded_sha256: str) -> bool:
+    """True if the registration text recorded (by its SHA-256) at a TRAIN stage is still a byte-for-byte prefix of the
+    current file. PRE_REGISTRATIONS.md is append-only: a later series appends its own sections, nothing written before
+    may change. A prefix match at a line boundary (or the whole file) is accepted; any edit inside the recorded text
+    makes every prefix hash differ."""
+    data = require(path).read_bytes()
+    h = hashlib.sha256()
+    start = 0
+    while True:
+        nl = data.find(b"\n", start)
+        end = len(data) if nl < 0 else nl + 1
+        h.update(data[start:end])
+        if h.copy().hexdigest() == recorded_sha256:
+            return True
+        if nl < 0 or end == len(data):
+            return False
+        start = end
+
+
 def verify_hashes() -> dict[str, str]:
     """Check every file listed in data/SHA256SUMS. Raises on any mismatch."""
     listed: dict[str, str] = {}

@@ -155,7 +155,11 @@ międzysłowną) — niewykonane, czekają na osobne zlecenie.
 | `47d9625`, `d0dbfc3` | kod E8 / E8e (post hoc) zacommitowany przed uruchomieniem |
 | `3ce4b57` → następne | wyniki E8, sekcja 4 raportu, dokumentacja serii 3 |
 
-Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się plik rejestracji.
+Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
+przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
+musi pozostać bajt w bajt prefiksem pliku (`analysis/paths.py: registration_intact`). Do 2026-10-03 bramka porównywała
+skrót całego pliku, więc po dopisaniu R7 ponowne uruchomienie etapów TEST serii 1 i 2 było blokowane — poprawione
+przed rejestracją R8.
 
 ## Struktura
 

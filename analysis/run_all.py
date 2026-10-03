@@ -32,7 +32,7 @@ from analysis import h12_affix_models as h12
 from analysis.controls import (CONTROL_FILES, NAIBBE_CONTROLS, banana, control_split, load_control,
                                shuffle_within_lines, vms)
 from analysis.corpus import describe
-from analysis.paths import RESULTS, ROOT, sha256, verify_hashes, write_json
+from analysis.paths import RESULTS, ROOT, registration_intact, sha256, verify_hashes, write_json
 from analysis.stats import N_PERM_PRIMARY, N_PERM_SECONDARY, holm, position_arrays, rng_for
 
 PREREG = ROOT / "PRE_REGISTRATIONS.md"
@@ -57,7 +57,7 @@ def check_train_stage_done() -> dict:
     if not man_path.exists():
         raise RuntimeError("results/train/manifest.json missing: run --stage train and commit it first")
     man = json.loads(man_path.read_text(encoding="utf-8"))
-    if man["prereg_sha256"] != sha256(PREREG):
+    if not registration_intact(PREREG, man["prereg_sha256"]):
         raise RuntimeError("PRE_REGISTRATIONS.md changed after the train stage; amendments after TRAIN must be "
                            "recorded without changing decisions, and the train stage must be re-run")
     if git("status", "--porcelain", "--", "results/train"):
