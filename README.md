@@ -4,7 +4,7 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-## Status (2026-09-29)
+## Status (2026-10-03)
 
 **Manuskrypt nie został odczytany.** Nie ustalono znaczenia żadnego słowa, języka ani szyfru. Repozytorium dokumentuje,
 które właściwości tekstu są realne (przetrwały test na odłożonych foliach, korektę na wielokrotne porównania i kontrole
@@ -17,9 +17,9 @@ Najważniejsze wyniki (szczegóły i wszystkie liczby: [`results/positive_findin
 |---|---|---|---|
 | końcowe `m` na końcu wiersza (H1b) | E = 12,4 (257/1852), p = 1·10⁻⁴ | NULL-SHUF E = 0,85; BANANA E = 1,24 | E ≤ 1,28 — nie odtwarza |
 | galgant na początku akapitu (H1c) | E = 10,3 (283/316), p = 1·10⁻⁴ | 1,14; 1,02 | E ≤ 0,89 — nie odtwarza |
-| `y` na początku wiersza (H1a) | E = 5,0, p = 1·10⁻⁴ — **formalnie negatywny** (BANANA p = 0,021) | | E ≤ 0,99 |
-| granica wiersza zeruje zależność sąsiednich słów (H4) | MI 0,182 bita w wierszu vs −0,009 przez granicę | p = 0,55 / 0,76 | brak zależności do zerowania |
-| krawędź wiersza zmienia glif słowa (H12) | +0,36 / +0,26 bita/token ponad pamięć słów pozycji | ΔLL ≈ 0 | ΔLL ≤ 0 |
+| `y` na początku wiersza (H1a) | E = 5,0, p = 1·10⁻⁴ — w serii 1 formalnie negatywny (BANANA, 1 ziarno: p = 0,021); **wg R7 (seria 3) pozytywny** | NULL-SHUF-50 2/50; BANANA-50 1/50 | E ≤ 0,99 |
+| granica wiersza zeruje zależność sąsiednich słów (H4; seria 3: P4b) | MI 0,182 bita w wierszu vs −0,009 przez granicę; **test H4 wg R7 negatywny**; P4b: Δ = 0,180 bita, reset — ale też w 3 rękopisach niemieckich (w poprawionym post hoc P4b-S: 2) i u Dantego | H4: NULL-SHUF-50 **7/50**; P4b: kalibracja 4/50, BANANA-50 2/50 | brak zależności do zerowania |
+| krawędź wiersza zmienia glif słowa (H12) | +0,36 / +0,26 bita/token ponad pamięć słów pozycji; **wg R7: H12a negatywny, H12b pozytywny** | NULL-SHUF-50 **6/50** / 0/50 | ΔLL ≤ 0 |
 | słowa przewidują sekcję (H11, jedyny test „znaczenia”) | trafność 0,64 vs 0,37 dla losowych słowników o tej samej częstości | permutacja sekcji 0,31 | — |
 | odczyt skanów vs ZL3b (H0) | zgodność 100% / 99,2% / 95,7% (y / galgant / m), 123 wiersze | | — |
 
@@ -27,7 +27,9 @@ Wnioski w jednym akapicie: tekst VMS ma silną strukturę na poziomie wiersza �
 częstość charakterystycznych glifów brzegowych (na początku akapitu galganty; na początku zwykłego wiersza `p`, `y`, `t`,
 `d`, `s`, przy wyraźnym niedoborze `k`, `ch`, `sh`; na końcu wiersza `m` i `g`), a przejście do nowego wiersza przerywa
 zależność między sąsiednimi słowami. Opublikowany szyfr Naibbe (Greshko 2025) tego nie odtwarza
-w żadnym z trzech sprawdzonych ustawień, łacińska proza też nie; wersety Dantego odtwarzają część tych cech. To są
+w żadnym z trzech sprawdzonych ustawień, łacińska proza też nie; wersety Dantego odtwarzają część tych cech, a zerowanie
+zależności na granicy wiersza — także dwa niemieckie rejestry z formułowymi początkami wierszy (seria 3; w wariancie
+rejestrowanym dodatkowo podręcznik rachunków). To są
 ograniczenia dla każdej przyszłej hipotezy, nie odczytanie.
 
 ## Seria 2 (2026-09-28/29): czy to zwykła konwencja skrybalna? — kontrola na 111 prawdziwych rękopisach
@@ -46,7 +48,7 @@ danych (wcześniej policzone były tylko liczebności — ujawnione w R5.0).
 | P2 znacznik początku akapitu | `p`, E = 22,4 | `E`, E = 14,4 (2 tokeny) | Megenberg, cgm 38: `D`, E = ∞ | nierozstrz. / **niewyjątkowy** |
 | P3 U pierwszego glifu | 0,060 | 0,004 | Runtingerbuch: 0,095 | **wyjątkowy** / **niewyjątkowy** |
 | P3 U ostatniego glifu | 0,033 | 0,006 | Runtingerbuch: 0,095 | nierozstrz. / **niewyjątkowy** |
-| P4 R (zerowanie zależności) | −0,05 | 2,56 (brak zerowania) | żaden (0/93 pozytywnych) | nierozstrz. / nierozstrz. |
+| P4 R (zerowanie zależności) | −0,05 | 2,56 (brak zerowania) | żaden (0/93 pozytywnych); **seria 3, P4b: 3/96; wariant post hoc P4b-S: 2/96** | nierozstrz. / nierozstrz. |
 | P5a dopisanie glifu na początku wiersza | +0,364 | +0,015 (n.s.) | BnF esp. 65: +0,125 | **wyjątkowy** / **wyjątkowy** |
 | P5b zmiana glifu na końcu wiersza | +0,256 | **+0,032** | Nürnberg Cent. IV 38: +0,278 | nierozstrz. / **niewyjątkowy** |
 
@@ -63,13 +65,66 @@ kontrola NULL-SHUF p = 0,04); **Naibbe-L** (Naibbe + reguła krawędzi z paramet
 `m`, galgant i P5, **nie** odtwarza P4 i psuje słownictwo (TTR +18%, hapaksy +76%); **BANANA-50** — wszystkie testy
 pozycyjne VMS przechodzą (≤ 5/50 ziaren p < 0,05); H1a z serii 1 przeszłaby tę regułę (1/50), ale to reklasyfikacja
 post hoc. Szczegóły: `results/positive_findings.md` (S2-1–S2-3), `results/negative_findings.md` (N10–N16).
+Reklasyfikacje H8b, P4 i P5a wg reguły wieloziarnowej — seria 3 poniżej.
+
+## Seria 3 (2026-10-03): kontrole wieloziarnowe i poprawiony test zerowania zależności (rejestracja R7)
+
+Rejestracja R7 zacommitowana przed kodem i obliczeniami serii 3 (`20fcd5e`). Liczby:
+[`results/series3/SUMMARY_S3.md`](results/series3/SUMMARY_S3.md); omówienie: `positive_findings.md` (S3-1, S3-2),
+`negative_findings.md` (N17–N19).
+
+**1. NULL-SHUF wieloziarnowy (R7.1).** Kontrola zaliczona, gdy ≤ 5 z 50 ziaren daje p < 0,05 (jak BANANA-50); reguła
+stosowana symetrycznie do wszystkich decyzji kontrolnych (VMS z serii 1 i 2, `LAT-DIPL`, jednostki odniesienia R5.4
+o estymacie co najmniej tak silnej jak VMS).
+Korekta przesłanki zlecenia: H1a w serii 1 nie przeszedł jednoziarnowej **BANANA** (p = 0,021), nie NULL-SHUF (p = 0,81).
+
+| VMS TEST | było | NULL-SHUF-50 | BANANA-50 | **wg R7** |
+|---|---|---|---|---|
+| H1a `y` na początku wiersza | negatywny | 2/50 | 1/50 | **pozytywny** |
+| P5a dopisanie glifu na początku wiersza (= H12a) | negatywny | **6/50** | 0/50 | **negatywny** (bez zmiany) |
+| H8b informacja pozycyjna o słowie | negatywny | 4/50 | 0/50 | **pozytywny** (G = 0,0502 przy progu 0,05) |
+| H4 / P4 zerowanie zależności (stary test) | pozytywny | **7/50** | 4/50 | **negatywny** |
+| H12a (seria 1; ta sama kontrola co P5a) | pozytywny | **6/50** | — | **negatywny** |
+
+Pozostałe pozytywy VMS bez zmian (H1b, H1c, H3/P3, H12b/P5b, P1-sel, P2-sel). Werdykty R5.4 bez zmian: REF-LAT
+„mieszane”, REF-ALL „niewyjątkowe”.
+
+**2. P4b zamiast ilorazu R (R7.2).** Δ = adj_w − adj_a (zależność ostatni glif → pierwszy glif sąsiada ponad linię bazową
+z tasowania w wierszach), pary tylko z tokenów ≥ 2 glify.
+
+| TEST | Δ [bity] | ρ = adj_a/adj_w | reset (P4b) | reset (P4b-S, E8) |
+|---|---|---|---|---|
+| VMS | **0,180** [0,150; 0,213] | −0,14 | **tak** | **tak** |
+| `LAT-DIPL` / `ALL-DIPL` | −0,110 / −0,063 | 5,4 / 2,8 | nie | nie |
+| Dante, wersety (`ITA-V`) | 0,181 | −0,54 | tak | tak |
+| Runtingerbuch (księga handlowa, XIV w.) | 0,591 | −0,31 | tak | tak |
+| Landregister Sorau (rejestr gruntów, XIV w.) | 0,581 | −0,10 | tak | tak |
+| Algorismus Ratisbonensis (Clm 14908, XV w.) | 0,272 | −0,29 | tak | **nie** |
+| pozostałe 93 z 96 rękopisów | — | — | nie | nie |
+
+**Odpowiedź:** wniosek „0 z 93 rękopisów zeruje zależność tak jak VMS” **nie utrzymuje się** — wg pre-rejestrowanej reguły
+3 z 96 rękopisów (93 + 3, w których stary iloraz był nieokreślony) spełnia kryterium. Rejestrowana korekta Holma dała
+0, ale to artefakt rozdzielczości (B = 400, najmniejsze p = 0,0025 > 0,01/96); przy B = 20 000 (E8c, post hoc) wszystkie
+trzy ją przechodzą. Zastrzeżenie: P4b nie spełnił warunku ważności V3 (BANANA-50) na
+`LAT-DIPL` (9/50), dlatego klasa P4 w R5.4 pozostaje „nierozstrzygnięty”. Analiza post hoc E8 wskazała przyczynę (filtr
+≥ 2 glify zmienia liczbę par między porządkiem obserwowanym a tasowaniem, gdy długość tokenu zależy od pozycji);
+wariant z tasowaniem warstwowym (P4b-S) przechodzi wszystkie sprawdzone kalibracje (V2 na VMS i `LAT-DIPL`, V3
+dodatkowo na trzech rękopisach; Runtingerbuch na granicy, 5/50) i daje **2 z 96** (oba rejestry; ok. 40% ich wierszy
+zaczyna się od „Item”). Zerowanie zależności na granicy wiersza nie jest więc cechą wyłącznie VMS: mają je wersy Dantego i rejestry
+z formułowymi początkami wierszy, nie ma go żaden z korpusów zbiorczych (we wszystkich Δ < 0). Eksploracyjnie (E8e) VMS różni się od obu
+rejestrów brakiem wykrywalnej zależności przez granicę (p = 0,92 względem niezależności; rejestry p = 0,0005) — brak
+wykrycia przy 1456 parach, nie dowód braku.
+
+Zaległe zadania (kontrola z pismem o alografii pozycyjnej, iluminowane zielniki, podział po składkach, Naibbe z regułą
+międzysłowną) — niewykonane, czekają na osobne zlecenie.
 
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
 - Kontrola średniowieczna (seria 2) nie obejmuje form końcowych liter poza ReF (normalizacja transkrypcji CREMMA/HTRomance),
   jest zdominowana przez niemiecki ReF (52 ze 105 rękopisów) i ma tylko 15 rękopisów medyczno-astrologicznych; test P4
-  jest źle skalibrowany na rękopisach (N14).
+  jest źle skalibrowany na rękopisach (N14), a jego następca P4b ma wadę obciążenia przy filtrze ≥ 2 glify (N18, N19).
+- Reguła wieloziarnowa R7 i wariant P4b-S powstały po obejrzeniu wyników (ujawnione w R7.0 i w E8).
 - Projekt H12 i przedział w H4 poprawiono (R2–R4); R4 powstała po obejrzeniu wyników TRAIN (przed TEST).
 - Odczyt skanów (H0) wykonał model językowy znający hipotezę; wycinki są w `results/scan_check/` do weryfikacji.
 - Jeden losowy podział foliów (ziarno 1912); H11 miesza sekcję z ręką pisarską tam, gdzie się pokrywają.
@@ -92,6 +147,13 @@ post hoc. Szczegóły: `results/positive_findings.md` (S2-1–S2-3), `results/ne
 | `530fef9` | wyniki TRAIN serii 2 (zacommitowane przed TEST) |
 | `2c22cae` | wyniki TEST serii 2 i rozstrzygnięcia — bez zmian w kodzie i progach |
 | `6e86652` → następne | analizy eksploracyjne E4–E7 (post hoc), raport serii 2, poprawki po weryfikacji faktów |
+| `20fcd5e` 10:48 UTC 3.10 | **seria 3:** rejestracja R7 (NULL-SHUF-50, P4b) — przed kodem i jakimkolwiek obliczeniem serii 3 |
+| `d5008f8` | kod serii 3 i testy (tylko dane syntetyczne) |
+| `9714cf5` | wyniki TRAIN serii 3 (P4b na połówkach TRAIN, tylko raport), przed TEST |
+| `6151738` | wyniki TEST serii 3 i decyzje — bez zmian w kodzie i progach |
+| `1553b85` | generator raportu i `SUMMARY_S3.md` (wyniki rejestrowane) |
+| `47d9625`, `d0dbfc3` | kod E8 / E8e (post hoc) zacommitowany przed uruchomieniem |
+| `3ce4b57` → następne | wyniki E8, sekcja 4 raportu, dokumentacja serii 3 |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się plik rejestracji.
 
@@ -100,7 +162,7 @@ Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo z
 ```
 voynich-verified-analysis/
 ├── README.md, LICENSE, CHANGELOG.md
-├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: rejestracja R5 i poprawka R6
+├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7
 ├── DATA_PROVENANCE.md           źródło, URL, data pobrania i SHA-256 każdego pliku danych
 ├── data/
 │   ├── raw/                     ZL3b-n.txt, IT2a-n.txt (jedyne dane manuskryptu)
@@ -109,7 +171,7 @@ voynich-verified-analysis/
 │   ├── split/folio_split.json   zamrożony podział foliów
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
-├── tests/                       53 testy pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
+├── tests/                       62 testy pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
 ├── docs/ERRATA_voynich-morphemic-decryption.md
@@ -120,8 +182,10 @@ voynich-verified-analysis/
     ├── train/, test/            surowe wyniki JSON każdego etapu + manifest (commit, SHA-256 rejestracji)
     ├── exploratory/             E1–E3
     ├── scan_check/              H0: pasy i wycinki skanów, odczyty, porównanie
-    └── series2/                 seria 2: train/, test/ (JSON + manifest), exploratory/ (E4–E7),
-                                 SUMMARY_S2.md, PER_MANUSCRIPT.md, MANUSCRIPTS.md
+    ├── series2/                 seria 2: train/, test/ (JSON + manifest), exploratory/ (E4–E7),
+    │                            SUMMARY_S2.md, PER_MANUSCRIPT.md, MANUSCRIPTS.md
+    └── series3/                 seria 3: train/, test/ (P4b, NULL-SHUF-50, decyzje, manifest), exploratory/ (E8),
+                                 SUMMARY_S3.md
 ```
 
 ## Odtworzenie
@@ -129,7 +193,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 53 testy, ok. 3 min
+python -m pytest -q                          # 62 testy, ok. 5 min
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN
@@ -146,6 +210,14 @@ git add results/series2/train && git commit -m "series 2 train"
 python -m analysis.run_series2 --stage test  # ok. 50 min (w tym BANANA-50)
 python -m analysis.exploratory_s2            # E4–E7 (post hoc)
 python -m tools.make_report_s2               # SUMMARY_S2.md, PER_MANUSCRIPT.md, MANUSCRIPTS.md
+
+# seria 3
+python -m analysis.run_series3 --stage train # ok. 3 min
+git add results/series3/train && git commit -m "series 3 train"
+python -m analysis.run_series3 --stage test  # ok. 35 min (P4b, kalibracja, NULL-SHUF-50, reklasyfikacja)
+python -m analysis.exploratory_s3            # E8a-E8d (post hoc), ok. 25 min
+python -m analysis.exploratory_s3 --part e8e # E8e, ok. 1 min
+python -m tools.make_report_s3               # SUMMARY_S3.md
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

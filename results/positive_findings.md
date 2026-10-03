@@ -69,6 +69,10 @@ Warunek ważności metody (przedział R zawiera 1 dla tekstu łamanego arbitraln
 W VMS słowo na końcu wiersza nie „przewiduje” pierwszego glifu następnego wiersza, choć wewnątrz wiersza zależność jest
 silna. To zgodne z tezą Curriera o wierszu jako jednostce. Znów: wersety Dantego zachowują się podobnie (R = 0,09;
 część efektu to artefakt mojej tokenizacji apostrofów, np. `l'amor` → `l` + `amor`).
+**Adnotacja serii 3 (R7):** test H4 w tej postaci **traci status pozytywny** — kontrola NULL-SHUF z 50 ziarnami daje
+p < 0,05 w 7/50 (limit 5); permutacja etykiet H4 jest antykonserwatywna, gdy wiersze różnią się zasobem glifów (test
+jednostkowy w `tests/test_series3.py`). Sama właściwość VMS jest potwierdzona nową, skalibrowaną na VMS metryką P4b
+(S3-2), ale **nie jest unikalna** — zob. `negative_findings.md`, N18.
 
 ## P5. Mechanizm: krawędź wiersza zmienia glif, a nie tylko słownictwo (H12a, H12b)
 
@@ -87,6 +91,8 @@ jest prawie zawsze `m` (0,73); dopisywane jest głównie `y` (0,63).
 **Interpretacja dopuszczalna:** tokeny krawędzi są lepiej opisane jako zwykłe słowa z dodanym/zmienionym glifem
 brzegowym występującym z podwyższoną częstością, niż jako osobny słownik — przy czym oba składniki razem są najlepsze
 (sam M_tr ≈ sam M_voc: ΔLL(M_tr − M_voc) = −0,05 [−0,16; 0,06] dla początku wiersza i −0,01 [−0,11; 0,10] dla końca). **Niedopuszczalna:** cokolwiek o tym, co `y`, `m` czy galgant znaczą.
+**Adnotacja serii 3 (R7):** H12a (początek wiersza) **traci status pozytywny** — NULL-SHUF-50: 6/50 ziaren p < 0,05
+(limit 5; to ta sama kontrola co P5a serii 2). H12b (koniec wiersza) pozostaje pozytywny (0/50). Zob. N17.
 
 ## P6. Słownictwo zależy od sekcji — test „znaczenia” na ślepo (H11)
 
@@ -160,6 +166,8 @@ Znacznik wybierany na TRAIN tą samą procedurą co w rękopisach (R5.2), ocenia
 Selekcja wybrała `g`, nie przewidywane `m` (`g` jest rzadsze, ale silniej związane z końcem wiersza; `m` jako cecha stała:
 E = 12,36). P5a (dopisanie glifu na początku wiersza) ma efekt +0,364, ale **nie przeszedł** kontroli `NULL-SHUF`
 w serii 2 — zob. `negative_findings.md`, N10.
+**Adnotacja serii 3 (R7):** P4 w tej tabeli **traci status pozytywny** (NULL-SHUF-50: 7/50); pozostałe wiersze tabeli
+zaliczają NULL-SHUF-50 (P1-sel 2/50, P2-sel 2/50, P3-first 3/50, P3-last 5/50, P5b 0/50). Zob. S3-1, S3-2, N17.
 
 ## S2-2. Które efekty brzegowe mają prawdziwe rękopisy średniowieczne
 
@@ -183,7 +191,7 @@ Przykłady konwencji skrybalnych o sile porównywalnej z VMS lub większej:
 - inicjał/majuskuła na początku akapitu: 6 niemieckich rękopisów z E od 69,9 do ∞ (4 z E = ∞) (np. Konrad von Megenberg, *Buch der Natur*,
   cgm 38 — `D`);
 - informacja pozycyjna pierwszego i ostatniego glifu: księga handlowa *Runtingerbuch* (Regensburg, Stadtarchiv,
-  Histor. II,1; 1383–1407) — U = 0,095 / 0,095 (VMS: 0,060 / 0,033); wiersz = jeden wpis.
+  Histor. II,1; 1383–1407) — U = 0,095 / 0,095 (VMS: 0,060 / 0,033); wpisy zaczynają się zwykle od nowego wiersza (41% wierszy TEST od „Item” — seria 3, E8d).
 
 ## S2-3. Odpowiedź na pytanie główne (reguła R5.4, pre-rejestrowana)
 
@@ -200,3 +208,49 @@ Przykłady konwencji skrybalnych o sile porównywalnej z VMS lub większej:
 
 Werdykt pre-rejestrowany (wg REF-LAT) brzmi „mieszane”; na pełnym zbiorze rękopisów — „niewyjątkowe”.
 Interpretacja w `negative_findings.md` (N13–N16) i w README.
+
+---
+
+# SERIA 3 — kontrole wieloziarnowe i poprawiony test zerowania zależności (rejestracja R7)
+
+Rejestracja R7 zacommitowana przed kodem i przed testem (`20fcd5e`); kod i testy `d5008f8`; TRAIN `9714cf5`; TEST
+`6151738`. Wszystkie liczby: `results/series3/SUMMARY_S3.md`. **R7.1:** kontrola negatywna oparta na p jest zaliczona,
+gdy co najwyżej 5 z 50 ziaren daje p < 0,05 (NULL-SHUF-50; tam, gdzie reguła zawierała BANANA, także BANANA-50) —
+stosowana symetrycznie do VMS (seria 1 i 2), `LAT-DIPL` i jednostek odniesienia R5.4 o estymacie ≥ VMS. Reguła powstała po obejrzeniu
+porażek jednoziarnowych (E1, E4) — pochodzenie post hoc ujawnione w R7.0. Analiza E8 jest eksploracyjna (po TEST).
+
+## S3-1. Co zyskało status pozytywny wg R7.1
+
+| test | dotychczas | efekt (TEST, bez zmian) | NULL-SHUF-50 | BANANA-50 | **wg R7** |
+|---|---|---|---|---|---|
+| H1a: `y` na początku wiersza (seria 1) | negatywny — jednoziarnowa **BANANA** p = 0,021 (NULL-SHUF p = 0,81) | E = 4,99 (258/1536), p_Holm = 6·10⁻⁴ | 2/50 | 1/50 | **pozytywny** |
+| H8b: pozycja niesie informację o słowie (seria 2) | negatywny — jednoziarnowa NULL-SHUF p = 0,040 | G = 0,0502 [0,041; 0,059] bita/token, p = 1·10⁻⁴ | 4/50 | 0/50 | **pozytywny** |
+
+Zastrzeżenia: H1a to replikacja (efekty pozycyjne widziane przed rejestracją serii 1). H8b przekracza
+pre-rejestrowany próg G ≥ 0,05 o 0,0002 bita, a wersety Dantego mają G = 0,113, Naibbe szyfrujący wersety (`NAI-V`)
+0,054 — informacja pozycyjna o słowie odróżnia VMS od prozy (`LAT-P` 0,001, `NAI-P` 0,008, łacińskie rękopisy
+`LAT-DIPL` 0,0005), nie od tekstu wierszowanego. Pełna lista zmian (także strat):
+`negative_findings.md`, N17.
+
+## S3-2. P4b: w VMS granica wiersza zeruje zależność między sąsiednimi słowami — metoda skalibrowana na VMS
+
+P4b (R7.2) zastępuje iloraz R = MI_granica / MI_wnętrze, który „wybucha” przy MI wnętrza ≈ 0: pary tylko z tokenów
+≥ 2 glify; adj = MI obserwowane − średnie MI z 400 tasowań tokenów w wierszach; Δ = adj_w − adj_a (różnica, nie
+iloraz); reset = (1) adj_w > 0, p_w < 0,01, dolna granica > 0; (2) Δ > 0, p_Δ < 0,01; (3) ρ = adj_a / adj_w < 0,5
+i górna granica ρ < 0,8.
+
+| VMS | adj_w [bity] | adj_a | Δ | ρ | p_Δ | par przez granicę | reset |
+|---|---|---|---|---|---|---|---|
+| TEST | 0,157 [0,127; 0,179] | −0,023 [−0,053; −0,004] | **0,180** [0,150; 0,213] | −0,14 [−0,36; −0,02] | 0,0025 | 1456 | **tak** |
+| TRAIN | 0,171 [0,148; 0,192] | 0,000 [−0,027; 0,021] | 0,170 [0,131; 0,206] | 0,00 [−0,16; 0,13] | 0,0025 | 1674 | tak |
+| TEST, tasowanie warstwowe P4b-S (E8) | 0,157 | −0,022 | 0,179 [0,147; 0,207] | −0,14 [−0,33; −0,01] | 0,0025 | 1456 | tak |
+
+Ważność na VMS: kalibracja na 50 przetasowanych kopiach VMS — p_Δ < 0,05 w 4/50, reset 0/50; BANANA-50 — 2/50, reset
+0 (oba warianty linii bazowej); tekst cięty na wiersze arbitralnie (`LAT-R`, `NAI-R`) — brak resetu. Przy B = 20 000
+p_Δ = 5·10⁻⁵. Na VMS liczba użytecznych par jest taka sama w porządku obserwowanym i po tasowaniu (E8a: 1456 vs 1456,3),
+więc wada wykryta w E8 VMS nie dotyczy. Obserwacja eksploracyjna (E8e): zależność „ostatni glif → pierwszy glif
+następnego wiersza” w VMS nie odbiega wykrywalnie nawet od **niezależności** przy obserwowanych rozkładach brzegowych
+(adj′_a = −0,009, p = 0,92 przy 1456 parach; brak wykrycia, nie dowód braku), podczas gdy wewnątrz wiersza
+adj_w = 0,157 bita.
+**Czego to nie znaczy:** zerowanie nie jest właściwością wyłącznie VMS — spełniają je wersety Dantego (`ITA-V`) i trzy
+niemieckie rękopisy (P4b: dwa rejestry i podręcznik rachunków; w poprawionym post hoc P4b-S tylko oba rejestry) — N18. To ograniczenie dla hipotez („tekst zbudowany z jednostek-wierszy”), nie odczytanie.

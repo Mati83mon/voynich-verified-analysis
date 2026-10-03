@@ -13,7 +13,7 @@ część była znana wcześniej (Currier 1976, Vogt 2012, Feaster 2022). Nie ma 
 
 ---
 
-## N1. H1a — `y` na początku wiersza: efekt jest, ale test formalnie nie przeszedł
+## N1. H1a — `y` na początku wiersza: efekt jest, ale test formalnie nie przeszedł (wg R7 serii 3: pozytywny)
 
 TEST: E = 4,99 (258/1536), p = 1·10⁻⁴ (Holm 6·10⁻⁴); TRAIN E = 4,71; IT2a E = 5,07; każda z rąk 1–3 E ≥ 3,98; skany:
 zgodność 100% (19/19). **Ale** pre-rejestrowana kontrola `BANANA` dała p = 0,021 (E = 1,19), a reguła wymagała p > 0,05.
@@ -24,6 +24,9 @@ w następnej rejestracji należy wymagać rozkładu p kontroli z wielu ziaren.
 **Adnotacja serii 2 (R5.6, post hoc):** reguła BANANA-50 (≤ 5 z 50 ziaren p < 0,05) daje dla H1a na VMS TEST 1/50
 (min p = 0,021) — przy tej regule H1a spełniłaby wszystkie kryteria. Reguła powstała po obejrzeniu E1, więc to
 reklasyfikacja **post hoc**; rozstrzygnięcie serii 1 (negatywne) pozostaje.
+**Adnotacja serii 3 (R7 — zarejestrowana przed testem serii 3, ale o pochodzeniu post hoc: wynik BANANA-50 1/50 był
+znany z serii 2, R7.0):** wg reguły wieloziarnowej H1a jest **pozytywny** (NULL-SHUF-50 2/50,
+BANANA-50 1/50) — `positive_findings.md`, S3-1. Pierwotna decyzja zostaje w zapisie obok.
 H2: żaden wariant Naibbe nie odtwarza H1a (E = 0,94 / 0,66 / 0,99), ale ponieważ H1a nie jest pozytywne, formalnie nie
 wolno napisać „niewyjaśnione przez Naibbe”.
 
@@ -124,8 +127,10 @@ p = 0,0066 < 0,05, więc wg R5.2 P5a **nie jest pozytywny** w serii 2 (w serii 1
 E4 (post hoc): ta sama kontrola z 50 ziarnami daje p < 0,05 w 3/50 przypadków (średni ΔLL 0,0001, 95. percentyl
 0,009) — to zwykła fluktuacja jednego ziarna, dokładnie ten sam problem co N1. Rozstrzygnięcie zostaje: negatywne.
 Lekcja na przyszłość: także `NULL-SHUF` powinien być wieloziarnowy.
+**Adnotacja serii 3 (R7):** NULL-SHUF-50 na nowej rodzinie ziaren daje **6/50** (limit 5) — P5a **pozostaje negatywny**
+(zob. N17); razem z E4 to 9 na 100 ziaren.
 
-## N11. H8b (naprawiony H8) — negatywny
+## N11. H8b (naprawiony H8) — negatywny w serii 2 (wg R7 serii 3: pozytywny)
 
 VMS TEST: G = 0,0502 bita/token [0,041; 0,059], p = 1·10⁻⁴, G ≥ 2 × max(`LAT-P`, `NAI-P`, `NAI-R`) = 0,015, BANANA-50 0/50 —
 ale `NULL-SHUF` p = 0,040 < 0,05, więc **negatywny** (E4: 2/50 ziaren p < 0,05 — znów fluktuacja jednego ziarna).
@@ -139,6 +144,8 @@ dla tego korpusu nie przechodzi). Dla `LAT-DIPL` BANANA-50 nie przechodzi (24/50
 a w rękopisach długość zależy od pozycji (E7: tokeny jednoglifowe to 13,6% wnętrza, ale 8,5% początku i 7,1% końca
 wiersza; w VMS 3,6% / 2,7% / 2,7%). BANANA nie jest więc czystą kontrolą w tekście, w którym długość słowa zależy od
 pozycji.
+**Adnotacja serii 3 (R7):** NULL-SHUF-50 4/50, BANANA-50 0/50 → H8b na VMS **pozytywny** wg R7 (`positive_findings.md`,
+S3-1); próg G ≥ 0,05 przekroczony o 0,0002.
 
 ## N12. Naibbe-L — minimalna reguła krawędzi odtwarza część efektów, ale psuje dopasowanie globalne i nie daje P4
 
@@ -171,6 +178,9 @@ NULL-SHUF p = 0,0015) — prawdopodobnie przez łańcuchy tokenów jednoglifowyc
 E5 (post hoc): spośród 54 jednostek z MI wewnątrz wiersza ≥ 0,05 bita żadna nie ma górnej granicy R < 0,8 (VMS:
 0,074), kwantyle R 0,08 / 0,73 / 1,30 / 1,75 / 2,64. Opisowo więc **żaden rękopis nie zeruje zależności tak jak VMS**,
 ale to obserwacja eksploracyjna, nie wynik pre-rejestrowany.
+**Adnotacja serii 3:** liczba „93” to 96 kwalifikujących się rękopisów minus 3 łacińskie, w których R było nieokreślone
+(MI wewnątrz wiersza ≤ 0: Arras BM 861, BnF NAL 632, BML Plut. 53.08); w serii 2 P4 nie był pozytywny w żadnym z 96. Po zastąpieniu R metryką P4b (R7.2) wniosek
+„żaden rękopis nie zeruje zależności jak VMS” **nie utrzymuje się** — zob. N18.
 
 ## N15. P2 w łacinie — za mało danych
 
@@ -204,3 +214,124 @@ w niemieckich tekstach, majuskuła na początku akapitu, wpisy księgi rachunkow
 silniejszy niż 94–98% rękopisów w P1, P3 i P5b oraz niż 100% w P5a, a żaden rękopis nie dorównuje mu w więcej niż
 3 z 7 testów (Runtingerbuch: P2, P3-first, P3-last). To nie rozstrzyga, czym jest VMS; zawęża tylko to, co musi
 odtworzyć każda hipoteza: zwykłe konwencje skrybalne tłumaczą rodzaj efektów, nie ich łączne natężenie.
+
+---
+
+# SERIA 3 — wyniki negatywne, nierozstrzygnięte i ograniczenia (R7, E8)
+
+Liczby: `results/series3/SUMMARY_S3.md`. Decyzje: `results/series3/test/decisions.json`. E8 (sekcja 4 podsumowania)
+jest eksploracyjna — kod zacommitowany przed uruchomieniem, ale po obejrzeniu wyników TEST; żadnej decyzji nie zmienia.
+
+## N17. Reguła wieloziarnowa R7.1 działa w obie strony — co straciło status pozytywny
+
+| test (VMS TEST) | dotychczas | NULL-SHUF-50 | BANANA-50 | **wg R7** |
+|---|---|---|---|---|
+| H4 (seria 1) = P4 (seria 2): zerowanie zależności, permutacja etykiet | pozytywny (1 ziarno: p = 0,55 / 0,10) | **7/50** | 4/50 | **negatywny** |
+| H12a (seria 1) = P5a (seria 2): dopisanie glifu na początku wiersza | H12a pozytywny (p = 0,48); P5a negatywny (p = 0,0066) | **6/50** | — / 0/50 | **negatywny** w obu seriach |
+
+- Przy poprawnej kontroli P(≥ 6 z 50) = 0,038, P(≥ 7 z 50) = 0,012. VMS ma 22 rozstrzygnięcia kontrolne wg R7
+  (11 × NULL-SHUF-50, 11 × BANANA-50), więc oczekiwana liczba fałszywych porażek to ok. 0,8. Dwie porażki są blisko
+  limitu — reguła nie odróżnia fałszywej porażki od rzeczywiście źle skalibrowanego testu. Dla H4/P4 wada jest
+  rzeczywista: permutacja etykiet „wewnątrz/przez granicę” daje p < 0,01 na tekście bez żadnej zależności przyległości,
+  jeśli wiersze różnią się zasobem glifów (test `test_p4b_is_calibrated_on_heterogeneous_lines_where_h4_is_not`). Dla P5a
+  łącznie z E4 (inne ziarna) to 9 na 100 ziaren (P(≥ 9 z 100) = 0,063) — kontrola graniczna; rozstrzygnięcie wg reguły:
+  negatywne. Sam efekt (ΔLL = +0,364) jest ok. 40 razy większy od 95. percentyla ΔLL tekstu przetasowanego (E4: 0,009),
+  ale reguła dotyczy kalibracji p, nie wielkości efektu.
+- **R5.4 bez zmian:** REF-LAT „mieszane” (2/0/5), REF-ALL „niewyjątkowe” (1/5/1). Uwaga: P5a pozostaje w R5.4
+  „WYJĄTKOWY”, bo klasa R5.4 porównuje **estymatę punktową** VMS z jednostkami odniesienia i nie wymaga pozytywności VMS.
+  Prawdziwe są więc jednocześnie dwa zdania: „żaden tekst odniesienia nie osiąga tej wielkości efektu” i „efekt VMS
+  formalnie nie przeszedł kontroli”.
+- `LAT-DIPL`: bez zmian (pozytywny tylko P5b, 0/50); P3-first NULL-SHUF-50 6/50 i P4 37/50 / BANANA-50 8/50 — kontrole
+  niezaliczone, ale testy i tak były negatywne.
+- Jednostki odniesienia (R7.1 d, tylko o estymacie ≥ VMS): Runtingerbuch P3-last **traci** pozytywność (7/50);
+  Landregister Sorau P3-first **zyskuje** (3/50; w serii 2 jedno ziarno p < 0,05); cpg 478 (F137) P2-sel — kontrola
+  **niezaliczona** (49 z 50 ziaren dało wynik, a reguła wymaga wszystkich; test i tak nie był pozytywny, p_Holm = 0,22).
+  Klasy R5.4 bez zmian.
+- Przewidywania R7.3: H1a pozytywny — trafione; H8b pozytywny — trafione; **P5a pozytywny — chybione** (6/50);
+  „pozostałe pozytywy VMS bez zmian” — **chybione** (H4/P4, H12a); P4 `LAT-DIPL` niezaliczone — trafione (37/50);
+  VMS reset — trafione; `ITA-V` reset — tak; `LAT-R`, `NAI-R` bez resetu — trafione.
+
+## N18. „0 z 93 rękopisów zeruje zależność jak VMS” — po poprawce P4 nie utrzymuje się
+
+Skąd 93: w serii 2 iloraz R był nieokreślony w 3 z 96 kwalifikujących się rękopisów (MI wewnątrz wiersza ≤ 0). P4b ocenia
+wszystkie 96 (każdy ma ≥ 50 par przez granicę). **Odpowiedź pre-rejestrowana (R7.2): nie utrzymuje się** — kryterium
+reset spełniają 3 z 96 rękopisów (przy 57 z wykrywalną zależnością w wierszu):
+
+| rękopis | P4b: Δ [bity], ρ | P4b-S (E8b): Δ, ρ, reset | BANANA-50, linia bazowa P4b / P4b-S | Holm między 96 (B = 20 000) | E8e: adj′_a (p), ρ* |
+|---|---|---|---|---|---|
+| Runtingerbuch (Regensburg, Stadtarchiv, Histor. II,1; księga handlowa, XIV w.) | 0,591; −0,31 | 0,548; −0,21; **tak** | **12/50** / 5/50 | 0,0048 / 0,0048 | 0,172 (0,0005); 0,38 |
+| Landregister Sorau (Bonn UB, Lf 452/150; rejestr gruntów, XIV w.) | 0,581; −0,10 | 0,543; −0,03; **tak** | 4/50 / 0/50 | 0,0048 / 0,0048 | 0,318 (0,0005); 0,60 |
+| Algorismus Ratisbonensis (München, Clm 14908; podręcznik rachunków, XV w.) | 0,272; −0,29 | 0,206; 0,02 [górna granica 0,90]; **nie** | **14/50** / 0/50 | 0,0094 / — | 0,030 (0,20); 0,14 |
+| *VMS (dla porównania)* | 0,180; −0,14 | 0,179; −0,14; tak | 2/50 / 2/50 | p = 5·10⁻⁵ | −0,009 (0,92); −0,06 |
+
+- **Rejestrowana odpowiedź jest obciążona wadą metody.** P4b nie spełnił warunku ważności V3 na `LAT-DIPL` (BANANA-50:
+  p_Δ < 0,05 w 9/50), więc wg R7.2 jest nieważny na tym korpusie, a klasa P4 w R5.4 pozostaje NIEROZSTRZYGNIĘTY w obu
+  zbiorach odniesienia (werdykty bez zmian). V3 nie był w rejestracji liczony na rękopisach niemieckich; E8 policzył go
+  dla trzech rękopisów z resetem: P4b nie przechodzi na Runtingerbuch (12/50) i Algorismus (14/50), przechodzi na
+  Landregister (4/50).
+- **Przyczyna (E8a):** filtr ≥ 2 glify sprawia, że w porządku obserwowanym jest więcej użytecznych par przez granicę niż
+  po tasowaniu, gdy tokeny na krawędziach wiersza są dłuższe niż we wnętrzu (`LAT-DIPL` +6,4%, `ITA-V` +8,8%,
+  Runtingerbuch +8,2%, Algorismus +7,7%, Landregister +5,5%; VMS 0,0%; > 5% w 24 z 96 rękopisów; wartości z E8a — wstępna
+  diagnoza w docstringu `exploratory_s3.py` liczona innym ziarnem różni się o ≤ 0,1 pp). Obciążenie MI
+  „plug-in” maleje jak 1/n, więc linia bazowa par przez granicę ma większe obciążenie niż wartość obserwowana: adj_a
+  spada, Δ rośnie. Założenie R7.2 „ta sama liczebność par, obciążenie się znosi” jest przy filtrze fałszywe.
+- **Wariant poprawiony post hoc (E8b, P4b-S):** tokeny ≥ 2 glify tasowane tylko między miejscami ≥ 2 glify — liczba par
+  identyczna w każdym tasowaniu. P4b-S przechodzi wszystkie sprawdzone kalibracje (V2 VMS 4/50, `LAT-DIPL` 4/50; V3 VMS
+  2/50, `LAT-DIPL` 2/50, rękopisy 5/50 — na granicy —, 0/50, 0/50; V1 bez resetu; V2 nie był liczony na rękopisach) i daje **2 z 96** rękopisów z resetem
+  (Runtingerbuch, Landregister Sorau); oba przechodzą korektę Holma. Odpowiedź pozostaje więc „nie utrzymuje się”, ale
+  zbiór rękopisów zmniejsza się z 3 do 2. Eksploracyjnie, gdyby P4b-S zastąpił P4b w R5.4: REF-LAT P4 → WYJĄTKOWY
+  (żaden z 17 łacińskich zbiorów nie resetuje), REF-ALL P4 → NIEWYJĄTKOWY; werdykty bez zmian („mieszane” 3/0/4,
+  „niewyjątkowe” 1/6/0).
+- **Korekta Holma w rejestrowanym wyniku („0 po Holmie”) była artefaktem rozdzielczości:** przy B = 400 najmniejsze
+  możliwe p = 0,0025 > 0,01/96. Z B = 20 000 (E8c) wszystkie 3 resety P4b przechodzą Holma (Algorismus na granicy:
+  0,0094).
+- **Czym są rękopisy z resetem (E8d):** Runtingerbuch i Landregister Sorau to teksty-rejestry z formułowymi początkami
+  wierszy: 41% i 38% wierszy TEST zaczyna się od `It̄`/`Jt̄` („Item”). Wiersz nie pokrywa się jednak ściśle z wpisem —
+  w Landregister najczęstszym **ostatnim** tokenem wiersza jest „Jtem” (6,1%), więc wpisy zaczynają się też na końcu
+  wiersza. Algorismus (6,9% wierszy od `Itm̄`) ma słowa dzielone
+  między wiersze („vnge / lich”) i jego reset nie przetrwał poprawionej linii bazowej. Wszystkie korpusy zbiorcze mają
+  Δ < 0 — zależność przez granicę jest w nich **silniejsza** niż w wierszu (słowa dzielone między wiersze): `LAT-DIPL`
+  −0,110, `ITA-DIPL` −0,205, `IBR-DIPL` −0,064, `FRA-DIPL` −0,111, `DEU-DIPL` −0,057, `ALL-DIPL` −0,063, `MED-DIPL` −0,046. Wersety Dantego
+  (`ITA-V`) resetują (Δ = 0,181).
+- **Różnica między VMS a rejestrami (E8e, opisowo):** względem niezależności przy obserwowanych rozkładach brzegowych
+  rejestry mają wyraźną zależność przez granicę (adj′_a = 0,17 i 0,32 bita, p = 0,0005 — sąsiednie wpisy dzielą
+  kontekst), VMS nie ma żadnej wykrywalnej (−0,009, p = 0,92). Zachowawczy iloraz ρ* = adj′_a / adj_w: VMS −0,06,
+  Runtingerbuch 0,38, Landregister 0,60 (> 0,5). Zerowanie w VMS jest więc „czystsze” niż w obu rejestrach — to obserwacja
+  eksploracyjna, nie test.
+
+## N19. Ograniczenia serii 3
+
+1. **R7 powstała post hoc** (po E1 i E4); przewidywalność reklasyfikacji H1a, P5a, H8b ujawniona w R7.0. Reguła
+   zastosowana symetrycznie odebrała status pozytywny dwóm efektom VMS — zerowaniu zależności w teście H4/P4 (w obu
+   seriach) i H12a (N17). Erratum do zamrożonej rejestracji: R7.0 pkt 5 podaje, że przy 20% p < 0,05 na ziarno reguła
+   50-ziarnowa odrzuca „w ok. 98%” — poprawnie P(≥ 6 z 50 | 0,2) = 0,952; bez wpływu na decyzje (plik rejestracji
+   pozostaje bez zmian, bo jest chroniony skrótem SHA-256).
+2. **Wada P4b wykryta dopiero po TEST** (N18) — rejestracja zakładała równą liczebność par, czego nie sprawdziłem przed
+   testem. P4b-S i E8e są post hoc; potwierdzenie wymagałoby rejestracji P4b-S i testu na danych jeszcze nieużytych
+   (połówki TEST 96 rękopisów zostały obejrzane).
+3. **Małe rękopisy: MI „plug-in” silnie obciążone.** Przy ok. 440 parach przez granicę i 59–99 typach glifów MI_a plug-in wynosi
+   0,80–1,53 bita w porządku obserwowanym, 0,94–1,59 bita w linii bazowej P4b i 0,63–1,50 bita po permutacji Y (E8e); adj_a to mała różnica dwóch dużych
+   liczb, zależna od rozkładów brzegowych (formułowe początki wierszy). Przedziały z połówkowych podpróbek nie są
+   wyśrodkowane na estymacie (Runtingerbuch: Δ = 0,591, przedział [0,636; 0,931]) — obciążenie rośnie przy połowie
+   danych. Kryterium (3) (górna granica ρ) jest w małych rękopisach przybliżone; w VMS (1456 par, 25 glifów) problem jest
+   rzędu wielkości mniejszy.
+4. **Brak wykrywalnej zależności przez granicę ≠ jej brak.** E8e: w 22 z 57 rękopisów z zależnością w wierszu nie widać
+   zależności przez granicę (p′_a > 0,05), ale to głównie mniejsze próby (mediana 276 par przez granicę wobec 453 w pozostałych 35;
+   VMS 1456); siła zależności w wierszu ich nie odróżnia (mediana adj_w 0,087 wobec 0,079). Tylko Algorismus ma wśród
+   nich p_Δ < 0,01. To nie jest
+   kryterium resetu i nie wchodzi do odpowiedzi.
+5. **Warunki ważności sprawdzane w rejestracji tylko na VMS i `LAT-DIPL`;** dla niemieckiego materiału — dopiero w E8 i
+   tylko na trzech rękopisach z resetem.
+6. Bez zmian z serii 2: jeden podział TRAIN/TEST (parzystość stron), dominacja niemieckiego ReF, brak zielników
+   z ilustracjami, brak pisma z alografią pozycyjną.
+
+## Wniosek serii 3 (bez nadinterpretacji)
+
+Reguła wieloziarnowa zmieniła klasyfikację pięciu rozstrzygnięć VMS (H1a i H8b → pozytywne; H4, P4 i H12a →
+negatywne — H4 i P4 to ten sam efekt w dwóch seriach); P5a pozostaje negatywny (6/50). Werdykty porównania z rękopisami (R5.4) się nie zmieniły. Wniosek „żaden rękopis nie
+zeruje zależności na granicy wiersza tak jak VMS” **upada**: po zastąpieniu ilorazu R różnicą Δ robią to dwa niemieckie
+rejestry z formułowymi początkami wierszy („Item …”) — w obu wariantach P4b i po korekcie Holma — oraz, tylko
+w wariancie rejestrowanym, podręcznik rachunków (Algorismus), a także wersety Dantego; nie robi tego żaden z pozostałych
+93 rękopisów ani żaden korpus zbiorczy. VMS zachowuje się pod tym względem jak wersy i rejestry, a nie jak tekst łamany
+mechanicznie w środku zdań; czym są jego wiersze — test nie rozstrzyga.
+Manuskrypt pozostaje nieodczytany.

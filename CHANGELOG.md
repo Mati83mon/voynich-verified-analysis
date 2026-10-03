@@ -65,3 +65,28 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   `PER_MANUSCRIPT.md`, `MANUSCRIPTS.md`, sekcje serii 2 w `positive_findings.md` i `negative_findings.md`, README.
 - Weryfikacja faktów (niezależny przegląd tylko do odczytu): 15 rozbieżności poprawionych w tekstach; liczby w JSON bez zmian.
 - Werdykt R5.4: „mieszane” (REF-LAT), „niewyjątkowe” (REF-ALL); H8b negatywny; Naibbe-L nie odtwarza P4.
+
+## [1.5.0] — 2026-10-03 — seria 3: rejestracja R7 (`20fcd5e`)
+- R7.0 ujawnienia (znane wyniki E1/E4/BANANA-50, pochodzenie post hoc, korekta przesłanki: H1a nie przeszedł BANANA,
+  nie NULL-SHUF); R7.1 reguła NULL-SHUF-50 (+ BANANA-50) stosowana symetrycznie; R7.2 metryka P4b (różnica Δ, pary
+  ≥ 2 glify, linia bazowa z tasowania, warunki ważności V1–V3, reguła odpowiedzi „0 z N”); R7.3 przewidywania.
+
+## [1.6.0] — 2026-10-03 — seria 3: kod i testy (`d5008f8`)
+- `analysis/p4b_reset.py`, `analysis/nullshuf50.py`, `analysis/run_series3.py` (bramka TRAIN→TEST, reklasyfikacja,
+  R5.4 z P4b, odpowiedź „0 z N”); 7 testów w `tests/test_series3.py` (m.in. kalibracja P4b tam, gdzie permutacja H4
+  daje fałszywy wynik).
+
+## [1.7.0] — 2026-10-03 — seria 3: wyniki (`9714cf5`, `6151738`, `1553b85`)
+- TRAIN (tylko raport), TEST i decyzje; `tools/make_report_s3.py`, `results/series3/SUMMARY_S3.md`.
+- Reklasyfikacja wg R7: H1a i H8b → pozytywne; H4/P4 i H12a → negatywne; P5a pozostaje negatywny (6/50); werdykty
+  R5.4 bez zmian. P4b: VMS reset; 3 z 96 rękopisów spełnia kryterium → „0 z N” nie utrzymuje się; P4b nieważny na
+  `LAT-DIPL` (V3 9/50).
+
+## [1.8.0] — 2026-10-03 — seria 3: analiza eksploracyjna E8 (`47d9625`, `d0dbfc3`, `3ce4b57` i następny)
+- Kod E8 i E8e zacommitowany przed uruchomieniem (post hoc względem TEST). `p4b_reset.py`: opcjonalna linia bazowa
+  warstwowa (`shuffle="strat"`), `pair_count_imbalance`, `perm_p`; ścieżka rejestrowana bez zmian (sprawdzone na dwóch
+  jednostkach). 2 nowe testy (razem 62).
+- Wynik: przyczyna niezaliczonej V3 — nierówna liczba par przy filtrze ≥ 2 glify; P4b-S przechodzi wszystkie sprawdzone
+  kalibracje i daje 2 z 96 rękopisów z resetem (Runtingerbuch, Landregister Sorau); „0 po Holmie” w wyniku rejestrowanym było
+  artefaktem rozdzielczości (B = 400). Dokumentacja: `positive_findings.md` S3-1–S3-2, `negative_findings.md`
+  N17–N19, README.
