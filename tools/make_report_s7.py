@@ -7,10 +7,13 @@ illustrations/results.json (fail-fast if any is missing).
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
 import sys
 
 import numpy as np
+
+from analysis.run_all import git
 
 from analysis.paths import RESULTS
 from tools.make_report_s2 import ci, f
@@ -25,7 +28,15 @@ DELTA_PL = {"class": "Δ_class (M0 − B1: klasy)", "pos": "Δ_pos (B0 − B1: p
 def stage_line(name: str, v: dict) -> str:
     if v.get("head_at_start"):
         return f"{name} {v['runtime_s']} s (HEAD na starcie `{v['head_at_start'][:7]}`)"
-    return f"{name} {v['runtime_s']} s (HEAD zapisany na końcu `{v['head'][:7]}`; start — zob. błąd E2)"
+    # older manifest entries recorded only the HEAD at the end of the stage (implementation note E2)
+    end = dt.datetime.fromisoformat(v["finished_utc"])
+    start = end - dt.timedelta(seconds=float(v["runtime_s"]))
+    during = git("log", f"--since={start.isoformat()}", f"--until={end.isoformat()}", "--format=%h")
+    if not during:
+        return f"{name} {v['runtime_s']} s (HEAD `{v['head'][:7]}`, bez commitów w trakcie)"
+    first = git("log", f"--until={start.isoformat()}", "-1", "--format=%h")
+    return (f"{name} {v['runtime_s']} s (HEAD na końcu `{v['head'][:7]}`, na starcie `{first}`; "
+            f"commity w trakcie: {', '.join(during.split())} — zob. E2)")
 
 
 def cfg(key: str) -> str:
@@ -293,7 +304,9 @@ def main() -> None:
          "uruchomienie): " + "; ".join(stage_line(k, v) for k, v in man["stages"].items()) +
          (". Wcześniejsze uruchomienia: " + "; ".join(stage_line(h["stage"], h) for h in man["history"])
           if man.get("history") else "") +
-         f". Ilustracje: HEAD `{ill['git_head_at_run'][:7]}`, {ill['runtime_s']} s.", "",
+         f". Ilustracje (ostatnie przeliczenie statystyk): HEAD `{ill['git_head_at_run'][:7]}`, {ill['runtime_s']} s; "
+         "wektory cech z `illustrations/features.npz`, policzone w pełnym przebiegu po naprawie błędu E1 (log "
+         "`log_illustrations.txt`).", "",
          f"## Wniosek końcowy (R11 §8): **{dec['conclusion_number']} — „{dec['conclusion']}”**", "",
          f"Pary (wariant|język) zastosowane do VMS po kalibracji: {', '.join(dec['applied_pairs']) or 'brak'}; "
          f"trójki spełniające wszystkie C1–C6: {', '.join(dec['candidates_all_criteria']) or 'brak'}.", ""]
