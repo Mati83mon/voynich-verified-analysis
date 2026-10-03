@@ -140,8 +140,8 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   BANANA-V, MONO-LAT, NAI-L, pseudo-sekcje), `calibration/` (szyfry K1–K4, protokół i kryteria C1–C6),
   `illustration_analysis/` (moduł obrazów: pule IIIF/Wellcome, DINOv2-small, kalibracja retrieval, poziomy 1–3),
   `negative_results/`. `analysis/run_series7.py` (bramka chronologii git, cache przebiegów), `tools/make_report_s7.py`,
-  `tools/reproduce_series7.sh`, `methods/exploratory_s7.py` (ES7-1, post hoc). 50 testów (razem 134).
-- Odchylenia D1–D9 zapisane przed obliczeniami, których dotyczą (m.in. D2: S = 18 < każdy alfabet → D3/D4/D7 z liczbą
+  `tools/reproduce_series7.sh`, `methods/exploratory_s7.py` (ES7-1, post hoc). 51 testów (razem 135).
+- Odchylenia D1–D9 zapisane przed policzeniem jakiejkolwiek statystyki, której dotyczą (m.in. D2: S = 18 < każdy alfabet → D3/D4/D7 z liczbą
   symboli kalibracji; D8: statystyka poziomu 1 zmieniona po teście syntetycznym wykazującym brak mocy zarejestrowanej).
 - Wyniki: kalibracja solvera zaliczona dla 11 z 15 par; na VMS 0/22 konfiguracji „solve-like”; HMM wykrywa klasy,
   pozycję w wierszu i rękę, ale klasy są niestabilne, a „zależność sąsiednia” to współwystępowanie (NULL-SHUF-10 10/10);
@@ -150,3 +150,9 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Błędy implementacji (opisane w `negative_results/IMPLEMENTATION_ERRORS_S7.md`): E1 — tytuły Wellcome w NFD (naprawione
   przed jakąkolwiek statystyką E); E2 — manifest etapu `calibrate` zapisał HEAD z końca etapu (bez wpływu na liczby;
   runner zapisuje teraz `head_at_start`). Test DINOv2 korzysta z rewizji zapisanej przez przebieg E.
+- Poprawki po niezależnej weryfikacji faktów: E3 — kryterium (b) kalibracji odsprzężone od (a) (`calibration.json`
+  przeliczony z zapisanych przebiegów; decyzje bez zmian); E4 — VMS-H ma 119 ze 129 stron sekcji H (ujawnione); E5 — D0
+  losuje glify z bloku (ujawnione); E6 — `--all` obejmuje etapy tekstowe, pełne odtworzenie `tools/reproduce_series7.sh`;
+  E7 — kosmetyczne. Raport: HEAD na starcie etapów, rozmiary kontrol B, konkretny powód blokady poziomu 2; teksty
+  wniosków zawężone (m.in. „nie znaleziony” zamiast „wykluczony”, pula EUR-MS jako jedyna pula stron rękopisów,
+  niebotaniczne podpisy w puli CHN). Uwagi po obliczeniach (erratum §8, chronologia ES7-1) dopisane do R10.

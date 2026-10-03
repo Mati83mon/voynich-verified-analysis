@@ -67,7 +67,7 @@
    }
   },
   "level2": {
-   "status": "zablokowany — kalibracja E-CAL-1 i/lub E-CAL-2 niezaliczona lub niewykonalna",
+   "status": "zablokowany — E-CAL-2 niewykonalna (0 zapytań z parą dodatnią)",
    "candidates": []
   },
   "level3": {
@@ -142,7 +142,7 @@
    }
   },
   "level2": {
-   "status": "zablokowany — kalibracja E-CAL-1 i/lub E-CAL-2 niezaliczona lub niewykonalna",
+   "status": "zablokowany — E-CAL-2 niewykonalna (0 zapytań z parą dodatnią)",
    "candidates": []
   },
   "level3": {
@@ -177,7 +177,7 @@
  },
  "registration_commit": "48fab9ea2a4133851b5a2ab1d1e8a00c3af02457",
  "code_commit": "cd25481458625cedb21b236428984f886a5dc641",
- "git_head_at_run": "3adac9947587dc0923c76d250cd278e9eed3cf80",
- "finished_utc": "2026-10-03T20:40:51+00:00",
- "runtime_s": 950.2
+ "git_head_at_run": "3b3500a14b5478296a3d4566bd86021908446c8f",
+ "finished_utc": "2026-10-03T23:15:15+00:00",
+ "runtime_s": 23.3
 }

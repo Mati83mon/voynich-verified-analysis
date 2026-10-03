@@ -1,9 +1,10 @@
 {
  "stages": {
   "calibrate": {
-   "finished_utc": "2026-10-03T21:14:32+00:00",
-   "runtime_s": 3358.1,
-   "head": "1ca8c694a6706156c87122fe34bb39bf151d4d2d"
+   "finished_utc": "2026-10-03T23:14:36+00:00",
+   "runtime_s": 0.5,
+   "head_at_start": "3b3500a14b5478296a3d4566bd86021908446c8f",
+   "head": "3b3500a14b5478296a3d4566bd86021908446c8f"
   },
   "structure": {
    "finished_utc": "2026-10-03T21:52:26+00:00",
@@ -11,9 +12,10 @@
    "head": "1ca8c694a6706156c87122fe34bb39bf151d4d2d"
   },
   "solve": {
-   "finished_utc": "2026-10-03T22:01:41+00:00",
-   "runtime_s": 554.1,
-   "head": "1ca8c694a6706156c87122fe34bb39bf151d4d2d"
+   "finished_utc": "2026-10-03T23:14:42+00:00",
+   "runtime_s": 4.9,
+   "head_at_start": "3b3500a14b5478296a3d4566bd86021908446c8f",
+   "head": "3b3500a14b5478296a3d4566bd86021908446c8f"
   },
   "ppc": {
    "finished_utc": "2026-10-03T22:30:45+00:00",
@@ -21,16 +23,44 @@
    "head": "1ca8c694a6706156c87122fe34bb39bf151d4d2d"
   },
   "report": {
-   "finished_utc": "2026-10-03T22:44:06+00:00",
+   "finished_utc": "2026-10-03T23:15:45+00:00",
    "runtime_s": 0.0,
-   "head_at_start": "dd6bdc86ca7147b1c4d715f260c89ce4e6029659",
-   "head": "dd6bdc86ca7147b1c4d715f260c89ce4e6029659"
+   "head_at_start": "d7d719dffd4ef8abbc5819699dadc3462f1a4817",
+   "head": "d7d719dffd4ef8abbc5819699dadc3462f1a4817"
   }
  },
  "registration_commit": "48fab9ea2a4133851b5a2ab1d1e8a00c3af02457",
  "code_commit": "cd25481458625cedb21b236428984f886a5dc641",
- "git_head_at_run": "dd6bdc86ca7147b1c4d715f260c89ce4e6029659",
+ "git_head_at_run": "d7d719dffd4ef8abbc5819699dadc3462f1a4817",
  "python": "3.11.15",
  "numpy": "2.4.4",
- "platform": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39"
+ "platform": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39",
+ "history": [
+  {
+   "stage": "calibrate",
+   "finished_utc": "2026-10-03T21:14:32+00:00",
+   "runtime_s": 3358.1,
+   "head": "1ca8c694a6706156c87122fe34bb39bf151d4d2d"
+  },
+  {
+   "stage": "solve",
+   "finished_utc": "2026-10-03T22:01:41+00:00",
+   "runtime_s": 554.1,
+   "head": "1ca8c694a6706156c87122fe34bb39bf151d4d2d"
+  },
+  {
+   "stage": "report",
+   "finished_utc": "2026-10-03T22:44:06+00:00",
+   "runtime_s": 0.0,
+   "head_at_start": "dd6bdc86ca7147b1c4d715f260c89ce4e6029659",
+   "head": "dd6bdc86ca7147b1c4d715f260c89ce4e6029659"
+  },
+  {
+   "stage": "report",
+   "finished_utc": "2026-10-03T23:15:16+00:00",
+   "runtime_s": 0.0,
+   "head_at_start": "3b3500a14b5478296a3d4566bd86021908446c8f",
+   "head": "3b3500a14b5478296a3d4566bd86021908446c8f"
+  }
+ ]
 }

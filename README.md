@@ -193,8 +193,8 @@ osobne zlecenie.
 ## Seria 7 (2026-10-03): metody AI i kryptoanalizy (rejestracja R11, plik `R10_AI_DECIPHERMENT.md`)
 
 Zlecenie nazywało tę fazę „serią 6” i plikiem `R10_AI_DECIPHERMENT.md`; w numeracji repozytorium to seria 7 / R11.
-Rejestracja (`48fab9e`) przed kodem (`cd25481`) i obliczeniami; odchylenia D1–D9 zapisane przed obliczeniami, których
-dotyczą; ES7-1 post hoc. Liczby: [`results/series7/SUMMARY_S7.md`](results/series7/SUMMARY_S7.md); wnioski:
+Rejestracja (`48fab9e`) przed kodem (`cd25481`) i obliczeniami; odchylenia D1–D9 zapisane przed policzeniem jakiejkolwiek
+statystyki, której dotyczą; ES7-1 post hoc; błędy implementacji E1–E7 w `negative_results/`. Liczby: [`results/series7/SUMMARY_S7.md`](results/series7/SUMMARY_S7.md); wnioski:
 [`results/series7/CONCLUSIONS_S7.md`](results/series7/CONCLUSIONS_S7.md); wyniki negatywne:
 [`negative_results/`](negative_results/); przegląd metod: [`methods/REVIEW.md`](methods/REVIEW.md); kolekcje ilustracji:
 [`illustration_analysis/COLLECTIONS.md`](illustration_analysis/COLLECTIONS.md).
@@ -205,7 +205,7 @@ dotyczą; ES7-1 post hoc. Liczby: [`results/series7/SUMMARY_S7.md`](results/seri
 | B | HMM klas słów bez języka docelowego (pozycja w wierszu, sekcja, ręka) | wykryte: klasy (Δ 1,317 bita/token), pozycja w wierszu (0,107), ręka (0,068); niewykryte: kolejność sąsiadów (NULL-SHUF-10 10/10), sekcja; klasy niestabilne |
 | C | solver: monoalfabetyczny, homofoniczny, pozycyjny × LM łaciny, włoskiego, niemieckiego, hebrajskiego, arabskiego | kalibracja zaliczona dla 11 z 15 par; na VMS **0/22** konfiguracji przekracza próg „solve-like” |
 | D | kontrole predykcyjne 7 rodzin mechanizmów (język, homofonia, reguła pozycyjna, Naibbe, Naibbe-L, self-citation, hybryda) | **nierozstrzygnięte** — najlepiej 4/16 cech; efektów wiersza VMS nie odtwarza żaden model |
-| E | ilustracje (DINOv2): 3 poziomy twierdzeń, kontrola losowych niepowiązanych roślin | poziom 2 zablokowany (kalibracja przednowoczesna niewykonalna); poziom 1 = podobieństwo układu strony, nie roślin |
+| E | ilustracje (DINOv2): 3 poziomy twierdzeń, kontrola losowych niepowiązanych roślin | poziom 2 zablokowany (kalibracja przednowoczesna niewykonalna); poziom 1: strony VMS najbliższe jedynej puli stron rękopisów — także strony bez roślin, więc to układ strony, nie rośliny |
 
 **Wniosek końcowy R11 (jeden z trzech zarejestrowanych): 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje
 odczytu”.** Szczegóły „co model wykrył / czego nie wykrył / czego nie wolno wnioskować”: `CONCLUSIONS_S7.md`.
@@ -222,7 +222,7 @@ odczytu”.** Szczegóły „co model wykrył / czego nie wykrył / czego nie wo
 - Jeden losowy podział foliów (ziarno 1912); H11 miesza sekcję z ręką pisarską tam, gdzie się pokrywają.
 - Seria 7: TEST VMS był wcześniej używany do ewaluacji (nie do dopasowania); progi ARI a priori; K HMM na górnej granicy
   siatki; generatory D6 i D7 obciążone wadami implementacji; najważniejsze zielniki referencyjne niedostępne z tej sesji
-  (pełna lista: `negative_results/NEGATIVE_RESULTS_S7.md`, N38).
+  (pełna lista: `results/negative_findings.md`, N38; szczegóły: `negative_results/NEGATIVE_RESULTS_S7.md`).
 
 ## Jak to jest zbudowane (chronologia w historii gita)
 
@@ -260,10 +260,10 @@ odczytu”.** Szczegóły „co model wykrył / czego nie wykrył / czego nie wo
 | `5e152b3` | kod serii 6 i testy (tylko dane syntetyczne) |
 | `b80d84a` → następne | wyniki serii 6, raport, dokumentacja |
 | `48fab9e` 18:36 UTC | **seria 7:** rejestracja R11 (`R10_AI_DECIPHERMENT.md`), przegląd metod, inwentarz kolekcji — przed kodem i obliczeniami |
-| `cd25481` 20:18 UTC | kod serii 7 i testy (tylko dane syntetyczne) + odchylenia D1–D8 zapisane przed obliczeniami |
+| `cd25481` 20:18 UTC | kod serii 7 i testy (dane syntetyczne; testy generatorów D i tekstów jawnych czytają też parametry VMS TRAIN, udziały sekcji/rąk VMS TEST i korpusy kontrolne — bez cech VMS TEST) + odchylenia D1–D8 zapisane przed obliczeniami |
 | `3adac99` | naprawa błędu E1 (pula ilustracji) przed jakąkolwiek statystyką E; odchylenie D9 |
-| `7b938f6` | ES7-1 (post hoc) zapisana po dopasowaniu D6 na TRAIN, przed obejrzeniem wyników D na TEST |
-| następne | wyniki serii 7, raport, dokumentacja |
+| `7b938f6` 22:33 UTC | ES7-1 (post hoc) zapisana po dopasowaniu D6 na TRAIN; zacommitowana ok. 3 min po zapisaniu wyników D na TEST (`ppc.json`, 22:30:45) — że ich wcześniej nie oglądałem, deklaruję; git tego nie dowodzi |
+| `883fcf0` → następne | wyniki serii 7, raport, dokumentacja; poprawki po niezależnej weryfikacji faktów (E3–E7) |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -293,7 +293,7 @@ voynich-verified-analysis/
 ├── calibration/                 seria 7: szyfry o znanym kluczu K1–K4, protokół kalibracji i kryteria C1–C6
 ├── illustration_analysis/       seria 7: moduł obrazów (oddzielny), COLLECTIONS.md, pule IIIF/Wellcome, DINOv2, 3 poziomy twierdzeń
 ├── negative_results/            seria 7: wyniki negatywne i błędy implementacji
-├── tests/                       84 testy pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
+├── tests/                       135 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
 ├── docs/ERRATA_voynich-morphemic-decryption.md
@@ -323,7 +323,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 84 testy, ok. 8 min
+python -m pytest -q                          # 135 testów, ok. 12 min (test DINOv2 wymaga wag z przebiegu części E)
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN

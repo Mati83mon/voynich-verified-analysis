@@ -328,14 +328,16 @@ Liczby: [`results/series7/SUMMARY_S7.md`](series7/SUMMARY_S7.md); wnioski i zast
 [`results/series7/CONCLUSIONS_S7.md`](series7/CONCLUSIONS_S7.md). **Żaden z tych wyników nie jest odczytem.**
 Wniosek R11: „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.
 
-## S7-1. Solver podstawieniowy jest skalibrowany dla 11 par (wariant|język) na tekstach długości VMS
+## S7-1. Solver podstawieniowy jest skalibrowany dla 11 par (wariant·język) na tekstach nie dłuższych niż VMS
 
 Wyżarzanie z 4-gramowym modelem Kneser–Neya odzyskuje znany klucz na TEST (kluczem z TRAIN) i oddziela prawdziwe szyfry od
 przebiegów zerowych (tekst losowy, Naibbe, Naibbe-L): V1 (monoalfabetyczny) — łacina, włoski, niemiecki, hebrajski,
 arabski (acc_TEST 1,000 we wszystkich ziarnach); V2 (homofoniczny) — włoski, niemiecki, hebrajski, arabski (≥ 0,994);
 V3 (pozycyjny) — włoski, hebrajski (0,990 i 0,993). Na szyfrze Naibbe łaciny i włoskiego żaden zaliczony wariant nie
-przekracza progu (brak fałszywie pozytywnych). To wynik metodologiczny: negatywny wynik na VMS (N30) nie wynika z
-niesprawności solvera ani z długości tekstu — w granicach tych 11 par.
+przekracza progu (brak fałszywie pozytywnych). Teksty kalibracyjne mają 12 962–19 136 słów TRAIN (VMS 19 136 tokenów).
+To wynik metodologiczny: negatywny wynik na VMS (N30) nie wynika z długości tekstu ani z niesprawności solvera na
+szyfrach tych rodzin — w granicach tych 11 par; kalibracja nie obejmuje jednak warunków właściwych VMS (21–30 jednostek
+EVA, usunięte tokeny nieczytelne).
 
 ## S7-2. Klasy słów i pozycja w wierszu poprawiają przewidywanie tekstu TEST (HMM bez języka docelowego)
 
@@ -352,10 +354,12 @@ między stronami 0/10. W kontrolach z pseudo-rękami (ciągłe bloki o proporcja
 kontroli jedyny efekt specyficzny dla VMS. Zastrzeżenie: ręce (z transliteracji) pokrywają się częściowo z sekcjami i
 językami Currier; to statystyka, nie dowód różnych autorów czy języków.
 
-## S7-4. (formalnie spełnione, interpretacja ograniczona) Strony zielnikowe VMS najbliższe stronom zielników europejskich
+## S7-4. (formalnie spełnione, interpretacja ograniczona) Strony VMS najbliższe jedynej puli stron rękopiśmiennych (EUR-MS)
 
-Poziom 1 (układ/styl) w cechach DINOv2: najbliższa pula EUR-MS (głównie Heidelberg Cod. Pal. germ. 311 i 583), średni
-margines 0,025, p = 0,002; kontrola dodatnia 100%. Ale: (1) wynik zależy od statystyki marginesu przyjętej w odchyleniu
-D8 (zarejestrowana pierwotnie: p = 0,36); (2) cechy pomocnicze HSV + HOG: p = 0,25; (3) strony VMS **bez roślin** trafiają
-do tej samej puli w 100% — to podobieństwo układu strony rękopisu, nie rysunków roślin. Nie wolno z tego wnioskować o
+Poziom 1 (układ/styl) w cechach DINOv2: strony zielnikowe VMS najbliżej puli EUR-MS (w próbie: 100 stron Heidelberg
+Cod. Pal. germ. 311, 41 stron Cod. Pal. germ. 583, 9 obrazów Wellcome) — przydział 73%, średni margines 0,025,
+p = 0,002; kontrola dodatnia 100%. Ale: (1) EUR-MS jest jedyną pulą stron rękopisów (pozostałe to druki, malowidła
+i ryciny); (2) wynik zależy od statystyki marginesu przyjętej w odchyleniu D8 (zarejestrowana pierwotnie: p = 0,36);
+(3) cechy pomocnicze HSV + HOG: p = 0,25; (4) strony VMS **bez roślin** trafiają do tej samej puli w 100% — to
+podobieństwo układu strony rękopisu, nie rysunków roślin. Nie wolno z tego wnioskować o
 pochodzeniu, datowaniu ani gatunkach.

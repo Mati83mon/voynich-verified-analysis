@@ -646,18 +646,20 @@ V2/V3 z łacińskim LM: przebiegi zerowe przewyższają prawdziwe szyfry (G do 3
 
 ## N32. Miara G jest podatna na zdegenerowane klucze wiele-do-jednego
 
-Tekst losowy odszyfrowany jako same `x` dostaje z LM Pliniusza (liczby rzymskie) G = 3,284. Próg musi pochodzić z
-przebiegów zerowych; sama wartość G nie świadczy o odczycie.
+Tekst losowy, któremu solver przypisał same `x`, dostaje z LM Pliniusza (liczby rzymskie) G = 3,284. Próg musi pochodzić
+z przebiegów zerowych; sama wartość G nie świadczy o odczycie.
 
-## N33. „Zależność sąsiednia” HMM to współwystępowanie klas w wierszu, nie kolejność
+## N33. „Zależność sąsiednia” HMM to skupianie podobnych klas, nie kolejność słów w wierszu
 
 Δ_dep = 0,160 [0,124; 0,202], ale po tasowaniu w wierszach zostaje 0,105–0,146 w 10/10 ziarnach (NULL-SHUF-10 niezaliczona).
+Tasowanie w wierszach nie rozróżnia skupiania w wierszu, akapicie i na stronie.
 
 ## N34. Sekcja nie zmienia wykrywalnie następstwa klas (ZL3b 0,022 [−0,008; 0,050], p_Holm 0,076)
 
 ## N35. Klasy HMM niestabilne (ARI_seed 0,481, ARI_half 0,275); K = 16 na górnej granicy siatki
 
-Opisy klas w `structure.json` (np. klasa wzbogacona 36× na początku akapitu) nie są wynikiem tej serii.
+Z sześciu warunków stabilności niespełnione trzy (także przewaga ARI_seed nad tekstem losowym: 0,114 < 0,2). Opisy
+klas w `structure.json` nie są wynikiem tej serii.
 
 ## N36. Żaden mechanizm nie odtwarza VMS (część D): najlepiej 4/16 cech; rozstrzygnięcie „nierozstrzygnięte”
 
@@ -668,8 +670,9 @@ alfabetów.
 ## N37. Ilustracje: poziom 2 zablokowany (E-CAL-2 niewykonalna), poziom 1 = układ strony, nie rośliny
 
 Poziom 1 istotny tylko przy statystyce marginesu (odchylenie D8, p = 0,002); statystyka zarejestrowana pierwotnie
-p = 0,360, cechy HSV + HOG p = 0,255; strony VMS spoza sekcji zielnikowej trafiają w 100% do tej samej puli.
-Najważniejsze zielniki referencyjne były z tej sesji niedostępne.
+p = 0,360, cechy HSV + HOG p = 0,255; EUR-MS jest jedyną pulą stron rękopisów, a strony VMS spoza sekcji zielnikowej
+trafiają do niej w 100% (zielnikowe w 73%). Pula CHN nie jest czysto botaniczna (ok. 20 z 52 podpisów to zwierzęta i
+minerały). Najważniejsze zielniki referencyjne były z tej sesji niedostępne.
 
 ## N38. Ograniczenia serii 7
 
@@ -679,6 +682,13 @@ Najważniejsze zielniki referencyjne były z tej sesji niedostępne.
 4. Mały korpus LM łaciny (Pliniusz NH XVI) z liczbami rzymskimi.
 5. Brak przewidywań zapisanych przed obliczeniem (R11 ich nie zawiera) — nie da się ocenić trafności oczekiwań.
 6. Manifest etapu `calibrate` zapisał HEAD z końca etapu (błąd E2; bez wpływu na liczby).
+7. Pula VMS-H ma 119 ze 129 stron sekcji H (błąd E4); D0 losuje glify z rozkładu bloku, nie całego TRAIN (E5);
+   kryterium (b) kalibracji było w kodzie sprzężone z (a) — naprawione, bez wpływu na decyzje (E3).
+8. Rozmiary kontrol B po obcięciu do całych akapitów: od 4 514 / 4 440 (LAT-P) i 11 746 / 11 821 (LAT-R, MONO-LAT) do
+   19 166 / 15 814 tokenów (NAI-R, NAI-L).
+9. „Remis” w rozstrzygnięciu D (rodziny w odległości ≤ 1 cechy od najlepszej) to interpretacja z kodu, niezapisana w R11.
+10. Kalibracja solvera na tekstach nie dłuższych niż VMS, ale bez warunków właściwych VMS (21–30 jednostek EVA,
+    usunięte tokeny nieczytelne).
 
 ## Wniosek serii 7 (bez nadinterpretacji)
 
@@ -686,5 +696,5 @@ Najlepiej zbadana metoda nienadzorowanego odczytu (wyżarzanie z modelem języka
 językach — i nie znajduje w VMS prostego podstawienia żadnego z nich. Model struktury bez języka docelowego potwierdza,
 że pozycja w wierszu i etykieta ręki zmieniają statystykę następstwa słów, ale klasy słów są niestabilne i nie mają
 interpretacji. Żaden minimalny model mechanizmu (język, szyfr, Naibbe, kopiowanie) nie odtwarza cech wiersza VMS.
-Analiza obrazów nie wychodzi poza podobieństwo układu strony. Wniosek R11: **„Metoda wykrywa strukturę/statystykę,
+Analiza obrazów nie wychodzi poza podobieństwo układu strony rękopisu. Wniosek R11: **„Metoda wykrywa strukturę/statystykę,
 ale nie daje odczytu”**. Manuskrypt pozostaje nieodczytany.

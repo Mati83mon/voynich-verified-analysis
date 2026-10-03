@@ -1,6 +1,6 @@
 # SUMMARY_S7 — seria 7 (rejestracja R11, `R10_AI_DECIPHERMENT.md`): metody AI i kryptoanalizy (wygenerowane przez `tools/make_report_s7.py`)
 
-Rejestracja `48fab9e` → kod `cd25481`; etapy: calibrate 3358.1 s (HEAD `1ca8c69`), structure 1863.1 s (HEAD `1ca8c69`), solve 554.1 s (HEAD `1ca8c69`), ppc 1742.3 s (HEAD `1ca8c69`), report 0.2 s (HEAD `a64c9ae`); ilustracje: HEAD `3adac99`, 950.2 s.
+Rejestracja `48fab9e` → kod `cd25481`. Etapy (ostatnie uruchomienie): calibrate 0.5 s (HEAD na starcie `3b3500a`); structure 1863.1 s (HEAD `1ca8c69`, bez commitów w trakcie); solve 4.9 s (HEAD na starcie `3b3500a`); ppc 1742.3 s (HEAD `1ca8c69`, bez commitów w trakcie); report 0.0 s (HEAD na starcie `d7d719d`). Wcześniejsze uruchomienia: calibrate 3358.1 s (HEAD na końcu `1ca8c69`, na starcie `cd25481`; commity w trakcie: 1ca8c69, 3adac99, 4b1dace — zob. E2); solve 554.1 s (HEAD `1ca8c69`, bez commitów w trakcie); report 0.0 s (HEAD na starcie `dd6bdc8`); report 0.0 s (HEAD na starcie `3b3500a`). Ilustracje (ostatnie przeliczenie statystyk): HEAD `3b3500a`, 23.3 s; wektory cech z `illustrations/features.npz`, policzone w pełnym przebiegu po naprawie błędu E1 (log `log_illustrations.txt`).
 
 ## Wniosek końcowy (R11 §8): **2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**
 
@@ -15,10 +15,10 @@ Pary (wariant|język) zastosowane do VMS po kalibracji: V1|LAT, V1|ITA, V1|DEU, 
 | T3 | Klasy słów o stabilnych rolach pozycyjnych | klasy stabilne + Δ_class, Δ_pos wykryte | stabilne: nie; Δ_class: tak; Δ_pos: tak | niespełnione |
 | T4 | Zależność sąsiednia w wierszu ponad pozycją | Δ_dep wykryte + NULL-SHUF-10 | Δ_dep: nie | niespełnione |
 | T5 | Sekcja / ręka zmienia przejścia klas | Δ_sec / Δ_hand wykryte + LABEL-PERM-10 | Δ_sec: nie; Δ_hand: tak | spełnione |
-| T6 | Zależności T3–T5 specyficzne dla VMS | dolne granice w kontrolach ≤ 0 | class: nie; pos: nie; dep: nie; sec: nie; hand: tak | częściowo |
+| T6 | Zależności T3–T5 specyficzne dla VMS | dolne granice w kontrolach ≤ 0 | class: nie; pos: nie; dep: n/d (niewykryte w VMS); sec: n/d (niewykryte w VMS); hand: tak | częściowo |
 | T7 | Mechanizm X najlepiej wyjaśnia VMS | reguła D.4 | nierozstrzygnięte; najlepszy wynik 4/16 | nierozstrzygnięte |
 | T8 | Strony zielnikowe VMS przypominają układem/stylem pulę X | poziom 1: p < 0,01 + kontrola dodatnia | pula EUR-MS, p = 0,0020, kontrola dodatnia 1,00 | spełnione |
-| T9 | Roślina z f. N przypomina konkretną ilustrację Y | kalibracja + kontrola MOD-BOT + progi | zablokowany — kalibracja E-CAL-1 i/lub E-CAL-2 niezaliczona lub niewykonalna | niespełnione |
+| T9 | Roślina z f. N przypomina konkretną ilustrację Y | kalibracja + kontrola MOD-BOT + progi | zablokowany — E-CAL-2 niewykonalna (0 zapytań z parą dodatnią) | niespełnione |
 | T10 | Roślina z f. N to gatunek Z | poziom 3 — poza zakresem | niewykonywane | niedopuszczalne |
 
 ## C. Solver podstawieniowy — kalibracja (przed VMS)
@@ -39,9 +39,9 @@ acc_TEST = odzysk liter na TEST kluczem z TRAIN (5 ziaren, mediana [min; max]); 
 | V2 | arabski | 0,9979 [0,9979; 0,9979] | tak | 1,161 | −0,081 | tak | 0,540 | — | — | **tak** | tak |
 | V3 | łacina | 0,9911 [0,9906; 0,9911] | tak | 0,935 | 2,038 | nie | — | 1,744 | nie | **nie** | nie |
 | V3 | włoski | 0,9898 [0,9898; 0,9903] | tak | 1,623 | 0,512 | tak | 1,068 | 0,417 | tak | **tak** | tak |
-| V3 | niemiecki | 0,7789 [0,3789; 0,9673] | nie | 1,521 | 0,642 | nie | — | — | — | **nie** | nie |
+| V3 | niemiecki | 0,7789 [0,3789; 0,9673] | nie | 1,521 | 0,642 | tak | 1,081 | — | — | **nie** | nie |
 | V3 | hebrajski | 0,9933 [0,3125; 0,9933] | tak | 0,906 | 0,456 | tak | 0,681 | — | — | **tak** | tak |
-| V3 | arabski | 0,0367 [0,0367; 0,9919] | nie | 1,137 | 0,411 | nie | — | — | — | **nie** | nie |
+| V3 | arabski | 0,0367 [0,0367; 0,9919] | nie | 1,137 | 0,411 | tak | 0,774 | — | — | **nie** | nie |
 
 Przebiegi zerowe — G_TEST (5 ziaren, maksimum) według wariantu i języka:
 
@@ -63,7 +63,7 @@ Przebiegi zerowe — G_TEST (5 ziaren, maksimum) według wariantu i języka:
 | V3 | hebrajski | −0,025 | 0,456 | 0,436 |
 | V3 | arabski | 0,016 | 0,411 | 0,328 |
 
-Dyskryminacja rodzin (opisowo): mediana acc_TEST wariantu na szyfrze (liczba ziaren z sukcesem / 5).
+Dyskryminacja rodzin (opisowo): mediana acc_TEST wariantu na szyfrze (liczba ziaren z sukcesem / 5). K4 (Naibbe) nie ma acc_TEST — szyfr słowo → 1–2 litery nie ma klucza na poziomie znaków; jego G jest w tabeli kalibracji (kolumna „G na K4”).
 
 | język | szyfr | V1 | V2 | V3 |
 |---|---|---|---|---|
@@ -114,17 +114,17 @@ Dyskryminacja rodzin (opisowo): mediana acc_TEST wariantu na szyfrze (liczba zia
 
 bit/token na TEST; Δ dodatnie = poprawa; przedział: bootstrap 1000 (strony; akapity dla korpusów jednodokumentowych, D1).
 
-| korpus | jednostka | K | M0 | B0 | B1 | B1ind | B2s | B2h |
-|---|---|---|---|---|---|---|---|---|
-| VMS-ZL3b | page | 16 | 12,6812 | 11,4713 | 11,3642 | 11,5245 | 11,3424 | 11,2962 |
-| VMS-IT2a | page | 16 | 12,8596 | 11,5512 | 11,4731 | 11,6509 | 11,4499 | 11,4347 |
-| LAT-R | paragraph | 16 | 21,1377 | 18,4052 | 18,4510 | 18,3999 | 18,4940 | 18,4720 |
-| LAT-P | paragraph | 16 | 22,8293 | 21,0094 | 21,1415 | 20,8643 | 21,1852 | 21,1677 |
-| ITA-V | paragraph | 16 | 15,3152 | 13,6156 | 13,5091 | 13,5507 | 13,5707 | 13,5651 |
-| NAI-R | paragraph | 16 | 12,8361 | 11,4191 | 11,4367 | 11,4069 | 11,4977 | 11,4820 |
-| NAI-L | paragraph | 16 | 13,4826 | 12,1500 | 12,1130 | 12,0810 | 12,1643 | 12,1565 |
-| BANANA-V | page | 2 | 22,9348 | 22,9359 | 22,9371 | 22,9368 | 22,9377 | 22,9378 |
-| MONO-LAT | paragraph | 16 | 21,1377 | 18,4052 | 18,4510 | 18,3999 | 18,4940 | 18,4720 |
+| korpus | jednostka | tokeny TRAIN / TEST | K | M0 | B0 | B1 | B1ind | B2s | B2h |
+|---|---|---|---|---|---|---|---|---|---|
+| VMS-ZL3b | page | 19136 / 15690 | 16 | 12,6812 | 11,4713 | 11,3642 | 11,5245 | 11,3424 | 11,2962 |
+| VMS-IT2a | page | 18891 / 15520 | 16 | 12,8596 | 11,5512 | 11,4731 | 11,6509 | 11,4499 | 11,4347 |
+| LAT-R | paragraph | 11746 / 11821 | 16 | 21,1377 | 18,4052 | 18,4510 | 18,3999 | 18,4940 | 18,4720 |
+| LAT-P | paragraph | 4514 / 4440 | 16 | 22,8293 | 21,0094 | 21,1415 | 20,8643 | 21,1852 | 21,1677 |
+| ITA-V | paragraph | 19144 / 15710 | 16 | 15,3152 | 13,6156 | 13,5091 | 13,5507 | 13,5707 | 13,5651 |
+| NAI-R | paragraph | 19166 / 15814 | 16 | 12,8361 | 11,4191 | 11,4367 | 11,4069 | 11,4977 | 11,4820 |
+| NAI-L | paragraph | 19166 / 15814 | 16 | 13,4826 | 12,1500 | 12,1130 | 12,0810 | 12,1643 | 12,1565 |
+| BANANA-V | page | 19136 / 15690 | 2 | 22,9348 | 22,9359 | 22,9371 | 22,9368 | 22,9377 | 22,9378 |
+| MONO-LAT | paragraph | 11746 / 11821 | 16 | 21,1377 | 18,4052 | 18,4510 | 18,3999 | 18,4940 | 18,4720 |
 
 | korpus | Δ_class | Δ_pos | Δ_dep | Δ_sec | Δ_hand |
 |---|---|---|---|---|---|
@@ -154,7 +154,7 @@ Test niezmienniczości (MONO-LAT vs LAT-R, maks. |różnica| bit/token): 0,000 �
 
 Ta sama zależność (dolna granica > 0) w kontrolach:
 
-| kontrola | class | pos | dep | sec | hand |
+| kontrola | Δ_class | Δ_pos | Δ_dep | Δ_sec | Δ_hand |
 |---|---|---|---|---|---|
 | LAT-R | tak | nie | nie | nie | nie |
 | LAT-P | tak | nie | nie | nie | nie |
@@ -193,7 +193,7 @@ Odtworzenie cech (✔ = wartość VMS ZL3b w przedziale 2,5–97,5% z 40 replika
 
 | konfiguracja | F1 | F2 | F3 | F4 | F5 | F6 | F7 | F8 | F9 | F10 | F11 | F12 | F13 | F14 | F15 | F16 | razem |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| D0·None | ✔ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | 3 |
+| D0 | ✔ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | 3 |
 | D1/2·LAT | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | ✘ | 3 |
 | D1/2·ITA | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | 0 |
 | D1/2·DEU | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | ✘ | 2 |
@@ -213,7 +213,7 @@ Odtworzenie cech (✔ = wartość VMS ZL3b w przedziale 2,5–97,5% z 40 replika
 | D5·ITA | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | 2 |
 | D5L·LAT | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | 2 |
 | D5L·ITA | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | 1 |
-| D6·None | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | 1 |
+| D6 | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | 1 |
 | D7·LAT | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | ✘ | ✘ | 3 |
 | D7·ITA | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | 0 |
 | D7·DEU | ✘ | ✘ | ✘ | ✘ | ✔ | ✔ | ✔ | ✘ | ✘ | ✘ | ✘ | ✘ | ✘ | ✔ | ✘ | ✘ | 4 |
@@ -222,7 +222,7 @@ Odtworzenie cech (✔ = wartość VMS ZL3b w przedziale 2,5–97,5% z 40 replika
 
 Przedziały replikacji [2,5%; 97,5%] dla najlepszej konfiguracji każdej rodziny:
 
-| cecha | VMS | D1/2·LAT | D3·DEU | D4·LAT | D5·LAT | D5L·LAT | D6·None | D7·DEU |
+| cecha | VMS | D1/2·LAT | D3·DEU | D4·LAT | D5·LAT | D5L·LAT | D6 | D7·DEU |
 |---|---|---|---|---|---|---|---|---|
 | F1 | 4,991 | [5,236; 5,434] | [4,015; 4,508] | [5,237; 5,433] | [5,205; 5,256] | [5,269; 5,317] | [11,346; 301,603] | [4,128; 4,583] |
 | F2 | 1,794 | [2,505; 2,540] | [1,940; 2,256] | [2,502; 2,541] | [1,586; 1,617] | [1,603; 1,637] | [13,294; 505,440] | [1,955; 2,275] |
@@ -255,7 +255,7 @@ Przedziały replikacji [2,5%; 97,5%] dla najlepszej konfiguracji każdej rodziny
 
 ## ES7-1 (post hoc, poza rejestracją): self-citation z kontrolą długości (D6b)
 
-Zarejestrowany D6 dryfuje (średnia długość tokenu ok. 20 glifów na TRAIN wobec 4,99 w VMS). D6b dodaje regułę skracania do L95 = 8 glifów; dopasowanie na TRAIN: p₀ = 0,20, g_line = 0,30. Odtworzone cechy VMS ZL3b TEST: **2/16** (F1, F3). Rozstrzygnięcie D, gdyby D6b zastąpił D6 (tylko informacyjnie): nierozstrzygnięte (żaden model nie odtwarza ≥ 13/16 cech). Zarejestrowane rozstrzygnięcie D się nie zmienia.
+Zarejestrowany D6 dryfuje (średnia długość tokenu 20,21 glifu w replikacjach wielkości TRAIN wobec 4,99 w VMS TRAIN). D6b dodaje regułę skracania do L95 = 8 glifów; dopasowanie na TRAIN: p₀ = 0,20, g_line = 0,30. Odtworzone cechy VMS ZL3b TEST: **2/16** (F1, F3). Rozstrzygnięcie D, gdyby D6b zastąpił D6 (tylko informacyjnie): nierozstrzygnięte (żaden model nie odtwarza ≥ 13/16 cech). Zarejestrowane rozstrzygnięcie D się nie zmienia.
 
 | cecha | VMS | D6b [2,5%; 97,5%] | odtworzona |
 |---|---|---|---|
@@ -287,7 +287,7 @@ Pule: VMS-H 119 stron, VMS-OTHER 30; poziom 1–2: EUR-MS 150, EUR-PRINT 69, CHN
 
 **Poziom 1 (układ/styl):** najbliższa pula EUR-MS, średni margines 0,0253, p = 0,0020 (statystyka zarejestrowana pierwotnie: p = 0,3596); przydział stron VMS-H: EUR-MS 0,73, EUR-PRINT 0,06, CHN 0,05, MOD-BOT 0,16; kontrola dodatnia (MOD-BOT → MOD-BOT) 1,00; kontrola układu (strony VMS spoza H): EUR-MS 1,00, EUR-PRINT 0,00, CHN 0,00, MOD-BOT 0,00. Twierdzenie poziomu 1 dozwolone: **tak**.
 
-**Poziom 2 (konkretna roślina):** zablokowany — kalibracja E-CAL-1 i/lub E-CAL-2 niezaliczona lub niewykonalna.
+**Poziom 2 (konkretna roślina):** zablokowany — E-CAL-2 niewykonalna (0 zapytań z parą dodatnią).
 
 **Poziom 3 (gatunek):** niewykonywany w tej serii (R11 §E.4).
 
