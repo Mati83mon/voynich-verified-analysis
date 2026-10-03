@@ -534,3 +534,63 @@ TEST, ani na TRAIN. Trop z serii 4 się nie potwierdził: po formule na początk
 w wierszu (seria 5) nie wyjaśniają resetu w rejestrach. VMS nie ma zwrotów o częstości, z jaką występują w rejestrach,
 a zeruje zależność także w zielniku A, gdzie nie ma formuł wierszowych — żaden z tych dwóch mechanizmów nie wyjaśnia
 jego resetu; rzadszych powtórzeń nie testowałem. Co go wytwarza — pozostaje otwarte. Manuskrypt pozostaje nieodczytany.
+
+---
+
+# SERIA 6 — wyniki negatywne, kontrole niezaliczone i ograniczenia (R10)
+
+Liczby: `results/series6/SUMMARY_S6.md`; decyzje: `results/series6/decisions.json`.
+
+## N26. P5 jest źle skalibrowany na zbiorach hebrajskich — kontrole niezaliczone
+
+| TEST | ΔLL | NULL-SHUF-50 (p < 0,05) | BANANA-50 (p < 0,05) |
+|---|---|---|---|
+| HEB-L P5a | 0,019 [0,010; 0,028], p_Holm 0,002 | **25/50** | **17/50** |
+| HEB-0 P5a | 0,019 [0,010; 0,028], p_Holm 0,002 | **20/50** | **24/50** |
+| HEB-AL P5a | 0,028 [0,019; 0,038], p_Holm 0,002 | **16/50** | **50/50** |
+| HEB-L / HEB-0 P5b | 0,001 / 0,005 (n.s.) | 3/50 / 5/50 | **19/50** / **27/50** |
+| ARA-AL P5b | −0,003 (n.s.) | 1/50 | **6/50** |
+| ARA-0 P5b | 0,009 [0,001; 0,017], p_Holm 0,016 | 0/50 | **46/50** |
+
+- Na tekście przetasowanym w wierszach albo zastąpionym BANANA (te same długości tokenów, losowe glify) P5a w hebrajskim
+  daje p < 0,05 w 16–50 z 50 ziaren — test jest tu antykonserwatywny, więc mały dodatni ΔLL hebrajskiego P5a
+  (0,019–0,028) jest nie do odróżnienia od artefaktu i według reguły nie jest pozytywny. BANANA zawodzi też dla P5b
+  (HEB, ARA-0) — prawdopodobnie, jak w `LAT-DIPL` (seria 2, E7), przez zależność długości tokenów od pozycji w wierszu.
+  Przyczyny w P5a nie diagnozowałem.
+- Konsekwencja dla VMS: P5a VMS też miał graniczną kontrolę (NULL-SHUF-50 6/50, seria 3). P5a jest najsłabiej
+  skalibrowanym testem w zestawie; P5b VMS przechodzi obie kontrole (0/50 i 0/50).
+- Klasy R10.4 HEB „BRAK EFEKTU” dla P5a wynikają z niezaliczonych kontroli, nie z zerowej estymaty.
+
+## N27. Wypełniacze wiersza w rękopisach hebrajskich — duży punktowo, ale formalnie niepozytywny efekt końca wiersza (Q2: nie)
+
+HEB-AL (z wypełniaczami zapisanymi w nawiasach kwadratowych) P5b = 0,104 [0,017; 0,203], p_Holm 0,007, NULL-SHUF-50 4/50 —
+80 razy więcej niż ten sam tekst bez wypełniaczy (HEB-L 0,001) — ale BANANA-50 23/50 (niezaliczona), więc według reguły
+P5b nie jest pozytywny i odpowiedź Q2 brzmi „nie”. Wypełniacze są krótkimi tokenami na końcu wiersza, a BANANA zachowuje
+długości tokenów — efekt nie daje się oddzielić od artefaktu długości. Opisowo wypełniacze tworzą silny znacznik końca
+wiersza: P1-sel wybiera `/` (kreska wypełniacza), E = 259 [136; 929]; P3-last U = 0,021 (VMS 0,033). Nawet punktowo
+efekt jest poniżej dolnej granicy VMS (0,104 < 0,188). Przewidywanie R10.5 „P5b pozytywny w HEB-AL” — **chybione**
+(formalnie).
+
+## N28. Ograniczenia serii 6
+
+1. **Przewidywania R10.5:** „BRAK EFEKTU we wszystkich wariantach A i Z” — chybione dla ARA P5a (mały efekt
+   niealograficzny, S6-2); kontrola pozytywna zaliczona — trafione; Q1 „NIE” — trafione; Q2 — chybione formalnie (N27);
+   P3-last w A ≈ 0 — trafione.
+2. **Dane oglądane wybiórczo przed rejestracją** (R10.0): przykłady wypełniaczy na końcu wiersza znałem, przewidywanie
+   Q2 było przez to poinformowane.
+3. **Hebrajski: 94 rękopisy po 1–9 stron**; połówki TRAIN/TEST pochodzą z tych samych rękopisów, a rękopisy
+   jednostronicowe są tylko w TRAIN. Bootstrap po stronach nie oddaje zmienności między rękopisami.
+4. **Arabski: formy kontekstowe wyprowadzone algorytmicznie** z typów łączenia (tak pisze każdy skryba, ale warianty
+   kaligraficzne końca wiersza — np. wydłużenia — nie są w transkrypcji RASAM).
+5. **Pojedyncze rękopisy** (16 arabskich, 20 hebrajskich) bez kontroli — tylko opisowo; większość przedziałów obejmuje 0,
+   pojedyncze dodatnie i ujemne odchylenia w obu kierunkach.
+6. Transkrypcje są ground truth do HTR (konwencje projektów), nie wydania krytyczne.
+
+## Wniosek serii 6 (bez nadinterpretacji)
+
+Pisma, w których kształt litery zależy od pozycji w słowie, nie wytwarzają efektu krawędzi wiersza P5: z formami
+końcowymi i bez nich ΔLL jest praktycznie taki sam — dla P5a ok. 20 razy mniejszy niż w VMS, dla P5b bliski zera — choć ten sam test na tych tekstach wykrywa
+wszczepiony efekt o natężeniu VMS. Efekt P5 VMS nie jest więc zwykłą alografią słowną; jest zjawiskiem poziomu wiersza.
+Skrybalne wypełniacze końca wiersza w rękopisach hebrajskich dają efekt widoczny punktowo, ale nieodróżnialny od
+artefaktu długości tokenów i mniejszy niż w VMS. Ujawnione przy okazji: P5a bywa źle skalibrowany (kontrole w hebrajskim
+niezaliczone masowo). Manuskrypt pozostaje nieodczytany.

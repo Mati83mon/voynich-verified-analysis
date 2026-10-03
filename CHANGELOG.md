@@ -119,3 +119,14 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   o 16–26% (TEST, przy ≥ 1% usuniętych par), ale reset zostaje; VMS nie ma zwrotów o tej częstości (NIEINFORMATYWNY).
   Poprawki po niezależnej weryfikacji faktów (16 pozycji w tekstach, liczby bez zmian). Ujawniona wada reguły
   swoistości (warunek na ρ przy adj_a ≤ 0).
+
+## [2.2.0] — 2026-10-03 — seria 6: alografia pozycyjna jako kontrola P5 (`dc4f18e`, `5e152b3`, `b80d84a` i następne)
+- Dane `data/controls/allograph/` (BiblIA — 94 rękopisy hebrajskie, CC BY-NC-SA 4.0; RASAM — 18 arabskich, Apache-2.0;
+  ArabicShaping 15.1) z `tools/build_allograph.py` i `tools/fetch_allograph.sh`; rejestracja R10 w tym samym commicie,
+  przed kodem analiz.
+- `analysis/allograph_text.py` (warianty HEB-AL / HEB-L / HEB-0 / ARA-AL / ARA-0, formy pozycyjne z typów łączenia),
+  `analysis/run_series6.py` (P5 z kontrolami NULL-SHUF-50 i BANANA-50, kontrola pozytywna z wszczepem, rękopisy,
+  bramka chronologii git), `tools/make_report_s6.py`; 7 testów (razem 84).
+- Wynik: Q1 = NIE (alografia słowna nie wytwarza P5; kontrola pozytywna zaliczona w obu pismach); ARA P5a — mały efekt
+  niealograficzny; kontrole P5a w hebrajskim niezaliczone (P5a antykonserwatywny); wypełniacze BiblIA P5b 0,104,
+  BANANA-50 niezaliczona (Q2: nie).

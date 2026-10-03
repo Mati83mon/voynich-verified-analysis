@@ -293,3 +293,37 @@ Seria 5 nie dała wyniku pozytywnego w sensie rejestracji: usunięcie powtarzany
 w żadnym rejestrze (odpowiedź R9.4: NIEPOTWIERDZONA), a w VMS nie było zwrotów o tej samej częstości do usunięcia.
 Pełny opis — z tą samą
 szczegółowością — w `negative_findings.md`, N23–N25; liczby: `results/series5/SUMMARY_S5.md`.
+
+---
+
+# SERIA 6 — pismo z alografią pozycyjną (hebrajski, arabski) jako kontrola P5 (rejestracja R10)
+
+Rejestracja R10 zacommitowana razem z danymi (`dc4f18e`) przed kodem (`5e152b3`) i obliczeniami; wyniki `b80d84a`.
+Dane: 94 rękopisy hebrajskie BnF/BAV (BiblIA, 12 451 wierszy) i 18 rękopisów arabskich pismem magrebijskim (RASAM,
+10 424 wiersze). Liczby: `results/series6/SUMMARY_S6.md`. Formy końcowe (hebr.) są w transkrypcji osobnymi znakami,
+formy kontekstowe (arab.) wyprowadzone z typów łączenia Unicode.
+
+## S6-1. Alografia słowna nie wytwarza efektu krawędzi wiersza P5 (odpowiedź Q1: NIE)
+
+| ΔLL na TEST [bit/token] | z alografią (HEB-L / ARA-AL) | bez alografii (HEB-0 / ARA-0) | VMS (seria 2) |
+|---|---|---|---|
+| P5a — początek wiersza | HEB 0,019 [0,010; 0,028] / ARA 0,015 [0,006; 0,025] | HEB 0,019 [0,010; 0,028] / ARA 0,018 [0,009; 0,028] | **0,364** [0,300; 0,440] |
+| P5b — koniec wiersza | HEB 0,001 [−0,006; 0,010] / ARA −0,003 [−0,009; 0,003] | HEB 0,005 [−0,003; 0,013] / ARA 0,009 [0,001; 0,017] | **0,256** [0,188; 0,334] |
+
+- Formy końcowe i kontekstowe nie zmieniają wyniku: różnica między wariantem z alografią i bez niej wynosi
+  od −0,011 do +0,0004 bita (P5a i P5b w obu pismach) — alografia nie dodaje nic do efektu krawędzi wiersza, bo
+  w tych pismach kształt litery zależy od pozycji w **słowie**, która jest taka sama na krawędzi wiersza i we wnętrzu.
+- **Test ma moc na tych tekstach (kontrola pozytywna R10.3 zaliczona w obu pismach):** wszczep krawędzi wiersza
+  o natężeniu VMS z istniejących glifów (ם / ه w formie końcowej na końcu wiersza z p = 0,21; ו / و dopisane na początku
+  z p = 0,34) daje P5a 0,445 i 0,603, P5b 0,276 i 0,543, wszystkie z p = 0,001 — tej samej skali co VMS.
+- Opisowo (P3, U informacji pozycji o glifie): HEB-L 0,0004 / 0,0004, ARA-AL 0,0020 / 0,0020 (VMS 0,060 / 0,033);
+  P1-sel: najsilniejszy znacznik końca wiersza `ם` (E = 1,21) i `ة` w formie końcowej (E = 1,40) wobec `g` w VMS
+  (E = 22,3).
+- **Wniosek:** efekt P5 VMS (zwłaszcza P5b, który przechodzi kontrole) nie jest zwykłą alografią słowną typu form
+  końcowych — jest zjawiskiem poziomu wiersza. Formalnie: Q1 = NIE (żadne pismo i krawędź z EFEKTEM ALOGRAFICZNYM).
+
+## S6-2. Bardzo mały efekt początku wiersza w rękopisach arabskich (P5a), niezależny od alografii
+
+ARA P5a jest pozytywny w obu wariantach (ARA-AL 0,015, ARA-0 0,018; Holm 0,002; NULL-SHUF-50 0/50 i 1/50; BANANA-50 0/50)
+— klasa EFEKT NIEALOGRAFICZNY. To efekt ok. 20 razy mniejszy niż w VMS i niezwiązany z formami liter (słowa
+zaczynające wiersz są nieco lepiej opisane z dopisanym/zmienionym pierwszym glifem); jego źródła nie badałem.

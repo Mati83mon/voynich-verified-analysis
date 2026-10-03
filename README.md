@@ -162,8 +162,29 @@ przesuwa ρ w dół — opisane w N23. VMS nie ma ani jednego trigramu czy bigra
 powtórzeń, np. `or aiin` 23× w 1893 wierszach, nie testowano). Po serii 4 (formuły na początku wiersza) i serii 5
 (zwroty w wierszu) mechanizm resetu — w rejestrach i w VMS — pozostaje niewyjaśniony.
 
-Zaległe zadania (kontrola z pismem o alografii pozycyjnej, iluminowane zielniki, podział po składkach, Naibbe z regułą
-międzysłowną) — niewykonane, czekają na osobne zlecenie.
+Wątek mechanizmu resetu zamknięty po serii 5 (decyzja użytkownika): mechanizm opisany jako nierozwiązany.
+
+## Seria 6 (2026-10-03): pismo z alografią pozycyjną (hebrajski, arabski) jako kontrola P5 (rejestracja R10)
+
+Rejestracja R10 razem z danymi (`dc4f18e`) przed kodem (`5e152b3`) i obliczeniami; liczby:
+[`results/series6/SUMMARY_S6.md`](results/series6/SUMMARY_S6.md); omówienie: `positive_findings.md` (S6-1, S6-2),
+`negative_findings.md` (N26–N28). Dane: 94 rękopisy hebrajskie (BiblIA, CC BY-NC-SA 4.0) i 18 arabskich pismem
+magrebijskim (RASAM, Apache-2.0); formy końcowe / kontekstowe zachowane albo wyprowadzone z typów łączenia Unicode.
+
+| ΔLL na TEST | z alografią | bez alografii | VMS |
+|---|---|---|---|
+| P5a (początek wiersza) | HEB 0,019 / ARA 0,015 | HEB 0,019 / ARA 0,018 | 0,364 |
+| P5b (koniec wiersza) | HEB 0,001 / ARA −0,003 | HEB 0,005 / ARA 0,009 | 0,256 |
+| kontrola pozytywna (wszczep o natężeniu VMS) | P5a 0,445 / 0,603; P5b 0,276 / 0,543 | — | — |
+
+**Odpowiedź Q1: NIE** — alografia słowna nie wytwarza efektu P5: z formami końcowymi i bez nich ΔLL jest praktycznie taki
+sam (różnica ≤ 0,011 bita), a ten sam test wykrywa na tych tekstach wszczepiony efekt o natężeniu VMS. Efekt P5 VMS jest
+zjawiskiem poziomu wiersza, nie form liter zależnych od pozycji w słowie. Przy okazji: kontrole NULL-SHUF-50 i BANANA-50
+dla P5a w hebrajskim zawodzą masowo (16–50 z 50 ziaren) — P5a bywa antykonserwatywny (N26); skrybalne wypełniacze końca
+wiersza (BiblIA) dają P5b 0,104, ale nie przechodzą BANANA-50 (Q2: nie, N27).
+
+Zaległe zadania (iluminowane zielniki, podział po składkach, Naibbe z regułą międzysłowną) — niewykonane, czekają na
+osobne zlecenie.
 
 ## Ograniczenia
 
@@ -208,6 +229,9 @@ międzysłowną) — niewykonane, czekają na osobne zlecenie.
 | `eba8523` | **seria 5:** rejestracja R9 — przed kodem i obliczeniami serii 5 |
 | `5bb44e9` | kod serii 5 i testy (tylko dane syntetyczne); bramka sprawdza kolejność rejestracja → kod w git |
 | `5b84596` → następne | wyniki serii 5, raport, dokumentacja |
+| `dc4f18e` | **seria 6:** dane hebrajskie i arabskie (tylko wybór wierszy i liczności) + rejestracja R10 — przed kodem analiz |
+| `5e152b3` | kod serii 6 i testy (tylko dane syntetyczne) |
+| `b80d84a` → następne | wyniki serii 6, raport, dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -221,16 +245,17 @@ i brak niezacommitowanych zmian w `analysis/`, `tools/`, `tests/`.
 ```
 voynich-verified-analysis/
 ├── README.md, LICENSE, CHANGELOG.md
-├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9
+├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10
 ├── DATA_PROVENANCE.md           źródło, URL, data pobrania i SHA-256 każdego pliku danych
 ├── data/
 │   ├── raw/                     ZL3b-n.txt, IT2a-n.txt (jedyne dane manuskryptu)
 │   ├── controls/                korpusy kontrolne (łacina, Dante, 3× Naibbe, NULL-SHUF, BANANA), losowe słowniki
-│   │   └── diplomatic/          seria 2: 111 rękopisów (lines.tsv), rejestr rękopisów, skróty plików źródłowych
+│   │   ├── diplomatic/          seria 2: 111 rękopisów (lines.tsv), rejestr rękopisów, skróty plików źródłowych
+│   │   └── allograph/           seria 6: 94 rękopisy hebrajskie + 18 arabskich (lines.tsv), rejestr, ArabicShaping.txt
 │   ├── split/folio_split.json   zamrożony podział foliów
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
-├── tests/                       77 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
+├── tests/                       84 testy pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
 ├── docs/ERRATA_voynich-morphemic-decryption.md
@@ -247,7 +272,9 @@ voynich-verified-analysis/
     │                            SUMMARY_S3.md
     ├── series4/                 seria 4: profiles, mechanism, sections_P4bS, nc_detector, decisions, manifest (JSON),
     │                            SUMMARY_S4.md
-    └── series5/                 seria 5: removal, controls, population, decisions, manifest (JSON), SUMMARY_S5.md
+    ├── series5/                 seria 5: removal, controls, population, decisions, manifest (JSON), SUMMARY_S5.md
+    └── series6/                 seria 6: p5_main, positive_control, controls_runs, p5_manuscripts, decisions, manifest,
+                                 SUMMARY_S6.md
 ```
 
 ## Odtworzenie
@@ -255,7 +282,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 77 testów, ok. 7 min
+python -m pytest -q                          # 84 testy, ok. 8 min
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN
@@ -288,6 +315,11 @@ python -m tools.make_report_s4               # SUMMARY_S4.md
 # seria 5
 python -m analysis.run_series5               # ok. 12 min na 2 rdzeniach (bramka: rejestracja R9 przed kodem w git)
 python -m tools.make_report_s5               # SUMMARY_S5.md
+
+# seria 6
+bash tools/fetch_allograph.sh /tmp/allo      # RASAM (przypięty commit), BiblIA (MD5 z Zenodo), ArabicShaping 15.1
+python -m analysis.run_series6               # ok. 56 min na 2 rdzeniach (w tym NULL-SHUF-50 i BANANA-50)
+python -m tools.make_report_s6               # SUMMARY_S6.md
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;
