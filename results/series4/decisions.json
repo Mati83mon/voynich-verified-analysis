@@ -1,0 +1,186 @@
+{
+ "phi_init_p90_of_96": 0.03460249042145594,
+ "ranking": {
+  "deu-ref-F002": {
+   "phi_init": 0.46835443037974683,
+   "phi_percentile_96": 1.0,
+   "high_formula_share": true,
+   "R3": 0.1168870862084683,
+   "R3_percentile": 1.0
+  },
+  "deu-ref-F007": {
+   "phi_init": 0.06963249516441006,
+   "phi_percentile_96": 0.9583333333333334,
+   "high_formula_share": true,
+   "R3": 0.006641299997886152,
+   "R3_percentile": 0.7142857142857143
+  },
+  "deu-ref-F281": {
+   "phi_init": 0.42448979591836733,
+   "phi_percentile_96": 0.9895833333333334,
+   "high_formula_share": true,
+   "R3": 0.05465111965744063,
+   "R3_percentile": 0.9523809523809523
+  },
+  "VMS": {
+   "phi_init": 0.0,
+   "phi_percentile_96": 0.7291666666666666,
+   "high_formula_share": false,
+   "R3": 0.0,
+   "R3_percentile": 0.2857142857142857
+  },
+  "VMS-HA": {
+   "phi_init": 0.0,
+   "phi_percentile_96": 0.7291666666666666,
+   "high_formula_share": false,
+   "R3": 0.0,
+   "R3_percentile": 0.2857142857142857
+  },
+  "VMS-HB": {
+   "phi_init": 0.04854368932038835,
+   "phi_percentile_96": 0.9166666666666666,
+   "high_formula_share": true,
+   "R3": 0.0,
+   "R3_percentile": 0.2857142857142857
+  },
+  "VMS-SB": {
+   "phi_init": 0.13793103448275862,
+   "phi_percentile_96": 0.96875,
+   "high_formula_share": true,
+   "R3": 0.0,
+   "R3_percentile": 0.2857142857142857
+  },
+  "VMS-BB": {
+   "phi_init": 0.11011904761904762,
+   "phi_percentile_96": 0.96875,
+   "high_formula_share": true,
+   "R3": 0.000716913731223688,
+   "R3_percentile": 0.35714285714285715
+  },
+  "VMS-PA": {
+   "phi_init": 0.0,
+   "phi_percentile_96": 0.7291666666666666,
+   "high_formula_share": false,
+   "R3": 0.0,
+   "R3_percentile": 0.2857142857142857
+  }
+ },
+ "mechanism_TEST": {
+  "deu-ref-F002": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "deu-ref-F007": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "deu-ref-F281": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "VMS": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "VMS-SB": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "VMS-HA": "BRAK MECHANIZMU FORMUŁOWEGO"
+ },
+ "mechanism_TRAIN": {
+  "deu-ref-F002": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "deu-ref-F007": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "deu-ref-F281": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "VMS": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "VMS-SB": "BRAK MECHANIZMU FORMUŁOWEGO",
+  "VMS-HA": "BRAK MECHANIZMU FORMUŁOWEGO"
+ },
+ "NC_S_TEST": {
+  "deu-ref-F002": 0.9370629370629371,
+  "deu-ref-F007": 0.3246753246753247,
+  "deu-ref-F281": 0.8931068931068931,
+  "VMS": 0.43756243756243757,
+  "VMS-SB": 0.16783216783216784,
+  "VMS-HA": 0.8711288711288712
+ },
+ "NC_D": {
+  "deu-ref-F002": {
+   "n_copies": 50,
+   "n_phi_le_0.05": 50,
+   "max_phi": 0.0,
+   "passes": true
+  },
+  "deu-ref-F007": {
+   "n_copies": 50,
+   "n_phi_le_0.05": 50,
+   "max_phi": 0.0,
+   "passes": true
+  },
+  "deu-ref-F281": {
+   "n_copies": 50,
+   "n_phi_le_0.05": 50,
+   "max_phi": 0.030612244897959183,
+   "passes": true
+  },
+  "VMS": {
+   "n_copies": 50,
+   "n_phi_le_0.05": 50,
+   "max_phi": 0.0,
+   "passes": true
+  },
+  "LAT-R": {
+   "phi_init_test": 0.0,
+   "passes": true
+  },
+  "NAI-R": {
+   "phi_init_test": 0.0,
+   "passes": true
+  }
+ },
+ "VMS_reset_explained_by_formulas": false,
+ "VMS_sections_reset_TEST": {
+  "VMS-HA": {
+   "evaluated": true,
+   "reset": true,
+   "n_across": 482
+  },
+  "VMS-HB": {
+   "evaluated": true,
+   "reset": false,
+   "n_across": 159
+  },
+  "VMS-SB": {
+   "evaluated": true,
+   "reset": true,
+   "n_across": 341
+  },
+  "VMS-BB": {
+   "evaluated": true,
+   "reset": true,
+   "n_across": 298
+  },
+  "VMS-PA": {
+   "evaluated": false,
+   "reset": false,
+   "n_across": 91
+  }
+ },
+ "recipe_listness_not_required": true,
+ "recipes_more_formulaic_than_herbal_A": true,
+ "association": {
+  "n_units": 57,
+  "phi_init": {
+   "n": 57,
+   "spearman": 0.12419704093669416,
+   "p_two_sided": 0.3544645535446455
+  },
+  "R3": {
+   "n": 54,
+   "spearman": 0.3119921546121342,
+   "p_two_sided": 0.0231976802319768
+  }
+ },
+ "descriptive_ms_split": {
+  "n_ms": 96,
+  "n_split_evaluated": 3,
+  "n_phi_ge_0.2": 2,
+  "ms_phi_ge_0.2": [
+   "deu-ref-F002",
+   "deu-ref-F281"
+  ],
+  "n_D_positive_p_lt_0.01": 0,
+  "ms_D_sig": [],
+  "decision_counts": {
+   "BRAK MECHANIZMU FORMUŁOWEGO": 96
+  },
+  "n_NC_S_p_lt_0.05": 0,
+  "ms_NC_S_p_lt_0.05": [],
+  "nan_guard": []
+ }
+}

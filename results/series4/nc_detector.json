@@ -1,0 +1,34 @@
+{
+ "deu-ref-F002": {
+  "n_copies": 50,
+  "n_phi_le_0.05": 50,
+  "max_phi": 0.0,
+  "passes": true
+ },
+ "deu-ref-F007": {
+  "n_copies": 50,
+  "n_phi_le_0.05": 50,
+  "max_phi": 0.0,
+  "passes": true
+ },
+ "deu-ref-F281": {
+  "n_copies": 50,
+  "n_phi_le_0.05": 50,
+  "max_phi": 0.030612244897959183,
+  "passes": true
+ },
+ "VMS": {
+  "n_copies": 50,
+  "n_phi_le_0.05": 50,
+  "max_phi": 0.0,
+  "passes": true
+ },
+ "LAT-R": {
+  "phi_init_test": 0.0,
+  "passes": true
+ },
+ "NAI-R": {
+  "phi_init_test": 0.0,
+  "passes": true
+ }
+}
