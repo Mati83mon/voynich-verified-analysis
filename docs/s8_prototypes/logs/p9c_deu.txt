@@ -1,0 +1,7 @@
+K5 DEU 1 beta=2.0 init=greedy n_iter=1000000 t0x=0.3: oracle -675154
+   restart 11: obj -684014 agree 0.159
+   restart 12: obj -681933 agree 0.351
+   restart 13: obj -683794 agree 0.069
+   restart 14: obj -683622 agree 0.226
+   restart 15: obj -683112 agree 0.238
+   restart 16: obj -684207 agree 0.159

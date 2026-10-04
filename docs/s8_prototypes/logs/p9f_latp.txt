@@ -1,0 +1,14 @@
+K4 LATP 777 beta=1.0 init=random n_iter=1000000 t0x=1.0: oracle -339977
+   restart 11: obj -350543 agree 0.160
+   restart 12: obj -349834 agree 0.145
+   restart 13: obj -349857 agree 0.169
+   restart 14: obj -350061 agree 0.120
+   restart 15: obj -339498 agree 0.989
+   restart 16: obj -349776 agree 0.122
+K4 LATP 777 beta=2.0 init=random n_iter=1000000 t0x=0.3: oracle -614256
+   restart 11: obj -625978 agree 0.147
+   restart 12: obj -626593 agree 0.063
+   restart 13: obj -625601 agree 0.170
+   restart 14: obj -626979 agree 0.282
+   restart 15: obj -627052 agree 0.199
+   restart 16: obj -627191 agree 0.054

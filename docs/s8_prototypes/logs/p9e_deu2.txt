@@ -1,0 +1,34 @@
+K5 DEU 2 beta=1.0 init=rank n_iter=250000 t0x=1.0: oracle -375462
+   restart 11: obj -381407 agree 0.192
+   restart 12: obj -381971 agree 0.183
+   restart 13: obj -381657 agree 0.183
+   restart 14: obj -381668 agree 0.194
+   restart 15: obj -381511 agree 0.191
+   restart 16: obj -379439 agree 0.203
+   restart 17: obj -381616 agree 0.199
+   restart 18: obj -380015 agree 0.174
+   restart 19: obj -381782 agree 0.196
+   restart 20: obj -381635 agree 0.181
+   restart 21: obj -381321 agree 0.169
+   restart 22: obj -381664 agree 0.199
+   restart 23: obj -381568 agree 0.199
+   restart 24: obj -381603 agree 0.194
+   restart 25: obj -381535 agree 0.197
+   restart 26: obj -381650 agree 0.184
+K5 DEU 2 beta=2.0 init=rank n_iter=250000 t0x=0.3: oracle -676166
+   restart 11: obj -686018 agree 0.187
+   restart 12: obj -687393 agree 0.159
+   restart 13: obj -685672 agree 0.207
+   restart 14: obj -685518 agree 0.204
+   restart 15: obj -685573 agree 0.261
+   restart 16: obj -687459 agree 0.082
+   restart 17: obj -686308 agree 0.172
+   restart 18: obj -685655 agree 0.191
+   restart 19: obj -684874 agree 0.289
+   restart 20: obj -685875 agree 0.179
+   restart 21: obj -685384 agree 0.169
+   restart 22: obj -686240 agree 0.209
+   restart 23: obj -685294 agree 0.213
+   restart 24: obj -685375 agree 0.178
+   restart 25: obj -685658 agree 0.199
+   restart 26: obj -686490 agree 0.215

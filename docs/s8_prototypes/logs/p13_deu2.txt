@@ -1,0 +1,6 @@
+K5 DEU 2 PT beta=2.0 init=rank reps=8 epochs=1000 moves=1000 thx=0.5 ratio=0.02: oracle -676166
+   run 11: obj -685453 agree 0.536 T_hi=10.9 swaps=84 (39s)
+   run 12: obj -685714 agree 0.207 T_hi=12.0 swaps=107 (40s)
+K5 DEU 2 PT beta=1.0 init=rank reps=8 epochs=1000 moves=1000 thx=0.5 ratio=0.02: oracle -375462
+   run 11: obj -376111 agree 0.896 T_hi=10.9 swaps=74 (39s)
+   run 12: obj -372188 agree 0.941 T_hi=12.0 swaps=66 (39s)

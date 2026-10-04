@@ -1,0 +1,14 @@
+K5 DEU 2 beta=1.0 init=random n_iter=1000000 t0x=1.0: oracle -375462
+   restart 11: obj -382087 agree 0.075
+   restart 12: obj -381346 agree 0.197
+   restart 13: obj -379623 agree 0.174
+   restart 14: obj -381895 agree 0.065
+   restart 15: obj -381929 agree 0.070
+   restart 16: obj -379462 agree 0.206
+K5 DEU 2 beta=2.0 init=random n_iter=1000000 t0x=0.3: oracle -676166
+   restart 11: obj -686846 agree 0.034
+   restart 12: obj -685187 agree 0.231
+   restart 13: obj -686347 agree 0.126
+   restart 14: obj -685359 agree 0.275
+   restart 15: obj -686469 agree 0.133
+   restart 16: obj -684478 agree 0.295

@@ -1,0 +1,9 @@
+K4 ITA 777 PT beta=1.0 init=rank reps=8 epochs=1000 moves=1000 thx=0.5 ratio=0.02: oracle -376549
+   run 11: obj -375608 agree 0.989 T_hi=15.0 swaps=61 (43s)
+   run 12: obj -375608 agree 0.989 T_hi=16.6 swaps=81 (44s)
+K4 ITA 777 PT beta=1.0 init=rank reps=8 epochs=1000 moves=1000 thx=0.3 ratio=0.05: oracle -376549
+   run 11: obj -375610 agree 0.989 T_hi=9.0 swaps=162 (43s)
+   run 12: obj -375610 agree 0.989 T_hi=10.0 swaps=208 (44s)
+K4 LATP 777 PT beta=1.0 init=rank reps=8 epochs=1000 moves=1000 thx=0.3 ratio=0.05: oracle -339977
+   run 11: obj -339493 agree 0.989 T_hi=12.0 swaps=56 (44s)
+   run 12: obj -350251 agree 0.075 T_hi=12.3 swaps=75 (43s)

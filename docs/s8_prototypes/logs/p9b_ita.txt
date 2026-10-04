@@ -1,0 +1,14 @@
+K4 ITA 777 beta=2.0 init=rank n_iter=1000000 t0x=0.3: oracle -683069
+   restart 11: obj -682135 agree 0.989
+   restart 12: obj -682135 agree 0.989
+   restart 13: obj -697108 agree 0.171
+   restart 14: obj -682137 agree 0.989
+   restart 15: obj -696948 agree 0.133
+   restart 16: obj -697270 agree 0.157
+K4 ITA 777 beta=2.0 init=rank n_iter=1000000 t0x=0.1: oracle -683069
+   restart 11: obj -697682 agree 0.160
+   restart 12: obj -697642 agree 0.244
+   restart 13: obj -698058 agree 0.174
+   restart 14: obj -682135 agree 0.989
+   restart 15: obj -699112 agree 0.137
+   restart 16: obj -682135 agree 0.989

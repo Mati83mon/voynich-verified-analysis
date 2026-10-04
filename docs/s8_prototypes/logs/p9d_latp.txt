@@ -1,0 +1,15 @@
+K4 LATP 777 beta=2.0 init=rank n_iter=1000000 t0x=0.3: oracle -614256
+   restart 11: obj -627014 agree 0.128
+   restart 12: obj -626384 agree 0.170
+   restart 13: obj -625462 agree 0.111
+   restart 14: obj -626699 agree 0.064
+K4 LATP 777 beta=3.0 init=greedy n_iter=1000000 t0x=1.0: oracle -888535
+   restart 11: obj -902194 agree 0.064
+   restart 12: obj -901729 agree 0.375
+   restart 13: obj -902185 agree 0.135
+   restart 14: obj -901859 agree 0.199
+K4 LATP 777 beta=1.0 init=rank n_iter=1000000 t0x=1.0: oracle -339977
+   restart 11: obj -350629 agree 0.063
+   restart 12: obj -349815 agree 0.146
+   restart 13: obj -349867 agree 0.144
+   restart 14: obj -349761 agree 0.101

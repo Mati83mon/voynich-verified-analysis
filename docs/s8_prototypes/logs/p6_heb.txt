@@ -1,0 +1,4 @@
+HEB seed 1 round 0: |alpha|=22 units=386 CER_TEST=0.519 G_TEST=0.005 G_truth=0.055 (17s)
+HEB seed 1 round 1: |alpha|=22 units=386 CER_TEST=0.929 G_TEST=0.003 G_truth=0.055 (33s)
+HEB seed 2 round 0: |alpha|=22 units=384 CER_TEST=0.540 G_TEST=-0.038 G_truth=0.052 (16s)
+HEB seed 2 round 1: |alpha|=22 units=383 CER_TEST=0.558 G_TEST=-0.024 G_truth=0.052 (33s)

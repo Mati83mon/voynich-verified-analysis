@@ -1,0 +1,6 @@
+ARA seed 1 round 0: |alpha|=41 units=549 CER_TEST=0.036 G_TEST=0.520 G_truth=0.689 (34s)
+ARA seed 1 round 1: |alpha|=41 units=547 CER_TEST=0.864 G_TEST=-0.146 G_truth=0.689 (65s)
+ARA seed 2 round 0: |alpha|=41 units=547 CER_TEST=0.863 G_TEST=-0.170 G_truth=0.698 (31s)
+ARA seed 2 round 1: |alpha|=41 units=543 CER_TEST=0.041 G_TEST=0.496 G_truth=0.698 (63s)
+ARA seed 3 round 0: |alpha|=41 units=562 CER_TEST=0.878 G_TEST=-0.150 G_truth=0.691 (31s)
+ARA seed 3 round 1: |alpha|=41 units=558 CER_TEST=0.866 G_TEST=-0.169 G_truth=0.691 (62s)

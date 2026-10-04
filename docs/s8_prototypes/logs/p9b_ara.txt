@@ -1,0 +1,7 @@
+K5 ARA 2 beta=2.0 init=rank n_iter=1000000 t0x=0.3: oracle -680474
+   restart 11: obj -690317 agree 0.151
+   restart 12: obj -690497 agree 0.155
+   restart 13: obj -690285 agree 0.143
+   restart 14: obj -690337 agree 0.128
+   restart 15: obj -693673 agree 0.130
+   restart 16: obj -690311 agree 0.086

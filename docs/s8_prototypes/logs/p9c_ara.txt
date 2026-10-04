@@ -1,0 +1,7 @@
+K5 ARA 2 beta=2.0 init=greedy n_iter=1000000 t0x=0.3: oracle -680474
+   restart 11: obj -693294 agree 0.079
+   restart 12: obj -693655 agree 0.190
+   restart 13: obj -693209 agree 0.168
+   restart 14: obj -693259 agree 0.158
+   restart 15: obj -689946 agree 0.657
+   restart 16: obj -689977 agree 0.121

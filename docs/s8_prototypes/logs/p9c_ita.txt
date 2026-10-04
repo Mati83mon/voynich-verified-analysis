@@ -1,0 +1,7 @@
+K4 ITA 777 beta=2.0 init=greedy n_iter=1000000 t0x=0.3: oracle -683069
+   restart 11: obj -696930 agree 0.127
+   restart 12: obj -697116 agree 0.110
+   restart 13: obj -697230 agree 0.160
+   restart 14: obj -697451 agree 0.111
+   restart 15: obj -697104 agree 0.164
+   restart 16: obj -696978 agree 0.117

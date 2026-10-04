@@ -1,0 +1,15 @@
+K5 DEU 1 beta=2.0 init=rank n_iter=1000000: oracle -675154
+   restart 11: obj -682310 agree 0.241
+   restart 12: obj -682390 agree 0.323
+   restart 13: obj -671237 agree 0.958
+   restart 14: obj -682786 agree 0.271
+K5 DEU 1 beta=2.0 init=greedy n_iter=1000000: oracle -675154
+   restart 11: obj -683031 agree 0.219
+   restart 12: obj -682953 agree 0.193
+   restart 13: obj -682222 agree 0.294
+   restart 14: obj -682422 agree 0.260
+K5 DEU 1 beta=1.0 init=rank n_iter=1000000: oracle -375379
+   restart 11: obj -371799 agree 0.953
+   restart 12: obj -378477 agree 0.164
+   restart 13: obj -378537 agree 0.204
+   restart 14: obj -378466 agree 0.170

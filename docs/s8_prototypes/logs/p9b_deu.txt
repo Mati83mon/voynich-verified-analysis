@@ -1,0 +1,14 @@
+K5 DEU 1 beta=2.0 init=rank n_iter=1000000 t0x=0.3: oracle -675154
+   restart 11: obj -671229 agree 0.954
+   restart 12: obj -671223 agree 0.957
+   restart 13: obj -683782 agree 0.151
+   restart 14: obj -682760 agree 0.196
+   restart 15: obj -682113 agree 0.287
+   restart 16: obj -683660 agree 0.148
+K5 DEU 1 beta=2.0 init=rank n_iter=1000000 t0x=0.1: oracle -675154
+   restart 11: obj -671225 agree 0.955
+   restart 12: obj -683766 agree 0.183
+   restart 13: obj -682719 agree 0.322
+   restart 14: obj -684027 agree 0.217
+   restart 15: obj -683647 agree 0.156
+   restart 16: obj -684124 agree 0.217

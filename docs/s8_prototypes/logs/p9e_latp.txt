@@ -1,0 +1,34 @@
+K4 LATP 777 beta=1.0 init=rank n_iter=250000 t0x=1.0: oracle -339977
+   restart 11: obj -350128 agree 0.107
+   restart 12: obj -350331 agree 0.187
+   restart 13: obj -350364 agree 0.147
+   restart 14: obj -350482 agree 0.104
+   restart 15: obj -350238 agree 0.152
+   restart 16: obj -350057 agree 0.147
+   restart 17: obj -339570 agree 0.987
+   restart 18: obj -339525 agree 0.988
+   restart 19: obj -339541 agree 0.987
+   restart 20: obj -350258 agree 0.128
+   restart 21: obj -350310 agree 0.150
+   restart 22: obj -350070 agree 0.155
+   restart 23: obj -351190 agree 0.159
+   restart 24: obj -351263 agree 0.073
+   restart 25: obj -350811 agree 0.065
+   restart 26: obj -349978 agree 0.126
+K4 LATP 777 beta=2.0 init=rank n_iter=250000 t0x=0.3: oracle -614256
+   restart 11: obj -627437 agree 0.155
+   restart 12: obj -627092 agree 0.111
+   restart 13: obj -625765 agree 0.152
+   restart 14: obj -627104 agree 0.153
+   restart 15: obj -626433 agree 0.096
+   restart 16: obj -626823 agree 0.140
+   restart 17: obj -613813 agree 0.989
+   restart 18: obj -627073 agree 0.184
+   restart 19: obj -625717 agree 0.081
+   restart 20: obj -626924 agree 0.063
+   restart 21: obj -626418 agree 0.102
+   restart 22: obj -625764 agree 0.087
+   restart 23: obj -627291 agree 0.071
+   restart 24: obj -626409 agree 0.145
+   restart 25: obj -625880 agree 0.095
+   restart 26: obj -627473 agree 0.192

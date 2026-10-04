@@ -861,3 +861,14 @@ R11, bo seria 6 i R10 są zajęte przez alografię). Zakres: przegląd metod (`m
 języka docelowego (B), solver podstawieniowy z kalibracją na łacinie, włoskim, niemieckim, hebrajskim i arabskim (C),
 kontrole predykcyjne rodzin mechanizmów (D), moduł ilustracji z trzema poziomami twierdzeń (E). Zasady zmian jak dla
 R1–R10: tylko odchylenia dopisywane na końcu `R10_AI_DECIPHERMENT.md`.
+
+---
+
+## Rejestracja R12 — 2026-10-04, zapisana i zacommitowana **przed** napisaniem kodu produkcyjnego serii 8 i przed jakimkolwiek obliczeniem rejestrowanym tej serii
+
+Pełna treść: **`R12_VERBOSE_CRIB.md`**. Zakres: metoda A — dekoder szyfru rozwlekłego (rodzina Naibbe; kalibracja na
+Naibbe K4 i uogólnionym K5 dla łaciny, włoskiego, niemieckiego, hebrajskiego, arabskiego; VMS tylko z modelami języka,
+które zaliczyły kalibrację); metoda B — criby z wnętrza manuskryptu (etykiety zodiaku jako stały kod dni H-K1, izomorfy
+nazw znaków i miesięcy H-K2, criby w odszyfrowaniu H-K3) i mapa warunków przypadków „Astra”. Prototyp wykonalności
+(dane nierejestrowane) ujawniony w §0 i w `docs/s8_prototypes/`. Zasady zmian jak dla R1–R11: tylko odchylenia
+dopisywane na końcu `R12_VERBOSE_CRIB.md`.
