@@ -1,0 +1,30 @@
+{
+ "job": [
+  "VMS-IT2a",
+  "U1"
+ ],
+ "label": "R13|D|mdl|VMS-IT2a|U1",
+ "text": "VMS-IT2a",
+ "inventory": "U1",
+ "n_tokens": 18891,
+ "n_types": 4706,
+ "A_units": 21,
+ "lexicon": {
+  "U": 142,
+  "P": 706,
+  "S": 624
+ },
+ "n_morphs": 1472,
+ "split_share_types": 0.969825754356141,
+ "epochs": [
+  3458,
+  939,
+  312,
+  131,
+  61,
+  19,
+  9,
+  0
+ ],
+ "runtime_s": 0.7
+}

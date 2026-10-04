@@ -1,0 +1,30 @@
+{
+ "job": [
+  "K4-LAT",
+  "U2"
+ ],
+ "label": "R13|D|mdl|K4-LAT|U2",
+ "text": "K4-LAT",
+ "inventory": "U2",
+ "n_tokens": 19136,
+ "n_types": 4153,
+ "A_units": 23,
+ "lexicon": {
+  "U": 92,
+  "P": 147,
+  "S": 120
+ },
+ "n_morphs": 359,
+ "split_share_types": 0.9778473392728149,
+ "epochs": [
+  2938,
+  862,
+  214,
+  90,
+  76,
+  35,
+  2,
+  0
+ ],
+ "runtime_s": 0.9
+}

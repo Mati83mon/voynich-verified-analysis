@@ -1,0 +1,33 @@
+{
+ "job": [
+  "VMS-ZL3b",
+  "U2"
+ ],
+ "label": "R13|D|mdl|VMS-ZL3b|U2",
+ "text": "VMS-ZL3b",
+ "inventory": "U2",
+ "n_tokens": 19136,
+ "n_types": 4663,
+ "A_units": 30,
+ "lexicon": {
+  "U": 150,
+  "P": 763,
+  "S": 578
+ },
+ "n_morphs": 1491,
+ "split_share_types": 0.9678318678962041,
+ "epochs": [
+  3245,
+  824,
+  329,
+  162,
+  112,
+  72,
+  36,
+  15,
+  8,
+  3,
+  0
+ ],
+ "runtime_s": 1.0
+}

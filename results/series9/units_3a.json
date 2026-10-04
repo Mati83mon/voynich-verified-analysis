@@ -1,0 +1,708 @@
+{
+ "gate": {
+  "per_inventory": {
+   "U1": {
+    "cal_max": 601,
+    "limit": 721.1999999999999,
+    "vms": {
+     "VMS-ZL3b": 1494,
+     "VMS-IT2a": 1472
+    },
+    "cal": {
+     "K4-LAT": 377,
+     "K4-ITA": 367,
+     "K5-LAT": 363,
+     "K5-ITA": 373,
+     "K5-ARA": 601
+    },
+    "ratio_vms_to_cal_max": {
+     "VMS-ZL3b": 2.48585690515807,
+     "VMS-IT2a": 2.449251247920133
+    },
+    "opens": false
+   },
+   "U2": {
+    "cal_max": 611,
+    "limit": 733.1999999999999,
+    "vms": {
+     "VMS-ZL3b": 1491,
+     "VMS-IT2a": 1449
+    },
+    "cal": {
+     "K4-LAT": 359,
+     "K4-ITA": 378,
+     "K5-LAT": 366,
+     "K5-ITA": 395,
+     "K5-ARA": 611
+    },
+    "ratio_vms_to_cal_max": {
+     "VMS-ZL3b": 2.4402618657937807,
+     "VMS-IT2a": 2.3715220949263505
+    },
+    "opens": false
+   },
+   "U3": {
+    "cal_max": 636,
+    "limit": 763.1999999999999,
+    "vms": {
+     "VMS-ZL3b": 1474,
+     "VMS-IT2a": 1472
+    },
+    "cal": {
+     "K4-LAT": 359,
+     "K4-ITA": 384,
+     "K5-LAT": 368,
+     "K5-ITA": 385,
+     "K5-ARA": 636
+    },
+    "ratio_vms_to_cal_max": {
+     "VMS-ZL3b": 2.3176100628930816,
+     "VMS-IT2a": 2.3144654088050314
+    },
+    "opens": false
+   }
+  },
+  "factor": 1.2,
+  "opened": []
+ },
+ "rows": [
+  {
+   "job": [
+    "K4-ITA",
+    "U1"
+   ],
+   "label": "R13|D|mdl|K4-ITA|U1",
+   "text": "K4-ITA",
+   "inventory": "U1",
+   "n_tokens": 19136,
+   "n_types": 4216,
+   "A_units": 19,
+   "lexicon": {
+    "U": 94,
+    "P": 152,
+    "S": 121
+   },
+   "n_morphs": 367,
+   "split_share_types": 0.9777039848197343,
+   "epochs": [
+    3200,
+    1008,
+    327,
+    107,
+    36,
+    8,
+    1,
+    0
+   ],
+   "runtime_s": 0.8
+  },
+  {
+   "job": [
+    "K4-ITA",
+    "U2"
+   ],
+   "label": "R13|D|mdl|K4-ITA|U2",
+   "text": "K4-ITA",
+   "inventory": "U2",
+   "n_tokens": 19136,
+   "n_types": 4216,
+   "A_units": 23,
+   "lexicon": {
+    "U": 102,
+    "P": 157,
+    "S": 119
+   },
+   "n_morphs": 378,
+   "split_share_types": 0.9758064516129032,
+   "epochs": [
+    3043,
+    846,
+    253,
+    133,
+    72,
+    28,
+    2,
+    0
+   ],
+   "runtime_s": 0.9
+  },
+  {
+   "job": [
+    "K4-ITA",
+    "U3"
+   ],
+   "label": "R13|D|mdl|K4-ITA|U3",
+   "text": "K4-ITA",
+   "inventory": "U3",
+   "n_tokens": 19136,
+   "n_types": 4216,
+   "A_units": 30,
+   "lexicon": {
+    "U": 100,
+    "P": 160,
+    "S": 124
+   },
+   "n_morphs": 384,
+   "split_share_types": 0.976280834914611,
+   "epochs": [
+    2885,
+    800,
+    266,
+    57,
+    27,
+    14,
+    2,
+    0
+   ],
+   "runtime_s": 0.7
+  },
+  {
+   "job": [
+    "K4-LAT",
+    "U1"
+   ],
+   "label": "R13|D|mdl|K4-LAT|U1",
+   "text": "K4-LAT",
+   "inventory": "U1",
+   "n_tokens": 19136,
+   "n_types": 4153,
+   "A_units": 20,
+   "lexicon": {
+    "U": 92,
+    "P": 167,
+    "S": 118
+   },
+   "n_morphs": 377,
+   "split_share_types": 0.9778473392728149,
+   "epochs": [
+    3120,
+    900,
+    346,
+    166,
+    96,
+    27,
+    13,
+    11,
+    6,
+    0
+   ],
+   "runtime_s": 1.3
+  },
+  {
+   "job": [
+    "K4-LAT",
+    "U2"
+   ],
+   "label": "R13|D|mdl|K4-LAT|U2",
+   "text": "K4-LAT",
+   "inventory": "U2",
+   "n_tokens": 19136,
+   "n_types": 4153,
+   "A_units": 23,
+   "lexicon": {
+    "U": 92,
+    "P": 147,
+    "S": 120
+   },
+   "n_morphs": 359,
+   "split_share_types": 0.9778473392728149,
+   "epochs": [
+    2938,
+    862,
+    214,
+    90,
+    76,
+    35,
+    2,
+    0
+   ],
+   "runtime_s": 0.9
+  },
+  {
+   "job": [
+    "K4-LAT",
+    "U3"
+   ],
+   "label": "R13|D|mdl|K4-LAT|U3",
+   "text": "K4-LAT",
+   "inventory": "U3",
+   "n_tokens": 19136,
+   "n_types": 4153,
+   "A_units": 30,
+   "lexicon": {
+    "U": 93,
+    "P": 142,
+    "S": 124
+   },
+   "n_morphs": 359,
+   "split_share_types": 0.977606549482302,
+   "epochs": [
+    2760,
+    832,
+    281,
+    73,
+    32,
+    2,
+    0
+   ],
+   "runtime_s": 0.6
+  },
+  {
+   "job": [
+    "K5-ARA",
+    "U1"
+   ],
+   "label": "R13|D|mdl|K5-ARA|U1",
+   "text": "K5-ARA",
+   "inventory": "U1",
+   "n_tokens": 19136,
+   "n_types": 5539,
+   "A_units": 20,
+   "lexicon": {
+    "U": 175,
+    "P": 217,
+    "S": 209
+   },
+   "n_morphs": 601,
+   "split_share_types": 0.9684058494313053,
+   "epochs": [
+    4315,
+    562,
+    50,
+    3,
+    0
+   ],
+   "runtime_s": 1.8
+  },
+  {
+   "job": [
+    "K5-ARA",
+    "U2"
+   ],
+   "label": "R13|D|mdl|K5-ARA|U2",
+   "text": "K5-ARA",
+   "inventory": "U2",
+   "n_tokens": 19136,
+   "n_types": 5539,
+   "A_units": 26,
+   "lexicon": {
+    "U": 183,
+    "P": 218,
+    "S": 210
+   },
+   "n_morphs": 611,
+   "split_share_types": 0.9669615454053078,
+   "epochs": [
+    4274,
+    654,
+    60,
+    3,
+    1,
+    0
+   ],
+   "runtime_s": 1.9
+  },
+  {
+   "job": [
+    "K5-ARA",
+    "U3"
+   ],
+   "label": "R13|D|mdl|K5-ARA|U3",
+   "text": "K5-ARA",
+   "inventory": "U3",
+   "n_tokens": 19136,
+   "n_types": 5539,
+   "A_units": 33,
+   "lexicon": {
+    "U": 186,
+    "P": 242,
+    "S": 208
+   },
+   "n_morphs": 636,
+   "split_share_types": 0.9664199313955588,
+   "epochs": [
+    4108,
+    544,
+    47,
+    4,
+    1,
+    0
+   ],
+   "runtime_s": 1.7
+  },
+  {
+   "job": [
+    "K5-ITA",
+    "U1"
+   ],
+   "label": "R13|D|mdl|K5-ITA|U1",
+   "text": "K5-ITA",
+   "inventory": "U1",
+   "n_tokens": 19136,
+   "n_types": 4193,
+   "A_units": 20,
+   "lexicon": {
+    "U": 116,
+    "P": 130,
+    "S": 127
+   },
+   "n_morphs": 373,
+   "split_share_types": 0.9723348437872645,
+   "epochs": [
+    3292,
+    821,
+    100,
+    40,
+    5,
+    12,
+    15,
+    0
+   ],
+   "runtime_s": 1.7
+  },
+  {
+   "job": [
+    "K5-ITA",
+    "U2"
+   ],
+   "label": "R13|D|mdl|K5-ITA|U2",
+   "text": "K5-ITA",
+   "inventory": "U2",
+   "n_tokens": 19136,
+   "n_types": 4193,
+   "A_units": 24,
+   "lexicon": {
+    "U": 120,
+    "P": 147,
+    "S": 128
+   },
+   "n_morphs": 395,
+   "split_share_types": 0.971380872883377,
+   "epochs": [
+    3142,
+    869,
+    136,
+    34,
+    8,
+    4,
+    1,
+    0
+   ],
+   "runtime_s": 1.7
+  },
+  {
+   "job": [
+    "K5-ITA",
+    "U3"
+   ],
+   "label": "R13|D|mdl|K5-ITA|U3",
+   "text": "K5-ITA",
+   "inventory": "U3",
+   "n_tokens": 19136,
+   "n_types": 4193,
+   "A_units": 31,
+   "lexicon": {
+    "U": 128,
+    "P": 133,
+    "S": 124
+   },
+   "n_morphs": 385,
+   "split_share_types": 0.9694729310756022,
+   "epochs": [
+    2991,
+    821,
+    119,
+    14,
+    7,
+    6,
+    0
+   ],
+   "runtime_s": 1.6
+  },
+  {
+   "job": [
+    "K5-LAT",
+    "U1"
+   ],
+   "label": "R13|D|mdl|K5-LAT|U1",
+   "text": "K5-LAT",
+   "inventory": "U1",
+   "n_tokens": 19136,
+   "n_types": 4163,
+   "A_units": 20,
+   "lexicon": {
+    "U": 114,
+    "P": 125,
+    "S": 124
+   },
+   "n_morphs": 363,
+   "split_share_types": 0.9726159019937545,
+   "epochs": [
+    3237,
+    875,
+    109,
+    17,
+    1,
+    0
+   ],
+   "runtime_s": 1.6
+  },
+  {
+   "job": [
+    "K5-LAT",
+    "U2"
+   ],
+   "label": "R13|D|mdl|K5-LAT|U2",
+   "text": "K5-LAT",
+   "inventory": "U2",
+   "n_tokens": 19136,
+   "n_types": 4163,
+   "A_units": 24,
+   "lexicon": {
+    "U": 113,
+    "P": 129,
+    "S": 124
+   },
+   "n_morphs": 366,
+   "split_share_types": 0.9728561133797742,
+   "epochs": [
+    3152,
+    930,
+    202,
+    43,
+    16,
+    0
+   ],
+   "runtime_s": 1.7
+  },
+  {
+   "job": [
+    "K5-LAT",
+    "U3"
+   ],
+   "label": "R13|D|mdl|K5-LAT|U3",
+   "text": "K5-LAT",
+   "inventory": "U3",
+   "n_tokens": 19136,
+   "n_types": 4163,
+   "A_units": 31,
+   "lexicon": {
+    "U": 119,
+    "P": 124,
+    "S": 125
+   },
+   "n_morphs": 368,
+   "split_share_types": 0.971414845063656,
+   "epochs": [
+    3006,
+    732,
+    111,
+    4,
+    0
+   ],
+   "runtime_s": 1.5
+  },
+  {
+   "job": [
+    "VMS-IT2a",
+    "U1"
+   ],
+   "label": "R13|D|mdl|VMS-IT2a|U1",
+   "text": "VMS-IT2a",
+   "inventory": "U1",
+   "n_tokens": 18891,
+   "n_types": 4706,
+   "A_units": 21,
+   "lexicon": {
+    "U": 142,
+    "P": 706,
+    "S": 624
+   },
+   "n_morphs": 1472,
+   "split_share_types": 0.969825754356141,
+   "epochs": [
+    3458,
+    939,
+    312,
+    131,
+    61,
+    19,
+    9,
+    0
+   ],
+   "runtime_s": 0.7
+  },
+  {
+   "job": [
+    "VMS-IT2a",
+    "U2"
+   ],
+   "label": "R13|D|mdl|VMS-IT2a|U2",
+   "text": "VMS-IT2a",
+   "inventory": "U2",
+   "n_tokens": 18891,
+   "n_types": 4706,
+   "A_units": 27,
+   "lexicon": {
+    "U": 137,
+    "P": 763,
+    "S": 549
+   },
+   "n_morphs": 1449,
+   "split_share_types": 0.9708882277943052,
+   "epochs": [
+    3269,
+    893,
+    297,
+    113,
+    64,
+    78,
+    78,
+    70,
+    48,
+    41,
+    31,
+    28,
+    27,
+    13,
+    4
+   ],
+   "runtime_s": 1.3
+  },
+  {
+   "job": [
+    "VMS-IT2a",
+    "U3"
+   ],
+   "label": "R13|D|mdl|VMS-IT2a|U3",
+   "text": "VMS-IT2a",
+   "inventory": "U3",
+   "n_tokens": 18891,
+   "n_types": 4706,
+   "A_units": 34,
+   "lexicon": {
+    "U": 140,
+    "P": 727,
+    "S": 605
+   },
+   "n_morphs": 1472,
+   "split_share_types": 0.9702507437314067,
+   "epochs": [
+    3202,
+    798,
+    369,
+    157,
+    70,
+    36,
+    20,
+    6,
+    6,
+    0
+   ],
+   "runtime_s": 0.7
+  },
+  {
+   "job": [
+    "VMS-ZL3b",
+    "U1"
+   ],
+   "label": "R13|D|mdl|VMS-ZL3b|U1",
+   "text": "VMS-ZL3b",
+   "inventory": "U1",
+   "n_tokens": 19136,
+   "n_types": 4663,
+   "A_units": 24,
+   "lexicon": {
+    "U": 158,
+    "P": 710,
+    "S": 626
+   },
+   "n_morphs": 1494,
+   "split_share_types": 0.9661162341840017,
+   "epochs": [
+    3414,
+    964,
+    423,
+    198,
+    92,
+    78,
+    56,
+    38,
+    20,
+    7,
+    10,
+    6,
+    16,
+    12,
+    7
+   ],
+   "runtime_s": 1.4
+  },
+  {
+   "job": [
+    "VMS-ZL3b",
+    "U2"
+   ],
+   "label": "R13|D|mdl|VMS-ZL3b|U2",
+   "text": "VMS-ZL3b",
+   "inventory": "U2",
+   "n_tokens": 19136,
+   "n_types": 4663,
+   "A_units": 30,
+   "lexicon": {
+    "U": 150,
+    "P": 763,
+    "S": 578
+   },
+   "n_morphs": 1491,
+   "split_share_types": 0.9678318678962041,
+   "epochs": [
+    3245,
+    824,
+    329,
+    162,
+    112,
+    72,
+    36,
+    15,
+    8,
+    3,
+    0
+   ],
+   "runtime_s": 1.0
+  },
+  {
+   "job": [
+    "VMS-ZL3b",
+    "U3"
+   ],
+   "label": "R13|D|mdl|VMS-ZL3b|U3",
+   "text": "VMS-ZL3b",
+   "inventory": "U3",
+   "n_tokens": 19136,
+   "n_types": 4663,
+   "A_units": 37,
+   "lexicon": {
+    "U": 152,
+    "P": 724,
+    "S": 598
+   },
+   "n_morphs": 1474,
+   "split_share_types": 0.9674029594681536,
+   "epochs": [
+    3169,
+    787,
+    319,
+    148,
+    79,
+    51,
+    29,
+    16,
+    8,
+    1,
+    0
+   ],
+   "runtime_s": 0.9
+  }
+ ]
+}

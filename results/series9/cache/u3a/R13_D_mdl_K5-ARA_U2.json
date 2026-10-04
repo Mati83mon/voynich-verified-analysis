@@ -1,0 +1,28 @@
+{
+ "job": [
+  "K5-ARA",
+  "U2"
+ ],
+ "label": "R13|D|mdl|K5-ARA|U2",
+ "text": "K5-ARA",
+ "inventory": "U2",
+ "n_tokens": 19136,
+ "n_types": 5539,
+ "A_units": 26,
+ "lexicon": {
+  "U": 183,
+  "P": 218,
+  "S": 210
+ },
+ "n_morphs": 611,
+ "split_share_types": 0.9669615454053078,
+ "epochs": [
+  4274,
+  654,
+  60,
+  3,
+  1,
+  0
+ ],
+ "runtime_s": 1.9
+}

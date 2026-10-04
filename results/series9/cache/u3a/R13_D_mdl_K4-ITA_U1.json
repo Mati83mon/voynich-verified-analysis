@@ -1,0 +1,30 @@
+{
+ "job": [
+  "K4-ITA",
+  "U1"
+ ],
+ "label": "R13|D|mdl|K4-ITA|U1",
+ "text": "K4-ITA",
+ "inventory": "U1",
+ "n_tokens": 19136,
+ "n_types": 4216,
+ "A_units": 19,
+ "lexicon": {
+  "U": 94,
+  "P": 152,
+  "S": 121
+ },
+ "n_morphs": 367,
+ "split_share_types": 0.9777039848197343,
+ "epochs": [
+  3200,
+  1008,
+  327,
+  107,
+  36,
+  8,
+  1,
+  0
+ ],
+ "runtime_s": 0.8
+}

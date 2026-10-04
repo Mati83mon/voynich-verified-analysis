@@ -1,0 +1,30 @@
+{
+ "job": [
+  "K5-ITA",
+  "U1"
+ ],
+ "label": "R13|D|mdl|K5-ITA|U1",
+ "text": "K5-ITA",
+ "inventory": "U1",
+ "n_tokens": 19136,
+ "n_types": 4193,
+ "A_units": 20,
+ "lexicon": {
+  "U": 116,
+  "P": 130,
+  "S": 127
+ },
+ "n_morphs": 373,
+ "split_share_types": 0.9723348437872645,
+ "epochs": [
+  3292,
+  821,
+  100,
+  40,
+  5,
+  12,
+  15,
+  0
+ ],
+ "runtime_s": 1.7
+}

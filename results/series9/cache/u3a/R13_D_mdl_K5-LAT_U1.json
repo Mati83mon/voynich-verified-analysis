@@ -1,0 +1,28 @@
+{
+ "job": [
+  "K5-LAT",
+  "U1"
+ ],
+ "label": "R13|D|mdl|K5-LAT|U1",
+ "text": "K5-LAT",
+ "inventory": "U1",
+ "n_tokens": 19136,
+ "n_types": 4163,
+ "A_units": 20,
+ "lexicon": {
+  "U": 114,
+  "P": 125,
+  "S": 124
+ },
+ "n_morphs": 363,
+ "split_share_types": 0.9726159019937545,
+ "epochs": [
+  3237,
+  875,
+  109,
+  17,
+  1,
+  0
+ ],
+ "runtime_s": 1.6
+}
