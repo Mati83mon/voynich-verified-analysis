@@ -178,10 +178,14 @@ def section_c(_: dict) -> list[str]:
          f"{f(qs['train_share'])} (`data/split/quire_split.json`). Etap TRAIN: {', '.join(tr['split']['quires_train'])} "
          "(ten sam podział).", "",
          "| hipoteza | seria 1 (podział po foliach) | podział po składkach | replikacja | w centrum |", "|---|---|---|---|---|"]
+    cat = lambda x: "nieobliczalna (R13 D3)" if x is None else "dodatnia" if x else "niedodatnia"  # noqa: E731
     for h, v in cmp_["per_hypothesis"].items():
-        L.append(f"| {h} | {'dodatnia' if v['series1_positive'] else 'niedodatnia'} | "
-                 f"{'dodatnia' if v['quire_positive'] else 'niedodatnia'} | {f(v['replicates'])} | {f(v['central'])} |")
-    L += ["", f"Hipotezy w centrum: replikacja {cmp_['central_replicated']}/{cmp_['central_n']}.", "",
+        L.append(f"| {h} | {cat(v['series1_positive'])} | {cat(v['quire_positive'])} | "
+                 f"{'—' if v['replicates'] is None else f(v['replicates'])} | {f(v['central'])} |")
+    L += ["", f"Hipotezy w centrum: replikacja {cmp_['central_replicated']}/{cmp_['central_n']} porównywalnych"
+          + (f"; nieobliczalne: {', '.join(cmp_['central_not_computable'])}" if cmp_["central_not_computable"] else "")
+          + ".", "", "Nieobliczalne na tym podziale (R13 D3): " + (", ".join(
+              f"{k} — {v}" for k, v in te.get("not_computable", {}).items()) or "brak") + ".", "",
           "H10 (prawa Stalneckera) — specyficzne dla VMS: " + "; ".join(
               f"{law}: seria 1 {f(v['series1'])}, składki {f(v['quire'])}" for law, v in cmp_["H10_specific_to_VMS"].items()) +
           ".", "", "H2 (efekt niewyjaśniony przez opublikowany Naibbe): " + "; ".join(

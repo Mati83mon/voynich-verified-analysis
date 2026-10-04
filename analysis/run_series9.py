@@ -275,14 +275,31 @@ def _series1_with_quire_split(stage: str) -> dict:
                  ("H10", lambda: RA.run_h10(C, stage)), ("H11", lambda: RA.run_h11(C, stage)),
                  ("H12", lambda: RA.run_h12(C, stage))]
         R = {}
+        not_computable = {}
         for name, fn in steps:
             t = time.time()
-            R[name] = fn()
+            try:
+                R[name] = fn()
+            except ValueError as e:                         # R13 D3: only H11 with fewer than two sections
+                if name != "H11" or not str(e).startswith("fewer than two sections"):
+                    raise
+                not_computable[name] = str(e)
+                R[name] = {"not_computable": str(e)}
+                log(f"quire {stage} {name} NOT COMPUTABLE (R13 D3): {e}")
             write_json(R[name], out_dir / f"{name}.json")
             log(f"quire {stage} {name} done in {time.time() - t:.1f}s")
-        res = {"stage": stage, "split": {k: qs[k] for k in ("quires_train", "quires_test", "train_share")}}
+        res = {"stage": stage, "split": {k: qs[k] for k in ("quires_train", "quires_test", "train_share")},
+               "not_computable": not_computable}
         if stage == "test":
-            dec = RA.decide(R)
+            Rd = dict(R)
+            if "H11" in not_computable:                     # R13 D3: p = 1 in the Holm family, effect not met
+                nan = float("nan")
+                Rd["H11"] = {"main": {"p_vs_random": 1.0, "test_accuracy": nan, "test_random_mean": nan,
+                                      "p_vs_label_perm": 1.0, "label_perm_mean": nan, "dictionary_size": 0}}
+            dec = RA.decide(Rd)
+            if "H11" in not_computable:
+                dec["H11"] = {"positive": False, "not_computable": True, "reason": not_computable["H11"],
+                              "p_holm": None, "rule": "R13 D3"}
             write_json(dec, out_dir / "decisions.json")
             res["comparison"] = QS.compare_decisions(R8.load(RESULTS / "test" / "decisions.json"), dec)
         R8.dump(out_dir / "summary.json", res)
@@ -433,10 +450,13 @@ def stage_report(workers: int) -> dict:
          "result": ", ".join(f"{h}: {'dodatnia' if cmp_[h]['quire_positive'] else 'niedodatnia'}" for h in ("H1b", "H1c", "H12b")),
          "verdict": "trafna" if all(cmp_[h]["quire_positive"] for h in ("H1b", "H1c", "H12b")) else
                     "częściowo trafna" if any(cmp_[h]["quire_positive"] for h in ("H1b", "H1c", "H12b")) else "chybiona"},
-        {"prediction": "(C.3) H11 słabsza trafność, możliwa zmiana na niedodatnią",
-         "result": f"przewaga trafności nad losową: seria 1 {_v(acc(s1))}, składki {_v(acc(qd))}; "
-                   f"decyzja: {'dodatnia' if cmp_['H11']['quire_positive'] else 'niedodatnia'}",
-         "verdict": "trafna" if acc(qd) < acc(s1) else "chybiona"},
+        ({"prediction": "(C.3) H11 słabsza trafność, możliwa zmiana na niedodatnią",
+          "result": "nieobliczalna: TEST podziału po składkach ma mniej niż dwie sekcje (R13 D3)",
+          "verdict": "nierozstrzygalna"} if cmp_["H11"].get("not_computable") else
+         {"prediction": "(C.3) H11 słabsza trafność, możliwa zmiana na niedodatnią",
+          "result": f"przewaga trafności nad losową: seria 1 {_v(acc(s1))}, składki {_v(acc(qd))}; "
+                    f"decyzja: {'dodatnia' if cmp_['H11']['quire_positive'] else 'niedodatnia'}",
+          "verdict": "trafna" if acc(qd) < acc(s1) else "chybiona"}),
         {"prediction": "(C.3) H1a, H4, H12a — te same kategorie co w serii 1",
          "result": ", ".join(f"{h}: {'replikuje' if cmp_[h]['replicates'] else 'zmiana'}" for h in ("H1a", "H4", "H12a")),
          "verdict": "trafna" if all(cmp_[h]["replicates"] for h in ("H1a", "H4", "H12a")) else

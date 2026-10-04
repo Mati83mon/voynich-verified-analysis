@@ -47,6 +47,10 @@ def test_compare_decisions():
     assert c["central_n"] == 7 and c["central_replicated"] == 6
     assert not c["per_hypothesis"]["H5a"]["replicates"] and not c["per_hypothesis"]["H5a"]["central"]
     assert c["H10_specific_to_VMS"]["L1"] == {"series1": True, "quire": False}
+    s9["H11"] = {"positive": False, "not_computable": True}
+    c2 = QS.compare_decisions(s1, s9)
+    assert c2["central_n"] == 6 and c2["central_replicated"] == 6 and c2["central_not_computable"] == ["H11"]
+    assert c2["per_hypothesis"]["H11"]["replicates"] is None
 
 
 # ------------------------------------------------------------------------------------------------------------------

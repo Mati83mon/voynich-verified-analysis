@@ -89,6 +89,10 @@ def compare_decisions(s1: dict, s9: dict) -> dict:
     per = {}
     for h, v in s1.items():
         if isinstance(v, dict) and "positive" in v and h in s9:
+            if s9[h].get("not_computable"):                 # R13 D3: neither replication nor its absence
+                per[h] = {"series1_positive": bool(v["positive"]), "quire_positive": None, "replicates": None,
+                          "not_computable": True, "central": h in CENTRAL}
+                continue
             per[h] = {"series1_positive": bool(v["positive"]), "quire_positive": bool(s9[h]["positive"]),
                       "replicates": bool(v["positive"]) == bool(s9[h]["positive"]), "central": h in CENTRAL}
     h10 = {law: {"series1": s1["H10"]["laws"][law]["specific_to_VMS"], "quire": s9["H10"]["laws"][law]["specific_to_VMS"]}
@@ -96,6 +100,8 @@ def compare_decisions(s1: dict, s9: dict) -> dict:
     h2 = {hyp: {"series1": s1["H2"][hyp]["unexplained_by_published_Naibbe"],
                 "quire": s9["H2"][hyp]["unexplained_by_published_Naibbe"]} for hyp in s1["H2"]}
     central = {h: per[h] for h in CENTRAL}
+    comparable = {h: v for h, v in central.items() if v["replicates"] is not None}
     return {"per_hypothesis": per, "central": central,
-            "central_replicated": sum(v["replicates"] for v in central.values()), "central_n": len(central),
+            "central_replicated": sum(v["replicates"] for v in comparable.values()), "central_n": len(comparable),
+            "central_not_computable": [h for h, v in central.items() if v["replicates"] is None],
             "H10_specific_to_VMS": h10, "H2_unexplained_by_Naibbe": h2}

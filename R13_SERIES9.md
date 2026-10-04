@@ -247,3 +247,15 @@ granicach jednostek, koszt leksykonu liczony w jednostkach; ziarna `R13|D|mdl|<t
 (viii) Błąd implementacji wykryty testem jednostkowym przed jakimkolwiek obliczeniem: po potasowaniu słów w wierszu
 początek wiersza był brany z pozycji pierwszego tokenu sprzed tasowania (pozycje ujemne) — poprawione (początek wiersza
 z sum długości wierszy).
+
+**D3 (2026-10-04 ok. 23:52 UTC; po błędzie etapu TEST planu 5, przed obejrzeniem jakichkolwiek wyników TEST tego
+planu — pliki H1–H10 TEST zostały zapisane przez przerwany przebieg, ale ich nie otwierałem).** Podział po składkach
+(reguła §C.1, `R13|QUIRE`) dał TEST = jedna składka (T, 31% tokenów). Potok serii 1 zatrzymał się na H11: w TEST jest
+mniej niż dwie sekcje wspólne z TRAIN (`h11_section_lexicon.run`: „fewer than two sections”), więc H11 jest na tym
+podziale **niedefiniowalna**. Podziału nie zmieniam (jest zarejestrowany i deterministyczny). Reguła: H11 (główna i
+w obrębie rąk) = „nieobliczalna” — tylko przy tym konkretnym błędzie (ValueError „fewer than two sections…”), każdy inny
+błąd zatrzymuje etap; w `decide` (seria 1) H11 wchodzi do rodziny Holma drugorzędnych hipotez z p = 1 (rodzina ma ten sam
+rozmiar co w serii 1, więc nie poprawia p pozostałych), kryterium efektu niespełnione; w porównaniu z serią 1 H11 ma
+kategorię „nieobliczalna” i **nie** jest liczona jako replikacja ani brak replikacji (licznik hipotez w centrum: n = 6
+porównywalnych + H11 osobno). Wpływ na ocenę planu: replikacja na TEST złożonym z jednej składki (jedna sekcja, głównie
+jedna ręka) jest testem odporności na przeciek tylko dla tej składki — ograniczenie raportowane wprost.
