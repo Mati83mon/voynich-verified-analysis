@@ -410,7 +410,10 @@ def stage_report(workers: int) -> dict:
             fm.setdefault(r["cipher"], []).extend(x["C"]["F"] for x in r["reps"])
     f_mono = (min(fm["C-MONO"]), max(fm["C-MONO"]))
     f_poly = max(max(fm[c]) for c in ("C-VIG-3", "C-VIG-7", "C-VIG-13", "C-VIG-26"))
+    f_poly_min = min(min(fm[c]) for c in ("C-VIG-3", "C-VIG-7", "C-VIG-13", "C-VIG-26"))
     f_vms = {k: d["F"] for k, d in p1v["descriptive"].items() if k.endswith("|U1")}
+    in_mono = all(f_mono[0] <= x <= f_mono[1] for x in f_vms.values())
+    above_poly = all(x > f_poly for x in f_vms.values())
     cmp_ = q["comparison"]["per_hypothesis"]
     acc = lambda d: d["H11"]["detail"]["accuracy"] - d["H11"]["detail"]["random_mean"]  # noqa: E731
     preds = [
@@ -442,10 +445,11 @@ def stage_report(workers: int) -> dict:
          "verdict": "trafna" if not p1v["evaluation"]["H-P_positive"] else "chybiona"},
         {"prediction": "(B.3) F VMS w zakresie tekstów jawnych/C-MONO, wyraźnie powyżej szyfrów polialfabetycznych",
          "result": f"F VMS (U1): " + ", ".join(f"{k} {_v(x)}" for k, x in f_vms.items())
-                   + f"; C-MONO (wszystkie języki) {_v(f_mono[0])}–{_v(f_mono[1])}; max C-VIG {_v(f_poly)}",
-         "verdict": ("trafna" if all(f_mono[0] <= x <= f_mono[1] for x in f_vms.values()) else
-                     "częściowo trafna (powyżej polialfabetu, poza zakresem C-MONO)" if all(x > f_poly for x in f_vms.values())
-                     else "chybiona")},
+                   + f"; C-MONO (5 języków, 100 replik) {_v(f_mono[0])}–{_v(f_mono[1])}; C-VIG-p (5 języków) "
+                   + f"{_v(f_poly_min)}–{_v(f_poly)}",
+         "verdict": ("trafna" if in_mono and above_poly else
+                     "częściowo trafna (w zakresie C-MONO, ale nie powyżej wszystkich C-VIG)" if in_mono else
+                     "częściowo trafna (powyżej C-VIG, poza zakresem C-MONO)" if above_poly else "chybiona")},
         {"prediction": "(C.3) H1b, H1c, H12b replikują (dodatnie)",
          "result": ", ".join(f"{h}: {'dodatnia' if cmp_[h]['quire_positive'] else 'niedodatnia'}" for h in ("H1b", "H1c", "H12b")),
          "verdict": "trafna" if all(cmp_[h]["quire_positive"] for h in ("H1b", "H1c", "H12b")) else
