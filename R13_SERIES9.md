@@ -259,3 +259,16 @@ rozmiar co w serii 1, więc nie poprawia p pozostałych), kryterium efektu niesp
 kategorię „nieobliczalna” i **nie** jest liczona jako replikacja ani brak replikacji (licznik hipotez w centrum: n = 6
 porównywalnych + H11 osobno). Wpływ na ocenę planu: replikacja na TEST złożonym z jednej składki (jedna sekcja, głównie
 jedna ręka) jest testem odporności na przeciek tylko dla tej składki — ograniczenie raportowane wprost.
+
+## Uwagi po obliczeniach (nie zmieniają decyzji)
+
+1. **Uwaga arytmetyczna D2 (v) była błędna.** C-ALB-W w ARA (okres 41) i C-ALB-5/15 (okresy ≥ 110) zostały wykryte
+   20/20 (wariant C i W) — wiersze i akapity są krótkie, więc kolumna p ≤ 30 zawiera litery tylko kilku przesunięć
+   (częściowa okresowość), co podnosi IC kolumn. Wariant W nie zaliczył kalibracji z innego powodu: C-MONO 2/20
+   wykryć w ITA (> 1/20). Wariant C nie zaliczył przez wykrycie na NAI-L (Naibbe z regułami krawędzi wiersza).
+2. **Podział po składkach** (§C.1) dał TEST złożony z jednej składki (T); stąd D3. Replikacja na tym podziale jest
+   testem odporności tylko dla tej składki.
+3. **Czas D3:** tekst D3 podaje „ok. 23:52 UTC”, commit `ffae23d` ma 23:50 UTC; kolejność względem wyników jest
+   ta sama (D3 przed ponownym uruchomieniem etapu TEST i przed obejrzeniem jego wyników).
+4. **Przerwanie Fazy 0.5:** restart kontenera ok. 23:05 UTC przerwał etap audytu; wznowiony z cache, deterministyczność
+   sprawdzona przeliczeniem dwóch przebiegów (`results/series9/resume_check.json`: 2/2 identyczne).
