@@ -1,0 +1,16 @@
+{
+ "stages": {
+  "calibrate": {
+   "finished_utc": "2026-10-04T17:56:50+00:00",
+   "runtime_s": 5410.2,
+   "head_at_start": "a89cd6a122933418dcdfe4108b56290dd8c12056",
+   "head": "a1d47d5ad07623b2670beacdb44545be0255a696"
+  }
+ },
+ "registration_commit": "3ff24b23d08c7e7f3ef51163f0f3a21aeda57432",
+ "code_commit": "13b89551821829408d4630586c5c124edecd1ce2",
+ "git_head_at_run": "a89cd6a122933418dcdfe4108b56290dd8c12056",
+ "python": "3.11.15",
+ "numpy": "2.4.4",
+ "platform": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39"
+}
