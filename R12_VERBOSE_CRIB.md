@@ -420,3 +420,14 @@ progi bez zmian** (test `test_clique_index_equals_reference_search` porównuje z
 10⁷ węzłów dotyczy nowego przeszukiwania. Wyniki kalibracji 7 list zapisane w cache starą implementacją są z definicji
 identyczne; sprawdzam to, licząc ponownie jedną listę (LAT-M) i porównując. Etap `cribs` uruchamiam od nowa (H-K1
 liczone ponownie — deterministycznie).
+
+## Uwagi zapisane **po** obliczeniach (2026-10-04) — nie zmieniają żadnej reguły ani decyzji
+
+- **Sprostowanie §1:** „TRAIN ZL3b 19 136 tokenów (przed usunięciem `UNK`)” — poprawnie: 19 136 tokenów **po** usunięciu
+  126 tokenów nieczytelnych (19 262 z nimi); szyfrogramy kalibracyjne obcinano do tych samych 19 136 / 15 690 tokenów
+  (IMPLEMENTATION_ERRORS_S8, I5).
+- **ES8-1, chronologia:** nagłówek wymienia wyniki LAT, ITA, DEU, HEB; w chwili zapisu (commit `9f2ece8`, 16:37:19 UTC)
+  w logu były też wyniki K5 ARA ziarna 1–3 (CER 0,030–0,039). Pierwszy przebieg zerowy wystartował ok. 16:37:35 UTC
+  (zakończony 16:38:25), więc zapis poprzedza przebiegi zerowe i VMS.
+- **Przerwanie kalibracji** (limit sesji, ok. 15:15 UTC) i wznowienie z cache: IMPLEMENTATION_ERRORS_S8, I1.
+- **Prognozy §7:** chybione dla DEU (0/10 zamiast zaliczenia) i co do uzasadnienia dla HEB; pozostałe trafne (NS8-8).
