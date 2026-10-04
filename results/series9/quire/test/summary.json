@@ -1,0 +1,228 @@
+{
+ "stage": "test",
+ "split": {
+  "quires_train": [
+   "N",
+   "I",
+   "D",
+   "J",
+   "C",
+   "S",
+   "O",
+   "Q",
+   "E",
+   "G",
+   "B",
+   "H",
+   "A",
+   "F",
+   "M"
+  ],
+  "quires_test": [
+   "T"
+  ],
+  "train_share": 0.6888531556882789
+ },
+ "not_computable": {
+  "H11": "fewer than two sections available for hand=None"
+ },
+ "comparison": {
+  "per_hypothesis": {
+   "H1a": {
+    "series1_positive": false,
+    "quire_positive": true,
+    "replicates": false,
+    "central": true
+   },
+   "H1b": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": true
+   },
+   "H1c": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": true
+   },
+   "H4": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": true
+   },
+   "H5a": {
+    "series1_positive": false,
+    "quire_positive": false,
+    "replicates": true,
+    "central": false
+   },
+   "H5b-d": {
+    "series1_positive": false,
+    "quire_positive": false,
+    "replicates": true,
+    "central": false
+   },
+   "H5b-s": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": false
+   },
+   "H5b-o": {
+    "series1_positive": false,
+    "quire_positive": false,
+    "replicates": true,
+    "central": false
+   },
+   "H5b-q": {
+    "series1_positive": false,
+    "quire_positive": false,
+    "replicates": true,
+    "central": false
+   },
+   "H6": {
+    "series1_positive": false,
+    "quire_positive": false,
+    "replicates": true,
+    "central": false
+   },
+   "H7": {
+    "series1_positive": false,
+    "quire_positive": false,
+    "replicates": true,
+    "central": false
+   },
+   "H8": {
+    "series1_positive": false,
+    "quire_positive": false,
+    "replicates": true,
+    "central": false
+   },
+   "H3-first": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": false
+   },
+   "H3-last": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": false
+   },
+   "H11": {
+    "series1_positive": true,
+    "quire_positive": null,
+    "replicates": null,
+    "not_computable": true,
+    "central": true
+   },
+   "H12a": {
+    "series1_positive": true,
+    "quire_positive": false,
+    "replicates": false,
+    "central": true
+   },
+   "H12b": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": true
+   },
+   "H9": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": false
+   }
+  },
+  "central": {
+   "H1a": {
+    "series1_positive": false,
+    "quire_positive": true,
+    "replicates": false,
+    "central": true
+   },
+   "H1b": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": true
+   },
+   "H1c": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": true
+   },
+   "H4": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": true
+   },
+   "H11": {
+    "series1_positive": true,
+    "quire_positive": null,
+    "replicates": null,
+    "not_computable": true,
+    "central": true
+   },
+   "H12a": {
+    "series1_positive": true,
+    "quire_positive": false,
+    "replicates": false,
+    "central": true
+   },
+   "H12b": {
+    "series1_positive": true,
+    "quire_positive": true,
+    "replicates": true,
+    "central": true
+   }
+  },
+  "central_replicated": 4,
+  "central_n": 6,
+  "central_not_computable": [
+   "H11"
+  ],
+  "H10_specific_to_VMS": {
+   "GL13": {
+    "series1": true,
+    "quire": true
+   },
+   "GL32": {
+    "series1": true,
+    "quire": true
+   },
+   "GL54": {
+    "series1": true,
+    "quire": true
+   },
+   "GL57": {
+    "series1": true,
+    "quire": true
+   },
+   "GL85": {
+    "series1": true,
+    "quire": true
+   }
+  },
+  "H2_unexplained_by_Naibbe": {
+   "H1a": {
+    "series1": false,
+    "quire": true
+   },
+   "H1b": {
+    "series1": true,
+    "quire": true
+   },
+   "H1c": {
+    "series1": true,
+    "quire": true
+   }
+  }
+ }
+}

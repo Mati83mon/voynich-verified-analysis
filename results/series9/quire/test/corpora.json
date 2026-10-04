@@ -1,0 +1,222 @@
+{
+ "VMS_TRAIN": {
+  "corpus": "VMS:train",
+  "lines": 3035,
+  "tokens": 23990,
+  "unk_tokens": 153,
+  "paragraphs": 453,
+  "docs": 183,
+  "mean_line_len": 7.955,
+  "types": 5279
+ },
+ "VMS": {
+  "corpus": "VMS:test",
+  "lines": 1084,
+  "tokens": 10836,
+  "unk_tokens": 57,
+  "paragraphs": 285,
+  "docs": 23,
+  "mean_line_len": 10.049,
+  "types": 3055
+ },
+ "NULL-SHUF": {
+  "corpus": "NULL-SHUF",
+  "lines": 1084,
+  "tokens": 10836,
+  "unk_tokens": 57,
+  "paragraphs": 285,
+  "docs": 23,
+  "mean_line_len": 10.049,
+  "types": 3055
+ },
+ "BANANA": {
+  "corpus": "BANANA",
+  "lines": 1084,
+  "tokens": 10836,
+  "unk_tokens": 57,
+  "paragraphs": 285,
+  "docs": 23,
+  "mean_line_len": 10.049,
+  "types": 9993
+ },
+ "LAT-R:full": {
+  "corpus": "LAT-R",
+  "lines": 2731,
+  "tokens": 23567,
+  "unk_tokens": 0,
+  "paragraphs": 493,
+  "docs": 1,
+  "mean_line_len": 8.629,
+  "types": 5512
+ },
+ "LAT-R:train": {
+  "corpus": "LAT-R:train",
+  "lines": 1378,
+  "tokens": 11746,
+  "unk_tokens": 0,
+  "paragraphs": 247,
+  "docs": 1,
+  "mean_line_len": 8.524,
+  "types": 3624
+ },
+ "LAT-R:test": {
+  "corpus": "LAT-R:test",
+  "lines": 1353,
+  "tokens": 11821,
+  "unk_tokens": 0,
+  "paragraphs": 246,
+  "docs": 1,
+  "mean_line_len": 8.737,
+  "types": 3648
+ },
+ "LAT-P:full": {
+  "corpus": "LAT-P",
+  "lines": 1019,
+  "tokens": 8954,
+  "unk_tokens": 0,
+  "paragraphs": 180,
+  "docs": 1,
+  "mean_line_len": 8.787,
+  "types": 4139
+ },
+ "LAT-P:train": {
+  "corpus": "LAT-P:train",
+  "lines": 516,
+  "tokens": 4514,
+  "unk_tokens": 0,
+  "paragraphs": 90,
+  "docs": 1,
+  "mean_line_len": 8.748,
+  "types": 2517
+ },
+ "LAT-P:test": {
+  "corpus": "LAT-P:test",
+  "lines": 503,
+  "tokens": 4440,
+  "unk_tokens": 0,
+  "paragraphs": 90,
+  "docs": 1,
+  "mean_line_len": 8.827,
+  "types": 2364
+ },
+ "ITA-V:full": {
+  "corpus": "ITA-V",
+  "lines": 6000,
+  "tokens": 43406,
+  "unk_tokens": 0,
+  "paragraphs": 2029,
+  "docs": 1,
+  "mean_line_len": 7.234,
+  "types": 7401
+ },
+ "ITA-V:train": {
+  "corpus": "ITA-V:train",
+  "lines": 3006,
+  "tokens": 21750,
+  "unk_tokens": 0,
+  "paragraphs": 1015,
+  "docs": 1,
+  "mean_line_len": 7.236,
+  "types": 4816
+ },
+ "ITA-V:test": {
+  "corpus": "ITA-V:test",
+  "lines": 2994,
+  "tokens": 21656,
+  "unk_tokens": 0,
+  "paragraphs": 1014,
+  "docs": 1,
+  "mean_line_len": 7.233,
+  "types": 4766
+ },
+ "NAI-P:full": {
+  "corpus": "NAI-P",
+  "lines": 1063,
+  "tokens": 34764,
+  "unk_tokens": 0,
+  "paragraphs": 224,
+  "docs": 1,
+  "mean_line_len": 32.704,
+  "types": 5600
+ },
+ "NAI-P:train": {
+  "corpus": "NAI-P:train",
+  "lines": 506,
+  "tokens": 16384,
+  "unk_tokens": 0,
+  "paragraphs": 112,
+  "docs": 1,
+  "mean_line_len": 32.379,
+  "types": 3920
+ },
+ "NAI-P:test": {
+  "corpus": "NAI-P:test",
+  "lines": 557,
+  "tokens": 18380,
+  "unk_tokens": 0,
+  "paragraphs": 112,
+  "docs": 1,
+  "mean_line_len": 32.998,
+  "types": 4207
+ },
+ "NAI-V:full": {
+  "corpus": "NAI-V",
+  "lines": 2400,
+  "tokens": 45024,
+  "unk_tokens": 0,
+  "paragraphs": 812,
+  "docs": 1,
+  "mean_line_len": 18.76,
+  "types": 5747
+ },
+ "NAI-V:train": {
+  "corpus": "NAI-V:train",
+  "lines": 1208,
+  "tokens": 22658,
+  "unk_tokens": 0,
+  "paragraphs": 406,
+  "docs": 1,
+  "mean_line_len": 18.757,
+  "types": 4431
+ },
+ "NAI-V:test": {
+  "corpus": "NAI-V:test",
+  "lines": 1192,
+  "tokens": 22366,
+  "unk_tokens": 0,
+  "paragraphs": 406,
+  "docs": 1,
+  "mean_line_len": 18.763,
+  "types": 4420
+ },
+ "NAI-R:full": {
+  "corpus": "NAI-R",
+  "lines": 9552,
+  "tokens": 83212,
+  "unk_tokens": 0,
+  "paragraphs": 1810,
+  "docs": 1,
+  "mean_line_len": 8.711,
+  "types": 7226
+ },
+ "NAI-R:train": {
+  "corpus": "NAI-R:train",
+  "lines": 4828,
+  "tokens": 42289,
+  "unk_tokens": 0,
+  "paragraphs": 905,
+  "docs": 1,
+  "mean_line_len": 8.759,
+  "types": 5899
+ },
+ "NAI-R:test": {
+  "corpus": "NAI-R:test",
+  "lines": 4724,
+  "tokens": 40923,
+  "unk_tokens": 0,
+  "paragraphs": 905,
+  "docs": 1,
+  "mean_line_len": 8.663,
+  "types": 5764
+ }
+}

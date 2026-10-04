@@ -1,0 +1,199 @@
+{
+ "full": {
+  "VMS|first": {
+   "corpus": "VMS:test",
+   "glyph": "first",
+   "lines": 1080,
+   "mi_raw": 0.32384824723471956,
+   "mi_debiased": 0.3170938005411038,
+   "H_glyph": 3.3832465623028782,
+   "U": 0.09372470929971691,
+   "p": 0.0004997501249375312,
+   "n_perm": 2000
+  },
+  "VMS|last": {
+   "corpus": "VMS:test",
+   "glyph": "last",
+   "lines": 1080,
+   "mi_raw": 0.15590109195035518,
+   "mi_debiased": 0.1476683558688558,
+   "H_glyph": 2.5788273550810272,
+   "U": 0.057261823122011994,
+   "p": 0.0004997501249375312,
+   "n_perm": 2000
+  },
+  "NULL-SHUF|first": {
+   "corpus": "NULL-SHUF",
+   "glyph": "first",
+   "lines": 1080,
+   "mi_raw": 0.007648256078039827,
+   "mi_debiased": 0.0009039121107035373,
+   "H_glyph": 3.1708901766180473,
+   "U": 0.00028506572613865044,
+   "p": 0.27636181909045476,
+   "n_perm": 2000
+  },
+  "NULL-SHUF|last": {
+   "corpus": "NULL-SHUF",
+   "glyph": "last",
+   "lines": 1080,
+   "mi_raw": 0.00795697984023678,
+   "mi_debiased": -0.0002142566306744982,
+   "H_glyph": 2.4448607589174634,
+   "U": -8.763551457603944e-05,
+   "p": 0.5377311344327836,
+   "n_perm": 2000
+  },
+  "BANANA|first": {
+   "corpus": "BANANA",
+   "glyph": "first",
+   "lines": 1080,
+   "mi_raw": 0.007686643483469136,
+   "mi_debiased": -0.0007410462418903623,
+   "H_glyph": 3.846320425897166,
+   "U": -0.00019266367848630578,
+   "p": 0.6276861569215393,
+   "n_perm": 2000
+  },
+  "BANANA|last": {
+   "corpus": "BANANA",
+   "glyph": "last",
+   "lines": 1080,
+   "mi_raw": 0.008134676997929486,
+   "mi_debiased": -0.0005821175039658379,
+   "H_glyph": 3.8691362250934964,
+   "U": -0.0001504515401113258,
+   "p": 0.5862068965517241,
+   "n_perm": 2000
+  }
+ },
+ "n_lines_matched": 485,
+ "subsampled": {
+  "VMS|first": {
+   "corpus": "VMS:test",
+   "glyph": "first",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.09281200643501913,
+   "U_lo": 0.08512797802782489,
+   "U_hi": 0.10400126007720183
+  },
+  "VMS|last": {
+   "corpus": "VMS:test",
+   "glyph": "last",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.05709993904203215,
+   "U_lo": 0.048315723792751494,
+   "U_hi": 0.06468953955647708
+  },
+  "LAT-R|first": {
+   "corpus": "LAT-R:test",
+   "glyph": "first",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": -0.0001231069876953486,
+   "U_lo": -0.002237497719258491,
+   "U_hi": 0.0019446076283407105
+  },
+  "LAT-R|last": {
+   "corpus": "LAT-R:test",
+   "glyph": "last",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.00016877108658935915,
+   "U_lo": -0.0014612111562051341,
+   "U_hi": 0.002967867324187086
+  },
+  "LAT-P|first": {
+   "corpus": "LAT-P:test",
+   "glyph": "first",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.0018368368496869492,
+   "U_lo": 0.000392435820184644,
+   "U_hi": 0.002938025479626413
+  },
+  "LAT-P|last": {
+   "corpus": "LAT-P:test",
+   "glyph": "last",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.0009266036170013504,
+   "U_lo": 9.167485590292131e-05,
+   "U_hi": 0.0025847774714872302
+  },
+  "ITA-V|first": {
+   "corpus": "ITA-V:test",
+   "glyph": "first",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.023503164239679318,
+   "U_lo": 0.017664511981410204,
+   "U_hi": 0.030225362966318607
+  },
+  "ITA-V|last": {
+   "corpus": "ITA-V:test",
+   "glyph": "last",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.05062294732617405,
+   "U_lo": 0.0434753379713647,
+   "U_hi": 0.05563943706359372
+  },
+  "NAI-P|first": {
+   "corpus": "NAI-P:test",
+   "glyph": "first",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.004764539786786723,
+   "U_lo": 0.0025898637829220843,
+   "U_hi": 0.0068873647611045205
+  },
+  "NAI-P|last": {
+   "corpus": "NAI-P:test",
+   "glyph": "last",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.002036698799685123,
+   "U_lo": 0.00015989695621651756,
+   "U_hi": 0.005015150078022549
+  },
+  "NAI-V|first": {
+   "corpus": "NAI-V:test",
+   "glyph": "first",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.023093688791383946,
+   "U_lo": 0.0176453142887954,
+   "U_hi": 0.029599500290351417
+  },
+  "NAI-V|last": {
+   "corpus": "NAI-V:test",
+   "glyph": "last",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": 0.004314749863216337,
+   "U_lo": 0.001205647440558488,
+   "U_hi": 0.007773321750074683
+  },
+  "NAI-R|first": {
+   "corpus": "NAI-R:test",
+   "glyph": "first",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": -0.0002789742388258586,
+   "U_lo": -0.0016940350007214418,
+   "U_hi": 0.0019046892919598315
+  },
+  "NAI-R|last": {
+   "corpus": "NAI-R:test",
+   "glyph": "last",
+   "n_lines": 485,
+   "reps": 50,
+   "U_median": -0.00025900714648112384,
+   "U_lo": -0.001977851113717251,
+   "U_hi": 0.00215791892626423
+  }
+ }
+}

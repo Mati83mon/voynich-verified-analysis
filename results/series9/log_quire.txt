@@ -11,3 +11,51 @@
 [23:44:44] quire train H10 done in 13.4s
 [23:44:53] quire train H11 done in 8.3s
 [23:44:56] quire train H12 done in 3.5s
+[23:46:03] === stage quire_test
+[23:46:08] quire test H1 done in 4.4s
+/usr/local/lib/python3.11/dist-packages/numpy/lib/_function_base_impl.py:4596: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+[23:46:30] quire test H2 done in 21.5s
+[23:47:03] quire test H3 done in 33.0s
+[23:48:29] quire test H4 done in 86.5s
+[23:48:29] quire test H5 done in 0.1s
+[23:48:33] quire test H8 done in 3.7s
+[23:48:35] quire test H9 done in 1.6s
+[23:48:47] quire test H10 done in 12.2s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series9.py", line 510, in <module>
+    main()
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series9.py", line 499, in main
+    {"audit": stage_audit, "p1_cal": stage_p1_cal, "p1_vms": stage_p1_vms, "quire_train": stage_quire_train,
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series9.py", line 300, in stage_quire_test
+    return _series1_with_quire_split("test")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series9.py", line 280, in _series1_with_quire_split
+    R[name] = fn()
+              ^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series9.py", line 275, in <lambda>
+    ("H10", lambda: RA.run_h10(C, stage)), ("H11", lambda: RA.run_h11(C, stage)),
+                                                           ^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_all.py", line 195, in run_h11
+    res = {"main": h11.run(C["VMS_TRAIN"], C["VMS"], save_examples=stage == "test")}
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py", line 140, in run
+    raise ValueError(f"fewer than two sections available for hand={hand}")
+ValueError: fewer than two sections available for hand=None
+[23:51:00] --- quire_test stopped at H11 (fewer than two sections); R13 D3 committed; rerun
+[23:51:00] === stage quire_test
+[23:51:05] quire test H1 done in 4.3s
+/usr/local/lib/python3.11/dist-packages/numpy/lib/_function_base_impl.py:4596: RuntimeWarning: invalid value encountered in scalar subtract
+  diff_b_a = b - a
+[23:51:27] quire test H2 done in 21.7s
+[23:52:01] quire test H3 done in 33.9s
+[23:53:27] quire test H4 done in 86.6s
+[23:53:28] quire test H5 done in 0.1s
+[23:53:31] quire test H8 done in 3.7s
+[23:53:33] quire test H9 done in 1.5s
+[23:53:45] quire test H10 done in 12.0s
+[23:53:45] quire test H11 NOT COMPUTABLE (R13 D3): fewer than two sections available for hand=None
+[23:53:45] quire test H11 done in 0.0s
+[23:53:48] quire test H12 done in 3.5s

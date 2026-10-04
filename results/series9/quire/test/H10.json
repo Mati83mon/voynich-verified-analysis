@@ -1,0 +1,280 @@
+{
+ "calibration_full_ZL3b_original_loader": {
+  "GL13": {
+   "law": "GL13",
+   "ratio": 6.479,
+   "n_slot": 945,
+   "k_slot": 88,
+   "base_rate": 0.014373914721203937,
+   "published": 6.479,
+   "matches_published": true
+  },
+  "GL32": {
+   "law": "GL32",
+   "ratio": 4.965,
+   "n_slot": 4732,
+   "k_slot": 414,
+   "base_rate": 0.017621712007203034,
+   "published": 4.965,
+   "matches_published": true
+  },
+  "GL54": {
+   "law": "GL54",
+   "ratio": 1.757,
+   "n_slot": 3678,
+   "k_slot": 563,
+   "base_rate": 0.08714386777284713,
+   "published": 1.757,
+   "matches_published": true
+  },
+  "GL57": {
+   "law": "GL57",
+   "ratio": 5.604,
+   "n_slot": 3787,
+   "k_slot": 374,
+   "base_rate": 0.017621712007203034,
+   "published": 5.604,
+   "matches_published": true
+  },
+  "GL85": {
+   "law": "GL85",
+   "ratio": 0.33,
+   "n_slot": 3787,
+   "k_slot": 205,
+   "base_rate": 0.16386905910347932,
+   "published": 0.33,
+   "matches_published": true
+  },
+  "n_lines": 4732
+ },
+ "VMS": {
+  "GL13": {
+   "law": "GL13",
+   "corpus": "VMS:test",
+   "ratio": 26.068422532571,
+   "threshold": ">= 5.0",
+   "meets_threshold": true,
+   "p": 0.0004997501249375312,
+   "null_mean": 3.3646367184122457,
+   "n_perm": 2000,
+   "n_slot_lines": 285
+  },
+  "GL32": {
+   "law": "GL32",
+   "corpus": "VMS:test",
+   "ratio": 8.34819308889475,
+   "threshold": ">= 3.5",
+   "meets_threshold": true,
+   "p": 0.0004997501249375312,
+   "null_mean": 1.0076646712189334,
+   "n_perm": 2000,
+   "n_slot_lines": 1084
+  },
+  "GL54": {
+   "law": "GL54",
+   "corpus": "VMS:test",
+   "ratio": 2.2716908973670753,
+   "threshold": ">= 1.4",
+   "meets_threshold": true,
+   "p": 0.0004997501249375312,
+   "null_mean": 0.9521351943705547,
+   "n_perm": 2000,
+   "n_slot_lines": 798
+  },
+  "GL57": {
+   "law": "GL57",
+   "corpus": "VMS:test",
+   "ratio": 8.129448072430902,
+   "threshold": ">= 4.0",
+   "meets_threshold": true,
+   "p": 0.0004997501249375312,
+   "null_mean": 1.0141619754070907,
+   "n_perm": 2000,
+   "n_slot_lines": 799
+  },
+  "GL85": {
+   "law": "GL85",
+   "corpus": "VMS:test",
+   "ratio": 0.2324204674148049,
+   "threshold": "<= 0.5",
+   "meets_threshold": true,
+   "p": 0.0004997501249375312,
+   "null_mean": 1.1715412336423856,
+   "n_perm": 2000,
+   "n_slot_lines": 799
+  }
+ },
+ "controls": {
+  "NAI-P": {
+   "GL13": {
+    "law": "GL13",
+    "corpus": "NAI-P",
+    "ratio": 0.0,
+    "threshold": ">= 5.0",
+    "meets_threshold": false,
+    "p": 1.0,
+    "null_mean": 0.7692950436009232,
+    "n_perm": 2000,
+    "n_slot_lines": 224
+   },
+   "GL32": {
+    "law": "GL32",
+    "corpus": "NAI-P",
+    "ratio": 0.4556238695904167,
+    "threshold": ">= 3.5",
+    "meets_threshold": false,
+    "p": 0.9960019990004998,
+    "null_mean": 0.9869066139700421,
+    "n_perm": 2000,
+    "n_slot_lines": 1063
+   },
+   "GL54": {
+    "law": "GL54",
+    "corpus": "NAI-P",
+    "ratio": 0.7717329137819482,
+    "threshold": ">= 1.4",
+    "meets_threshold": false,
+    "p": 0.975512243878061,
+    "null_mean": 0.985376647331838,
+    "n_perm": 2000,
+    "n_slot_lines": 839
+   },
+   "GL57": {
+    "law": "GL57",
+    "corpus": "NAI-P",
+    "ratio": 0.5131274515954051,
+    "threshold": ">= 4.0",
+    "meets_threshold": false,
+    "p": 0.9895052473763118,
+    "null_mean": 1.0496663431698505,
+    "n_perm": 2000,
+    "n_slot_lines": 839
+   },
+   "GL85": {
+    "law": "GL85",
+    "corpus": "NAI-P",
+    "ratio": 1.0925255140047676,
+    "threshold": "<= 0.5",
+    "meets_threshold": false,
+    "p": 0.7976011994002998,
+    "null_mean": 1.0068094690479739,
+    "n_perm": 2000,
+    "n_slot_lines": 839
+   }
+  },
+  "NAI-V": {
+   "GL13": {
+    "law": "GL13",
+    "corpus": "NAI-V",
+    "ratio": 0.992362878963203,
+    "threshold": ">= 5.0",
+    "meets_threshold": false,
+    "p": 0.6831584207896052,
+    "null_mean": 1.1085313584818328,
+    "n_perm": 2000,
+    "n_slot_lines": 812
+   },
+   "GL32": {
+    "law": "GL32",
+    "corpus": "NAI-V",
+    "ratio": 0.664070796460177,
+    "threshold": ">= 3.5",
+    "meets_threshold": false,
+    "p": 0.9970014992503748,
+    "null_mean": 1.0210641887905605,
+    "n_perm": 2000,
+    "n_slot_lines": 2400
+   },
+   "GL54": {
+    "law": "GL54",
+    "corpus": "NAI-V",
+    "ratio": 0.8678568624413513,
+    "threshold": ">= 1.4",
+    "meets_threshold": false,
+    "p": 0.9565217391304348,
+    "null_mean": 0.9990744314456147,
+    "n_perm": 2000,
+    "n_slot_lines": 1588
+   },
+   "GL57": {
+    "law": "GL57",
+    "corpus": "NAI-V",
+    "ratio": 0.6969676705081622,
+    "threshold": ">= 4.0",
+    "meets_threshold": false,
+    "p": 0.9875062468765617,
+    "null_mean": 1.0216152114308643,
+    "n_perm": 2000,
+    "n_slot_lines": 1588
+   },
+   "GL85": {
+    "law": "GL85",
+    "corpus": "NAI-V",
+    "ratio": 1.3409615249911893,
+    "threshold": "<= 0.5",
+    "meets_threshold": false,
+    "p": 1.0,
+    "null_mean": 1.0092225432808688,
+    "n_perm": 2000,
+    "n_slot_lines": 1588
+   }
+  },
+  "NAI-R": {
+   "GL13": {
+    "law": "GL13",
+    "corpus": "NAI-R",
+    "ratio": 0.7193574499186596,
+    "threshold": ">= 5.0",
+    "meets_threshold": false,
+    "p": 0.953023488255872,
+    "null_mean": 0.9695793992596844,
+    "n_perm": 2000,
+    "n_slot_lines": 1810
+   },
+   "GL32": {
+    "law": "GL32",
+    "corpus": "NAI-R",
+    "ratio": 0.908105172326278,
+    "threshold": ">= 3.5",
+    "meets_threshold": false,
+    "p": 0.9145427286356822,
+    "null_mean": 0.9965292736409319,
+    "n_perm": 2000,
+    "n_slot_lines": 9552
+   },
+   "GL54": {
+    "law": "GL54",
+    "corpus": "NAI-R",
+    "ratio": 0.944924376845764,
+    "threshold": ">= 1.4",
+    "meets_threshold": false,
+    "p": 0.9450274862568716,
+    "null_mean": 0.9992061739286974,
+    "n_perm": 2000,
+    "n_slot_lines": 7690
+   },
+   "GL57": {
+    "law": "GL57",
+    "corpus": "NAI-R",
+    "ratio": 0.9054482828804711,
+    "threshold": ">= 4.0",
+    "meets_threshold": false,
+    "p": 0.9225387306346826,
+    "null_mean": 1.0076955416735163,
+    "n_perm": 2000,
+    "n_slot_lines": 7742
+   },
+   "GL85": {
+    "law": "GL85",
+    "corpus": "NAI-R",
+    "ratio": 0.9600000265978049,
+    "threshold": "<= 0.5",
+    "meets_threshold": false,
+    "p": 0.07196401799100449,
+    "null_mean": 1.0076044083201923,
+    "n_perm": 2000,
+    "n_slot_lines": 7742
+   }
+  }
+ }
+}
