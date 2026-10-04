@@ -1,0 +1,289 @@
+{
+ "main": {
+  "train": "VMS:train",
+  "test": "VMS:train",
+  "hand": null,
+  "sections": [
+   "H",
+   "B"
+  ],
+  "dictionary_size": 114,
+  "dictionary_by_section": {
+   "H": 49,
+   "B": 65
+  },
+  "train_accuracy": 0.9157017137563687,
+  "train_tokens_covered": 2159,
+  "train_random_mean": 0.58234051355213,
+  "test_accuracy": 0.9157017137563687,
+  "test_tokens_covered": 2159,
+  "test_random_mean": 0.58234051355213,
+  "test_random_q99": 0.6388758824646722,
+  "p_vs_random": 0.000999000999000999,
+  "random_entries_from_neighbour_bin": 0.0,
+  "label_perm_mean": 0.44718295507179256,
+  "p_vs_label_perm": 0.000999000999000999,
+  "test_folios_per_section": {
+   "H": 30,
+   "B": 19
+  },
+  "majority_token_share": 0.6431663574520717,
+  "lines_per_section_by_hand": {
+   "H": {
+    "2": 508,
+    "5": 124,
+    "3": 122
+   },
+   "B": {
+    "2": 1490
+   }
+  },
+  "example_entries": [
+   [
+    "air",
+    "H"
+   ],
+   [
+    "am",
+    "H"
+   ],
+   [
+    "ar",
+    "H"
+   ],
+   [
+    "chal",
+    "B"
+   ],
+   [
+    "chdaiin",
+    "H"
+   ],
+   [
+    "chdal",
+    "H"
+   ],
+   [
+    "chdam",
+    "H"
+   ],
+   [
+    "chdy",
+    "H"
+   ],
+   [
+    "cheedy",
+    "B"
+   ],
+   [
+    "cheey",
+    "B"
+   ],
+   [
+    "chekaiin",
+    "H"
+   ],
+   [
+    "chekal",
+    "H"
+   ],
+   [
+    "chekedy",
+    "H"
+   ],
+   [
+    "cheody",
+    "H"
+   ],
+   [
+    "cheos",
+    "H"
+   ],
+   [
+    "chky",
+    "H"
+   ],
+   [
+    "chody",
+    "H"
+   ],
+   [
+    "chor",
+    "H"
+   ],
+   [
+    "ckhy",
+    "H"
+   ],
+   [
+    "cthey",
+    "H"
+   ],
+   [
+    "kal",
+    "H"
+   ],
+   [
+    "kar",
+    "H"
+   ],
+   [
+    "kchdy",
+    "H"
+   ],
+   [
+    "kchedy",
+    "H"
+   ],
+   [
+    "keody",
+    "H"
+   ]
+  ]
+ },
+ "within_hand": {
+  "2": {
+   "train": "VMS:train|hand2",
+   "test": "VMS:train|hand2",
+   "hand": "2",
+   "sections": [
+    "H",
+    "B"
+   ],
+   "dictionary_size": 105,
+   "dictionary_by_section": {
+    "B": 75,
+    "H": 30
+   },
+   "train_accuracy": 0.9174055062995801,
+   "train_tokens_covered": 2143,
+   "train_random_mean": 0.6414603757737487,
+   "test_accuracy": 0.9174055062995801,
+   "test_tokens_covered": 2143,
+   "test_random_mean": 0.6414603757737487,
+   "test_random_q99": 0.6880975217417484,
+   "p_vs_random": 0.001996007984031936,
+   "random_entries_from_neighbour_bin": 0.0,
+   "label_perm_mean": 0.4931740550629958,
+   "p_vs_label_perm": 0.001996007984031936,
+   "test_folios_per_section": {
+    "H": 20,
+    "B": 19
+   },
+   "majority_token_share": 0.7263415201955535,
+   "lines_per_section_by_hand": {
+    "H": {
+     "2": 508
+    },
+    "B": {
+     "2": 1490
+    }
+   },
+   "example_entries": [
+    [
+     "aiin",
+     "H"
+    ],
+    [
+     "air",
+     "H"
+    ],
+    [
+     "ar",
+     "H"
+    ],
+    [
+     "chal",
+     "B"
+    ],
+    [
+     "chckhedy",
+     "B"
+    ],
+    [
+     "chdal",
+     "H"
+    ],
+    [
+     "chdam",
+     "H"
+    ],
+    [
+     "chdy",
+     "H"
+    ],
+    [
+     "cheedy",
+     "B"
+    ],
+    [
+     "cheky",
+     "H"
+    ],
+    [
+     "cheody",
+     "H"
+    ],
+    [
+     "chky",
+     "H"
+    ],
+    [
+     "chody",
+     "H"
+    ],
+    [
+     "cthey",
+     "H"
+    ],
+    [
+     "dair",
+     "H"
+    ],
+    [
+     "dam",
+     "H"
+    ],
+    [
+     "dol",
+     "B"
+    ],
+    [
+     "kar",
+     "H"
+    ],
+    [
+     "kchdy",
+     "H"
+    ],
+    [
+     "kchedy",
+     "H"
+    ],
+    [
+     "keody",
+     "H"
+    ],
+    [
+     "kor",
+     "H"
+    ],
+    [
+     "l",
+     "B"
+    ],
+    [
+     "lchedy",
+     "B"
+    ],
+    [
+     "lchy",
+     "B"
+    ]
+   ]
+  },
+  "3": {
+   "skipped": "fewer than two sections available for hand=3"
+  }
+ }
+}

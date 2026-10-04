@@ -1,0 +1,26 @@
+{
+ "stage": "train",
+ "split": {
+  "quires_train": [
+   "N",
+   "I",
+   "D",
+   "J",
+   "C",
+   "S",
+   "O",
+   "Q",
+   "E",
+   "G",
+   "B",
+   "H",
+   "A",
+   "F",
+   "M"
+  ],
+  "quires_test": [
+   "T"
+  ],
+  "train_share": 0.6888531556882789
+ }
+}

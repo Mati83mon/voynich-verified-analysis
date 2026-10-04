@@ -1,0 +1,209 @@
+{
+ "VMS": {
+  "corpus": "VMS:train",
+  "resampling_unit": "folio",
+  "n_within": 20872,
+  "n_across": 2547,
+  "mi_within": 0.16920036407249622,
+  "mi_across": 0.004741749741764487,
+  "D": 0.16445861433073172,
+  "R": 0.028024465359500164,
+  "T_plugin": 0.1308360514314416,
+  "p": 9.999000099990002e-05,
+  "n_perm": 10000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 1000,
+  "D_ci": [
+   0.13370686092964493,
+   0.18576443053137956
+  ],
+  "R_ci": [
+   -0.05377705472032378,
+   0.13014618203180262
+  ]
+ },
+ "NULL-SHUF": {
+  "corpus": "NULL-SHUF",
+  "resampling_unit": "folio",
+  "n_within": 20842,
+  "n_across": 2558,
+  "mi_within": 0.009283925301101333,
+  "mi_across": 0.002651719651728876,
+  "D": 0.006632205649372457,
+  "R": 0.2856248370949633,
+  "T_plugin": -0.029748552853721202,
+  "p": 0.01699150424787606,
+  "n_perm": 2000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 200,
+  "D_ci": [
+   -0.012159186825205667,
+   0.01803666097616577
+  ],
+  "R_ci": [
+   -0.6407667159265596,
+   2.6907120946712015
+  ]
+ },
+ "BANANA": {
+  "corpus": "BANANA",
+  "resampling_unit": "folio",
+  "n_within": 20872,
+  "n_across": 2547,
+  "mi_within": -0.0011330562158093846,
+  "mi_across": 0.006133691901161822,
+  "D": -0.007266748116971207,
+  "R": NaN,
+  "T_plugin": -0.0817873786148382,
+  "p": 0.7731134432783608,
+  "n_perm": 2000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 200,
+  "D_ci": [
+   -0.028846861718507782,
+   0.016619379263014364
+  ],
+  "R_ci": [
+   -18.556230403769284,
+   47.11569790239625
+  ]
+ },
+ "LAT-R": {
+  "corpus": "LAT-R:train",
+  "resampling_unit": "para",
+  "n_within": 10368,
+  "n_across": 1131,
+  "mi_within": 0.025382617360009616,
+  "mi_across": 0.02720660218674817,
+  "D": -0.0018239848267385533,
+  "R": 1.0718596037937462,
+  "T_plugin": -0.1479117322217444,
+  "p": 0.6696651674162919,
+  "n_perm": 2000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 1000,
+  "D_ci": [
+   -0.055258777784003815,
+   0.03719164957754478
+  ],
+  "R_ci": [
+   -0.4842802592590524,
+   5.003973996112749
+  ]
+ },
+ "LAT-P": {
+  "corpus": "LAT-P:train",
+  "resampling_unit": "para",
+  "n_within": 3998,
+  "n_across": 426,
+  "mi_within": 0.014254449881667353,
+  "mi_across": -0.026836190246018465,
+  "D": 0.04109064012768582,
+  "R": -1.882653520044466,
+  "T_plugin": -0.29524718598531,
+  "p": 0.09795102448775612,
+  "n_perm": 2000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 1000,
+  "D_ci": [
+   -0.040311597900703995,
+   0.11963426952062273
+  ],
+  "R_ci": [
+   -30.10384191750161,
+   6.120282622751533
+  ]
+ },
+ "ITA-V": {
+  "corpus": "ITA-V:train",
+  "resampling_unit": "para",
+  "n_within": 18744,
+  "n_across": 1991,
+  "mi_within": 0.1466148730620337,
+  "mi_across": 0.016357851748192983,
+  "D": 0.1302570213138407,
+  "R": 0.11157020707763987,
+  "T_plugin": 0.13741018087766207,
+  "p": 0.0004997501249375312,
+  "n_perm": 2000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 1000,
+  "D_ci": [
+   0.09091800276721172,
+   0.13518735514765184
+  ],
+  "R_ci": [
+   0.005837639025338483,
+   0.27093095807230083
+  ]
+ },
+ "NAI-P": {
+  "corpus": "NAI-P:train",
+  "resampling_unit": "para",
+  "n_within": 15878,
+  "n_across": 394,
+  "mi_within": 0.0003310293576767459,
+  "mi_across": -0.01399702231050648,
+  "D": 0.014328051668183225,
+  "R": -42.28332619421247,
+  "T_plugin": -0.13086958114674113,
+  "p": 0.035982008995502246,
+  "n_perm": 2000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 1000,
+  "D_ci": [
+   -0.050939033117331695,
+   0.08082561025084893
+  ],
+  "R_ci": [
+   -42.84226461998619,
+   23.598226528196484
+  ]
+ },
+ "NAI-V": {
+  "corpus": "NAI-V:train",
+  "resampling_unit": "para",
+  "n_within": 21450,
+  "n_across": 802,
+  "mi_within": 0.0026619545081276036,
+  "mi_across": 0.009173119031084587,
+  "D": -0.006511164522956983,
+  "R": 3.4460089393251434,
+  "T_plugin": -0.07750670703127485,
+  "p": 0.14992503748125938,
+  "n_perm": 2000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 1000,
+  "D_ci": [
+   -0.04537770304522896,
+   0.026955532635510305
+  ],
+  "R_ci": [
+   -9.669167423420522,
+   36.55731428059087
+  ]
+ },
+ "NAI-R": {
+  "corpus": "NAI-R:train",
+  "resampling_unit": "para",
+  "n_within": 37461,
+  "n_across": 3923,
+  "mi_within": 0.0029966360745402165,
+  "mi_across": -0.002921909309640671,
+  "D": 0.0059185453841808875,
+  "R": -0.9750631164276393,
+  "T_plugin": -0.017446539199763928,
+  "p": 0.049475262368815595,
+  "n_perm": 2000,
+  "interval_method": "50% group subsamples without replacement",
+  "n_rep_used": 1000,
+  "D_ci": [
+   -0.004126587446147195,
+   0.015601855778526776
+  ],
+  "R_ci": [
+   -9.380923014523155,
+   3.1822897300679447
+  ]
+ }
+}
