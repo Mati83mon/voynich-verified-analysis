@@ -19,20 +19,29 @@
    "head": "49f0a409a7cd174d2c7bd4319a02b8554acc7e37"
   },
   "report": {
-   "finished_utc": "2026-10-04T19:12:04+00:00",
+   "finished_utc": "2026-10-04T19:55:41+00:00",
    "runtime_s": 0.0,
-   "head_at_start": "aae27c3d8ea6f4a18e588d6ac283a78f3998010b",
-   "head": "aae27c3d8ea6f4a18e588d6ac283a78f3998010b"
+   "head_at_start": "b60d1a4443cd983ee54657dd6f4b0804cfa309ca",
+   "head": "b60d1a4443cd983ee54657dd6f4b0804cfa309ca"
   }
  },
  "registration_commit": "3ff24b23d08c7e7f3ef51163f0f3a21aeda57432",
  "code_commit": "13b89551821829408d4630586c5c124edecd1ce2",
- "git_head_at_run": "aae27c3d8ea6f4a18e588d6ac283a78f3998010b",
+ "git_head_at_run": "b60d1a4443cd983ee54657dd6f4b0804cfa309ca",
  "python": "3.11.15",
  "numpy": "2.4.4",
  "platform": "Linux-6.18.44-fc-v64-x86_64-with-glibc2.39",
  "notes": [
   "etap calibrate liczony w dwóch częściach: 14:23–ok. 15:15 UTC (32 przebiegi zapisane w cache, potem przerwanie sesji przez limit) i 16:26–17:57 UTC (pozostałe 78); podany czas i HEAD dotyczą drugiej części (IMPLEMENTATION_ERRORS_S8, I1). Pierwsza część startowała z HEAD 13b8955.",
   "etap cribs uruchomiony dwa razy: pierwszy przebieg (18:23 UTC) przerwany ręcznie po kalibracji 7 list H-K2 z powodu wolnego przeszukiwania (odchylenie D9); podany czas dotyczy drugiego przebiegu (18:57 UTC)."
+ ],
+ "history": [
+  {
+   "stage": "report",
+   "finished_utc": "2026-10-04T19:12:04+00:00",
+   "runtime_s": 0.0,
+   "head_at_start": "aae27c3d8ea6f4a18e588d6ac283a78f3998010b",
+   "head": "aae27c3d8ea6f4a18e588d6ac283a78f3998010b"
+  }
  ]
 }

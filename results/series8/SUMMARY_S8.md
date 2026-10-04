@@ -1,6 +1,6 @@
 # Seria 8 (rejestracja R12) — podsumowanie liczbowe
 
-Rejestracja `3ff24b2`, kod `13b8955`; etapy: calibrate 5410.2 s (HEAD na starcie `a89cd6a`), vms 1246.8 s (HEAD na starcie `82e21d6`), cribs 709.2 s (HEAD na starcie `49f0a40`), report 0.0 s (HEAD na starcie `aae27c3`).
+Rejestracja `3ff24b2`, kod `13b8955`; etapy: calibrate 5410.2 s (HEAD na starcie `a89cd6a`), vms 1246.8 s (HEAD na starcie `82e21d6`), cribs 709.2 s (HEAD na starcie `49f0a40`), report 0.0 s (HEAD na starcie `b60d1a4`).
 
 Uwaga: etap calibrate liczony w dwóch częściach: 14:23–ok. 15:15 UTC (32 przebiegi zapisane w cache, potem przerwanie sesji przez limit) i 16:26–17:57 UTC (pozostałe 78); podany czas i HEAD dotyczą drugiej części (IMPLEMENTATION_ERRORS_S8, I1). Pierwsza część startowała z HEAD 13b8955.
 Uwaga: etap cribs uruchomiony dwa razy: pierwszy przebieg (18:23 UTC) przerwany ręcznie po kalibracji 7 list H-K2 z powodu wolnego przeszukiwania (odchylenie D9); podany czas dotyczy drugiego przebiegu (18:57 UTC).
@@ -134,7 +134,7 @@ Mapa mechanizmów (liczebniki porządkowe dni, 20 replik): K1: S1 średnio 1,000
 
 **Decyzja H-K1: ODRZUCONA.**
 
-Etykiety powtarzające się na ≥ 2 znakach (ZL3b): `oeedy` ×2, `oeeodaiin` ×2, `okal` ×4, `okalar` ×2, `okaldy` ×2, `okaly` ×4, `okam` ×2, `okaram` ×2, `okary` ×2, `okeey` ×2, `okeey.ary` ×2, `okeody` ×3, `okeoly` ×2, `okeos` ×2, `oky` ×3, `okydy` ×2, `otal` ×2, `otalaiin` ×2, `otaldar` ×2, `otaly` ×5, `otaraldy` ×2, `otedy` ×2, `ykeedy` ×2.
+Etykiety występujące przy ≥ 2 znakach (ZL3b; ×N = łączna liczba wystąpień przy wszystkich znakach): `oeedy` ×2, `oeeodaiin` ×2, `okal` ×4, `okalar` ×2, `okaldy` ×2, `okaly` ×4, `okam` ×2, `okaram` ×2, `okary` ×2, `okeey` ×2, `okeey.ary` ×2, `okeody` ×3, `okeoly` ×2, `okeos` ×2, `oky` ×3, `okydy` ×2, `otal` ×2, `otalaiin` ×2, `otaldar` ×2, `otaly` ×5, `otaraldy` ×2, `otedy` ×2, `ykeedy` ×2.
 
 ### H-K2 — izomorfy nazw znaków/miesięcy
 
