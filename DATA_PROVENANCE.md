@@ -178,3 +178,16 @@ ani słowników YSHEDY.
 
 Stan pul z chwili uruchomienia (2026-10-03): `results/series7/illustrations/pools.json`. API Wellcome może w przyszłości
 zwrócić inne rekordy — odtworzenie wymaga wtedy użycia zapisanego `pools.json` (runner używa go, jeśli istnieje).
+
+## Seria 8 (rejestracja R12) — bez nowych plików danych
+
+Seria 8 nie dodaje danych: metoda A korzysta z ZL3b, IT2a, korpusów LM i tekstów jawnych R11 (`controls/languages.py`),
+kontroli BANANA-V, NAI-R, NAI-L oraz tablic Naibbe (`third_party/naibbe/references/naibbe_tables.csv`, bez zmian);
+metoda B — ze stron zodiaku ZL3b i IT2a (`cribs/zodiac.py`) i z list cribów wpisanych w rejestrację (`cribs/lists.py`).
+Żadnych danych z `voynich-morphemic-decryption`, z Vision API ani słowników YSHEDY.
+
+| źródło | użycie | co zapisano w repozytorium |
+|---|---|---|
+| Beinecke MS 408, manifest IIIF 2002046, płótna 127–134 (strony zodiaku), 114 (f57v), 206 (f116v) | obejrzane przed rejestracją (1600 px) i jeden wycinek podpisu miesiąca na f73r — inspekcja, nie dane | nic (ujawnione w R12 §0.3) |
+| S. Bax (2014), „Month names in the Voynich zodiac pages”, https://stephenbax.net/?p=1226 | odczyty nazw miesięcy (E. Schwerdtfeger) → lista GLOSS | warianty w `cribs/lists.py` |
+| Przypadki „Astra” 2026: https://www.schneier.com/?p=72666, https://www.drweb.de/gpt-6-astra-enigma-nachricht-geknackt/, https://www.theneuron.ai/explainer-articles/astra-1918-wwi-message-recovery-evidence/ | wzorzec warunków (mechanizm, crib, weryfikator) | opis w R12 §0.2 i §4.5 |
