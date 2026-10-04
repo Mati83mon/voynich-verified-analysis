@@ -1,0 +1,28 @@
+{
+ "M": 3,
+ "nodes": 64,
+ "p": 0.429,
+ "null_mean": 2.428942894289429,
+ "null_max": 3,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  13,
+  14,
+  13,
+  16,
+  6,
+  11,
+  1,
+  0,
+  0,
+  0
+ ],
+ "null_hist": {
+  "3": 4289,
+  "2": 5710
+ },
+ "list": "GLOSS",
+ "translit": "ZL3b",
+ "units": "U1"
+}

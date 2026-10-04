@@ -1,0 +1,29 @@
+{
+ "M": 1,
+ "nodes": 8,
+ "p": 1.0,
+ "null_mean": 1.4071407140714072,
+ "null_max": 3,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  2,
+  1,
+  13,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "null_hist": {
+  "1": 5987,
+  "2": 3953,
+  "3": 59
+ },
+ "list": "LAT-M",
+ "translit": "IT2a",
+ "units": "U1"
+}

@@ -1,0 +1,28 @@
+{
+ "M": 3,
+ "nodes": 69,
+ "p": 0.534,
+ "null_mean": 2.533953395339534,
+ "null_max": 3,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  13,
+  14,
+  14,
+  14,
+  6,
+  15,
+  1,
+  0,
+  0,
+  0
+ ],
+ "null_hist": {
+  "2": 4660,
+  "3": 5339
+ },
+ "list": "GLOSS",
+ "translit": "IT2a",
+ "units": "U1"
+}

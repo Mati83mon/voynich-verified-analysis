@@ -1,0 +1,28 @@
+{
+ "M": 2,
+ "nodes": 55,
+ "p": 1.0,
+ "null_mean": 2.0364036403640364,
+ "null_max": 3,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  1,
+  9,
+  4,
+  0,
+  2,
+  11,
+  11,
+  14,
+  0,
+  0
+ ],
+ "null_hist": {
+  "2": 9635,
+  "3": 364
+ },
+ "list": "LAT-S",
+ "translit": "IT2a",
+ "units": "U2"
+}

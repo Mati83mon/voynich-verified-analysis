@@ -1,0 +1,28 @@
+{
+ "M": 4,
+ "nodes": 114,
+ "p": 0.5023,
+ "null_mean": 3.502250225022502,
+ "null_max": 4,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  13,
+  12,
+  13,
+  1,
+  10,
+  12,
+  11,
+  0,
+  8,
+  6
+ ],
+ "null_hist": {
+  "4": 5022,
+  "3": 4977
+ },
+ "list": "HEB-S",
+ "translit": "ZL3b",
+ "units": "U1"
+}

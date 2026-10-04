@@ -1,0 +1,6 @@
+[18:57:41] === stage cribs
+[18:59:37] H-K1 ZL3b: S1 = 0.188 (null mean 0.230)
+[19:01:35] H-K1 IT2a: S1 = 0.156 (null mean 0.224)
+[19:04:02] H-K2 calibration HEB-M: P1 20/20, N1 0/20 (145.5 s)
+[19:04:11] H-K2 calibration HEB-S: P1 20/20, N1 0/20 (154.7 s)
+[19:08:49] H-K2 calibration ARA-S: P1 20/20, N1 0/20 (287.1 s)

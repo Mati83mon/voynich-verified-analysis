@@ -1,0 +1,28 @@
+{
+ "M": 2,
+ "nodes": 38,
+ "p": 1.0,
+ "null_mean": 2.0333033303330335,
+ "null_max": 3,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  11,
+  1,
+  15,
+  0,
+  13,
+  4,
+  0,
+  1,
+  0,
+  1
+ ],
+ "null_hist": {
+  "2": 9666,
+  "3": 333
+ },
+ "list": "DEU-S",
+ "translit": "ZL3b",
+ "units": "U1"
+}

@@ -1,0 +1,28 @@
+{
+ "M": 2,
+ "nodes": 19,
+ "p": 0.5799,
+ "null_mean": 1.57985798579858,
+ "null_max": 2,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  12,
+  7,
+  5,
+  1,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "null_hist": {
+  "2": 5798,
+  "1": 4201
+ },
+ "list": "ITA-M",
+ "translit": "IT2a",
+ "units": "U1"
+}

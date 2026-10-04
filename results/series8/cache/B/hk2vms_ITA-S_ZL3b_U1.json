@@ -1,0 +1,29 @@
+{
+ "M": 1,
+ "nodes": 16,
+ "p": 1.0,
+ "null_mean": 1.4698469846984699,
+ "null_max": 3,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  9,
+  0,
+  0,
+  0,
+  2,
+  0,
+  0,
+  12,
+  0,
+  0
+ ],
+ "null_hist": {
+  "2": 4420,
+  "1": 5440,
+  "3": 139
+ },
+ "list": "ITA-S",
+ "translit": "ZL3b",
+ "units": "U1"
+}

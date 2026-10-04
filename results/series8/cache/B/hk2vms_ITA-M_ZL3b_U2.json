@@ -1,0 +1,28 @@
+{
+ "M": 2,
+ "nodes": 22,
+ "p": 0.6512,
+ "null_mean": 1.6511651165116512,
+ "null_max": 2,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  7,
+  4,
+  4,
+  1,
+  2,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "null_hist": {
+  "2": 6511,
+  "1": 3488
+ },
+ "list": "ITA-M",
+ "translit": "ZL3b",
+ "units": "U2"
+}

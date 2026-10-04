@@ -1,0 +1,28 @@
+{
+ "M": 2,
+ "nodes": 36,
+ "p": 1.0,
+ "null_mean": 2.2155215521552156,
+ "null_max": 3,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  12,
+  3,
+  9,
+  0,
+  5,
+  12,
+  0,
+  3,
+  0,
+  0
+ ],
+ "null_hist": {
+  "3": 2155,
+  "2": 7844
+ },
+ "list": "DEU-S",
+ "translit": "IT2a",
+ "units": "U2"
+}

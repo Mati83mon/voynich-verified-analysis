@@ -1,0 +1,28 @@
+{
+ "M": 1,
+ "nodes": 8,
+ "p": 1.0,
+ "null_mean": 1.0977097709770978,
+ "null_max": 2,
+ "n_null": 9999,
+ "null_capped": 0,
+ "n_candidates": [
+  1,
+  2,
+  11,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "null_hist": {
+  "1": 9022,
+  "2": 977
+ },
+ "list": "LAT-M",
+ "translit": "ZL3b",
+ "units": "U2"
+}

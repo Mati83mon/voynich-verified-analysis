@@ -1,0 +1,2010 @@
+{
+ "inventory": {
+  "zodiac_labels_per_page": {
+   "f70v2": 30,
+   "f70v1": 15,
+   "f71r": 15,
+   "f71v": 15,
+   "f72r1": 15,
+   "f72r2": 29,
+   "f72r3": 30,
+   "f72v3": 30,
+   "f72v2": 30,
+   "f72v1": 30,
+   "f73r": 30,
+   "f73v": 30
+  },
+  "zodiac_labels_total": 299,
+  "zodiac_labels_with_unreadable_token": 6,
+  "zodiac_tokens_per_sign": {
+   "ZL3b": {
+    "Pisces": 127,
+    "Aries": 175,
+    "Taurus": 203,
+    "Gemini": 112,
+    "Cancer": 160,
+    "Leo": 115,
+    "Virgo": 106,
+    "Libra": 100,
+    "Scorpio": 95,
+    "Sagittarius": 98
+   },
+   "IT2a": {
+    "Pisces": 139,
+    "Aries": 177,
+    "Taurus": 204,
+    "Gemini": 110,
+    "Cancer": 163,
+    "Leo": 111,
+    "Virgo": 105,
+    "Libra": 99,
+    "Scorpio": 94,
+    "Sagittarius": 97
+   }
+  },
+  "gloss_readings": {
+   "Pisces": "mars (ZL3b: Mars)",
+   "Aries": "aberil (ZL3b f70v1: Abril)",
+   "Taurus": "may / mayÿ (ZL3b f71v: May)",
+   "Gemini": "yony / yong / yonij (?)",
+   "Cancer": "jolliz (?)",
+   "Leo": "augst",
+   "Virgo": "sepembr / septembr (?)",
+   "Libra": "octembre",
+   "Scorpio": "novembre (obraz f73r: nove(m)bre z kreską skrótu)",
+   "Sagittarius": "decebre"
+  },
+  "pages_with_key_like_sequences": [
+   "f116v",
+   "f1r",
+   "f49v",
+   "f57v",
+   "f58r",
+   "f66r",
+   "f76r"
+  ],
+  "pages_with_extraneous_or_non_voynich_writing": [
+   "f116v",
+   "f17r",
+   "f1r",
+   "f57v",
+   "f66r",
+   "f66v",
+   "f86v3"
+  ],
+  "f57v_f116v_transcription": [
+   "<f57v.1,@L0>      <!10:30>dairal",
+   "<f57v.2,@Cc>      <!10:30>v.sal,y.soeos.vs.ar.okees.o.d.soefchees.l,g.sos.okey.defo.f.o.rkedam.sh.ofol.sar.ddal.yty.s.y.daiir.otey.dshdy.dkal[s:r].oty,pchchy.a.r.opaiin.dal.karody.v,r,okeey.daram.qokar.okal.okal.d.o.l.shkeal.dy,das.o.k.sher.s,aiin",
+   "<f57v.3,+Cc>      <!10:30>o.l.[d:j].r.v.x.k.m.f.@169;v.t.r.@170;.@171;.y.I.@172;.o.l.d.r.v.x.k.m.f.@169;v.t.r.@170;.@171;.y.c.@172;.o.l.d.r.v.x.k.m.p.@169;v.t.r.@170;.@171;.y.c.@172;.o.l.d.r.v.x.k.m.p.@169;v.t.r.@170;.@171;.y.c.@172;",
+   "<f57v.4,+Cc>      <!10:00>daiin.otey.of[che:eee]y.shes.o.d.okeeod.l.o.lkeeol.dkedar.yf.aros.s.y.chedaiin.k.eeety.x.deeodal.vo.tchor.{ch'}.kedar.dal.@172;.daiin.aiin.otal.daro.v",
+   "<f57v.5,+Cc>      <!10:00>o.[v:a].l.r.m.aiin.d.@170;.c.f.[s:r].y.l.k.x.l.r.@171;,ar.o.r.[a:?].t.l.[s:r].d.y.dar.teodar.otodal.sheky.oteeody.x.[s:r].l",
+   "<f57v.6,@L0>      otodara[g:m]",
+   "<f57v.7,@L0>      oparairdly",
+   "<f57v.8,@L0>      olkeedal",
+   "<f57v.9,@L0>      otardaly",
+   "<f57v.10,@Ro>     ark[a:o]ldy",
+   "<f57v.11,@Ro>     ara?arar",
+   "<f57v.12,@Ro>     okeely",
+   "<f57v.13,@Ro>     ocfhor,okear",
+   "<f116v.1,@Lx>     oror.sheey<!valsch vbren so nim gaf mich o>"
+  ],
+  "candidates": [
+   {
+    "candidate": "etykiety nimf zodiaku",
+    "where": "f70v2–f73v",
+    "test": "H-K1"
+   },
+   {
+    "candidate": "nazwy miesięcy pismem łacińskim",
+    "where": "środki medalionów",
+    "test": "H-K2 (GLOSS)"
+   },
+   {
+    "candidate": "nazwy znaków i miesięcy w 5 językach",
+    "where": "—",
+    "test": "H-K2"
+   },
+   {
+    "candidate": "pierścień f57v (17 symboli × 4)",
+    "where": "f57v",
+    "test": "opis"
+   },
+   {
+    "candidate": "key-like sequences",
+    "where": "f116v, f1r, f49v, f57v, f58r, f66r, f76r",
+    "test": "opis"
+   },
+   {
+    "candidate": "marginalia f116v",
+    "where": "f116v",
+    "test": "opis"
+   },
+   {
+    "candidate": "etykiety roślin",
+    "where": "sekcja H",
+    "test": "niedostępne (NS7-8)"
+   }
+  ]
+ },
+ "H-K1": {
+  "ZL3b": {
+   "S1": 0.18771331058020477,
+   "n_labels": 293,
+   "excluded_unreadable": 6,
+   "null_mean": 0.22991979522184303,
+   "null_q99": 0.3003412969283277,
+   "p_high": 0.9319068093190681,
+   "recurring_labels": [
+    [
+     "oeedy",
+     2
+    ],
+    [
+     "oeeodaiin",
+     2
+    ],
+    [
+     "okal",
+     4
+    ],
+    [
+     "okalar",
+     2
+    ],
+    [
+     "okaldy",
+     2
+    ],
+    [
+     "okaly",
+     4
+    ],
+    [
+     "okam",
+     2
+    ],
+    [
+     "okaram",
+     2
+    ],
+    [
+     "okary",
+     2
+    ],
+    [
+     "okeey",
+     2
+    ],
+    [
+     "okeey.ary",
+     2
+    ],
+    [
+     "okeody",
+     3
+    ],
+    [
+     "okeoly",
+     2
+    ],
+    [
+     "okeos",
+     2
+    ],
+    [
+     "oky",
+     3
+    ],
+    [
+     "okydy",
+     2
+    ],
+    [
+     "otal",
+     2
+    ],
+    [
+     "otalaiin",
+     2
+    ],
+    [
+     "otaldar",
+     2
+    ],
+    [
+     "otaly",
+     5
+    ],
+    [
+     "otaraldy",
+     2
+    ],
+    [
+     "otedy",
+     2
+    ],
+    [
+     "ykeedy",
+     2
+    ]
+   ],
+   "S2": {
+    "signs": [
+     "Aries",
+     "Taurus",
+     "Leo",
+     "Virgo",
+     "Scorpio"
+    ],
+    "pairs": {
+     "Aries|Taurus": 1,
+     "Aries|Leo": 1,
+     "Aries|Virgo": 0,
+     "Aries|Scorpio": 1,
+     "Taurus|Leo": 0,
+     "Taurus|Virgo": 0,
+     "Taurus|Scorpio": 0,
+     "Leo|Virgo": 1,
+     "Leo|Scorpio": 1,
+     "Virgo|Scorpio": 1
+    },
+    "total": 6
+   }
+  },
+  "IT2a": {
+   "S1": 0.15593220338983052,
+   "n_labels": 295,
+   "excluded_unreadable": 4,
+   "null_mean": 0.22371525423728816,
+   "null_q99": 0.288135593220339,
+   "p_high": 0.9932006799320068,
+   "recurring_labels": [
+    [
+     "okal",
+     3
+    ],
+    [
+     "okalar",
+     2
+    ],
+    [
+     "okaldy",
+     2
+    ],
+    [
+     "okaly",
+     4
+    ],
+    [
+     "okam",
+     2
+    ],
+    [
+     "okaram",
+     2
+    ],
+    [
+     "okary",
+     2
+    ],
+    [
+     "okedy",
+     2
+    ],
+    [
+     "okeey.ary",
+     2
+    ],
+    [
+     "okeody",
+     4
+    ],
+    [
+     "okeoly",
+     2
+    ],
+    [
+     "okeos",
+     3
+    ],
+    [
+     "okoly",
+     2
+    ],
+    [
+     "oky",
+     3
+    ],
+    [
+     "otal",
+     2
+    ],
+    [
+     "otal.dar",
+     2
+    ],
+    [
+     "otaly",
+     3
+    ],
+    [
+     "otaraldy",
+     2
+    ],
+    [
+     "otoly",
+     2
+    ]
+   ],
+   "S2": {
+    "signs": [
+     "Pisces",
+     "Aries",
+     "Taurus",
+     "Cancer",
+     "Libra",
+     "Sagittarius"
+    ],
+    "pairs": {
+     "Pisces|Aries": 1,
+     "Pisces|Taurus": 0,
+     "Pisces|Cancer": 0,
+     "Pisces|Libra": 1,
+     "Pisces|Sagittarius": 0,
+     "Aries|Taurus": 0,
+     "Aries|Cancer": 0,
+     "Aries|Libra": 0,
+     "Aries|Sagittarius": 0,
+     "Taurus|Cancer": 0,
+     "Taurus|Libra": 0,
+     "Taurus|Sagittarius": 0,
+     "Cancer|Libra": 0,
+     "Cancer|Sagittarius": 0,
+     "Libra|Sagittarius": 0
+    },
+    "total": 2
+   }
+  },
+  "mechanism_map": {
+   "K1": {
+    "S1": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ],
+    "mean": 1.0,
+    "min": 1.0,
+    "max": 1.0
+   },
+   "K2": {
+    "S1": [
+     0.0,
+     0.006825938566552901,
+     0.0,
+     0.0,
+     0.0,
+     0.006825938566552901,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.006825938566552901,
+     0.013651877133105802,
+     0.006825938566552901,
+     0.0,
+     0.006825938566552901,
+     0.0,
+     0.006825938566552901,
+     0.0
+    ],
+    "mean": 0.00273037542662116,
+    "min": 0.0,
+    "max": 0.013651877133105802
+   },
+   "K4": {
+    "S1": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.006825938566552901,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "mean": 0.00034129692832764505,
+    "min": 0.0,
+    "max": 0.006825938566552901
+   }
+  },
+  "decision": "ODRZUCONA"
+ },
+ "H-K2": {
+  "calibration": {
+   "GLOSS": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 20,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 5,
+     "n": 20
+    },
+    "B1-K4": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 447.3
+   },
+   "LAT-S": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 20,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K4": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 100.4
+   },
+   "LAT-M": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 20,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K4": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 17.5
+   },
+   "ITA-S": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 20,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K4": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 26.9
+   },
+   "ITA-M": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 20,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 1,
+     "n": 20
+    },
+    "B1-K4": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 19.7
+   },
+   "DEU-S": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 20,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 10,
+     "n": 20
+    },
+    "B1-K4": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 176.9
+   },
+   "DEU-M": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 20,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 12,
+     "n": 20
+    },
+    "B1-K4": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 316.0
+   },
+   "HEB-S": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 4,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 1,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 154.7
+   },
+   "HEB-M": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 6,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 145.5
+   },
+   "ARA-S": {
+    "P1": {
+     "detected": 20,
+     "n": 20
+    },
+    "P2": {
+     "detected": 0,
+     "n": 20
+    },
+    "N1": {
+     "detected": 0,
+     "n": 20
+    },
+    "B1-K2": {
+     "detected": 0,
+     "n": 20
+    },
+    "passes": true,
+    "runtime_s": 287.1
+   }
+  },
+  "passing_lists": [
+   "GLOSS",
+   "LAT-S",
+   "LAT-M",
+   "ITA-S",
+   "ITA-M",
+   "DEU-S",
+   "DEU-M",
+   "HEB-S",
+   "HEB-M",
+   "ARA-S"
+  ],
+  "vms": {
+   "GLOSS|ZL3b|U1": {
+    "M": 3,
+    "nodes": 64,
+    "p": 0.429,
+    "null_mean": 2.428942894289429,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     13,
+     14,
+     13,
+     16,
+     6,
+     11,
+     1,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "3": 4289,
+     "2": 5710
+    },
+    "list": "GLOSS",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "GLOSS|ZL3b|U2": {
+    "M": 2,
+    "nodes": 71,
+    "p": 1.0,
+    "null_mean": 2.522952295229523,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     12,
+     14,
+     20,
+     12,
+     2,
+     9,
+     2,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "3": 5229,
+     "2": 4770
+    },
+    "list": "GLOSS",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "GLOSS|IT2a|U1": {
+    "M": 3,
+    "nodes": 69,
+    "p": 0.534,
+    "null_mean": 2.533953395339534,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     13,
+     14,
+     14,
+     14,
+     6,
+     15,
+     1,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 4660,
+     "3": 5339
+    },
+    "list": "GLOSS",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "GLOSS|IT2a|U2": {
+    "M": 3,
+    "nodes": 49,
+    "p": 0.6475,
+    "null_mean": 2.6474647464746472,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     12,
+     14,
+     22,
+     12,
+     2,
+     9,
+     2,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "3": 6474,
+     "2": 3525
+    },
+    "list": "GLOSS",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "LAT-S|ZL3b|U1": {
+    "M": 2,
+    "nodes": 45,
+    "p": 0.993,
+    "null_mean": 1.996999699969997,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     0,
+     7,
+     6,
+     1,
+     2,
+     4,
+     11,
+     12,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 9889,
+     "3": 40,
+     "1": 70
+    },
+    "list": "LAT-S",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "LAT-S|ZL3b|U2": {
+    "M": 2,
+    "nodes": 59,
+    "p": 1.0,
+    "null_mean": 2.011901190119012,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     1,
+     10,
+     4,
+     1,
+     2,
+     9,
+     13,
+     12,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 9880,
+     "3": 119
+    },
+    "list": "LAT-S",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "LAT-S|IT2a|U1": {
+    "M": 2,
+    "nodes": 41,
+    "p": 0.9936,
+    "null_mean": 1.9965996599659965,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     0,
+     7,
+     6,
+     0,
+     2,
+     9,
+     8,
+     11,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 9905,
+     "1": 64,
+     "3": 30
+    },
+    "list": "LAT-S",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "LAT-S|IT2a|U2": {
+    "M": 2,
+    "nodes": 55,
+    "p": 1.0,
+    "null_mean": 2.0364036403640364,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     1,
+     9,
+     4,
+     0,
+     2,
+     11,
+     11,
+     14,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 9635,
+     "3": 364
+    },
+    "list": "LAT-S",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "LAT-M|ZL3b|U1": {
+    "M": 1,
+    "nodes": 9,
+    "p": 1.0,
+    "null_mean": 1.38003800380038,
+    "null_max": 2,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     2,
+     2,
+     15,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "1": 6199,
+     "2": 3800
+    },
+    "list": "LAT-M",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "LAT-M|ZL3b|U2": {
+    "M": 1,
+    "nodes": 8,
+    "p": 1.0,
+    "null_mean": 1.0977097709770978,
+    "null_max": 2,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     1,
+     2,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "1": 9022,
+     "2": 977
+    },
+    "list": "LAT-M",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "LAT-M|IT2a|U1": {
+    "M": 1,
+    "nodes": 8,
+    "p": 1.0,
+    "null_mean": 1.4071407140714072,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     2,
+     1,
+     13,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "1": 5987,
+     "2": 3953,
+     "3": 59
+    },
+    "list": "LAT-M",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "LAT-M|IT2a|U2": {
+    "M": 1,
+    "nodes": 7,
+    "p": 1.0,
+    "null_mean": 1.0447044704470447,
+    "null_max": 2,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     1,
+     1,
+     9,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "1": 9552,
+     "2": 447
+    },
+    "list": "LAT-M",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "ITA-S|ZL3b|U1": {
+    "M": 1,
+    "nodes": 16,
+    "p": 1.0,
+    "null_mean": 1.4698469846984699,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     9,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 4420,
+     "1": 5440,
+     "3": 139
+    },
+    "list": "ITA-S",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "ITA-S|ZL3b|U2": {
+    "M": 2,
+    "nodes": 10,
+    "p": 0.4554,
+    "null_mean": 1.4695469546954696,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     7,
+     0,
+     1,
+     0,
+     2,
+     0,
+     0,
+     12,
+     0,
+     0
+    ],
+    "null_hist": {
+     "1": 5446,
+     "2": 4411,
+     "3": 142
+    },
+    "list": "ITA-S",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "ITA-S|IT2a|U1": {
+    "M": 1,
+    "nodes": 18,
+    "p": 1.0,
+    "null_mean": 1.6011601160116011,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     12,
+     0,
+     0,
+     0,
+     2,
+     0,
+     0,
+     11,
+     0,
+     0
+    ],
+    "null_hist": {
+     "1": 4285,
+     "2": 5417,
+     "3": 297
+    },
+    "list": "ITA-S",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "ITA-S|IT2a|U2": {
+    "M": 1,
+    "nodes": 20,
+    "p": 1.0,
+    "null_mean": 1.5736573657365736,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     10,
+     0,
+     1,
+     0,
+     2,
+     0,
+     0,
+     14,
+     0,
+     0
+    ],
+    "null_hist": {
+     "1": 4512,
+     "2": 5238,
+     "3": 249
+    },
+    "list": "ITA-S",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "ITA-M|ZL3b|U1": {
+    "M": 2,
+    "nodes": 21,
+    "p": 0.751,
+    "null_mean": 1.7617761776177618,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     9,
+     7,
+     5,
+     1,
+     2,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 7401,
+     "1": 2490,
+     "3": 108
+    },
+    "list": "ITA-M",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "ITA-M|ZL3b|U2": {
+    "M": 2,
+    "nodes": 22,
+    "p": 0.6512,
+    "null_mean": 1.6511651165116512,
+    "null_max": 2,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     7,
+     4,
+     4,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 6511,
+     "1": 3488
+    },
+    "list": "ITA-M",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "ITA-M|IT2a|U1": {
+    "M": 2,
+    "nodes": 19,
+    "p": 0.5799,
+    "null_mean": 1.57985798579858,
+    "null_max": 2,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     12,
+     7,
+     5,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 5798,
+     "1": 4201
+    },
+    "list": "ITA-M",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "ITA-M|IT2a|U2": {
+    "M": 2,
+    "nodes": 19,
+    "p": 0.6249,
+    "null_mean": 1.624862486248625,
+    "null_max": 2,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     10,
+     5,
+     4,
+     1,
+     2,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 6248,
+     "1": 3751
+    },
+    "list": "ITA-M",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "DEU-S|ZL3b|U1": {
+    "M": 2,
+    "nodes": 38,
+    "p": 1.0,
+    "null_mean": 2.0333033303330335,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     11,
+     1,
+     15,
+     0,
+     13,
+     4,
+     0,
+     1,
+     0,
+     1
+    ],
+    "null_hist": {
+     "2": 9666,
+     "3": 333
+    },
+    "list": "DEU-S",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "DEU-S|ZL3b|U2": {
+    "M": 2,
+    "nodes": 40,
+    "p": 1.0,
+    "null_mean": 2.178117811781178,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     11,
+     2,
+     11,
+     0,
+     8,
+     10,
+     0,
+     3,
+     0,
+     0
+    ],
+    "null_hist": {
+     "2": 8218,
+     "3": 1781
+    },
+    "list": "DEU-S",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "DEU-S|IT2a|U1": {
+    "M": 2,
+    "nodes": 61,
+    "p": 1.0,
+    "null_mean": 2.02010201020102,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     13,
+     2,
+     13,
+     0,
+     13,
+     9,
+     0,
+     1,
+     0,
+     2
+    ],
+    "null_hist": {
+     "2": 9798,
+     "3": 201
+    },
+    "list": "DEU-S",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "DEU-S|IT2a|U2": {
+    "M": 2,
+    "nodes": 36,
+    "p": 1.0,
+    "null_mean": 2.2155215521552156,
+    "null_max": 3,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     12,
+     3,
+     9,
+     0,
+     5,
+     12,
+     0,
+     3,
+     0,
+     0
+    ],
+    "null_hist": {
+     "3": 2155,
+     "2": 7844
+    },
+    "list": "DEU-S",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "DEU-M|ZL3b|U1": {
+    "M": 3,
+    "nodes": 53,
+    "p": 0.9195,
+    "null_mean": 3.070907090709071,
+    "null_max": 4,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     27,
+     7,
+     13,
+     14,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "3": 7680,
+     "4": 1514,
+     "2": 805
+    },
+    "list": "DEU-M",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "DEU-M|ZL3b|U2": {
+    "M": 3,
+    "nodes": 37,
+    "p": 0.9966,
+    "null_mean": 3.405040504050405,
+    "null_max": 4,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     25,
+     10,
+     21,
+     10,
+     15,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "4": 4084,
+     "3": 5881,
+     "2": 34
+    },
+    "list": "DEU-M",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "DEU-M|IT2a|U1": {
+    "M": 3,
+    "nodes": 36,
+    "p": 0.9517,
+    "null_mean": 3.218021802180218,
+    "null_max": 4,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     26,
+     7,
+     14,
+     13,
+     11,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "4": 2663,
+     "3": 6853,
+     "2": 483
+    },
+    "list": "DEU-M",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "DEU-M|IT2a|U2": {
+    "M": 3,
+    "nodes": 43,
+    "p": 0.9964,
+    "null_mean": 3.16001600160016,
+    "null_max": 4,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     24,
+     9,
+     23,
+     11,
+     15,
+     1,
+     0,
+     0,
+     0,
+     0
+    ],
+    "null_hist": {
+     "3": 8327,
+     "4": 1636,
+     "2": 36
+    },
+    "list": "DEU-M",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "HEB-S|ZL3b|U1": {
+    "M": 4,
+    "nodes": 114,
+    "p": 0.5023,
+    "null_mean": 3.502250225022502,
+    "null_max": 4,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     13,
+     12,
+     13,
+     1,
+     10,
+     12,
+     11,
+     0,
+     8,
+     6
+    ],
+    "null_hist": {
+     "4": 5022,
+     "3": 4977
+    },
+    "list": "HEB-S",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "HEB-S|ZL3b|U2": {
+    "M": 4,
+    "nodes": 191,
+    "p": 0.5816,
+    "null_mean": 3.5815581558155816,
+    "null_max": 4,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     12,
+     18,
+     20,
+     1,
+     15,
+     14,
+     13,
+     0,
+     8,
+     8
+    ],
+    "null_hist": {
+     "4": 5815,
+     "3": 4184
+    },
+    "list": "HEB-S",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "HEB-S|IT2a|U1": {
+    "M": 4,
+    "nodes": 157,
+    "p": 0.3772,
+    "null_mean": 3.377137713771377,
+    "null_max": 4,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     13,
+     9,
+     14,
+     0,
+     10,
+     12,
+     8,
+     0,
+     10,
+     7
+    ],
+    "null_hist": {
+     "4": 3771,
+     "3": 6228
+    },
+    "list": "HEB-S",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "HEB-S|IT2a|U2": {
+    "M": 4,
+    "nodes": 301,
+    "p": 0.5885,
+    "null_mean": 3.5892589258925893,
+    "null_max": 5,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     12,
+     15,
+     22,
+     0,
+     15,
+     17,
+     11,
+     0,
+     10,
+     10
+    ],
+    "null_hist": {
+     "4": 5876,
+     "3": 4115,
+     "5": 8
+    },
+    "list": "HEB-S",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "HEB-M|ZL3b|U1": {
+    "M": 4,
+    "nodes": 131,
+    "p": 0.9704,
+    "null_mean": 3.9727972797279727,
+    "null_max": 5,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     7,
+     3,
+     3,
+     19,
+     10,
+     2,
+     0,
+     7,
+     21,
+     20
+    ],
+    "null_hist": {
+     "4": 9679,
+     "3": 296,
+     "5": 24
+    },
+    "list": "HEB-M",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "HEB-M|ZL3b|U2": {
+    "M": 3,
+    "nodes": 350,
+    "p": 1.0,
+    "null_mean": 4.013301330133014,
+    "null_max": 6,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     12,
+     2,
+     5,
+     15,
+     15,
+     3,
+     0,
+     12,
+     17,
+     19
+    ],
+    "null_hist": {
+     "4": 8488,
+     "3": 708,
+     "5": 765,
+     "6": 38
+    },
+    "list": "HEB-M",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "HEB-M|IT2a|U1": {
+    "M": 4,
+    "nodes": 175,
+    "p": 0.9911,
+    "null_mean": 4.006500650065006,
+    "null_max": 5,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     8,
+     3,
+     3,
+     20,
+     10,
+     3,
+     1,
+     11,
+     23,
+     25
+    ],
+    "null_hist": {
+     "4": 9756,
+     "5": 154,
+     "3": 89
+    },
+    "list": "HEB-M",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "HEB-M|IT2a|U2": {
+    "M": 4,
+    "nodes": 478,
+    "p": 0.9587,
+    "null_mean": 4.021402140214021,
+    "null_max": 6,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     13,
+     2,
+     4,
+     17,
+     15,
+     7,
+     1,
+     14,
+     21,
+     25
+    ],
+    "null_hist": {
+     "4": 8978,
+     "5": 589,
+     "3": 413,
+     "6": 19
+    },
+    "list": "HEB-M",
+    "translit": "IT2a",
+    "units": "U2"
+   },
+   "ARA-S|ZL3b|U1": {
+    "M": 4,
+    "nodes": 330,
+    "p": 0.3118,
+    "null_mean": 3.3134313431343134,
+    "null_max": 5,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     16,
+     12,
+     28,
+     7,
+     13,
+     15,
+     22,
+     12,
+     15,
+     15
+    ],
+    "null_hist": {
+     "3": 6882,
+     "4": 3100,
+     "5": 17
+    },
+    "list": "ARA-S",
+    "translit": "ZL3b",
+    "units": "U1"
+   },
+   "ARA-S|ZL3b|U2": {
+    "M": 4,
+    "nodes": 259,
+    "p": 0.9115,
+    "null_mean": 3.9480948094809483,
+    "null_max": 5,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     19,
+     18,
+     31,
+     9,
+     8,
+     18,
+     26,
+     12,
+     13,
+     13
+    ],
+    "null_hist": {
+     "4": 8748,
+     "5": 366,
+     "3": 885
+    },
+    "list": "ARA-S",
+    "translit": "ZL3b",
+    "units": "U2"
+   },
+   "ARA-S|IT2a|U1": {
+    "M": 4,
+    "nodes": 370,
+    "p": 0.4578,
+    "null_mean": 3.4586458645864586,
+    "null_max": 5,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     20,
+     9,
+     27,
+     7,
+     14,
+     24,
+     16,
+     11,
+     19,
+     19
+    ],
+    "null_hist": {
+     "3": 5422,
+     "4": 4568,
+     "5": 9
+    },
+    "list": "ARA-S",
+    "translit": "IT2a",
+    "units": "U1"
+   },
+   "ARA-S|IT2a|U2": {
+    "M": 4,
+    "nodes": 423,
+    "p": 0.9226,
+    "null_mean": 3.9715971597159716,
+    "null_max": 6,
+    "n_null": 9999,
+    "null_capped": 0,
+    "n_candidates": [
+     23,
+     15,
+     31,
+     9,
+     5,
+     20,
+     22,
+     14,
+     17,
+     19
+    ],
+    "null_hist": {
+     "4": 8736,
+     "3": 774,
+     "5": 488,
+     "6": 1
+    },
+    "list": "ARA-S",
+    "translit": "IT2a",
+    "units": "U2"
+   }
+  },
+  "decisions": {
+   "GLOSS|U1": {
+    "M_ZL3b": 3,
+    "p_ZL3b": 0.429,
+    "p_holm": 1.0,
+    "M_IT2a": 3,
+    "p_IT2a": 0.534,
+    "positive": false
+   },
+   "GLOSS|U2": {
+    "M_ZL3b": 2,
+    "p_ZL3b": 1.0,
+    "p_holm": 1.0,
+    "M_IT2a": 3,
+    "p_IT2a": 0.6475,
+    "positive": false
+   },
+   "LAT-S|U1": {
+    "M_ZL3b": 2,
+    "p_ZL3b": 0.993,
+    "p_holm": 1.0,
+    "M_IT2a": 2,
+    "p_IT2a": 0.9936,
+    "positive": false
+   },
+   "LAT-S|U2": {
+    "M_ZL3b": 2,
+    "p_ZL3b": 1.0,
+    "p_holm": 1.0,
+    "M_IT2a": 2,
+    "p_IT2a": 1.0,
+    "positive": false
+   },
+   "LAT-M|U1": {
+    "M_ZL3b": 1,
+    "p_ZL3b": 1.0,
+    "p_holm": 1.0,
+    "M_IT2a": 1,
+    "p_IT2a": 1.0,
+    "positive": false
+   },
+   "LAT-M|U2": {
+    "M_ZL3b": 1,
+    "p_ZL3b": 1.0,
+    "p_holm": 1.0,
+    "M_IT2a": 1,
+    "p_IT2a": 1.0,
+    "positive": false
+   },
+   "ITA-S|U1": {
+    "M_ZL3b": 1,
+    "p_ZL3b": 1.0,
+    "p_holm": 1.0,
+    "M_IT2a": 1,
+    "p_IT2a": 1.0,
+    "positive": false
+   },
+   "ITA-S|U2": {
+    "M_ZL3b": 2,
+    "p_ZL3b": 0.4554,
+    "p_holm": 1.0,
+    "M_IT2a": 1,
+    "p_IT2a": 1.0,
+    "positive": false
+   },
+   "ITA-M|U1": {
+    "M_ZL3b": 2,
+    "p_ZL3b": 0.751,
+    "p_holm": 1.0,
+    "M_IT2a": 2,
+    "p_IT2a": 0.5799,
+    "positive": false
+   },
+   "ITA-M|U2": {
+    "M_ZL3b": 2,
+    "p_ZL3b": 0.6512,
+    "p_holm": 1.0,
+    "M_IT2a": 2,
+    "p_IT2a": 0.6249,
+    "positive": false
+   },
+   "DEU-S|U1": {
+    "M_ZL3b": 2,
+    "p_ZL3b": 1.0,
+    "p_holm": 1.0,
+    "M_IT2a": 2,
+    "p_IT2a": 1.0,
+    "positive": false
+   },
+   "DEU-S|U2": {
+    "M_ZL3b": 2,
+    "p_ZL3b": 1.0,
+    "p_holm": 1.0,
+    "M_IT2a": 2,
+    "p_IT2a": 1.0,
+    "positive": false
+   },
+   "DEU-M|U1": {
+    "M_ZL3b": 3,
+    "p_ZL3b": 0.9195,
+    "p_holm": 1.0,
+    "M_IT2a": 3,
+    "p_IT2a": 0.9517,
+    "positive": false
+   },
+   "DEU-M|U2": {
+    "M_ZL3b": 3,
+    "p_ZL3b": 0.9966,
+    "p_holm": 1.0,
+    "M_IT2a": 3,
+    "p_IT2a": 0.9964,
+    "positive": false
+   },
+   "HEB-S|U1": {
+    "M_ZL3b": 4,
+    "p_ZL3b": 0.5023,
+    "p_holm": 1.0,
+    "M_IT2a": 4,
+    "p_IT2a": 0.3772,
+    "positive": false
+   },
+   "HEB-S|U2": {
+    "M_ZL3b": 4,
+    "p_ZL3b": 0.5816,
+    "p_holm": 1.0,
+    "M_IT2a": 4,
+    "p_IT2a": 0.5885,
+    "positive": false
+   },
+   "HEB-M|U1": {
+    "M_ZL3b": 4,
+    "p_ZL3b": 0.9704,
+    "p_holm": 1.0,
+    "M_IT2a": 4,
+    "p_IT2a": 0.9911,
+    "positive": false
+   },
+   "HEB-M|U2": {
+    "M_ZL3b": 3,
+    "p_ZL3b": 1.0,
+    "p_holm": 1.0,
+    "M_IT2a": 4,
+    "p_IT2a": 0.9587,
+    "positive": false
+   },
+   "ARA-S|U1": {
+    "M_ZL3b": 4,
+    "p_ZL3b": 0.3118,
+    "p_holm": 1.0,
+    "M_IT2a": 4,
+    "p_IT2a": 0.4578,
+    "positive": false
+   },
+   "ARA-S|U2": {
+    "M_ZL3b": 4,
+    "p_ZL3b": 0.9115,
+    "p_holm": 1.0,
+    "M_IT2a": 4,
+    "p_IT2a": 0.9226,
+    "positive": false
+   }
+  }
+ },
+ "H-K3": {
+  "computed": false,
+  "languages": [],
+  "note": "no language satisfied V1–V5; H-K3 not computed (R12 §4.4)"
+ }
+}
