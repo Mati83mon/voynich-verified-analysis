@@ -1,0 +1,18 @@
+{
+ "note": "R13 \u00a7G: resume determinism \u2014 the cached result was recomputed from scratch in a fresh process after the audit stage (which had been interrupted by a container restart at ~23:05 UTC and resumed from cache) and compared field by field (runtime_s excluded)",
+ "checks": [
+  {
+   "label": "R13|A|LAT-D|vms-ZL3b|LAT|1",
+   "computed": "after the resume",
+   "identical": true,
+   "G_test": -0.029640806461334906
+  },
+  {
+   "label": "R13|A|m3|K5|GA|LAT-P",
+   "computed": "before the interruption",
+   "identical": true,
+   "CER_test": 0.03437668869767635,
+   "G_test": 0.3336833483880868
+  }
+ ]
+}

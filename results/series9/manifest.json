@@ -1,0 +1,15 @@
+{
+ "stages": {
+  "audit": {
+   "finished_utc": "2026-10-04T23:17:05+00:00",
+   "runtime_s": 569.3,
+   "head_at_start": "6bf3b75c37cfb04acb88f688d9763ee2d1d67df9"
+  }
+ },
+ "registration_commit": "56890bdc4ac086c700f129d9c913e6339bb56ced",
+ "code_commit": "b4df871b881a490afec214c2ad1c7e2200e719e1",
+ "git_head_at_run": "6bf3b75c37cfb04acb88f688d9763ee2d1d67df9",
+ "python": "3.11.15",
+ "numpy": "2.4.4",
+ "platform": "Linux-6.18.44-fc-v70-x86_64-with-glibc2.39"
+}

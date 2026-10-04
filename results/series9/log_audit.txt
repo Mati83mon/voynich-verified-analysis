@@ -1,0 +1,108 @@
+[21:30:54] === stage audit
+[21:31:07] m1/m2 done
+[21:34:17] R13|A|m3|K4|GA|LAT-P: G_test=0.212 CER_test=0.070 (190.6 s)
+[21:34:20] R13|A|m3|K5|GA|LAT-P: G_test=0.334 CER_test=0.034 (193.2 s)
+[21:37:28] R13|A|m3|K4|HM|LAT-P: G_test=-0.289 CER_test=0.863 (190.6 s)
+[21:37:41] R13|A|m3|K5|HM|LAT-P: G_test=-0.294 CER_test=0.867 (201.2 s)
+[21:40:46] R13|A|m3|K4|HU|LAT-P: G_test=-0.033 CER_test=0.105 (198.4 s)
+[21:40:59] R13|A|m3|K5|HU|LAT-P: G_test=0.046 CER_test=0.064 (197.9 s)
+[21:44:02] R13|A|m3|K4|GA|LAT-D: G_test=0.448 CER_test=0.059 (195.9 s)
+[21:44:12] R13|A|m3|K5|GA|LAT-D: G_test=0.550 CER_test=0.026 (192.9 s)
+[21:46:55] R13|A|m3|K4|HM|LAT-D: G_test=0.042 CER_test=0.916 (172.8 s)
+[21:47:19] R13|A|m3|K5|HM|LAT-D: G_test=0.047 CER_test=0.877 (187.3 s)
+[21:49:30] R13|A|m3|K4|HU|LAT-D: G_test=0.051 CER_test=0.964 (155.1 s)
+[21:50:17] R13|A|m3|K5|HU|LAT-D: G_test=0.477 CER_test=0.039 (177.4 s)
+[21:52:29] R13|A|m3|K4|GA|LAT-DM: G_test=0.035 CER_test=0.846 (179.3 s)
+[21:53:15] R13|A|m3|K5|GA|LAT-DM: G_test=0.042 CER_test=0.842 (178.0 s)
+[21:55:34] R13|A|m3|K4|HM|LAT-DM: G_test=-0.014 CER_test=0.816 (184.6 s)
+[21:56:12] R13|A|m3|K5|HM|LAT-DM: G_test=-0.053 CER_test=0.868 (177.5 s)
+[21:58:30] R13|A|m3|K4|HU|LAT-DM: G_test=-0.001 CER_test=0.867 (176.2 s)
+[21:59:10] R13|A|m3|K5|HU|LAT-DM: G_test=-0.005 CER_test=0.811 (178.3 s)
+[22:01:36] R13|A|m3|K4|PAR|ITA-V: G_test=0.732 CER_test=0.069 (185.8 s)
+[22:02:21] R13|A|m3|K5|PAR|ITA-V: G_test=1.015 CER_test=0.016 (190.4 s)
+[22:04:39] R13|A|m3|K4|PAR|ITA-D: G_test=0.258 CER_test=0.106 (183.3 s)
+[22:05:29] R13|A|m3|K5|PAR|ITA-D: G_test=0.447 CER_test=0.048 (187.9 s)
+[22:07:24] R13|A|m3|K4|DEU-T|DEU-0: G_test=0.017 CER_test=0.809 (164.6 s)
+[22:08:04] R13|A|m3|K5|DEU-T|DEU-0: G_test=-0.004 CER_test=0.831 (155.1 s)
+[22:10:11] R13|A|m3|K4|DEU-T|DEU-0-15: G_test=-0.031 CER_test=0.907 (166.8 s)
+[22:10:36] R13|A|m3|K5|DEU-T|DEU-0-15: G_test=0.022 CER_test=0.827 (152.6 s)
+[22:13:48] R13|A|LAT-D|cal-K4|LAT|2: G_test=0.446 CER_test=0.063 (191.6 s)
+[22:13:56] R13|A|LAT-D|cal-K4|LAT|1: G_test=0.462 CER_test=0.052 (199.0 s)
+[22:16:57] R13|A|LAT-D|cal-K4|LAT|3: G_test=0.424 CER_test=0.067 (188.8 s)
+[22:17:03] R13|A|LAT-D|cal-K4|LAT|4: G_test=0.478 CER_test=0.052 (187.3 s)
+[22:20:04] R13|A|LAT-D|cal-K4|LAT|5: G_test=0.478 CER_test=0.056 (186.7 s)
+[22:20:15] R13|A|LAT-D|cal-K5|LAT|1: G_test=0.559 CER_test=0.025 (191.8 s)
+[22:23:15] R13|A|LAT-D|cal-K5|LAT|2: G_test=0.554 CER_test=0.023 (191.6 s)
+[22:23:20] R13|A|LAT-D|cal-K5|LAT|3: G_test=0.558 CER_test=0.023 (185.8 s)
+[22:26:24] R13|A|LAT-D|cal-K5|LAT|5: G_test=0.543 CER_test=0.026 (183.4 s)
+[22:26:29] R13|A|LAT-D|cal-K5|LAT|4: G_test=0.542 CER_test=0.030 (193.7 s)
+[22:27:10] R13|A|LAT-D|null-BANANA-V|LAT|1: G_test=-0.681 (46.4 s)
+[22:27:17] R13|A|LAT-D|null-BANANA-V|LAT|2: G_test=-0.382 (47.8 s)
+[22:27:49] R13|A|LAT-D|null-NAT|LAT|1: G_test=-0.601 (32.5 s)
+[22:27:57] R13|A|LAT-D|null-BANANA-V|LAT|3: G_test=-0.696 (46.4 s)
+[22:30:32] R13|A|LAT-D|null-WL-K5-DEU|LAT|1: G_test=0.022 (155.8 s)
+[22:30:57] R13|A|LAT-D|null-WL-K5-ITA|LAT|1: G_test=0.126 (187.4 s)
+[22:32:57] R13|A|LAT-D|null-WL-K5-ARA|LAT|1: G_test=-0.154 (120.4 s)
+[22:33:33] R13|A|LAT-D|null-WL-K5-HEB|LAT|1: G_test=-0.043 (180.3 s)
+[22:36:01] R13|A|LAT-D|null-WL-K4-ITA|LAT|1: G_test=0.112 (183.6 s)
+[22:36:10] R13|A|LAT-D|null-WL-K4-DEU|LAT|1: G_test=-0.010 (157.0 s)
+[22:39:13] R13|A|LAT-D|null-SCR-K5|LAT|1: G_test=0.020 (192.1 s)
+[22:39:19] R13|A|LAT-D|null-SCR-K4|LAT|1: G_test=0.020 (189.4 s)
+[22:40:45] R13|A|LAT-D|pos-NAI-L|LAT|1: G_test=0.225 (85.6 s)
+[22:42:01] R13|A|LAT-D|pos-NAI-R|LAT|1: G_test=0.484 (168.0 s)
+[22:42:01] LAT-D: passes=True tau=0.27496411426475587
+[22:45:10] R13|A|LAT-DM|cal-K4|LAT|1: G_test=0.041 CER_test=0.868 (188.8 s)
+[22:45:11] R13|A|LAT-DM|cal-K4|LAT|2: G_test=0.053 CER_test=0.963 (190.0 s)
+[22:48:12] R13|A|LAT-DM|cal-K4|LAT|4: G_test=0.017 CER_test=0.843 (181.3 s)
+[22:48:13] R13|A|LAT-DM|cal-K4|LAT|3: G_test=0.000 CER_test=0.859 (183.2 s)
+[22:50:56] R13|A|LAT-DM|cal-K4|LAT|5: G_test=0.057 CER_test=0.851 (164.2 s)
+[22:51:07] R13|A|LAT-DM|cal-K5|LAT|1: G_test=0.050 CER_test=0.841 (173.9 s)
+[22:53:46] R13|A|LAT-DM|cal-K5|LAT|2: G_test=0.001 CER_test=0.843 (169.3 s)
+[22:53:57] R13|A|LAT-DM|cal-K5|LAT|3: G_test=0.101 CER_test=0.150 (170.7 s)
+[22:56:27] R13|A|LAT-DM|cal-K5|LAT|4: G_test=0.024 CER_test=0.846 (161.3 s)
+[22:56:46] R13|A|LAT-DM|cal-K5|LAT|5: G_test=0.015 CER_test=0.820 (168.6 s)
+[22:57:04] R13|A|LAT-DM|null-BANANA-V|LAT|1: G_test=-0.403 (37.6 s)
+[22:57:25] R13|A|LAT-DM|null-BANANA-V|LAT|2: G_test=-0.759 (39.2 s)
+[22:57:42] R13|A|LAT-DM|null-BANANA-V|LAT|3: G_test=-0.757 (37.5 s)
+[22:57:53] R13|A|LAT-DM|null-NAT|LAT|1: G_test=-0.785 (27.4 s)
+[23:00:13] R13|A|LAT-DM|null-WL-K5-DEU|LAT|1: G_test=-0.012 (140.9 s)
+[23:00:17] R13|A|LAT-DM|null-WL-K5-ITA|LAT|1: G_test=0.032 (155.1 s)
+[23:02:02] R13|A|LAT-DM|null-WL-K5-ARA|LAT|1: G_test=-0.065 (105.3 s)
+[23:02:53] R13|A|LAT-DM|null-WL-K5-HEB|LAT|1: G_test=-0.046 (159.8 s)
+[23:04:38] R13|A|LAT-DM|null-WL-K4-ITA|LAT|1: G_test=0.056 (155.8 s)
+[23:05:10] R13|A|LAT-DM|null-WL-K4-DEU|LAT|1: G_test=0.001 (136.7 s)
+[23:07:06] --- process killed (container restart ~23:05 UTC); resumed from cache
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series9.py", line 362, in <module>
+    main()
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series9.py", line 337, in main
+    gate = check_gate()
+           ^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series9.py", line 43, in check_gate
+    return R8.check_gate("analysis/run_series9.py", PREREG)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series8.py", line 61, in check_gate
+    raise RuntimeError(f"uncommitted changes in code:\n{dirty}")
+RuntimeError: uncommitted changes in code:
+?? tools/make_report_s9.py
+[23:07:34] --- gate refused (uncommitted tools/make_report_s9.py); committed, relaunching
+[23:07:36] === stage audit
+[23:07:59] m1/m2 done
+[23:07:59] LAT-D: passes=True tau=0.27496411426475587
+[23:10:36] R13|A|LAT-DM|null-SCR-K4|LAT|1: G_test=-0.025 (156.9 s)
+[23:10:37] R13|A|LAT-DM|null-SCR-K5|LAT|1: G_test=-0.042 (157.8 s)
+[23:11:50] R13|A|LAT-DM|pos-NAI-L|LAT|1: G_test=0.009 (72.6 s)
+[23:13:09] R13|A|LAT-DM|pos-NAI-R|LAT|1: G_test=0.014 (152.5 s)
+[23:13:09] LAT-DM: passes=False tau=0.0784809755061188
+[23:13:55] R13|A|LAT-D|vms-ZL3b|LAT|1: G_test=-0.030 (46.4 s)
+[23:13:57] R13|A|LAT-D|vms-ZL3b|LAT|2: G_test=-0.074 (47.6 s)
+[23:14:41] R13|A|LAT-D|vms-ZL3b|LAT|3: G_test=-0.056 (45.4 s)
+[23:14:44] R13|A|LAT-D|vms-ZL3b|LAT|4: G_test=-0.032 (47.1 s)
+[23:15:28] R13|A|LAT-D|vms-ZL3b|LAT|5: G_test=-0.052 (46.9 s)
+[23:15:31] R13|A|LAT-D|vms-IT2a|LAT|1: G_test=-0.049 (47.0 s)
+[23:16:15] R13|A|LAT-D|vms-IT2a|LAT|2: G_test=-0.051 (47.4 s)
+[23:16:18] R13|A|LAT-D|vms-IT2a|LAT|3: G_test=-0.040 (47.0 s)
+[23:17:02] R13|A|LAT-D|vms-IT2a|LAT|4: G_test=-0.070 (46.5 s)
+[23:17:05] R13|A|LAT-D|vms-IT2a|LAT|5: G_test=-0.025 (47.0 s)
