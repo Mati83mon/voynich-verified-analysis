@@ -378,3 +378,22 @@ zerowych + ≤ 50 VMS (+ warunkowo V5/H-K3) ≈ 160 przebiegów ≈ 8 h CPU (2 p
 - S. Ravi, K. Knight (2011), „Bayesian Inference for Zodiac and Other Homophonic Ciphers”, ACL.
 - T. Berg-Kirkpatrick, D. Klein (2013), „Decipherment with a Million Random Restarts”, EMNLP.
 - M. Creutz, K. Lagus (2007), „Unsupervised models for morpheme segmentation and morphology learning”, ACM TSLP.
+
+---
+
+## Odchylenia i doprecyzowania zapisane przy implementacji — 2026-10-04, **przed** jakimkolwiek obliczeniem rejestrowanym (VMS, teksty kalibracyjne R12, kontrole, criby na VMS)
+
+- **D1 (budżet kalibracji H-K2).** W kalibracji H-K2 (strony syntetyczne, §4.3) każda replika używa **999**
+  derangementów (rozdzielczość p = 0,001, wystarczająca do progu p < 0,01); test na VMS — zgodnie z rejestracją 9999.
+- **D2 (test dymny w trakcie implementacji).** Przy sprawdzaniu szybkości uruchomiłem `cribs.isomorph.calibrate_list("LAT-S",
+  n_rep=2, n_null=200)` — repliki 1–2 kalibracji LAT-S z 200 derangementami: P1 2/2, P2 2/2, N1 0/2, B1-K2 0/2, B1-K4 0/2.
+  To część danych syntetycznych kalibracji (nie VMS); wynik rejestrowany zostanie policzony od nowa z D1.
+- **D3 (doprecyzowanie MDL).** A (liczba różnych glifów w tokenach TRAIN) liczone z danych wejścia, jak w §3.3; prototyp
+  używał stałej A = 20 (dla szyfrogramów Naibbe A ≈ 20).
+- **D4 (zero H-K1).** Brak w puli tła tokenu o wymaganej długości → błąd (bez zastępczej długości).
+- **D5 (etykiety z nieczytelnym tokenem).** Wykluczonych z H-K1: ZL3b 6 z 299, IT2a 4 z 299 (liczby z kontroli
+  ładowania danych, przed jakąkolwiek statystyką).
+- **D6 (V5(ii)).** G_TEST permutacji klucza liczone dla każdego przebiegu VMS (tanie); w decyzji używane tylko dla ℓ z V1.
+- **D7 (K5).** Pula morfów U przed losowaniem jest deduplikowana (rejestracja: „bez powtórzeń”); prototyp tego nie robił.
+- **D8 (H-K3).** Stan leksykonów MDL potrzebny do segmentacji tokenów spoza TRAIN odtwarzany deterministycznie (ponowne
+  dopasowanie MDL z tym samym ziarnem); segmentacja typów TRAIN brana z zapisanego przebiegu (po kroku 5).
