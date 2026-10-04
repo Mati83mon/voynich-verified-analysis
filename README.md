@@ -4,10 +4,11 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-## Status (2026-10-03)
+## Status (2026-10-04)
 
 **Manuskrypt nie został odczytany.** Nie ustalono znaczenia żadnego słowa, języka ani szyfru. Seria 7 (metody AI
-i kryptoanalizy, rejestracja R11) kończy się wnioskiem **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**. Repozytorium dokumentuje,
+i kryptoanalizy, rejestracja R11) i seria 8 (dekoder szyfru rozwlekłego rodziny Naibbe i criby z wnętrza manuskryptu,
+rejestracja R12) kończą się wnioskiem **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**. Repozytorium dokumentuje,
 które właściwości tekstu są realne (przetrwały test na odłożonych foliach, korektę na wielokrotne porównania i kontrole
 negatywne), a które nie.
 
@@ -210,6 +211,22 @@ statystyki, której dotyczą; ES7-1 post hoc; błędy implementacji E1–E7 w `n
 **Wniosek końcowy R11 (jeden z trzech zarejestrowanych): 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje
 odczytu”.** Szczegóły „co model wykrył / czego nie wykrył / czego nie wolno wnioskować”: `CONCLUSIONS_S7.md`.
 
+## Seria 8 (2026-10-04): dekoder szyfru rozwlekłego i criby z wnętrza manuskryptu (rejestracja R12, plik `R12_VERBOSE_CRIB.md`)
+
+Rejestracja (`3ff24b2`) przed kodem (`13b8955`) i obliczeniami; prototyp wykonalności na danych nierejestrowanych
+ujawniony w R12 §0 i `docs/s8_prototypes/`; odchylenia D1–D9 zapisane przed statystykami, których dotyczą; ES8-1 post hoc.
+Liczby: [`results/series8/SUMMARY_S8.md`](results/series8/SUMMARY_S8.md); wnioski i mapa warunków „Astra”:
+[`results/series8/CONCLUSIONS_S8.md`](results/series8/CONCLUSIONS_S8.md); wyniki negatywne i zdarzenia:
+[`negative_results/`](negative_results/).
+
+| metoda | co zrobiono | wynik |
+|---|---|---|
+| A — dekoder szyfru rozwlekłego (token VMS → 1–2 litery, rodzina Naibbe) | segmentacja MDL ≤ 2 morfy + wyszukiwanie klucza z modelem języka bez spacji; kalibracja na Naibbe (K4) i uogólnionym K5 w 5 językach, 68 przebiegów zerowych | kalibracja zaliczona: łacina, włoski, arabski (CER 0,01–0,08 na TEST); niezaliczona: niemiecki (0/10), hebrajski (3/5); na VMS **G_TEST < 0 w 30/30 przebiegach** (V1: 0/3 języków); VMS wymaga ≈ 1500 morfów — 2,4–4,2 raza więcej niż szyfry kalibracyjne |
+| B — criby z wnętrza (etykiety zodiaku, nazwy znaków i miesięcy) | H-K1: etykiety jako stały kod dni; H-K2: izomorfy nazw w 10 listach (dopiski miesięcy, LAT, ITA, DEU, HEB, ARA) ze wspólnym kluczem; H-K3: criby w odszyfrowaniu | H-K1 **odrzucona** (S1 0,188 / 0,156, mniej niż zwykłe słowa); H-K2 **0/20** (p_Holm 1,0); H-K3 nieliczony (brak V1) |
+| mapa warunków „Astra” (Enigma MVUEH, ADFGVX 1918) | znany mechanizm, crib, weryfikator, język, metadane | VMS nie spełnia żadnego z trzech warunków kluczowych |
+
+**Wniosek końcowy R12: 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.**
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -223,6 +240,9 @@ odczytu”.** Szczegóły „co model wykrył / czego nie wykrył / czego nie wo
 - Seria 7: TEST VMS był wcześniej używany do ewaluacji (nie do dopasowania); progi ARI a priori; K HMM na górnej granicy
   siatki; generatory D6 i D7 obciążone wadami implementacji; najważniejsze zielniki referencyjne niedostępne z tej sesji
   (pełna lista: `results/negative_findings.md`, N38; szczegóły: `negative_results/NEGATIVE_RESULTS_S7.md`).
+- Seria 8: parametry dekodera ustalone na prototypie (dane nierejestrowane); VMS poza skalibrowanym obszarem dekodera
+  (liczba morfów); niemiecki i hebrajski nietestowane; testy cribów ślepe na homofonię i szyfr rozwlekły; odczyty nazw
+  miesięcy z literatury; kalibracja przerwana limitem sesji i wznowiona z cache (N45, `IMPLEMENTATION_ERRORS_S8.md`).
 
 ## Jak to jest zbudowane (chronologia w historii gita)
 
@@ -264,6 +284,12 @@ odczytu”.** Szczegóły „co model wykrył / czego nie wykrył / czego nie wo
 | `3adac99` | naprawa błędu E1 (pula ilustracji) przed jakąkolwiek statystyką E; odchylenie D9 |
 | `7b938f6` 22:33 UTC | ES7-1 (post hoc) zapisana po dopasowaniu D6 na TRAIN; zacommitowana ok. 3 min po zapisaniu wyników D na TEST (`ppc.json`, 22:30:45) — że ich wcześniej nie oglądałem, deklaruję; git tego nie dowodzi |
 | `883fcf0` → następne | wyniki serii 7, raport, dokumentacja; poprawki po niezależnej weryfikacji faktów (E3–E7) |
+| `3ff24b2` 14:13 UTC 4.10 | **seria 8:** rejestracja R12 (`R12_VERBOSE_CRIB.md`) + prototypy wykonalności (`docs/s8_prototypes/`) — przed kodem produkcyjnym i obliczeniami |
+| `13b8955` 14:23 UTC | kod serii 8 i testy (dane syntetyczne) + odchylenia D1–D8; start kalibracji |
+| `9f2ece8` 16:37 UTC | ES8-1 (post hoc) zapisana po wynikach kalibracji, przed przebiegami zerowymi i VMS |
+| `82e21d6` → `d9560cd` | wyniki kalibracji (zacommitowane przed VMS) → wyniki VMS |
+| `49f0a40` | odchylenie D9 (równoważne przeszukiwanie H-K2) — przed wynikami H-K2 na VMS |
+| `aae27c3` → następne | wyniki cribów, raport, dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -277,8 +303,9 @@ i brak niezacommitowanych zmian w `analysis/`, `tools/`, `tests/`.
 ```
 voynich-verified-analysis/
 ├── README.md, LICENSE, CHANGELOG.md
-├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10; seria 7: odsyłacz R11
+├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10; seria 7: odsyłacz R11; seria 8: odsyłacz R12
 ├── R10_AI_DECIPHERMENT.md       seria 7: rejestracja R11 (metody AI i kryptoanalizy) + odchylenia D1–D9 + ES7-1
+├── R12_VERBOSE_CRIB.md          seria 8: rejestracja R12 (dekoder szyfru rozwlekłego, criby) + odchylenia D1–D9 + ES8-1
 ├── DATA_PROVENANCE.md           źródło, URL, data pobrania i SHA-256 każdego pliku danych
 ├── data/
 │   ├── raw/                     ZL3b-n.txt, IT2a-n.txt (jedyne dane manuskryptu)
@@ -288,15 +315,18 @@ voynich-verified-analysis/
 │   ├── split/folio_split.json   zamrożony podział foliów
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
-├── methods/                     seria 7: przegląd metod (REVIEW.md), HMM klas słów, model języka KN, solver, generatory, PPC
+├── methods/                     seria 7: przegląd metod (REVIEW.md), HMM klas słów, model języka KN, solver, generatory, PPC;
+│                                seria 8: dekoder szyfru rozwlekłego (verbose_decoder.py), ES8-1
 ├── controls/                    seria 7: normalizacja tekstów 5 języków, BANANA-V, MONO-LAT, NAI-L, pseudo-sekcje
-├── calibration/                 seria 7: szyfry o znanym kluczu K1–K4, protokół kalibracji i kryteria C1–C6
+├── calibration/                 seria 7: szyfry o znanym kluczu K1–K4, protokół kalibracji i kryteria C1–C6;
+│                                seria 8: szyfry rozwlekłe K4/K5 z prawdą tokenów, protokół i kryteria V1–V5
+├── cribs/                       seria 8: strony zodiaku, listy cribów, H-K1, H-K2, H-K3, inwentarz, mapa „Astra”
 ├── illustration_analysis/       seria 7: moduł obrazów (oddzielny), COLLECTIONS.md, pule IIIF/Wellcome, DINOv2, 3 poziomy twierdzeń
-├── negative_results/            seria 7: wyniki negatywne i błędy implementacji
-├── tests/                       135 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
+├── negative_results/            serie 7–8: wyniki negatywne i błędy implementacji
+├── tests/                       156 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
-├── docs/ERRATA_voynich-morphemic-decryption.md
+├── docs/ERRATA_voynich-morphemic-decryption.md, docs/s8_prototypes/ (prototypy serii 8 sprzed rejestracji)
 └── results/
     ├── positive_findings.md     tylko wyniki, które przeszły kontrolę negatywną
     ├── negative_findings.md     wszystko, co nie przeszło, i ograniczenia
@@ -313,9 +343,11 @@ voynich-verified-analysis/
     ├── series5/                 seria 5: removal, controls, population, decisions, manifest (JSON), SUMMARY_S5.md
     ├── series6/                 seria 6: p5_main, positive_control, controls_runs, p5_manuscripts, decisions, manifest,
     │                            SUMMARY_S6.md
-    └── series7/                 seria 7: structure, calibration, solve_vms, ppc, d6_fit, exploratory_d6b, decisions, manifest
-                                 (JSON), cache/ (każdy przebieg), illustrations/ (pule, wektory cech, wyniki),
-                                 SUMMARY_S7.md, CONCLUSIONS_S7.md
+    ├── series7/                 seria 7: structure, calibration, solve_vms, ppc, d6_fit, exploratory_d6b, decisions, manifest
+    │                            (JSON), cache/ (każdy przebieg), illustrations/ (pule, wektory cech, wyniki),
+    │                            SUMMARY_S7.md, CONCLUSIONS_S7.md
+    └── series8/                 seria 8: calibration, vms, cribs, decisions, exploratory_es8_1, manifest (JSON), cache/A
+                                 (każdy przebieg dekodera), cache/B (testy cribów), logi, SUMMARY_S8.md, CONCLUSIONS_S8.md
 ```
 
 ## Odtworzenie
@@ -323,7 +355,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 135 testów, ok. 12 min (test DINOv2 wymaga wag z przebiegu części E)
+python -m pytest -q                          # 156 testów, ok. 15 min (test DINOv2 wymaga wag z przebiegu części E)
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN
@@ -365,6 +397,10 @@ python -m tools.make_report_s6               # SUMMARY_S6.md
 # seria 7 — jedno polecenie (bramka: R10_AI_DECIPHERMENT.md przed kodem w git; przebiegi w results/series7/cache/)
 bash tools/reproduce_series7.sh              # calibrate (ok. 56 min) → structure (31 min) → solve (9 min) → ppc (29 min)
                                              # → ilustracje (sieć + torch CPU, ok. 16 min) → ES7-1 (5 min) → raport
+
+# seria 8 — jedno polecenie (bramka: R12_VERBOSE_CRIB.md przed kodem w git; przebiegi w results/series8/cache/)
+bash tools/reproduce_series8.sh              # calibrate (110 przebiegów, ok. 2,5 h na 2 rdzeniach) → vms (21 min)
+                                             # → cribs (12 min) → raport; ES8-1: python -m methods.exploratory_s8
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;
@@ -375,6 +411,10 @@ nie ma wartości domyślnych. Wszystkie losowania mają stałe ziarna (`analysis
 - ZL3b: R. Zandbergen, G. Landini; IT2a: T. Takahashi — przez https://www.voynich.nu (format IVTFF).
 - Skany: Beinecke Rare Book & Manuscript Library, Yale University, MS 408 (IIIF, manifest 2002046).
 - Naibbe: Greshko, M. A. (2025). *The Naibbe cipher…* Cryptologia. https://doi.org/10.1080/01611194.2025.2566408
+- Seria 8: odczyty nazw miesięcy — E. Schwerdtfeger, cytowany przez S. Baxa (2014), https://stephenbax.net/?p=1226;
+  przypadki „Astra” (2026) — B. Schneier, https://www.schneier.com/?p=72666; The Neuron,
+  https://www.theneuron.ai/explainer-articles/astra-1918-wwi-message-recovery-evidence/; dekodowanie szyfrów
+  homofonicznych — Knight i in. (2006), Ravi & Knight (2011), Berg-Kirkpatrick & Klein (2013); MDL — Creutz & Lagus (2007).
 - Literatura o efektach pozycyjnych: P. Currier (1976); E. Vogt (2012) *The Line as a Functional Unit in the Voynich
   Manuscript*; P. Feaster (2022) *Rightward and Downward Grapheme Distributions in the Voynich Manuscript*, CEUR-WS Vol-3313.
 - Porównanie: F. Stalnecker, https://github.com/Frederick-Stalnecker/voynich-evidence (H10).

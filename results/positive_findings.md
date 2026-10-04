@@ -363,3 +363,13 @@ i ryciny); (2) wynik zależy od statystyki marginesu przyjętej w odchyleniu D8 
 (3) cechy pomocnicze HSV + HOG: p = 0,25; (4) strony VMS **bez roślin** trafiają do tej samej puli w 100% — to
 podobieństwo układu strony rękopisu, nie rysunków roślin. Nie wolno z tego wnioskować o
 pochodzeniu, datowaniu ani gatunkach.
+
+## S8-1. Dekoder szyfru rozwlekłego łamie Naibbe i uogólniony szyfr rodziny Naibbe bez klucza na długości VMS (łacina, włoski, arabski)
+
+Segmentacja MDL (≤ 2 morfy) + wyszukiwanie klucza (16 wyżarzań + 2 × parallel tempering, model 4-gramowy bez spacji):
+na TEST (kluczem z TRAIN, 19 136 / 15 690 tokenów) błąd znakowy Naibbe-ITA 0,053–0,080, Naibbe-LAT 0,063–0,074, K5-ITA
+0,014–0,026, K5-LAT 0,031–0,058, K5-ARA 0,030–0,039 (5/5 ziaren w każdym przypadku). Prawdziwe szyfry oddzielone od
+wszystkich przebiegów zerowych (tekst losowy, niezaszyfrowany tekst jawny, Naibbe łaciny dla innych języków, szyfry złego
+języka, model z przetasowanymi literami): τ = 0,071 (LAT), 0,355 (ITA), 0,212 (ARA). To wynik **metodologiczny** — o
+słabości rodziny Naibbe przy znanej strukturze i języku — a nie o VMS (VMS: N39–N40). Niemiecki i hebrajski kalibracji
+nie zaliczyły (N41).

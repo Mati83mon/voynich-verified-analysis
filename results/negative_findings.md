@@ -698,3 +698,55 @@ językach — i nie znajduje w VMS prostego podstawienia żadnego z nich. Model 
 interpretacji. Żaden minimalny model mechanizmu (język, szyfr, Naibbe, kopiowanie) nie odtwarza cech wiersza VMS.
 Analiza obrazów nie wychodzi poza podobieństwo układu strony rękopisu. Wniosek R11: **„Metoda wykrywa strukturę/statystykę,
 ale nie daje odczytu”**. Manuskrypt pozostaje nieodczytany.
+
+---
+
+# Seria 8 (rejestracja R12, `R12_VERBOSE_CRIB.md`): dekoder szyfru rozwlekłego i criby z wnętrza manuskryptu
+
+Pełne opisy: [`negative_results/NEGATIVE_RESULTS_S8.md`](../negative_results/NEGATIVE_RESULTS_S8.md); liczby:
+[`results/series8/SUMMARY_S8.md`](series8/SUMMARY_S8.md); wnioski: [`results/series8/CONCLUSIONS_S8.md`](series8/CONCLUSIONS_S8.md);
+zdarzenia i błędy: [`negative_results/IMPLEMENTATION_ERRORS_S8.md`](../negative_results/IMPLEMENTATION_ERRORS_S8.md).
+
+## N39. Dekoder szyfru rozwlekłego: VMS bez dopasowania w żadnym z 30 przebiegów (V1: 0/3 języków)
+
+Łacina, włoski, arabski × 5 ziaren × ZL3b/IT2a: G_TEST od −0,523 do −0,185 (progi τ 0,071 / 0,355 / 0,212); zgodność
+odszyfrowań między ziarnami 0,23–0,31. VMS leży poniżej wszystkich nielosowych przebiegów zerowych tych języków.
+
+## N40. VMS leży poza skalibrowanym obszarem dekodera
+
+Segmentacja MDL tokenów VMS daje ≈ 1450–1510 morfów (kalibracja: 358–605). Wykluczone są w praktyce tylko szyfry rodziny
+Naibbe o tablicach tej skali co Naibbe/K5, w trzech skalibrowanych językach.
+
+## N41. Niemiecki (0/10) i hebrajski (3/5, brak separacji) nie zaliczyły kalibracji — hipotezy nietestowane
+
+ES8-1 (post hoc): dla niemieckiego cel dekodera nagradza błędny klucz (problem modelu); dla hebrajskiego zawodzi
+wyszukiwanie, a szyfry złego języka dostają G porównywalne z prawdziwymi.
+
+## N42. Etykiety zodiaku nie są stałym kodem dni (H-K1 odrzucona)
+
+S1 = 0,188 (ZL3b) / 0,156 (IT2a) — mniej niż dla zwykłych słów VMS tej samej długości (0,230 / 0,224). Test nie widzi
+kodu homofonicznego ani rozwlekłego (mapa mechanizmów: S1 0,003 i 0,0003).
+
+## N43. Nazwy znaków i miesięcy nie są izomorfami na swoich stronach (H-K2: 0/20 testów)
+
+10 list × U1/U2; kalibracja zaliczona dla wszystkich (P1 20/20, N1 0/20); na VMS p_Holm = 1,0 wszędzie. Ślepe plamki:
+Naibbe 0/20 wykryć, homofonia 0–12/20, crib tylko na 5 stronach — dla krótkich słów hebrajskich i arabskich 0–6/20.
+
+## N44. Prognozy R12: chybiona dla niemieckiego i co do uzasadnienia dla hebrajskiego
+
+## N45. Ograniczenia serii 8
+
+1. TEST VMS używany do ewaluacji w seriach 1–7.
+2. Parametry dekodera ustalone na prototypie (dane nierejestrowane), kilkukrotnie poprawiane po porażkach prototypu.
+3. Mały model łaciny (τ_LAT = 0,071).
+4. Kalibracja przerwana przez limit sesji i wznowiona z cache (I1); przeszukiwanie H-K2 wymienione na równoważne (D9).
+5. Odczyty nazw miesięcy z literatury (Schwerdtfeger via Bax 2014), nie z własnej paleografii.
+6. V5 i H-K3 (weryfikator) nieliczone — warunek V1 niespełniony.
+
+## Wniosek serii 8 (bez nadinterpretacji)
+
+Szyfr Naibbe i jego uogólnienie z losowymi tablicami dają się złamać bez klucza na długości VMS w łacinie, włoskim
+i arabskim — i ten sam dekoder nie znajduje w VMS żadnego dopasowania. Etykiety zodiaku nie są stałym kodem dni, a nazwy
+znaków i miesięcy nie występują jako słowa zaszyfrowane słowo-w-słowo na swoich stronach. VMS nie spełnia żadnego z
+warunków, które umożliwiły przypadki „Astra” (znany mechanizm, crib, niezależny weryfikator). Wniosek R12: **„Metoda
+wykrywa strukturę/statystykę, ale nie daje odczytu”**. Manuskrypt pozostaje nieodczytany.

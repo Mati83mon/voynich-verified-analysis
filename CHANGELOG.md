@@ -156,3 +156,24 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   E7 — kosmetyczne. Raport: HEAD na starcie etapów, rozmiary kontrol B, konkretny powód blokady poziomu 2; teksty
   wniosków zawężone (m.in. „nie znaleziony” zamiast „wykluczony”, pula EUR-MS jako jedyna pula stron rękopisów,
   niebotaniczne podpisy w puli CHN). Uwagi po obliczeniach (erratum §8, chronologia ES7-1) dopisane do R10.
+
+## [4.0.0] — 2026-10-04 — seria 8: dekoder szyfru rozwlekłego i criby z wnętrza manuskryptu (rejestracja R12, `R12_VERBOSE_CRIB.md`; `3ff24b2`, `13b8955` i następne)
+- Przegląd S8-A (przypadki „Astra” 2026, Naibbe, dekodowanie szyfrów homofonicznych, MDL) i inwentarz cribów VMS
+  (strony zodiaku, dopiski miesięcy, „key-like sequences”, f57v, f116v) — inspekcja bez statystyk. Prototyp S8-B na danych
+  nierejestrowanych (`docs/s8_prototypes/`, ujawniony w R12 §0). Rejestracja R12 przed kodem produkcyjnym; odsyłacz
+  w `PRE_REGISTRATIONS.md`.
+- Nowy kod: `calibration/verbose_ciphers.py` (Naibbe K4 z prawdą tokenów, uogólniony K5 z losowymi tablicami),
+  `methods/verbose_decoder.py` (segmentacja MDL ≤ 2 morfy, kara KL, siatka 16 wyżarzań + 2 × parallel tempering w numbie,
+  ponowna segmentacja z modelem języka, CER, zgodność odszyfrowań), `calibration/protocol_s8.py` (kalibracja, 68 przebiegów
+  zerowych, V1–V5), `cribs/` (strony zodiaku, listy cribów, H-K1, H-K2 z dokładną maksymalną kliką, H-K3, inwentarz, mapa
+  „Astra”), `analysis/run_series8.py` (bramka, cache), `tools/make_report_s8.py`, `tools/reproduce_series8.sh`,
+  `methods/exploratory_s8.py` (ES8-1, post hoc). 21 testów (razem 156).
+- Odchylenia D1–D8 przed obliczeniami (m.in. D1: 999 derangementów w kalibracji H-K2; D2: ujawniony test dymny), D9
+  (równoważne, szybsze przeszukiwanie H-K2) przed wynikami H-K2 na VMS.
+- Wyniki: kalibracja dekodera zaliczona dla łaciny, włoskiego, arabskiego (CER 0,014–0,080), niezaliczona dla niemieckiego
+  (0/10) i hebrajskiego (3/5, brak separacji); na VMS G_TEST < 0 w 30/30 przebiegach (V1: 0/3); H-K1 odrzucona (S1 0,188 /
+  0,156); H-K2 0/20 (kalibracja 10/10 list); H-K3 i V5 nieliczone. Wniosek R12: **„Metoda wykrywa strukturę/statystykę,
+  ale nie daje odczytu”**.
+- Zdarzenia (`negative_results/IMPLEMENTATION_ERRORS_S8.md`): I1 — kalibracja przerwana limitem sesji i wznowiona z cache
+  (bez wpływu na liczby; sprawdzone przeliczeniem jednego przebiegu); I2 — wolne przeszukiwanie H-K2 (D9); I5 — sprostowanie
+  opisu liczby tokenów TRAIN w R12 §1.
