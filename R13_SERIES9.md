@@ -1,0 +1,198 @@
+# R13_SERIES9 — pre-rejestracja serii 9 (rejestracja R13): audyt modeli języka i plany 1, 5, 3
+
+**Chronologia.** Ten plik i `PLAN_S9.md` są commitowane **przed** napisaniem kodu serii 9 i przed jakimkolwiek
+obliczeniem serii 9. Append-only: zmiany tylko jako „Odchylenie D1, D2…” na końcu, z datą i informacją, czy powstały
+przed czy po obejrzeniu wyników, których dotyczą. Analizy post hoc — „ES9-n”, nie zmieniają decyzji.
+
+**Kolejność faz (wiążąca):** Faza 0.5 (audyt modeli języka, §A) → commit wyników → plany 1 (§B), 5 (§C), 3 (§D).
+Żadna kalibracja planów 1, 3, 5 nie startuje przed zacommitowaniem wyników Fazy 0.5.
+
+**Bramka.** `python -m analysis.run_series9` odmawia pracy, gdy commit wprowadzający ten plik nie jest przodkiem (różnym)
+commitu dodającego `analysis/run_series9.py`, tekst rejestracji z tego commitu nie jest prefiksem obecnego pliku, kod ma
+niezacommitowane zmiany albo skróty `data/SHA256SUMS` się nie zgadzają; etapy planów odmawiają pracy, gdy wyniki Fazy 0.5
+(`results/series9/lm_audit.json`) nie są zacommitowane. Odtworzenie: `python -m analysis.run_series9 --all`.
+
+**Wspólne reguły (jak R11–R12):** VMS tylko ZL3b (główna) i IT2a (replikacja); podział TRAIN/TEST z
+`data/split/folio_split.json` (poza §C); nic nie jest dopasowywane na TEST; każda metoda trafia na VMS dopiero po
+zaliczonej kalibracji; miary porównywane z maksimum przebiegów zerowych, nie z zerem. Zakazane wejścia: repozytorium
+`voynich-morphemic-decryption`, Vision API, słowniki YSHEDY.
+
+## 0. Co wiedziałem przed rejestracją
+
+Wyniki serii 1–8 (m.in. R12: VD skalibrowany dla LAT, ITA, ARA; VMS G_TEST < 0 w 30/30; NAI-L nieodzyskany; DEU 0/10,
+HEB 3/5; VMS ≈ 1450–1510 morfów MDL; H-K1 odrzucona; H-K2 0/20). Strukturalnie (bez statystyk testowych) sprawdziłem
+spis rękopisów łacińskich i włoskich korpusu dyplomatycznego (liczby tokenów, wieki, gatunki) — §A.1. Nie liczyłem żadnej
+entropii, okresowości, podziału po składkach ani segmentacji w ramach serii 9.
+
+---
+
+## A. Faza 0.5 — audyt domeny modeli języka (obowiązkowy)
+
+### A.1 Modele i teksty odłożone (całe rękopisy; nic z VMS)
+
+Normalizacja i alfabety jak R12 §1 (łacina: `words_of` R11, potem `clean_line` Naibbe; tekst bez spacji, kawałki po
+90 liter, Kneser–Ney D = 0,75, rząd 4). Korpus średniowieczny = `data/controls/diplomatic/lines.tsv` (transkrypcje
+dyplomatyczne: skróty **nierozwinięte**, znaki skrótu usuwane przez normalizację). **Wersji z rozwiązanymi skrótami
+w repozytorium nie ma — ten wariant audytu jest niewykonalny bez nowego źródła i nie jest w serii 9 wykonywany.**
+
+**Łacina** (identyfikatory rękopisów jak w `manuscripts.csv`):
+- odłożone **HM** (scholastyczna/medyczna, XIV–XV w.): `lat-phil-cpp-10a135`, `lat-bis-193`, `lat-vat-pal-lat-373`,
+  `lat-biu-sante-5119`;
+- odłożone **HU** (łacina literacka/gramatyczna w kopiach XV w. — najbliższe dostępne „humanistycznej”; prozy humanistów
+  w korpusie nie ma): `lat-laur-53-08`, `lat-laur-53-09`, `lat-lisboa-bn-il-134`;
+- **LAT-P** — model serii 8 (Pliniusz NH XVI);
+- **LAT-D** — wszystkie pozostałe rękopisy łacińskie korpusu dyplomatycznego (bez HM, HU);
+- **LAT-DM** — podzbiór LAT-D: `med = 1` albo gatunek `Medic.` lub `Schol.` (medyczno-naukowy).
+**Włoski:** odłożone **IM**: `ita-bodl-canon-ital-260`, `ita-rouen-leber-1158`; **ITA-V** — model serii 8 (Inferno +
+Purgatorio); **ITA-D** — pozostałe 6 rękopisów włoskich.
+**Niemiecki:** **DEU-0** — model serii 8 (rękopisy parzyste); **DEU-0-15** — rękopisy parzyste z `century = 15`;
+odłożone **DM15** — rękopisy nieparzyste z `century = 15`. Gdy DEU-0-15 ma < 50 000 liter albo DM15 < 20 000 liter —
+wariant niewykonany (zapisane w wyniku).
+**Hebrajski, arabski:** drugiego korpusu nie ma (BiblIA, RASAM) — audyt ogranicza się do (m1)–(m2) modeli serii 8 na
+tekstach jawnych TEST; brak alternatywnego modelu zapisuję wprost.
+
+### A.2 Pomiary
+
+- **(m1)** entropia krzyżowa H [bit/literę] = −log₂ P_LM / N (strumień jak w G, R12 §3.4) każdego modelu na: odłożonych
+  rękopisach swojego języka (HM, HU / IM / DM15) i na tekście jawnym TEST kalibracji R12 (LAT: Gesta + Apicius = **GA**;
+  ITA: Paradiso; DEU: rękopisy nieparzyste; HEB, ARA: rękopisy parzyste).
+- **(m2)** G prawdy (R12 §3.4) na tych samych tekstach.
+- **(m3)** odzysk dekoderem VD (R12 §3.3 bez zmian): szyfry K4 i K5 ziarno 1 tekstów jawnych **GA, HM, HU** dekodowane
+  modelami LAT-P, LAT-D, LAT-DM (18 przebiegów); dla HM i HU tekst odłożonych rękopisów (posortowanych po identyfikatorze)
+  szyfrowany jednym strumieniem, TRAIN = pierwsze 19 136 tokenów szyfrogramu, TEST = następne min(15 690, reszta);
+  gdy TEST < 5000 tokenów — nieliczone. Klucze/ziarna: `R13|A|K4|<T>|1`, `R13|A|K5|key|<T>|1`, `R13|A|K5|enc|<T>|1|…`
+  (dla GA: szyfry R12 ziarno 1 bez zmian). Dla ITA: K4/K5 ziarno 1 (szyfry R12) z ITA-V i ITA-D; dla DEU: z DEU-0 i
+  DEU-0-15 (o ile zbudowany). Raport: który tekst jawny (GA / HM / HU) dekoder odzyskuje najgorzej przy każdym modelu.
+- **(m4)** pełna kalibracja R12 §3.5 dla **każdego nowego modelu łaciny** (LAT-D, LAT-DM): te same szyfry kalibracyjne co
+  w R12 (K4, K5 × ziarna 1–5 na GA), te same przebiegi zerowe (BANANA-V 1–3, NAT, WL-K5-{ITA, DEU, HEB, ARA},
+  WL-K4-{ITA, DEU}, SCR-K5, SCR-K4 — SCR z liter korpusu danego modelu), opisowo NAI-R/NAI-L; kryteria (a), (b), τ_M bez
+  zmian. Ziarna dekodera: etykiety `R13|A|<model>|…`.
+- **(m5)** VMS (R12 §3.6, V1–V5, ZL3b i IT2a × 5 ziaren) dla każdego nowego modelu łaciny, który zaliczył (m4).
+
+### A.3 Reguły zapisane przed pomiarem
+
+1. **Czy zmiana modelu może zmienić wniosek 2?** Tak, ale tylko w stronę wniosku 3: gdy któryś model łaciny da na VMS
+   kandydata spełniającego V1–V7. Wniosek 1 jest niemożliwy (kalibracje ITA i ARA z R12 pozostają). Dlatego (m4)–(m5)
+   wykonuję dla **wszystkich** nowych modeli łaciny, niezależnie od (m1)–(m3); pozostałe języki — tylko (m1)–(m3).
+2. **Wybór modelu do VMS:** wszystkie modele łaciny, które zaliczyły kalibrację, idą na VMS i są raportowane łącznie.
+   **Strażnik wielokrotności:** kandydatem może być model, który spełnia V1–V7 **i** którego mediana G_TEST VMS (ZL3b)
+   przekracza maksimum G_TEST przebiegów zerowych **wszystkich** modeli łaciny (LAT-P z R12 i nowych). Nie wybieram modelu
+   po wyniku na VMS. V6 (H-K3) — jak R12 §4.4, liczone tylko przy spełnionych V1–V5.
+3. **Zależność wniosków serii 7–8 od modelu:** raportuję w CONCLUSIONS_S9 jawną sekcję: które wnioski R11/R12 używały
+   modelu, którego dotyczy audyt, i czy wyniki (m1)–(m5) mogą je zmienić.
+
+### A.4 Prognozy (A)
+
+- (m1) LAT-D i LAT-DM mają niższą H niż LAT-P na HM i HU (o ≥ 0,2 bit/literę); na GA LAT-D niższą lub równą LAT-P.
+- (m3) dla każdego modelu najgorzej odzyskiwany jest HM (skróty, słownictwo specjalistyczne).
+- (m4) LAT-D zalicza kalibrację; LAT-DM — niepewne (mały korpus).
+- (m5) V1 niespełnione dla każdego nowego modelu; wniosek 2 bez zmian.
+- ITA: ITA-D niższa H na IM, ITA-V niższa na Paradiso. DEU-0-15: różnice H < 0,1 bit/literę.
+
+---
+
+## B. Plan 1 — szyfr polialfabetyczny (okresowość glifów)
+
+### B.1 Hipoteza i statystyki
+
+H-P: „strumień glifów VMS jest szyfrem polialfabetycznym o okresie p ≤ 30 — z kluczem ciągłym (Vigenère, Alberti
+z regularnym obrotem) albo resetowanym na początku wiersza”. Strumień: tokeny bez separatorów, tokeny `UNK` pominięte;
+wariant **C** (ciągły) — pozycja liczona w obrębie akapitu; wariant **W** (wiersz) — pozycja liczona od początku wiersza.
+Jednostki U1 i U2. Dla okresu p: kolumny = pozycja mod p; IC_col(p) = Σ_c (n_c / N) · IC(kolumna c),
+IC(x) = Σ_g f_g(f_g − 1) / (n(n − 1)); R(p) = IC_col(p) / IC_col(1); **D = max_{p = 2…30} R(p)**.
+**Zero:** wariant C — słowa tasowane w obrębie wierszy; wariant W — słowa tasowane w obrębie wierszy z pierwszym
+i ostatnim tokenem na miejscu (zachowuje efekty krawędzi wiersza VMS); 200 replik (`R13|P1|null|<tekst>|<U>|<wariant>|r`);
+p = (1 + #{D_null ≥ D}) / 201. Opisowo: R(p) dla wszystkich p, IC znormalizowane F = IC_col(1) · A (A = liczba różnych
+jednostek), odstępy powtórzeń 4-gramów (Kasiski), stosunek typów do tokenów i udział 20 najczęstszych typów.
+
+### B.2 Kalibracja (przed VMS)
+
+Teksty: tekst jawny TEST kalibracji R12 dla LAT, ITA, DEU, HEB, ARA (pierwsze 15 690 słów lub całość), pocięty na wiersze
+według rozkładu długości wierszy VMS TEST (jak `reline` serii 1), litery → symbole (każda litera jeden symbol, U1).
+Szyfry (20 replik każdy, klucze `R13|P1|<szyfr>|<ℓ>|r`): **C-MONO** (K1, kontrola ujemna); **C-VIG-p**, p ∈ {3, 7, 13, 26}
+(przesunięcie o literę klucza, klucz biegnie przez spacje i wiersze); **C-ALB-n**, n ∈ {5, 15} (alfabet mieszany,
+obrót o stałe r co n liter, ciągły); **C-ALB-W** (alfabet mieszany, przesunięcie = r · pozycja w wierszu, reset na
+początku wiersza); **C-ALB-IRR** (obrót o losowe r w losowych miejscach, odstępy geometryczne o średniej 10 liter —
+ślepa plamka). Zerowe stałe: BANANA-V (TEST, s = 1–3), NAI-R, NAI-L (TEST), K4 LAT i ITA ziarno 1 (TEST R12).
+Wykrycie = p < 0,01. **(Wariant, jednostki) zalicza kalibrację**, gdy: moc ≥ 18/20 dla każdego C-VIG-p (wariant C) albo
+C-ALB-W (wariant W) w każdym z pięciu języków; fałszywie dodatnie ≤ 1/20 dla C-MONO w każdym języku i 0 wykryć na
+zerowych stałych. U2 kalibrowane na tych samych szyfrach (symbole jednoznakowe → U1 = U2 dla syntetyki; U2 dotyczy tylko
+VMS) — zaliczenie U1 obejmuje U2. Moc dla C-ALB-n i C-ALB-IRR raportowana jako zasięg (ślepe plamki).
+
+### B.3 VMS i decyzja
+
+Dla zaliczonych wariantów: p na VMS TEST (ZL3b) dla (wariant × jednostki), korekta Holma; **H-P dodatnia**, gdy
+p_Holm < 0,01 w ZL3b i p < 0,05 w IT2a dla tej samej pary. Przy wyniku dodatnim — dekoder polialfabetyczny (wyżarzanie
+z LM po kluczu okresowym) z kalibracją na C-VIG/C-ALB; jego szczegóły zapisuję jako odchylenie **przed** uruchomieniem
+na VMS. Prognoza: H-P niedodatnia w obu wariantach; F VMS w zakresie tekstów jawnych/C-MONO, wyraźnie powyżej szyfrów
+polialfabetycznych; dekoder nieuruchamiany.
+
+---
+
+## C. Plan 5 — podział po składkach (quire)
+
+### C.1 Podział
+
+Składki z nagłówków ZL3b (`$Q`). Etykiety składek w losowej permutacji (`R13|QUIRE`); kolejno do TRAIN, dopóki TRAIN
+< 55% czytelnych tokenów tekstu akapitowego (składka przekraczająca próg idzie do TRAIN); reszta — TEST. Zapis:
+`data/split/quire_split.json` (foliały jak w `folio_split.json`), tworzony deterministycznie przez kod, bez patrzenia na
+wyniki.
+
+### C.2 Testy i decyzja
+
+Pełny potok serii 1 (`analysis.run_all`: H1–H12, te same parametry, kontrole NULL-SHUF i BANANA z części TEST, korpusy
+kontrolne bez zmian, funkcja `decide` z R1–R4) uruchomiony najpierw na TRAIN, potem na TEST nowego podziału; wyniki w
+`results/series9/quire/`. Porównanie z decyzjami serii 1 (`results/test/decisions.json`): **replikacja** = ta sama
+kategoria decyzji. Hipotezy w centrum: H1a, H1b, H1c, H4, H11, H12a, H12b; pozostałe raportowane. Reguła wieloziarnowa R7
+(seria 3) nie jest częścią tego planu.
+
+### C.3 Prognozy
+
+H1b, H1c, H12b — replikują (dodatnie); H11 — słabsza trafność (składki są jednorodne sekcyjnie), możliwa zmiana na
+niedodatnią; H1a, H4, H12a — te same kategorie co w serii 1.
+
+---
+
+## D. Plan 3 — inne jednostki niż glif EVA (bramka 3a → 3b)
+
+### D.1 Inwentarze
+
+**U1** — znaki EVA; **U2** — `eva_units` z R11 (`ch`, `sh`, złożone galowe…); **U3** — U2 plus jednostki
+`aiiin`, `aiin`, `ain`, `aiir`, `air`, `iin`, `iir` (najdłuższe dopasowanie od lewej). Segmentacja MDL R12 §3.3 p. 2
+z punktami podziału tylko na granicach jednostek.
+
+### D.2 Etap 3a (opisowy, bramka)
+
+Liczba morfów (|U| + |P| + |S|) po MDL dla VMS TRAIN (ZL3b, IT2a) i dla szyfrogramów TRAIN R12 ziarno 1: K4 LAT, K4 ITA,
+K5 LAT, K5 ITA, K5 ARA — przy każdym inwentarzu. **Bramka:** inwentarz X otwiera 3b, gdy liczba morfów VMS (ZL3b i IT2a)
+przy X ≤ 1,2 × maksimum liczby morfów szyfrogramów kalibracyjnych przy X.
+
+### D.3 Etap 3b (warunkowo)
+
+VD z inwentarzem X: kalibracja R12 §3.5 dla LAT, ITA, ARA (szyfry i przebiegi zerowe R12), potem VMS i V1–V5 jak R12 §3.6.
+Prognoza: bramka nieotwarta dla żadnego inwentarza (VMS > 1200 morfów); 3b nieuruchomiony.
+
+---
+
+## E. Reguła końcowa serii 9 (jeden z trzech wniosków, od 3 do 1)
+
+- **Wniosek 3 — „Kandydacka hipoteza odszyfrowania przeszła wszystkie wcześniej zarejestrowane kontrole”** — gdy kandydat
+  spełnia wszystkie kryteria V (A.3 z strażnikiem; §D.3; dekoder §B.3, jeżeli uruchomiony).
+- W przeciwnym razie **wniosek 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”** — gdy co najmniej jedna
+  metoda serii 9 zaliczyła kalibrację i została zastosowana do VMS (nowy model łaciny w (m5), test okresowości §B,
+  3b §D) albo gdy potok serii 1 został zastosowany na podziale po składkach (§C).
+- W przeciwnym razie **wniosek 1 — „Metoda nie przeszła kalibracji — nie stosujemy jej do VMS”**.
+
+## F. Czego nie wolno wnioskować (z góry)
+
+- Z lepszej entropii modelu średniowiecznego — że VMS jest po łacinie.
+- Z braku okresowości — że VMS nie jest szyfrem polialfabetycznym z nieregularnym kluczem (ślepa plamka C-ALB-IRR).
+- Z replikacji na podziale po składkach — że efekty mają znaczenie językowe; z braku replikacji — że były błędem
+  (inny podział zmienia też moc i skład sekcji).
+- Z nieotwartej bramki 3a — że VMS nie jest szyfrem rozwlekłym z innymi jednostkami.
+
+## G. Budżet (2 rdzenie)
+
+A: ≈ 90 przebiegów VD (≈ 4,5 h CPU) + pomiary; B: ≈ 0,3 h; C: ≈ 0,2 h; D.2: ≈ 0,3 h; D.3 (warunkowo): ≈ 3 h. Zmiany liczby
+iteracji, replik i restartów tylko jako odchylenie przed obliczeniem, którego dotyczą, jednakowo dla VMS i kontroli.
+Limit sesji: po każdym etapie commit i cache; wznowienie sprawdzane przeliczeniem jednego przebiegu.

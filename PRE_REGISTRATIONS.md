@@ -872,3 +872,13 @@ które zaliczyły kalibrację); metoda B — criby z wnętrza manuskryptu (etyki
 nazw znaków i miesięcy H-K2, criby w odszyfrowaniu H-K3) i mapa warunków przypadków „Astra”. Prototyp wykonalności
 (dane nierejestrowane) ujawniony w §0 i w `docs/s8_prototypes/`. Zasady zmian jak dla R1–R11: tylko odchylenia
 dopisywane na końcu `R12_VERBOSE_CRIB.md`.
+
+---
+
+## Rejestracja R13 — 2026-10-04, zapisana i zacommitowana **przed** napisaniem kodu serii 9 i przed jakimkolwiek obliczeniem tej serii
+
+Pełna treść: **`R13_SERIES9.md`**; ocena planów: **`PLAN_S9.md`**. Zakres: obowiązkowy audyt domeny modeli języka
+(Faza 0.5: modele łaciny średniowiecznej z korpusu dyplomatycznego, pełna ponowna kalibracja i etap VMS dla łaciny;
+pomiary dla włoskiego i niemieckiego; brak alternatywnych korpusów dla hebrajskiego i arabskiego), a po nim plany:
+1 — okresowość polialfabetyczna, 5 — podział po składkach, 3 — inne jednostki niż glif (bramka 3a → 3b).
+Zasady zmian jak dla R1–R12: tylko odchylenia dopisywane na końcu `R13_SERIES9.md`.
