@@ -9,11 +9,16 @@
    "finished_utc": "2026-10-04T23:36:44+00:00",
    "runtime_s": 855.9,
    "head_at_start": "b687f20796b93e75d5115f76a6761fb0750183e4"
+  },
+  "p1_vms": {
+   "finished_utc": "2026-10-04T23:40:41+00:00",
+   "runtime_s": 0.6,
+   "head_at_start": "d6807e244fddf52464f07156ef72eb332ba1dd91"
   }
  },
  "registration_commit": "56890bdc4ac086c700f129d9c913e6339bb56ced",
  "code_commit": "b4df871b881a490afec214c2ad1c7e2200e719e1",
- "git_head_at_run": "b687f20796b93e75d5115f76a6761fb0750183e4",
+ "git_head_at_run": "d6807e244fddf52464f07156ef72eb332ba1dd91",
  "python": "3.11.15",
  "numpy": "2.4.4",
  "platform": "Linux-6.18.44-fc-v70-x86_64-with-glibc2.39"

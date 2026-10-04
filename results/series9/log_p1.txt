@@ -72,3 +72,5 @@
 [23:36:42] R13|P1|fixed|K4-LAT done (3.3 s)
 [23:36:43] R13|P1|fixed|K4-ITA done (3.4 s)
 [23:36:44] p1 calibration: passing pairs []
+[23:40:40] === stage p1_vms
+[23:40:41] p1 VMS: H-P positive = False
