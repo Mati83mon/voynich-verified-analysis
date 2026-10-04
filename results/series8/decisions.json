@@ -1,0 +1,54 @@
+{
+ "conclusion_number": 2,
+ "conclusion": "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
+ "vd_applied_languages": [
+  "LAT",
+  "ITA",
+  "ARA"
+ ],
+ "hk2_applied_lists": [
+  "GLOSS",
+  "LAT-S",
+  "LAT-M",
+  "ITA-S",
+  "ITA-M",
+  "DEU-S",
+  "DEU-M",
+  "HEB-S",
+  "HEB-M",
+  "ARA-S"
+ ],
+ "candidates_V1_V7": [],
+ "astra_map": [
+  {
+   "warunek": "mechanizm znany (skończona przestrzeń kluczy, symulator)",
+   "Enigma MVUEH": "tak (Enigma)",
+   "ADFGVX 1918": "tak (ADFGVX)",
+   "VMS": "nie: rodzina Naibbe badana jako hipoteza; VD skalibrowany dla LAT, ITA, ARA; V1 na VMS: LAT=nie, ITA=nie, ARA=nie"
+  },
+  {
+   "warunek": "crib w znanym miejscu",
+   "Enigma MVUEH": "ROSENOW ROSENOW",
+   "ADFGVX 1918": "klucz z akt",
+   "VMS": "nie: H-K1 ODRZUCONA, H-K2 dodatnie: żadne"
+  },
+  {
+   "warunek": "weryfikator niezależny",
+   "Enigma MVUEH": "jednoznaczny tekst niemiecki",
+   "ADFGVX 1918": "dziennik HMS Canterbury",
+   "VMS": "nie: brak zapisu zewnętrznego; H-K3 nieliczony (żadne ℓ nie spełniło V1–V5)"
+  },
+  {
+   "warunek": "język tekstu jawnego znany",
+   "Enigma MVUEH": "niemiecki",
+   "ADFGVX 1918": "niemiecki",
+   "VMS": "nie: 5 kandydatów (LAT, ITA, DEU, HEB, ARA), żaden nie potwierdzony"
+  },
+  {
+   "warunek": "metadane (data, nadawca, sieć)",
+   "Enigma MVUEH": "tak",
+   "ADFGVX 1918": "tak",
+   "VMS": "częściowo: datowanie pergaminu i proweniencja, bez treści"
+  }
+ ]
+}

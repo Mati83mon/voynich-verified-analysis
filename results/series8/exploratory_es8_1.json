@@ -1,0 +1,36 @@
+{
+ "G_truth_test": {
+  "LAT": 0.4321572972702515,
+  "ITA": 1.1354543110773814,
+  "DEU": 1.0631792156384532,
+  "HEB": 0.3016731090777991,
+  "ARA": 0.5813128584768458
+ },
+ "JS_letters_lm_vs_plaintext": {
+  "LAT": 0.05583341040334466,
+  "ITA": 0.017738839298109214,
+  "DEU": 0.06935471866360128,
+  "HEB": 0.02398394341444235,
+  "ARA": 0.04276515630335439
+ },
+ "oracle": {
+  "K4|DEU|1": {
+   "label": "R12|A|cal-K4|DEU|1",
+   "objective_found": -382615.4824529218,
+   "objective_oracle": -388229.6269586219,
+   "search_problem": false,
+   "token_share_with_true_morph_count": 0.9660848662207357,
+   "unit_agreement_found_vs_oracle_token_weighted": 0.1854692986942143,
+   "CER_test_recomputed": 0.809058912260119
+  },
+  "K5|HEB|3": {
+   "label": "R12|A|cal-K5|HEB|3",
+   "objective_found": -382647.54908448935,
+   "objective_oracle": -382142.3107476223,
+   "search_problem": true,
+   "token_share_with_true_morph_count": 0.988816889632107,
+   "unit_agreement_found_vs_oracle_token_weighted": 0.46394793043831994,
+   "CER_test_recomputed": 0.5397694042944273
+  }
+ }
+}

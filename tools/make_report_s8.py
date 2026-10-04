@@ -42,10 +42,15 @@ def part_a_cal(cal: dict) -> list[str]:
     for lang, c in pl.items():
         L.append(f"| {LANG_PL[lang]} | {f(c['a_recovery'])} | {f(c['min_G_true_success'])} | {f(c['max_G_null'])} | "
                  f"{f(c['b_separation'])} | {f(c['tau'])} | {f(c['passes'])} | {f(c['applied_to_vms'])} |")
-    L += ["", "### Przebiegi zerowe (G_TEST)", "", "| język | przebieg zerowy | G_TEST |", "|---|---|---|"]
+    L += ["", "### Przebiegi zerowe (G_TEST)", "",
+          "BANANA-V — losowe tokeny o długościach i rozkładzie glifów VMS; NAT — niezaszyfrowany tekst jawny kalibracji "
+          "jako tokeny; NAI-R, NAI-L — Naibbe łaciny (zerowe dla ℓ ≠ LAT); WL-Kx-ℓ′ — szyfr Kx innego języka ℓ′; "
+          "SCR-Kx — szyfr Kx języka ℓ dekodowany modelem z literami przetasowanymi w słowach (G pod tym modelem).", "",
+          "| język | przebieg zerowy | G_TEST |", "|---|---|---|"]
     for lang, c in pl.items():
         for k, g in sorted(c["null_G"].items(), key=lambda kv: -kv[1]):
-            L.append(f"| {LANG_PL[lang]} | {k} | {f(g)} |")
+            what, _, seed = k.rpartition("|")
+            L.append(f"| {LANG_PL[lang]} | {what} (ziarno {seed}) | {f(g)} |")
     pos = [r for r in cal["runs"] if r["kind"] == "pos"]
     if pos:
         L += ["", "Opisowo (dodatnie): Naibbe łaciny z LM łaciny — " +
@@ -105,7 +110,8 @@ def part_b(cr: dict) -> list[str]:
         L.append(f"| {name} | {units} | {f(d['M_ZL3b'])} | {f(d['p_ZL3b'], 4)} | {f(d['p_holm'], 4)} | {f(d['M_IT2a'])} | "
                  f"{f(d['p_IT2a'], 4)} | {f(d['positive'])} |")
     L += ["", "### H-K3 — criby w odszyfrowaniu VD", "",
-          (cr["H-K3"]["note"] if not cr["H-K3"]["computed"] else json.dumps(cr["H-K3"]["results"], ensure_ascii=False)), ""]
+          ("Nieliczony: żaden język nie spełnił V1–V5 (R12 §4.4)." if not cr["H-K3"]["computed"]
+           else json.dumps(cr["H-K3"]["results"], ensure_ascii=False)), ""]
     return L
 
 
@@ -125,7 +131,7 @@ def main() -> None:
     L = ["# Seria 8 (rejestracja R12) — podsumowanie liczbowe", "",
          f"Rejestracja `{man['registration_commit'][:7]}`, kod `{man['code_commit'][:7]}`; etapy: " +
          ", ".join(f"{k} {v['runtime_s']} s (HEAD na starcie `{v['head_at_start'][:7]}`)" for k, v in man["stages"].items()) +
-         ".", "", f"**Wniosek {dec['conclusion_number']}: „{dec['conclusion']}”.**", ""]
+         ".", ""] + [f"Uwaga: {n}" for n in man.get("notes", [])] + ["", f"**Wniosek {dec['conclusion_number']}: „{dec['conclusion']}”.**", ""]
     L += part_a_cal(cal) + part_a_vms(vms) + part_b(cr) + astra(dec)
     (S8 / "SUMMARY_S8.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("wrote", S8 / "SUMMARY_S8.md")
