@@ -6,6 +6,7 @@
     python -m analysis.run_series9 --stage quire_train             # plan 5: quire split + series-1 pipeline, TRAIN
     python -m analysis.run_series9 --stage quire_test              # plan 5: TEST (requires committed quire_train)
     python -m analysis.run_series9 --stage units_3a                # plan 3a: morph counts per unit inventory
+    python -m analysis.run_series9 --stage report                  # decision (R13 §E), predictions, SUMMARY_S9.md
     python -m analysis.run_series9 --all [--workers 2]             # every stage, in order
 
 Gate: the commit that introduced R13_SERIES9.md must be a strict ancestor of the commit that added this file; the
@@ -36,7 +37,7 @@ from analysis.run_all import git, log  # noqa: E402
 PREREG = ROOT / "R13_SERIES9.md"
 OUT = RESULTS / "series9"
 CACHE = OUT / "cache"
-STAGES = ("audit", "p1_cal", "p1_vms", "quire_train", "quire_test", "units_3a")
+STAGES = ("audit", "p1_cal", "p1_vms", "quire_train", "quire_test", "units_3a", "report")
 
 
 def check_gate() -> dict:
@@ -326,6 +327,153 @@ def stage_units_3a(workers: int) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------------
+# decision (R13 §E), predictions (R13 §A.4, §B.3, §C.3, §D.3, D2 (v)) and the Astra map
+# ------------------------------------------------------------------------------------------------------------------
+CONCLUSIONS = {3: "Kandydacka hipoteza odszyfrowania przeszła wszystkie wcześniej zarejestrowane kontrole",
+               2: "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
+               1: "Metoda nie przeszła kalibracji — nie stosujemy jej do VMS"}
+
+
+def _v(x, d=3):
+    from tools.make_report_s2 import f
+    return f(x, d)
+
+
+def stage_report(workers: int) -> dict:
+    for rel, what in (("results/series9/p1_vms.json", "plan 1 VMS"), ("results/series9/quire/test/summary.json",
+                                                                         "plan 5 TEST"),
+                      ("results/series9/units_3a.json", "plan 3a")):
+        require_committed(rel, what)
+    a = R8.load(OUT / "lm_audit.json")
+    p1c = R8.load(OUT / "p1_calibration.json")["evaluation"]
+    p1v = R8.load(OUT / "p1_vms.json")
+    q = R8.load(QUIRE_DIR / "test" / "summary.json")
+    u = R8.load(OUT / "units_3a.json")["gate"]
+    s1 = R8.load(RESULTS / "test" / "decisions.json")
+    qd = R8.load(QUIRE_DIR / "test" / "decisions.json")
+    # ---- conclusion
+    cand_a = [m for m, v in a["vms"].items() if v.get("candidate")]
+    applied = {"LM audit (m5)": [m for m, v in a["vms"].items() if v["applied"]],
+               "plan 1": ["|".join(x) for x in p1c["passing_pairs"]] if p1v["evaluation"]["applied"] else [],
+               "plan 5": ["series-1 pipeline on the quire split"], "plan 3b": u["opened"]}
+    if cand_a:
+        num, reason = 3, f"Kandydat z audytu LM: {cand_a}."
+    elif any(applied.values()):
+        num = 2
+        reason = ("Metody zastosowane do VMS po zaliczonej kalibracji: "
+                  + "; ".join(f"{k}: {', '.join(v)}" for k, v in applied.items() if v)
+                  + ". Żaden kandydat nie spełnił kryteriów V (A.3 ze strażnikiem); 3b i dekoder polialfabetyczny "
+                  + "nieuruchamiane (bramka 3a / brak dodatniej H-P).")
+    else:
+        num, reason = 1, "Żadna metoda serii 9 nie zaliczyła kalibracji."
+    if u["opened"]:
+        raise RuntimeError("gate 3a opened: stage 3b must be implemented (as a deviation) before the report")
+    if p1v["evaluation"].get("H-P_positive"):
+        raise RuntimeError("H-P positive: the polyalphabetic decoder (R13 §B.3) must run before the report")
+    # ---- predictions
+    m1 = a["m1_m2"]
+    H = lambda m, t: m1[m]["texts"][t]["H_bits_per_symbol"]  # noqa: E731
+    dH = {(m, t): H("LAT-P", t) - H(m, t) for m in ("LAT-D", "LAT-DM") for t in ("HM", "HU")}
+    ok1 = all(v >= 0.2 for v in dH.values()) and H("LAT-D", "GA") <= H("LAT-P", "GA")
+    worst = {}
+    for m in ("LAT-P", "LAT-D", "LAT-DM"):
+        cer = {t: sum(r["CER_test"] for r in a["m3"] if r.get("computed") and r["model"] == m and r["text"] == t)
+               for t in ("GA", "HM", "HU")}
+        worst[m] = max(cer, key=cer.get)
+    ita_ok = H("ITA-D", "IM") < H("ITA-V", "IM") and H("ITA-V", "PAR") < H("ITA-D", "PAR")
+    deu = {t: abs(H("DEU-0-15", t) - H("DEU-0", t)) for t in ("DEU-T", "DM15")} if m1["DEU-0-15"]["built"] else None
+    v1 = {m: v["evaluation"]["V1"] for m, v in a["vms"].items() if v["applied"]}
+    cal = a["calibration"]
+    det = p1c["detections"]
+    fixed_ok = {k: v["passes"] for k, v in p1c["per_pair"].items()}
+    w_pass = any(v["passes"] for k, v in p1c["per_pair"].items() if k.startswith("W|"))
+    fm = {}
+    for r in R8.load(OUT / "p1_calibration.json")["rows"]:
+        if r["kind"] == "cipher":
+            fm.setdefault(r["cipher"], []).extend(x["C"]["F"] for x in r["reps"])
+    f_mono = (min(fm["C-MONO"]), max(fm["C-MONO"]))
+    f_poly = max(max(fm[c]) for c in ("C-VIG-3", "C-VIG-7", "C-VIG-13", "C-VIG-26"))
+    f_vms = {k: d["F"] for k, d in p1v["descriptive"].items() if k.endswith("|U1")}
+    cmp_ = q["comparison"]["per_hypothesis"]
+    acc = lambda d: d["H11"]["detail"]["accuracy"] - d["H11"]["detail"]["random_mean"]  # noqa: E731
+    preds = [
+        {"prediction": "(m1) LAT-D i LAT-DM: H niższa niż LAT-P na HM i HU o ≥ 0,2 bit; na GA LAT-D ≤ LAT-P",
+         "result": "; ".join(f"{m} {t}: ΔH = {_v(x)}" for (m, t), x in dH.items())
+                   + f"; GA: LAT-D {_v(H('LAT-D', 'GA'))} vs LAT-P {_v(H('LAT-P', 'GA'))}",
+         "verdict": "trafna" if ok1 else "częściowo trafna" if any(v >= 0.2 for v in dH.values()) else "chybiona"},
+        {"prediction": "(m3) dla każdego modelu najgorzej odzyskiwany jest HM",
+         "result": ", ".join(f"{m}: {t}" for m, t in worst.items()),
+         "verdict": "trafna" if all(t == "HM" for t in worst.values()) else
+                    "częściowo trafna" if any(t == "HM" for t in worst.values()) else "chybiona"},
+        {"prediction": "(m4) LAT-D zalicza kalibrację; LAT-DM niepewne",
+         "result": f"LAT-D: {_v(cal['LAT-D']['passes'])} (τ = {_v(cal['LAT-D']['tau'])}); LAT-DM: {_v(cal['LAT-DM']['passes'])}",
+         "verdict": "trafna (LAT-D); LAT-DM bez prognozy rozstrzygającej" if cal["LAT-D"]["passes"] else "chybiona"},
+        {"prediction": "(m5) V1 niespełnione dla każdego nowego modelu; wniosek 2 bez zmian",
+         "result": ", ".join(f"{m}: V1 {_v(x)}" for m, x in v1.items()) or "żaden model nie trafił na VMS",
+         "verdict": "trafna" if not any(v1.values()) else "chybiona"},
+        {"prediction": "ITA: ITA-D niższa H na IM, ITA-V niższa na Paradiso; DEU-0-15: |ΔH| < 0,1",
+         "result": f"IM: ITA-D {_v(H('ITA-D', 'IM'))} vs ITA-V {_v(H('ITA-V', 'IM'))}; Paradiso: ITA-V {_v(H('ITA-V', 'PAR'))}"
+                   f" vs ITA-D {_v(H('ITA-D', 'PAR'))}; DEU |ΔH|: "
+                   + (", ".join(f"{t} {_v(x)}" for t, x in deu.items()) if deu else "model nie zbudowany"),
+         "verdict": "trafna" if ita_ok and deu and all(x < 0.1 for x in deu.values()) else "częściowo trafna"},
+        {"prediction": "(D2 v) wariant W nie zaliczy kalibracji (C-ALB-W w ARA: okres 41 > 30)",
+         "result": f"C-ALB-W (W): {det['W']['C-ALB-W']}; pary W zaliczone: {_v(w_pass)}",
+         "verdict": "trafna" if not w_pass and det["W"]["C-ALB-W"]["ARA"] < 18 else "chybiona"},
+        {"prediction": "(B.3) H-P niedodatnia w obu wariantach; dekoder nieuruchamiany",
+         "result": f"zastosowany do VMS: {_v(p1v['evaluation']['applied'])}; H-P dodatnia: "
+                   f"{_v(p1v['evaluation']['H-P_positive'])}; pary zaliczone: {p1c['passing_pairs']}",
+         "verdict": "trafna" if not p1v["evaluation"]["H-P_positive"] else "chybiona"},
+        {"prediction": "(B.3) F VMS w zakresie tekstów jawnych/C-MONO, wyraźnie powyżej szyfrów polialfabetycznych",
+         "result": f"F VMS (U1): " + ", ".join(f"{k} {_v(x)}" for k, x in f_vms.items())
+                   + f"; C-MONO (wszystkie języki) {_v(f_mono[0])}–{_v(f_mono[1])}; max C-VIG {_v(f_poly)}",
+         "verdict": ("trafna" if all(f_mono[0] <= x <= f_mono[1] for x in f_vms.values()) else
+                     "częściowo trafna (powyżej polialfabetu, poza zakresem C-MONO)" if all(x > f_poly for x in f_vms.values())
+                     else "chybiona")},
+        {"prediction": "(C.3) H1b, H1c, H12b replikują (dodatnie)",
+         "result": ", ".join(f"{h}: {'dodatnia' if cmp_[h]['quire_positive'] else 'niedodatnia'}" for h in ("H1b", "H1c", "H12b")),
+         "verdict": "trafna" if all(cmp_[h]["quire_positive"] for h in ("H1b", "H1c", "H12b")) else
+                    "częściowo trafna" if any(cmp_[h]["quire_positive"] for h in ("H1b", "H1c", "H12b")) else "chybiona"},
+        {"prediction": "(C.3) H11 słabsza trafność, możliwa zmiana na niedodatnią",
+         "result": f"przewaga trafności nad losową: seria 1 {_v(acc(s1))}, składki {_v(acc(qd))}; "
+                   f"decyzja: {'dodatnia' if cmp_['H11']['quire_positive'] else 'niedodatnia'}",
+         "verdict": "trafna" if acc(qd) < acc(s1) else "chybiona"},
+        {"prediction": "(C.3) H1a, H4, H12a — te same kategorie co w serii 1",
+         "result": ", ".join(f"{h}: {'replikuje' if cmp_[h]['replicates'] else 'zmiana'}" for h in ("H1a", "H4", "H12a")),
+         "verdict": "trafna" if all(cmp_[h]["replicates"] for h in ("H1a", "H4", "H12a")) else
+                    "częściowo trafna" if any(cmp_[h]["replicates"] for h in ("H1a", "H4", "H12a")) else "chybiona"},
+        {"prediction": "(D.3) bramka 3a nieotwarta dla żadnego inwentarza (VMS > 1200 morfów); 3b nieuruchomiony",
+         "result": "; ".join(f"{inv}: VMS {v['vms']['VMS-ZL3b']}/{v['vms']['VMS-IT2a']}, limit {_v(v['limit'], 1)}"
+                             for inv, v in u["per_inventory"].items()),
+         "verdict": ("trafna" if not u["opened"] and all(min(v["vms"].values()) > 1200 for v in u["per_inventory"].values())
+                     else "częściowo trafna (bramka nieotwarta, ale VMS ≤ 1200 morfów)" if not u["opened"] else "chybiona")},
+        {"prediction": "(E) wniosek 2", "result": f"wniosek {num}", "verdict": "trafna" if num == 2 else "chybiona"},
+    ]
+    lat_d = a["vms"].get("LAT-D", {})
+    astra = [
+        {"warunek": "mechanizm znany (skończona przestrzeń kluczy, symulator)", "Enigma MVUEH": "tak (Enigma)",
+         "ADFGVX 1918": "tak (ADFGVX)",
+         "VMS": "nie: Naibbe (VD) — z nowym modelem LAT-D V1 " + (_v(lat_d["evaluation"]["V1"]) if lat_d.get("applied") else "—")
+                + f"; polialfabet okresowy (p ≤ 30): H-P dodatnia {_v(p1v['evaluation']['H-P_positive'])}; "
+                + f"inne jednostki: bramka 3a otwarta dla {u['opened'] or 'żadnego'}"},
+        {"warunek": "crib w znanym miejscu", "Enigma MVUEH": "ROSENOW ROSENOW", "ADFGVX 1918": "klucz z akt",
+         "VMS": "nie: seria 9 nie dodała cribów (H-K1 odrzucona, H-K2 0/20 w serii 8)"},
+        {"warunek": "weryfikator niezależny", "Enigma MVUEH": "jednoznaczny tekst niemiecki",
+         "ADFGVX 1918": "dziennik HMS Canterbury", "VMS": "nie: brak zapisu zewnętrznego; H-K3 nieliczony"},
+        {"warunek": "język tekstu jawnego znany", "Enigma MVUEH": "niemiecki", "ADFGVX 1918": "niemiecki",
+         "VMS": "nie: model łaciny średniowiecznej (LAT-D) nie zmienił wyniku; tekst medyczno-scholastyczny HM "
+                "nieodzyskiwany przez VD przy żadnym modelu (ślepa plamka)"},
+        {"warunek": "metadane (data, nadawca, sieć)", "Enigma MVUEH": "tak", "ADFGVX 1918": "tak",
+         "VMS": "częściowo: datowanie pergaminu, proweniencja, składki — bez treści"},
+    ]
+    out = {"conclusion_number": num, "conclusion": CONCLUSIONS[num], "reason": reason, "applied_to_vms": applied,
+           "candidates": cand_a, "predictions": preds, "astra_map": astra}
+    R8.dump(OUT / "decisions.json", out)
+    import subprocess
+    subprocess.run([sys.executable, "-m", "tools.make_report_s9"], cwd=ROOT, check=True)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=STAGES)
@@ -349,7 +497,7 @@ def main() -> None:
         if st != "audit":
             require_audit_committed()
         {"audit": stage_audit, "p1_cal": stage_p1_cal, "p1_vms": stage_p1_vms, "quire_train": stage_quire_train,
-         "quire_test": stage_quire_test, "units_3a": stage_units_3a}[st](a.workers)
+         "quire_test": stage_quire_test, "units_3a": stage_units_3a, "report": stage_report}[st](a.workers)
         entry = {"finished_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                  "runtime_s": round(time.time() - t0, 1), "head_at_start": head}
         if st in man["stages"]:

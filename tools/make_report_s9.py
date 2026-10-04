@@ -118,7 +118,115 @@ def section_a(a: dict) -> list[str]:
     return L + [""]
 
 
-SECTIONS = {"A": ("lm_audit.json", section_a)}
+def section_b(_: dict) -> list[str]:
+    cal = load("p1_calibration.json")
+    ev = cal["evaluation"]
+    det = ev["detections"]
+    langs = ("LAT", "ITA", "DEU", "HEB", "ARA")
+    L = ["## B. Plan 1 — szyfr polialfabetyczny (okresowość IC kolumn)", "",
+         "### Kalibracja (20 replik na szyfr i język; wykrycie = p < 0,01, 200 replik zerowych)", "",
+         "Liczba wykryć / 20. Wymagane: wariant C — C-VIG-{3, 7, 13, 26} ≥ 18/20 w każdym języku; wariant W — C-ALB-W "
+         "≥ 18/20 w każdym języku; C-MONO ≤ 1/20; 0 wykryć na przebiegach zerowych stałych. C-ALB-n, C-ALB-IRR i C-VIG-p-X "
+         "— zasięg mocy (ślepe plamki), nie kryterium.", "",
+         "| szyfr | wariant | " + " | ".join(langs) + " |", "|---|---|" + "---|" * len(langs)]
+    for v in ("C", "W"):
+        for c, per in det[v].items():
+            L.append(f"| {c} | {v} | " + " | ".join(str(per.get(lg, "—")) for lg in langs) + " |")
+    L += ["", "| para (wariant, jednostki) | moc | fałszywie dodatnie C-MONO | wykrycia na zerowych stałych | zalicza |",
+          "|---|---|---|---|---|"]
+    for k, pp in ev["per_pair"].items():
+        L.append(f"| {k} | {f(pp['power_ok'])} | {f(pp['fp_ok'])} | {pp['fixed_null_detections']} | {f(pp['passes'])} |")
+    L += ["", "p-wartości przebiegów zerowych stałych (wariant|jednostki):", "",
+          "| tekst | " + " | ".join(ev["per_pair"]) + " |", "|---|" + "---|" * len(ev["per_pair"])]
+    for t in next(iter(ev["per_pair"].values()))["fixed_null_p"]:
+        L.append(f"| {t} | " + " | ".join(f(pp["fixed_null_p"][t], 4) for pp in ev["per_pair"].values()) + " |")
+    fm = {}
+    for r in cal["rows"]:
+        if r["kind"] == "cipher" and r["cipher"] in ("C-MONO", "C-VIG-7", "C-ALB-W"):
+            fm.setdefault(r["cipher"], {})[r["lang"]] = median(x["C"]["F"] for x in r["reps"])
+    L += ["", "Znormalizowane IC F = IC·A (mediana 20 replik, wariant C nie wpływa na F): " + "; ".join(
+        f"{c}: " + ", ".join(f"{lg} {f(v)}" for lg, v in per.items()) for c, per in fm.items()) + ".",
+          "", f"Pary zaliczone: {', '.join('|'.join(x) for x in ev['passing_pairs']) or 'żadna'}.", ""]
+    vm = load("p1_vms.json")
+    e = vm["evaluation"]
+    L += ["### VMS", ""]
+    if not e["applied"]:
+        L.append("Test nie zastosowany do VMS (żadna para nie zaliczyła kalibracji).")
+    else:
+        L += ["| para | p ZL3b | p Holm ZL3b | p IT2a | H-P dodatnia |", "|---|---|---|---|---|"]
+        for k, pp in e["pairs"].items():
+            L.append(f"| {k} | {f(pp['p_ZL3b'], 4)} | {f(pp['p_Holm_ZL3b'], 4)} | {f(pp['p_IT2a'], 4)} | {f(pp['positive'])} |")
+        L += ["", f"**H-P dodatnia: {f(e['H-P_positive'])}.**"]
+    L += ["", "Opis VMS TEST (bez p-wartości dla par niezaliczonych):", "",
+          "| tekst | A | N | F | D (C) / p* | D (W) / p* | TTR | udział 20 typów | Kasiski max (p) |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for k, d in vm["descriptive"].items():
+        ks = d["kasiski"]
+        L.append(f"| {k} | {d['A']} | {d['N']} | {f(d['F'])} | {f(d['D']['C'], 4)} / {d['p_at_max']['C']} | "
+                 f"{f(d['D']['W'], 4)} / {d['p_at_max']['W']} | {f(d['type_token_ratio'])} | {f(d['top20_share'])} | "
+                 f"{f(ks.get('K_max'))} ({ks.get('K_argmax', '—')}) |")
+    return L + [""]
+
+
+def section_c(_: dict) -> list[str]:
+    tr = load("quire/train/summary.json")
+    te = load("quire/test/summary.json")
+    qs = te["split"]
+    cmp_ = te["comparison"]
+    L = ["## C. Plan 5 — podział po składkach", "",
+         f"Składki TRAIN: {', '.join(qs['quires_train'])}; TEST: {', '.join(qs['quires_test'])}; udział tokenów TRAIN "
+         f"{f(qs['train_share'])} (`data/split/quire_split.json`). Etap TRAIN: {', '.join(tr['split']['quires_train'])} "
+         "(ten sam podział).", "",
+         "| hipoteza | seria 1 (podział po foliach) | podział po składkach | replikacja | w centrum |", "|---|---|---|---|---|"]
+    for h, v in cmp_["per_hypothesis"].items():
+        L.append(f"| {h} | {'dodatnia' if v['series1_positive'] else 'niedodatnia'} | "
+                 f"{'dodatnia' if v['quire_positive'] else 'niedodatnia'} | {f(v['replicates'])} | {f(v['central'])} |")
+    L += ["", f"Hipotezy w centrum: replikacja {cmp_['central_replicated']}/{cmp_['central_n']}.", "",
+          "H10 (prawa Stalneckera) — specyficzne dla VMS: " + "; ".join(
+              f"{law}: seria 1 {f(v['series1'])}, składki {f(v['quire'])}" for law, v in cmp_["H10_specific_to_VMS"].items()) +
+          ".", "", "H2 (efekt niewyjaśniony przez opublikowany Naibbe): " + "; ".join(
+              f"{h}: seria 1 {f(v['series1'])}, składki {f(v['quire'])}" for h, v in cmp_["H2_unexplained_by_Naibbe"].items()) +
+          ".", ""]
+    return L
+
+
+def section_d(u: dict) -> list[str]:
+    g = u["gate"]
+    L = ["## D. Plan 3 — inne jednostki niż glif EVA (etap 3a, bramka)", "",
+         "Liczba morfów MDL (|U| + |P| + |S|) na TRAIN; bramka: VMS (ZL3b i IT2a) ≤ 1,2 × maksimum szyfrogramów.", "",
+         "| inwentarz | " + " | ".join(next(iter(g["per_inventory"].values()))["cal"]) +
+         " | max szyfrów | limit | VMS ZL3b | VMS IT2a | VMS / max | otwiera 3b |",
+         "|---|" + "---|" * (len(next(iter(g["per_inventory"].values()))["cal"]) + 6)]
+    for inv, v in g["per_inventory"].items():
+        L.append(f"| {inv} | " + " | ".join(str(n) for n in v["cal"].values()) + f" | {v['cal_max']} | {f(v['limit'], 1)} | "
+                 f"{v['vms']['VMS-ZL3b']} | {v['vms']['VMS-IT2a']} | "
+                 f"{f(v['ratio_vms_to_cal_max']['VMS-ZL3b'])} / {f(v['ratio_vms_to_cal_max']['VMS-IT2a'])} | {f(v['opens'])} |")
+    L += ["", "| tekst | inwentarz | tokeny | typy | jednostek | U | P | S | udział typów dzielonych |",
+          "|---|---|---|---|---|---|---|---|---|"]
+    for r in u["rows"]:
+        lx = r["lexicon"]
+        L.append(f"| {r['text']} | {r['inventory']} | {r['n_tokens']} | {r['n_types']} | {r['A_units']} | {lx['U']} | "
+                 f"{lx['P']} | {lx['S']} | {f(r['split_share_types'])} |")
+    L += ["", f"**Bramka otwarta dla: {', '.join(g['opened']) or 'żadnego inwentarza'}** — etap 3b "
+          f"{'do uruchomienia' if g['opened'] else 'nieuruchamiany'}.", ""]
+    return L
+
+
+def section_e(d: dict) -> list[str]:
+    L = ["## E. Decyzja serii 9 (reguła R13 §E)", "", f"**Wniosek {d['conclusion_number']}: „{d['conclusion']}”.**", "",
+         d["reason"], "", "### Prognozy zapisane przed obliczeniem a wyniki", "",
+         "| # | prognoza (R13) | wynik (z JSON) | werdykt |", "|---|---|---|---|"]
+    for i, p in enumerate(d["predictions"], 1):
+        L.append(f"| {i} | {p['prediction']} | {p['result']} | {p['verdict']} |")
+    L += ["", "### Mapa warunków „Astra”", "", "| warunek | Enigma MVUEH | ADFGVX 1918 | VMS po serii 9 |", "|---|---|---|---|"]
+    for r in d["astra_map"]:
+        L.append(f"| {r['warunek']} | {r['Enigma MVUEH']} | {r['ADFGVX 1918']} | {r['VMS']} |")
+    return L + [""]
+
+
+SECTIONS = {"A": ("lm_audit.json", section_a), "B": ("p1_calibration.json", section_b),
+            "C": ("quire/test/summary.json", section_c), "D": ("units_3a.json", section_d),
+            "E": ("decisions.json", section_e)}
 
 
 def main() -> None:
@@ -127,6 +235,11 @@ def main() -> None:
     a = ap.parse_args()
     keys = [k for k in a.sections.split(",") if k]
     L = ["# Seria 9 (rejestracja R13) — podsumowanie liczbowe", ""]
+    if (S9 / "manifest.json").exists():
+        man = load("manifest.json")
+        L += [f"Rejestracja `{man['registration_commit'][:7]}`, kod `{man['code_commit'][:7]}`; etapy: " + ", ".join(
+            f"{k} {v['runtime_s']} s (HEAD na starcie `{v['head_at_start'][:7]}`)" for k, v in man["stages"].items()) + ".",
+              ""]
     if set(keys) != set(SECTIONS):
         L += [f"**Raport cząstkowy** (sekcje: {', '.join(keys)}); pozostałe etapy jeszcze nieobliczone.", ""]
     for k in keys:
