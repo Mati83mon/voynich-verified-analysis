@@ -195,7 +195,8 @@ def section_c(_: dict) -> list[str]:
         for k in keys[h]:
             x = dd[k]
             vals.append(f"{k} = " + (f"[{f(x[0])}; {f(x[1])}]" if isinstance(x, list) else f(x)))
-        return ", ".join(vals) + f"; p_Holm = {f(d[h]['p_holm'], 4)}"
+        return (", ".join(vals) + f"; p_Holm = {f(d[h]['p_holm'], 4)}; kryterium efektu {f(d[h]['effect_criterion'])}, "
+                f"kontrola ujemna {f(d[h]['negative_control_ok'])}")
     L += ["", "Wielkości efektów hipotez w centrum (seria 1 → podział po składkach):", "",
           "| hipoteza | seria 1 | składki |", "|---|---|---|"]
     for h in keys:
