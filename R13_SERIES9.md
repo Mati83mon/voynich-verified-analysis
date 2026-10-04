@@ -196,3 +196,22 @@ Prognoza: bramka nieotwarta dla żadnego inwentarza (VMS > 1200 morfów); 3b nie
 A: ≈ 90 przebiegów VD (≈ 4,5 h CPU) + pomiary; B: ≈ 0,3 h; C: ≈ 0,2 h; D.2: ≈ 0,3 h; D.3 (warunkowo): ≈ 3 h. Zmiany liczby
 iteracji, replik i restartów tylko jako odchylenie przed obliczeniem, którego dotyczą, jednakowo dla VMS i kontroli.
 Limit sesji: po każdym etapie commit i cache; wznowienie sprawdzane przeliczeniem jednego przebiegu.
+
+---
+
+## Odchylenia
+
+**D1 (2026-10-04, przed jakimkolwiek pomiarem serii 9; tylko liczności strukturalne, bez H, G, CER).**
+(i) Korekta liczb materiału podanych w `PLAN_S9.md` (Faza 0.5): łacińska część `lines.tsv` zawiera **29** rękopisów
+(wszystkie z `included = 1` w `manuscripts.csv`; 8 dalszych łacińskich ma `included = 0` „not prose” i nie ma ich w
+`lines.tsv`), 85 662 surowe tokeny = 81 975 słów po normalizacji R11; `med = 1` ma **8** rękopisów (nie 7), `Schol.` — 3.
+Liczba „33 rękopisy” w PLAN_S9 była błędna. Definicje modeli (reguły §A.1) bez zmian; wynikające z nich zbiory:
+LAT-D = 22 rękopisy (259 550 liter), LAT-DM = 7 (89 961 liter), HM = 43 475 liter, HU = 43 046 liter, ITA-D = 6 rękopisów
+(43 667 liter), IM = 24 507 liter, DEU-0-15 = 520 260 liter (≥ 50 000 → budowany), DM15 = 509 427 liter (≥ 20 000 →
+liczony). Szyfrogramy (m3) HM/HU: TEST = 9 289 / 9 082 tokenów (K4) i 9 411 / 9 035 (K5) — ≥ 5000, liczone.
+(ii) Doprecyzowania implementacyjne (nie zmieniają reguł): parzystość rękopisów niemieckich = indeks na posortowanej liście
+identyfikatorów (jak model DEU-0 serii 8), więc DEU-0-15 ⊂ DEU-0, a DM15 i tekst DEU-T pochodzą z rękopisów
+nieparzystych (żaden model DEU ich nie widzi; DM15 i DEU-T częściowo się pokrywają). Modele LAT-P, ITA-V, DEU-0, HEB-S8,
+ARA-S8 są identyczne z modelami serii 8 (`lm_s8`). SCR dla nowych modeli: litery tasowane w obrębie słów korpusu danego
+modelu, ziarno `R13|SCR|<model>`. H liczone na tym samym strumieniu co G (kawałki 60 liter z separatorem; separatory wchodzą
+do N). Ziarna H-K3 (V6) dla nowych modeli: `R13|A|K3cal|…`, `R13|A|K3|<model>`.
