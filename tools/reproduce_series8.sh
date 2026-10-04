@@ -2,7 +2,7 @@
 # Series 8 (registration R12, R12_VERBOSE_CRIB.md): full reproduction in the registered order.
 # Needs: requirements.txt, a clean git tree. No network access is needed (all inputs are in data/ and third_party/).
 # Decoder runs and crib computations are cached in results/series8/cache/; delete that directory for a cold run
-# (about 8 CPU-hours on 2 cores).
+# (about 6 CPU-hours, i.e. about 3 hours on 2 cores).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 python -m tools.verify_data

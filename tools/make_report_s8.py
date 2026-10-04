@@ -93,7 +93,7 @@ def part_b(cr: dict) -> list[str]:
     L += ["", "Mapa mechanizmów (liczebniki porządkowe dni, 20 replik): " +
           "; ".join(f"{m}: S1 średnio {f(v['mean'])} [{f(v['min'])}; {f(v['max'])}]" for m, v in mm.items()) + ".",
           "", f"**Decyzja H-K1: {h1['decision']}.**", "",
-          "Etykiety powtarzające się na ≥ 2 znakach (ZL3b): " +
+          "Etykiety występujące przy ≥ 2 znakach (ZL3b; ×N = łączna liczba wystąpień przy wszystkich znakach): " +
           (", ".join(f"`{l}` ×{n}" for l, n in h1["ZL3b"]["recurring_labels"]) or "brak") + ".", "",
           "### H-K2 — izomorfy nazw znaków/miesięcy", "", "Kalibracja (strony syntetyczne, 20 replik):", "",
           "| lista | P1 (crib na 10 stronach, K1) | P2 (5 stron) | N1 (bez cribu) | B1-K2 | B1-K4 | zalicza |",

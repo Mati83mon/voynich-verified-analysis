@@ -214,14 +214,16 @@ odczytu”.** Szczegóły „co model wykrył / czego nie wykrył / czego nie wo
 ## Seria 8 (2026-10-04): dekoder szyfru rozwlekłego i criby z wnętrza manuskryptu (rejestracja R12, plik `R12_VERBOSE_CRIB.md`)
 
 Rejestracja (`3ff24b2`) przed kodem (`13b8955`) i obliczeniami; prototyp wykonalności na danych nierejestrowanych
-ujawniony w R12 §0 i `docs/s8_prototypes/`; odchylenia D1–D9 zapisane przed statystykami, których dotyczą; ES8-1 post hoc.
+ujawniony w R12 §0 i `docs/s8_prototypes/`; odchylenia D1–D8 zapisane przed obliczeniami rejestrowanymi (D2 ujawnia test
+dymny), D9 (równoważne, szybsze przeszukiwanie H-K2) — po kalibracji H-K2 dla 7 list, przed wynikami H-K2 na VMS; ES8-1
+post hoc. Kolejność rejestracja → kod jest w git; to, że R12 powstało przed napisaniem kodu, jest deklaracją.
 Liczby: [`results/series8/SUMMARY_S8.md`](results/series8/SUMMARY_S8.md); wnioski i mapa warunków „Astra”:
 [`results/series8/CONCLUSIONS_S8.md`](results/series8/CONCLUSIONS_S8.md); wyniki negatywne i zdarzenia:
 [`negative_results/`](negative_results/).
 
 | metoda | co zrobiono | wynik |
 |---|---|---|
-| A — dekoder szyfru rozwlekłego (token VMS → 1–2 litery, rodzina Naibbe) | segmentacja MDL ≤ 2 morfy + wyszukiwanie klucza z modelem języka bez spacji; kalibracja na Naibbe (K4) i uogólnionym K5 w 5 językach, 68 przebiegów zerowych | kalibracja zaliczona: łacina, włoski, arabski (CER 0,01–0,08 na TEST); niezaliczona: niemiecki (0/10), hebrajski (3/5); na VMS **G_TEST < 0 w 30/30 przebiegach** (V1: 0/3 języków); VMS wymaga ≈ 1500 morfów — 2,4–4,2 raza więcej niż szyfry kalibracyjne |
+| A — dekoder szyfru rozwlekłego (token VMS → 1–2 litery, rodzina Naibbe) | segmentacja MDL ≤ 2 morfy + wyszukiwanie klucza z modelem języka bez spacji; kalibracja na Naibbe (K4) i uogólnionym K5 w 5 językach, 68 przebiegów zerowych | kalibracja zaliczona: łacina, włoski, arabski (CER 0,01–0,08 na TEST); niezaliczona: niemiecki (0/10), hebrajski (3/5); Naibbe z regułami krawędzi (NAI-L) nieodzyskany; na VMS **G_TEST < 0 w 30/30 przebiegach** (V1: 0/3 języków); VMS wymaga ≈ 1500 morfów — 2,4–4,2 raza więcej niż szyfry kalibracyjne |
 | B — criby z wnętrza (etykiety zodiaku, nazwy znaków i miesięcy) | H-K1: etykiety jako stały kod dni; H-K2: izomorfy nazw w 10 listach (dopiski miesięcy, LAT, ITA, DEU, HEB, ARA) ze wspólnym kluczem; H-K3: criby w odszyfrowaniu | H-K1 **odrzucona** (S1 0,188 / 0,156, mniej niż zwykłe słowa); H-K2 **0/20** (p_Holm 1,0); H-K3 nieliczony (brak V1) |
 | mapa warunków „Astra” (Enigma MVUEH, ADFGVX 1918) | znany mechanizm, crib, weryfikator, język, metadane | VMS nie spełnia żadnego z trzech warunków kluczowych |
 
@@ -241,7 +243,8 @@ Liczby: [`results/series8/SUMMARY_S8.md`](results/series8/SUMMARY_S8.md); wniosk
   siatki; generatory D6 i D7 obciążone wadami implementacji; najważniejsze zielniki referencyjne niedostępne z tej sesji
   (pełna lista: `results/negative_findings.md`, N38; szczegóły: `negative_results/NEGATIVE_RESULTS_S7.md`).
 - Seria 8: parametry dekodera ustalone na prototypie (dane nierejestrowane); VMS poza skalibrowanym obszarem dekodera
-  (liczba morfów); niemiecki i hebrajski nietestowane; testy cribów ślepe na homofonię i szyfr rozwlekły; odczyty nazw
+  (liczba morfów, reguły krawędzi); niemiecki i hebrajski nietestowane; testy cribów ślepe na szyfr rozwlekły i częściowo
+na homofonię (0–12/20 wykryć); odczyty nazw
   miesięcy z literatury; kalibracja przerwana limitem sesji i wznowiona z cache (N45, `IMPLEMENTATION_ERRORS_S8.md`).
 
 ## Jak to jest zbudowane (chronologia w historii gita)
@@ -347,7 +350,7 @@ voynich-verified-analysis/
     │                            (JSON), cache/ (każdy przebieg), illustrations/ (pule, wektory cech, wyniki),
     │                            SUMMARY_S7.md, CONCLUSIONS_S7.md
     └── series8/                 seria 8: calibration, vms, cribs, decisions, exploratory_es8_1, manifest (JSON), cache/A
-                                 (każdy przebieg dekodera), cache/B (testy cribów), logi, SUMMARY_S8.md, CONCLUSIONS_S8.md
+                                 (każdy przebieg dekodera), cache/B (testy H-K2), logi, SUMMARY_S8.md, CONCLUSIONS_S8.md
 ```
 
 ## Odtworzenie
@@ -400,7 +403,8 @@ bash tools/reproduce_series7.sh              # calibrate (ok. 56 min) → struct
 
 # seria 8 — jedno polecenie (bramka: R12_VERBOSE_CRIB.md przed kodem w git; przebiegi w results/series8/cache/)
 bash tools/reproduce_series8.sh              # calibrate (110 przebiegów, ok. 2,5 h na 2 rdzeniach) → vms (21 min)
-                                             # → cribs (12 min) → raport; ES8-1: python -m methods.exploratory_s8
+                                             # → cribs (ok. 30 min od zera; 12 min z cache 7 list) → raport;
+                                             # ES8-1: python -m methods.exploratory_s8 (ok. 10 min)
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

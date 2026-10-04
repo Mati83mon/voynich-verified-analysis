@@ -431,3 +431,10 @@ liczone ponownie — deterministycznie).
   (zakończony 16:38:25), więc zapis poprzedza przebiegi zerowe i VMS.
 - **Przerwanie kalibracji** (limit sesji, ok. 15:15 UTC) i wznowienie z cache: IMPLEMENTATION_ERRORS_S8, I1.
 - **Prognozy §7:** chybione dla DEU (0/10 zamiast zaliczenia) i co do uzasadnienia dla HEB; pozostałe trafne (NS8-8).
+- **Po niezależnej weryfikacji faktów:** (1) §0.4 i nagłówek ES8-1 podają dla DEU w prototypie „3/4” / „3/4–4/5”; logi
+  prototypu (`docs/s8_prototypes/logs/p8*.jsonl`) dają w konfiguracji zarejestrowanej 2/3, w innych 1/5–3/4 (bez 4/5).
+  (2) D9: „po 27 min liczenia HEB-S i HEB-M” — z czasów plików wynika ok. 20 min (HEB-S) i ok. 17 min (HEB-M); 27 min to
+  czas CPU procesów roboczych (IMPLEMENTATION_ERRORS_S8, I2). (3) §1: NAI-R i NAI-L obcinane do całych akapitów, jak w R11 —
+  faktycznie 19 166 / 15 814 tokenów, nie 19 136 / 15 690. (4) §11: przebiegi zerowe zapisano w `calibration.json`
+  (pliku `nulls.json` nie ma). (5) Opisowa kontrola dodatnia NAI-L z LM łaciny dała G_TEST −0,073 < τ_LAT (NAI-R: 0,187).
+  Żadna z tych uwag nie zmienia decyzji.

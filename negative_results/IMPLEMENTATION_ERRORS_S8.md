@@ -15,11 +15,16 @@ opisuje to pole `notes` (dopisane ręcznie po obliczeniach).
 ### I2 — przeszukiwanie H-K2 zbyt wolne dla krótkich cribów (odchylenie D9; bez wpływu na liczby)
 
 Rekurencyjny branch-and-bound z łączeniem słowników potrzebował ≈ 0,05 s na statystykę dla list hebrajskich (≈ 80 000
-statystyk na listę w kalibracji). Wykryte po 27 min liczenia HEB-S i HEB-M w pierwszym przebiegu etapu `cribs` (18:23 UTC),
-przed jakimkolwiek wynikiem H-K2 na VMS; etap przerwany ręcznie. Zastąpione równoważnym przeszukiwaniem maksymalnej kliki
-z bitsetami (`CliqueIndex`, 1,3 s zamiast ≈ 50 s na replikę) — ta sama statystyka, te same derangementy i ziarna. Test
+statystyk na listę w kalibracji). Wykryte w pierwszym przebiegu etapu `cribs` (start 18:23 UTC; kalibracja H-K2 od 18:27),
+gdy HEB-S liczył się już ok. 20 min (start najwcześniej 18:34:28), a HEB-M ok. 17 min (start najwcześniej 18:37:58); procesy
+robocze miały wtedy 27 min czasu CPU, bo liczyły też wcześniejsze listy — w R12 D9 omyłkowo „27 min liczenia HEB-S i HEB-M”.
+Przed jakimkolwiek wynikiem H-K2 na VMS; etap przerwany ręcznie. Log pierwszego przebiegu nie został zachowany (nadpisany
+przez drugi). Zastąpione równoważnym przeszukiwaniem maksymalnej kliki z bitsetami (`CliqueIndex`; pomiar na jednej
+replice HEB-S, 999 derangementów, jeden proces: 1,3 s; w przebiegu rejestrowanym na 2 procesach 1,8–3,6 s na replikę,
+wcześniej ≈ 50 s) — ta sama statystyka, te same derangementy i ziarna. Test
 równoważności na losowych instancjach; ponowne przeliczenie kalibracji LAT-M dało wyniki identyczne z zapisanymi starą
-implementacją (wszystkie M i p). H-K1 przeliczone w drugim przebiegu deterministycznie (te same wartości S1: 0,188 / 0,156).
+implementacją (wszystkie M i p; potwierdzone też przez niezależną weryfikację). H-K1 przeliczone w drugim przebiegu
+deterministycznie (S1 0,188 / 0,156 — te same wartości widziałem w logu pierwszego przebiegu, który nie zachował się).
 
 ### I3 — test dymny kalibracji H-K2 przed obliczeniem rejestrowanym (odchylenie D2)
 
