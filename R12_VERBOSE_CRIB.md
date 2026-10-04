@@ -397,3 +397,15 @@ zerowych + ≤ 50 VMS (+ warunkowo V5/H-K3) ≈ 160 przebiegów ≈ 8 h CPU (2 p
 - **D7 (K5).** Pula morfów U przed losowaniem jest deduplikowana (rejestracja: „bez powtórzeń”); prototyp tego nie robił.
 - **D8 (H-K3).** Stan leksykonów MDL potrzebny do segmentacji tokenów spoza TRAIN odtwarzany deterministycznie (ponowne
   dopasowanie MDL z tym samym ziarnem); segmentacja typów TRAIN brana z zapisanego przebiegu (po kroku 5).
+
+## Analiza eksploracyjna ES8-1 (post hoc, poza rejestracją) — zapisana po obejrzeniu wyników kalibracji K4/K5 dla LAT, ITA, DEU i HEB (przed przebiegami zerowymi i przed jakimkolwiek przebiegiem na VMS)
+
+Powód: DEU 0/10 przebiegów z CER ≤ 0,20 (w prototypie na połówkach korpusu LM 3/4–4/5), HEB 3/5. ES8-1 **nie zmienia
+żadnej decyzji** (kalibracja DEU i HEB pozostaje niezaliczona, jeżeli tak wynika z §3.5). Liczę wyłącznie na danych
+kalibracyjnych (bez VMS):
+(i) G prawdziwego tekstu jawnego TEST pod LM_ℓ (bez spacji, jak §3.4) dla LAT, ITA, DEU, HEB, ARA — czy LM przewiduje
+    tekst jawny kalibracji;
+(ii) dla K4 DEU ziarno 1 i K5 HEB ziarno 3: cel_β=1 klucza-wyroczni (większościowa litera prawdy dla każdej jednostki przy
+    segmentacji VD) wobec celu klucza znalezionego — problem wyszukiwania (wyrocznia lepsza) czy modelu (wyrocznia gorsza);
+(iii) odległość Jensena-Shannona rozkładów liter: korpus LM_ℓ vs tekst jawny kalibracji ℓ.
+Wynik: `results/series8/exploratory_es8_1.json`.
