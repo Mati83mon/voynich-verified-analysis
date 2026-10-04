@@ -1,0 +1,115 @@
+{
+ "conclusion_number": 2,
+ "conclusion": "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
+ "reason": "Metody zastosowane do VMS po zaliczonej kalibracji: LM audit (m5): LAT-D; plan 5: series-1 pipeline on the quire split. Żaden kandydat nie spełnił kryteriów V (A.3 ze strażnikiem); 3b i dekoder polialfabetyczny nieuruchamiane (bramka 3a / brak dodatniej H-P).",
+ "applied_to_vms": {
+  "LM audit (m5)": [
+   "LAT-D"
+  ],
+  "plan 1": [],
+  "plan 5": [
+   "series-1 pipeline on the quire split"
+  ],
+  "plan 3b": []
+ },
+ "candidates": [],
+ "predictions": [
+  {
+   "prediction": "(m1) LAT-D i LAT-DM: H niższa niż LAT-P na HM i HU o ≥ 0,2 bit; na GA LAT-D ≤ LAT-P",
+   "result": "LAT-D HM: ΔH = 0,598; LAT-D HU: ΔH = 0,432; LAT-DM HM: ΔH = 0,481; LAT-DM HU: ΔH = 0,042; GA: LAT-D 3,511 vs LAT-P 3,590",
+   "verdict": "częściowo trafna"
+  },
+  {
+   "prediction": "(m3) dla każdego modelu najgorzej odzyskiwany jest HM",
+   "result": "LAT-P: HM, LAT-D: HM, LAT-DM: GA",
+   "verdict": "częściowo trafna"
+  },
+  {
+   "prediction": "(m4) LAT-D zalicza kalibrację; LAT-DM niepewne",
+   "result": "LAT-D: tak (τ = 0,275); LAT-DM: nie",
+   "verdict": "trafna (LAT-D); LAT-DM bez prognozy rozstrzygającej"
+  },
+  {
+   "prediction": "(m5) V1 niespełnione dla każdego nowego modelu; wniosek 2 bez zmian",
+   "result": "LAT-D: V1 nie",
+   "verdict": "trafna"
+  },
+  {
+   "prediction": "ITA: ITA-D niższa H na IM, ITA-V niższa na Paradiso; DEU-0-15: |ΔH| < 0,1",
+   "result": "IM: ITA-D 3,488 vs ITA-V 3,792; Paradiso: ITA-V 2,939 vs ITA-D 3,756; DEU |ΔH|: DEU-T 0,047, DM15 0,034",
+   "verdict": "trafna"
+  },
+  {
+   "prediction": "(D2 v) wariant W nie zaliczy kalibracji (C-ALB-W w ARA: okres 41 > 30)",
+   "result": "C-ALB-W (W): {'ARA': 20, 'DEU': 20, 'HEB': 20, 'ITA': 20, 'LAT': 20}; pary W zaliczone: nie",
+   "verdict": "chybiona"
+  },
+  {
+   "prediction": "(B.3) H-P niedodatnia w obu wariantach; dekoder nieuruchamiany",
+   "result": "zastosowany do VMS: nie; H-P dodatnia: nie; pary zaliczone: []",
+   "verdict": "trafna"
+  },
+  {
+   "prediction": "(B.3) F VMS w zakresie tekstów jawnych/C-MONO, wyraźnie powyżej szyfrów polialfabetycznych",
+   "result": "F VMS (U1): ZL3b|U1 1,912, IT2a|U1 1,608; C-MONO (5 języków, 100 replik) 1,516–2,666; C-VIG-p (5 języków) 1,008–1,867",
+   "verdict": "częściowo trafna (w zakresie C-MONO, ale nie powyżej wszystkich C-VIG)"
+  },
+  {
+   "prediction": "(C.3) H1b, H1c, H12b replikują (dodatnie)",
+   "result": "H1b: dodatnia, H1c: dodatnia, H12b: dodatnia",
+   "verdict": "trafna"
+  },
+  {
+   "prediction": "(C.3) H11 słabsza trafność, możliwa zmiana na niedodatnią",
+   "result": "nieobliczalna: TEST podziału po składkach ma mniej niż dwie sekcje (R13 D3)",
+   "verdict": "nierozstrzygalna"
+  },
+  {
+   "prediction": "(C.3) H1a, H4, H12a — te same kategorie co w serii 1",
+   "result": "H1a: zmiana, H4: replikuje, H12a: zmiana",
+   "verdict": "częściowo trafna"
+  },
+  {
+   "prediction": "(D.3) bramka 3a nieotwarta dla żadnego inwentarza (VMS > 1200 morfów); 3b nieuruchomiony",
+   "result": "U1: VMS 1494/1472, limit 721,2; U2: VMS 1491/1449, limit 733,2; U3: VMS 1474/1472, limit 763,2",
+   "verdict": "trafna"
+  },
+  {
+   "prediction": "(E) wniosek 2",
+   "result": "wniosek 2",
+   "verdict": "trafna"
+  }
+ ],
+ "astra_map": [
+  {
+   "warunek": "mechanizm znany (skończona przestrzeń kluczy, symulator)",
+   "Enigma MVUEH": "tak (Enigma)",
+   "ADFGVX 1918": "tak (ADFGVX)",
+   "VMS": "nie: Naibbe (VD) — z nowym modelem LAT-D V1 nie; polialfabet okresowy (p ≤ 30): H-P dodatnia nie; inne jednostki: bramka 3a otwarta dla żadnego"
+  },
+  {
+   "warunek": "crib w znanym miejscu",
+   "Enigma MVUEH": "ROSENOW ROSENOW",
+   "ADFGVX 1918": "klucz z akt",
+   "VMS": "nie: seria 9 nie dodała cribów (H-K1 odrzucona, H-K2 0/20 w serii 8)"
+  },
+  {
+   "warunek": "weryfikator niezależny",
+   "Enigma MVUEH": "jednoznaczny tekst niemiecki",
+   "ADFGVX 1918": "dziennik HMS Canterbury",
+   "VMS": "nie: brak zapisu zewnętrznego; H-K3 nieliczony"
+  },
+  {
+   "warunek": "język tekstu jawnego znany",
+   "Enigma MVUEH": "niemiecki",
+   "ADFGVX 1918": "niemiecki",
+   "VMS": "nie: model łaciny średniowiecznej (LAT-D) nie zmienił wyniku; tekst medyczno-scholastyczny HM nieodzyskiwany przez VD przy żadnym modelu (ślepa plamka)"
+  },
+  {
+   "warunek": "metadane (data, nadawca, sieć)",
+   "Enigma MVUEH": "tak",
+   "ADFGVX 1918": "tak",
+   "VMS": "częściowo: datowanie pergaminu, proweniencja, składki — bez treści"
+  }
+ ]
+}

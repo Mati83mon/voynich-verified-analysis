@@ -1,5 +1,7 @@
 # Seria 9 (rejestracja R13) — podsumowanie liczbowe
 
+Rejestracja `56890bd`, kod `b4df871`; etapy: audit 569.3 s (HEAD na starcie `6bf3b75`), p1_cal 855.9 s (HEAD na starcie `b687f20`), p1_vms 0.6 s (HEAD na starcie `d6807e2`), quire_train 207.8 s (HEAD na starcie `b66c754`), quire_test 168.0 s (HEAD na starcie `ffae23d`), units_3a 14.1 s (HEAD na starcie `5422db8`), report 0.1 s (HEAD na starcie `04c545a`).
+
 ## A. Faza 0.5 — audyt domeny modeli języka
 
 ### (m1)–(m2) Entropia krzyżowa H i G prawdy
@@ -117,4 +119,186 @@ Maksimum G_TEST przebiegów zerowych wszystkich modeli łaciny (strażnik A.3): 
 - LAT-DM: niezastosowany (kalibracja niezaliczona).
 
 Czas jednego przebiegu VD: mediana 177 s (min 27, max 201).
+
+## B. Plan 1 — szyfr polialfabetyczny (okresowość IC kolumn)
+
+### Kalibracja (20 replik na szyfr i język; wykrycie = p < 0,01, 200 replik zerowych)
+
+Liczba wykryć / 20. Wymagane: wariant C — C-VIG-{3, 7, 13, 26} ≥ 18/20 w każdym języku; wariant W — C-ALB-W ≥ 18/20 w każdym języku; C-MONO ≤ 1/20; 0 wykryć na przebiegach zerowych stałych. C-ALB-n, C-ALB-IRR i C-VIG-p-X — zasięg mocy (ślepe plamki), nie kryterium.
+
+| szyfr | wariant | LAT | ITA | DEU | HEB | ARA |
+|---|---|---|---|---|---|---|
+| C-ALB-15 | C | 20 | 20 | 20 | 20 | 20 |
+| C-ALB-5 | C | 20 | 20 | 20 | 20 | 20 |
+| C-ALB-IRR | C | 0 | 0 | 1 | 0 | 0 |
+| C-ALB-W | C | 20 | 20 | 20 | 20 | 20 |
+| C-MONO | C | 0 | 0 | 0 | 0 | 0 |
+| C-VIG-13-X | C | 20 | 20 | 15 | 20 | 20 |
+| C-VIG-13 | C | 20 | 20 | 20 | 20 | 20 |
+| C-VIG-26-X | C | 20 | 20 | 20 | 18 | 20 |
+| C-VIG-26 | C | 20 | 20 | 20 | 20 | 20 |
+| C-VIG-3-X | C | 20 | 0 | 20 | 7 | 0 |
+| C-VIG-3 | C | 20 | 20 | 18 | 20 | 20 |
+| C-VIG-7-X | C | 20 | 4 | 5 | 14 | 20 |
+| C-VIG-7 | C | 20 | 20 | 20 | 20 | 20 |
+| C-ALB-15 | W | 19 | 20 | 19 | 20 | 20 |
+| C-ALB-5 | W | 20 | 20 | 20 | 20 | 20 |
+| C-ALB-IRR | W | 1 | 0 | 0 | 1 | 0 |
+| C-ALB-W | W | 20 | 20 | 20 | 20 | 20 |
+| C-MONO | W | 0 | 2 | 0 | 0 | 0 |
+| C-VIG-13 | W | 20 | 20 | 20 | 20 | 20 |
+| C-VIG-26 | W | 20 | 20 | 20 | 20 | 20 |
+| C-VIG-3 | W | 20 | 20 | 18 | 20 | 20 |
+| C-VIG-7 | W | 20 | 20 | 20 | 20 | 20 |
+
+| para (wariant, jednostki) | moc | fałszywie dodatnie C-MONO | wykrycia na zerowych stałych | zalicza |
+|---|---|---|---|---|
+| C|U1 | tak | tak | 1 | nie |
+| C|U2 | tak | tak | 1 | nie |
+| W|U1 | tak | nie | 0 | nie |
+| W|U2 | tak | nie | 0 | nie |
+
+p-wartości przebiegów zerowych stałych (wariant|jednostki):
+
+| tekst | C|U1 | C|U2 | W|U1 | W|U2 |
+|---|---|---|---|---|
+| BANANA-V-1 | 0,4975 | 0,7711 | 0,7114 | 0,8358 |
+| BANANA-V-2 | 0,8010 | 0,9552 | 0,9254 | 0,8955 |
+| BANANA-V-3 | 0,3682 | 0,6617 | 0,5920 | 0,1692 |
+| NAI-R | 0,0498 | 0,3035 | 0,8955 | 0,9950 |
+| NAI-L | 0,0100 | 0,0050 | 0,8308 | 1,0000 |
+| K4-LAT | 0,7662 | 0,1393 | 0,1891 | 0,7065 |
+| K4-ITA | 0,8607 | 0,4080 | 0,8955 | 0,9751 |
+
+Znormalizowane IC F = IC·A (mediana 20 replik, wariant C nie wpływa na F): C-ALB-W: ARA 1,008, DEU 1,002, HEB 1,001, ITA 1,003, LAT 1,001; C-MONO: ARA 2,666, DEU 1,624, HEB 1,516, ITA 1,518, LAT 1,630; C-VIG-7: ARA 1,294, DEU 1,076, HEB 1,070, ITA 1,111, LAT 1,085.
+
+Pary zaliczone: żadna.
+
+### VMS
+
+Test nie zastosowany do VMS (żadna para nie zaliczyła kalibracji).
+
+Opis VMS TEST (bez p-wartości dla par niezaliczonych):
+
+| tekst | A | N | F | D (C) / p* | D (W) / p* | TTR | udział 20 typów | Kasiski max (p) |
+|---|---|---|---|---|---|---|---|---|
+| ZL3b|U1 | 25 | 78316 | 1,912 | 1,0045 / 30 | 1,0491 / 27 | 0,259 | 0,207 | 1,031 (6) |
+| ZL3b|U2 | 31 | 70049 | 2,493 | 1,0050 / 28 | 1,0456 / 28 | 0,259 | 0,207 | 1,016 (7) |
+| IT2a|U1 | 21 | 78608 | 1,608 | 1,0054 / 30 | 1,0493 / 27 | 0,264 | 0,204 | 1,018 (7) |
+| IT2a|U2 | 27 | 70297 | 2,176 | 1,0057 / 30 | 1,0472 / 28 | 0,264 | 0,204 | 1,031 (6) |
+
+## C. Plan 5 — podział po składkach
+
+Składki TRAIN: N, I, D, J, C, S, O, Q, E, G, B, H, A, F, M; TEST: T; udział tokenów TRAIN 0,689 (`data/split/quire_split.json`). Etap TRAIN: N, I, D, J, C, S, O, Q, E, G, B, H, A, F, M (ten sam podział).
+
+| hipoteza | seria 1 (podział po foliach) | podział po składkach | replikacja | w centrum |
+|---|---|---|---|---|
+| H1a | niedodatnia | dodatnia | nie | tak |
+| H1b | dodatnia | dodatnia | tak | tak |
+| H1c | dodatnia | dodatnia | tak | tak |
+| H4 | dodatnia | dodatnia | tak | tak |
+| H5a | niedodatnia | niedodatnia | tak | nie |
+| H5b-d | niedodatnia | niedodatnia | tak | nie |
+| H5b-s | dodatnia | dodatnia | tak | nie |
+| H5b-o | niedodatnia | niedodatnia | tak | nie |
+| H5b-q | niedodatnia | niedodatnia | tak | nie |
+| H6 | niedodatnia | niedodatnia | tak | nie |
+| H7 | niedodatnia | niedodatnia | tak | nie |
+| H8 | niedodatnia | niedodatnia | tak | nie |
+| H3-first | dodatnia | dodatnia | tak | nie |
+| H3-last | dodatnia | dodatnia | tak | nie |
+| H11 | dodatnia | nieobliczalna (R13 D3) | — | tak |
+| H12a | dodatnia | niedodatnia | nie | tak |
+| H12b | dodatnia | dodatnia | tak | tak |
+| H9 | dodatnia | dodatnia | tak | nie |
+
+Wielkości efektów hipotez w centrum (seria 1 → podział po składkach):
+
+| hipoteza | seria 1 | składki |
+|---|---|---|
+| H1a | E = 4,991; p_Holm = 0,0006; kryterium efektu tak, kontrola ujemna nie | E = 11,674; p_Holm = 0,0006; kryterium efektu tak, kontrola ujemna tak |
+| H1b | E = 12,358; p_Holm = 0,0006; kryterium efektu tak, kontrola ujemna tak | E = 39,008; p_Holm = 0,0006; kryterium efektu tak, kontrola ujemna tak |
+| H1c | E = 10,312; p_Holm = 0,0006; kryterium efektu tak, kontrola ujemna tak | E = 9,406; p_Holm = 0,0006; kryterium efektu tak, kontrola ujemna tak |
+| H4 | R = −0,052, R_ci = [−0,145; 0,074]; p_Holm = 0,0006; kryterium efektu tak, kontrola ujemna tak | R = −0,010, R_ci = [−0,126; 0,116]; p_Holm = 0,0006; kryterium efektu tak, kontrola ujemna tak |
+| H12a | dLL = 0,364, dLL_ci = [0,300; 0,440]; p_Holm = 0,0080; kryterium efektu tak, kontrola ujemna tak | dLL = 0,372, dLL_ci = [0,272; 0,470]; p_Holm = 0,0080; kryterium efektu tak, kontrola ujemna nie |
+| H12b | dLL = 0,256, dLL_ci = [0,188; 0,334]; p_Holm = 0,0080; kryterium efektu tak, kontrola ujemna tak | dLL = 0,286, dLL_ci = [0,205; 0,368]; p_Holm = 0,0080; kryterium efektu tak, kontrola ujemna tak |
+| H11 | accuracy = 0,638, random_mean = 0,374; p_Holm = 0,0080; kryterium efektu tak, kontrola ujemna tak | nieobliczalna |
+
+Hipotezy w centrum: replikacja 4/6 porównywalnych; nieobliczalne: H11.
+
+Nieobliczalne na tym podziale (R13 D3): H11 — fewer than two sections available for hand=None.
+
+H10 (prawa Stalneckera) — specyficzne dla VMS: GL13: seria 1 tak, składki tak; GL32: seria 1 tak, składki tak; GL54: seria 1 tak, składki tak; GL57: seria 1 tak, składki tak; GL85: seria 1 tak, składki tak.
+
+H2 (efekt niewyjaśniony przez opublikowany Naibbe): H1a: seria 1 nie, składki tak; H1b: seria 1 tak, składki tak; H1c: seria 1 tak, składki tak.
+
+## D. Plan 3 — inne jednostki niż glif EVA (etap 3a, bramka)
+
+Liczba morfów MDL (|U| + |P| + |S|) na TRAIN; bramka: VMS (ZL3b i IT2a) ≤ 1,2 × maksimum szyfrogramów.
+
+| inwentarz | K4-LAT | K4-ITA | K5-LAT | K5-ITA | K5-ARA | max szyfrów | limit | VMS ZL3b | VMS IT2a | VMS / max | otwiera 3b |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| U1 | 377 | 367 | 363 | 373 | 601 | 601 | 721,2 | 1494 | 1472 | 2,486 / 2,449 | nie |
+| U2 | 359 | 378 | 366 | 395 | 611 | 611 | 733,2 | 1491 | 1449 | 2,440 / 2,372 | nie |
+| U3 | 359 | 384 | 368 | 385 | 636 | 636 | 763,2 | 1474 | 1472 | 2,318 / 2,314 | nie |
+
+| tekst | inwentarz | tokeny | typy | jednostek | U | P | S | udział typów dzielonych |
+|---|---|---|---|---|---|---|---|---|
+| K4-ITA | U1 | 19136 | 4216 | 19 | 94 | 152 | 121 | 0,978 |
+| K4-ITA | U2 | 19136 | 4216 | 23 | 102 | 157 | 119 | 0,976 |
+| K4-ITA | U3 | 19136 | 4216 | 30 | 100 | 160 | 124 | 0,976 |
+| K4-LAT | U1 | 19136 | 4153 | 20 | 92 | 167 | 118 | 0,978 |
+| K4-LAT | U2 | 19136 | 4153 | 23 | 92 | 147 | 120 | 0,978 |
+| K4-LAT | U3 | 19136 | 4153 | 30 | 93 | 142 | 124 | 0,978 |
+| K5-ARA | U1 | 19136 | 5539 | 20 | 175 | 217 | 209 | 0,968 |
+| K5-ARA | U2 | 19136 | 5539 | 26 | 183 | 218 | 210 | 0,967 |
+| K5-ARA | U3 | 19136 | 5539 | 33 | 186 | 242 | 208 | 0,966 |
+| K5-ITA | U1 | 19136 | 4193 | 20 | 116 | 130 | 127 | 0,972 |
+| K5-ITA | U2 | 19136 | 4193 | 24 | 120 | 147 | 128 | 0,971 |
+| K5-ITA | U3 | 19136 | 4193 | 31 | 128 | 133 | 124 | 0,969 |
+| K5-LAT | U1 | 19136 | 4163 | 20 | 114 | 125 | 124 | 0,973 |
+| K5-LAT | U2 | 19136 | 4163 | 24 | 113 | 129 | 124 | 0,973 |
+| K5-LAT | U3 | 19136 | 4163 | 31 | 119 | 124 | 125 | 0,971 |
+| VMS-IT2a | U1 | 18891 | 4706 | 21 | 142 | 706 | 624 | 0,970 |
+| VMS-IT2a | U2 | 18891 | 4706 | 27 | 137 | 763 | 549 | 0,971 |
+| VMS-IT2a | U3 | 18891 | 4706 | 34 | 140 | 727 | 605 | 0,970 |
+| VMS-ZL3b | U1 | 19136 | 4663 | 24 | 158 | 710 | 626 | 0,966 |
+| VMS-ZL3b | U2 | 19136 | 4663 | 30 | 150 | 763 | 578 | 0,968 |
+| VMS-ZL3b | U3 | 19136 | 4663 | 37 | 152 | 724 | 598 | 0,967 |
+
+**Bramka otwarta dla: żadnego inwentarza** — etap 3b nieuruchamiany.
+
+## E. Decyzja serii 9 (reguła R13 §E)
+
+**Wniosek 2: „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.**
+
+Metody zastosowane do VMS po zaliczonej kalibracji: LM audit (m5): LAT-D; plan 5: series-1 pipeline on the quire split. Żaden kandydat nie spełnił kryteriów V (A.3 ze strażnikiem); 3b i dekoder polialfabetyczny nieuruchamiane (bramka 3a / brak dodatniej H-P).
+
+### Prognozy zapisane przed obliczeniem a wyniki
+
+| # | prognoza (R13) | wynik (z JSON) | werdykt |
+|---|---|---|---|
+| 1 | (m1) LAT-D i LAT-DM: H niższa niż LAT-P na HM i HU o ≥ 0,2 bit; na GA LAT-D ≤ LAT-P | LAT-D HM: ΔH = 0,598; LAT-D HU: ΔH = 0,432; LAT-DM HM: ΔH = 0,481; LAT-DM HU: ΔH = 0,042; GA: LAT-D 3,511 vs LAT-P 3,590 | częściowo trafna |
+| 2 | (m3) dla każdego modelu najgorzej odzyskiwany jest HM | LAT-P: HM, LAT-D: HM, LAT-DM: GA | częściowo trafna |
+| 3 | (m4) LAT-D zalicza kalibrację; LAT-DM niepewne | LAT-D: tak (τ = 0,275); LAT-DM: nie | trafna (LAT-D); LAT-DM bez prognozy rozstrzygającej |
+| 4 | (m5) V1 niespełnione dla każdego nowego modelu; wniosek 2 bez zmian | LAT-D: V1 nie | trafna |
+| 5 | ITA: ITA-D niższa H na IM, ITA-V niższa na Paradiso; DEU-0-15: |ΔH| < 0,1 | IM: ITA-D 3,488 vs ITA-V 3,792; Paradiso: ITA-V 2,939 vs ITA-D 3,756; DEU |ΔH|: DEU-T 0,047, DM15 0,034 | trafna |
+| 6 | (D2 v) wariant W nie zaliczy kalibracji (C-ALB-W w ARA: okres 41 > 30) | C-ALB-W (W): {'ARA': 20, 'DEU': 20, 'HEB': 20, 'ITA': 20, 'LAT': 20}; pary W zaliczone: nie | chybiona |
+| 7 | (B.3) H-P niedodatnia w obu wariantach; dekoder nieuruchamiany | zastosowany do VMS: nie; H-P dodatnia: nie; pary zaliczone: [] | trafna |
+| 8 | (B.3) F VMS w zakresie tekstów jawnych/C-MONO, wyraźnie powyżej szyfrów polialfabetycznych | F VMS (U1): ZL3b|U1 1,912, IT2a|U1 1,608; C-MONO (5 języków, 100 replik) 1,516–2,666; C-VIG-p (5 języków) 1,008–1,867 | częściowo trafna (w zakresie C-MONO, ale nie powyżej wszystkich C-VIG) |
+| 9 | (C.3) H1b, H1c, H12b replikują (dodatnie) | H1b: dodatnia, H1c: dodatnia, H12b: dodatnia | trafna |
+| 10 | (C.3) H11 słabsza trafność, możliwa zmiana na niedodatnią | nieobliczalna: TEST podziału po składkach ma mniej niż dwie sekcje (R13 D3) | nierozstrzygalna |
+| 11 | (C.3) H1a, H4, H12a — te same kategorie co w serii 1 | H1a: zmiana, H4: replikuje, H12a: zmiana | częściowo trafna |
+| 12 | (D.3) bramka 3a nieotwarta dla żadnego inwentarza (VMS > 1200 morfów); 3b nieuruchomiony | U1: VMS 1494/1472, limit 721,2; U2: VMS 1491/1449, limit 733,2; U3: VMS 1474/1472, limit 763,2 | trafna |
+| 13 | (E) wniosek 2 | wniosek 2 | trafna |
+
+### Mapa warunków „Astra”
+
+| warunek | Enigma MVUEH | ADFGVX 1918 | VMS po serii 9 |
+|---|---|---|---|
+| mechanizm znany (skończona przestrzeń kluczy, symulator) | tak (Enigma) | tak (ADFGVX) | nie: Naibbe (VD) — z nowym modelem LAT-D V1 nie; polialfabet okresowy (p ≤ 30): H-P dodatnia nie; inne jednostki: bramka 3a otwarta dla żadnego |
+| crib w znanym miejscu | ROSENOW ROSENOW | klucz z akt | nie: seria 9 nie dodała cribów (H-K1 odrzucona, H-K2 0/20 w serii 8) |
+| weryfikator niezależny | jednoznaczny tekst niemiecki | dziennik HMS Canterbury | nie: brak zapisu zewnętrznego; H-K3 nieliczony |
+| język tekstu jawnego znany | niemiecki | niemiecki | nie: model łaciny średniowiecznej (LAT-D) nie zmienił wyniku; tekst medyczno-scholastyczny HM nieodzyskiwany przez VD przy żadnym modelu (ślepa plamka) |
+| metadane (data, nadawca, sieć) | tak | tak | częściowo: datowanie pergaminu, proweniencja, składki — bez treści |
 
