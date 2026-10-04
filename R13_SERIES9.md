@@ -215,3 +215,35 @@ nieparzystych (żaden model DEU ich nie widzi; DM15 i DEU-T częściowo się pok
 ARA-S8 są identyczne z modelami serii 8 (`lm_s8`). SCR dla nowych modeli: litery tasowane w obrębie słów korpusu danego
 modelu, ziarno `R13|SCR|<model>`. H liczone na tym samym strumieniu co G (kawałki 60 liter z separatorem; separatory wchodzą
 do N). Ziarna H-K3 (V6) dla nowych modeli: `R13|A|K3cal|…`, `R13|A|K3|<model>`.
+
+**D2 (2026-10-04, przed kalibracją i przed jakimkolwiek obliczeniem planów 1, 5, 3; w czasie trwania Fazy 0.5, bez
+oglądania jej wyników poza dziennikiem postępu).** Doprecyzowania implementacji planów (reguły decyzyjne bez zmian):
+(i) **Plan 1, klucz a akapity.** Tekst jawny pocięty przez `reline` (seria 1) dostaje też akapity (rozkład rozmiarów
+akapitów VMS TEST). Ponieważ wariant C liczy pozycję w obrębie akapitu, szyfry C-VIG-p i C-ALB-n zaczynają klucz od
+nowa na początku każdego akapitu (klucz biegnie przez spacje i wiersze w obrębie akapitu); C-ALB-W — reset na początku
+wiersza; C-ALB-IRR — ciągły przez cały tekst. Dodatkowo, **opisowo** (ślepa plamka, nie kryterium): C-VIG-p-X
+(p ∈ {3, 7, 13, 26}) z kluczem ciągłym przez cały tekst (bez resetu w akapicie), tylko wariant C.
+(ii) **Plan 1, parametry szyfrów:** klucz Vigenère'a — p przesunięć jednostajnie z 0…N−1; Alberti — alfabet mieszany
+(losowa permutacja), r jednostajnie z 1…N−1; C-ALB-IRR — przesunięcie początkowe jednostajne, przy każdej literze
+z prawdopodobieństwem 1/10 obrót o losowe r ∈ 1…N−1. Tokeny tekstu jawnego LAT/ITA/DEU = `word_tokens` R12 (alfabet
+Naibbe); ziarno pocięcia `R13|P1|reline|<ℓ>` (jedna struktura wierszy na język, wspólna dla wszystkich szyfrów).
+(iii) **Plan 1, przebiegi zerowe stałe:** BANANA-V, NAI-R, NAI-L zachowują własną strukturę wierszy/akapitów; K4-LAT i
+K4-ITA (TEST R12, ziarno 1) cięte przez `reline` z rozkładami VMS TEST (ziarno `R13|P1|reline|K4-<ℓ>`). Przebiegi
+zerowe liczone w U1 i U2; para (wariant, U2) zalicza kalibrację, gdy spełnia kryteria szyfrów (U1 = U2 dla syntetyki)
+i ma 0 wykryć na przebiegach zerowych w U2.
+(iv) **Plan 1, opis VMS:** F, R(p), TTR, udział 20 typów i Kasiski dla VMS (ZL3b, IT2a × U1, U2) liczone opisowo
+niezależnie od wyniku kalibracji (bez p-wartości dla par niezaliczonych).
+(v) **Plan 1, uwaga arytmetyczna (przed kalibracją):** alfabet ARA ma N = 41 (liczba pierwsza), więc C-ALB-W ma w ARA
+okres w wierszu 41 > 30 — test z p ≤ 30 nie może go wykryć; kryterium „≥ 18/20 w każdym z pięciu języków” pozostaje
+bez zmian, więc **oczekuję, że wariant W nie zaliczy kalibracji** (i nie trafi na VMS). Podobnie C-ALB-n ma okres
+n·N/nwd(r, N) ≥ 110 > 30 — ślepa plamka z konstrukcji (zgodnie z R13 raportowana jako zasięg).
+(vi) **Plan 5:** potok serii 1 uruchamiany bez zmian kodu, z podziałem po składkach podstawionym w miejsce
+`load_split` (tylko VMS; kontrole jak w serii 1); etap TEST wymaga zacommitowanego etapu TRAIN. Plik
+`data/split/quire_split.json` tworzony przez `methods/quire_split.py`; przy ponownym uruchomieniu weryfikowany
+z konstrukcją deterministyczną. Brak pozycji w wynikach = błąd (bez wartości zastępczych).
+(vii) **Plan 3a:** token kodowany jako ciąg jednostek (jeden znak na jednostkę), MDL R12 bez zmian → podziały tylko na
+granicach jednostek, koszt leksykonu liczony w jednostkach; ziarna `R13|D|mdl|<tekst>|<U>`; teksty: VMS TRAIN
+(ZL3b, IT2a) i szyfrogramy TRAIN R12 ziarno 1 (K4 LAT/ITA, K5 LAT/ITA/ARA).
+(viii) Błąd implementacji wykryty testem jednostkowym przed jakimkolwiek obliczeniem: po potasowaniu słów w wierszu
+początek wiersza był brany z pozycji pierwszego tokenu sprzed tasowania (pozycje ujemne) — poprawione (początek wiersza
+z sum długości wierszy).

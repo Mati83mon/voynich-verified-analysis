@@ -1,7 +1,12 @@
 """Series 9 runner (registration R13, R13_SERIES9.md).
 
     python -m analysis.run_series9 --stage audit [--workers 2]     # phase 0.5: LM domain audit (m1-m5)
-    python -m analysis.run_series9 --all [--workers 2]             # every stage implemented so far, in order
+    python -m analysis.run_series9 --stage p1_cal                  # plan 1: calibration of the periodicity test
+    python -m analysis.run_series9 --stage p1_vms                  # plan 1: VMS (requires committed p1_cal)
+    python -m analysis.run_series9 --stage quire_train             # plan 5: quire split + series-1 pipeline, TRAIN
+    python -m analysis.run_series9 --stage quire_test              # plan 5: TEST (requires committed quire_train)
+    python -m analysis.run_series9 --stage units_3a                # plan 3a: morph counts per unit inventory
+    python -m analysis.run_series9 --all [--workers 2]             # every stage, in order
 
 Gate: the commit that introduced R13_SERIES9.md must be a strict ancestor of the commit that added this file; the
 registration text must still be a byte prefix of the current file; no uncommitted code; data hashes intact. Plan stages
@@ -31,19 +36,22 @@ from analysis.run_all import git, log  # noqa: E402
 PREREG = ROOT / "R13_SERIES9.md"
 OUT = RESULTS / "series9"
 CACHE = OUT / "cache"
-STAGES = ("audit",)
+STAGES = ("audit", "p1_cal", "p1_vms", "quire_train", "quire_test", "units_3a")
 
 
 def check_gate() -> dict:
     return R8.check_gate("analysis/run_series9.py", PREREG)
 
 
-def require_audit_committed() -> None:
-    rel = "results/series9/lm_audit.json"
+def require_committed(rel: str, what: str) -> None:
     if not (ROOT / rel).exists() or not git("log", "--format=%H", "--", rel):
-        raise RuntimeError("phase 0.5 results are not committed (R13: no plan calibration before them)")
+        raise RuntimeError(f"{what} ({rel}) is not committed")
     if git("status", "--porcelain", "--", rel).strip():
-        raise RuntimeError("phase 0.5 results have uncommitted changes")
+        raise RuntimeError(f"{what} ({rel}) has uncommitted changes")
+
+
+def require_audit_committed() -> None:
+    require_committed("results/series9/lm_audit.json", "phase 0.5 results (R13: no plan calibration before them)")
 
 
 def cache_path(sub: str, label: str):
@@ -187,6 +195,137 @@ def _hk3_model(model: str, vms_rows: list[dict]) -> dict:
 
 
 # ------------------------------------------------------------------------------------------------------------------
+# plan 1 (R13 §B)
+# ------------------------------------------------------------------------------------------------------------------
+def _p1(job):
+    from calibration import protocol_s9_p1 as P1
+    p = cache_path("p1", P1.job_label(job))
+    if p.exists():
+        return R8.load(p)
+    t0 = time.time()
+    res = P1.run_job(job)
+    res["runtime_s"] = round(time.time() - t0, 1)
+    R8.dump(p, res)
+    log(f"{P1.job_label(job)} done ({res['runtime_s']} s)")
+    return res
+
+
+def stage_p1_cal(workers: int) -> dict:
+    from calibration import protocol_s9_p1 as P1
+    rows = _run(_p1, P1.cipher_jobs(), workers)
+    rows.sort(key=lambda r: r["label"])
+    ev = P1.evaluate_calibration(rows)
+    out = {"evaluation": ev, "rows": rows}
+    R8.dump(OUT / "p1_calibration.json", out)
+    log(f"p1 calibration: passing pairs {ev['passing_pairs']}")
+    return out
+
+
+def stage_p1_vms(workers: int) -> dict:
+    from calibration import protocol_s9_p1 as P1
+    from methods import periodicity as PD
+    require_committed("results/series9/p1_calibration.json", "plan 1 calibration")
+    cal = R8.load(OUT / "p1_calibration.json")["evaluation"]
+    rows = _run(_p1, P1.vms_jobs([tuple(x) for x in cal["passing_pairs"]]), workers)
+    rows.sort(key=lambda r: r["label"])
+    descr = {}
+    for tr in P1.TRANSLITS:                                 # descriptive only (R13 §B.1 'Opisowo'; D2 (iv))
+        paras = P1.vms_paragraphs(tr)
+        for u in PD.UNITS:
+            ps = PD.build_stream(paras, u)
+            st = PD._starts(ps.tok_len, np.arange(len(ps.tok_len)))
+            ics = {v: PD.ic_profile(ps.sym, PD.positions(ps, v, st), ps.A) for v in PD.VARIANTS}
+            prof = {v: PD.d_stat(ics[v]) for v in PD.VARIANTS}
+            descr[f"{tr}|{u}"] = {"F": float(ics["C"][0] * ps.A), "IC1": float(ics["C"][0]),
+                                  "A": ps.A, "N": int(len(ps.sym)),
+                                  "R": {v: [float(x) for x in prof[v][2]] for v in PD.VARIANTS},
+                                  "D": {v: prof[v][0] for v in PD.VARIANTS},
+                                  "p_at_max": {v: prof[v][1] for v in PD.VARIANTS}, **PD.describe(ps)}
+    out = {"evaluation": P1.evaluate_vms(cal, rows), "rows": rows, "descriptive": descr}
+    R8.dump(OUT / "p1_vms.json", out)
+    log(f"p1 VMS: H-P positive = {out['evaluation']['H-P_positive']}")
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# plan 5 (R13 §C)
+# ------------------------------------------------------------------------------------------------------------------
+QUIRE_DIR = OUT / "quire"
+
+
+def _series1_with_quire_split(stage: str) -> dict:
+    """Run the unchanged series-1 pipeline (analysis.run_all) with the quire split in place of the folio split."""
+    import analysis.split as SP
+    from analysis import run_all as RA
+    from analysis.corpus import describe
+    from analysis.paths import write_json
+    from methods import quire_split as QS
+    qs = QS.load_or_create()
+    out_dir = QUIRE_DIR / stage
+    out_dir.mkdir(parents=True, exist_ok=True)
+    orig = SP.load_split
+    SP.load_split = lambda: {"train": qs["train"], "test": qs["test"]}
+    try:
+        C = RA.corpora_for(stage)
+        write_json({k: describe(v) for k, v in C.items()}, out_dir / "corpora.json")
+        steps = [("H1", lambda: RA.run_h1(C, stage)), ("H2", lambda: RA.run_h2(C)), ("H3", lambda: RA.run_h3(C, stage)),
+                 ("H4", lambda: RA.run_h4(C, stage)), ("H5", lambda: RA.run_h5(C, stage)),
+                 ("H8", lambda: RA.run_h8(C, stage)), ("H9", lambda: RA.run_h9(stage)),
+                 ("H10", lambda: RA.run_h10(C, stage)), ("H11", lambda: RA.run_h11(C, stage)),
+                 ("H12", lambda: RA.run_h12(C, stage))]
+        R = {}
+        for name, fn in steps:
+            t = time.time()
+            R[name] = fn()
+            write_json(R[name], out_dir / f"{name}.json")
+            log(f"quire {stage} {name} done in {time.time() - t:.1f}s")
+        res = {"stage": stage, "split": {k: qs[k] for k in ("quires_train", "quires_test", "train_share")}}
+        if stage == "test":
+            dec = RA.decide(R)
+            write_json(dec, out_dir / "decisions.json")
+            res["comparison"] = QS.compare_decisions(R8.load(RESULTS / "test" / "decisions.json"), dec)
+        R8.dump(out_dir / "summary.json", res)
+        return res
+    finally:
+        SP.load_split = orig
+
+
+def stage_quire_train(workers: int) -> dict:
+    return _series1_with_quire_split("train")
+
+
+def stage_quire_test(workers: int) -> dict:
+    require_committed("results/series9/quire/train/summary.json", "plan 5 TRAIN stage")
+    return _series1_with_quire_split("test")
+
+
+# ------------------------------------------------------------------------------------------------------------------
+# plan 3a (R13 §D.2)
+# ------------------------------------------------------------------------------------------------------------------
+def _u3a(job):
+    from methods import unit_inventories as UI
+    p = cache_path("u3a", UI.job_label(job))
+    if p.exists():
+        return R8.load(p)
+    t0 = time.time()
+    res = UI.morph_count_job(job)
+    res["runtime_s"] = round(time.time() - t0, 1)
+    R8.dump(p, res)
+    log(f"{UI.job_label(job)}: morphs={res['n_morphs']} ({res['runtime_s']} s)")
+    return res
+
+
+def stage_units_3a(workers: int) -> dict:
+    from methods import unit_inventories as UI
+    rows = _run(_u3a, UI.jobs(), workers)
+    rows.sort(key=lambda r: r["label"])
+    out = {"gate": UI.evaluate_gate(rows), "rows": rows}
+    R8.dump(OUT / "units_3a.json", out)
+    log(f"3a gate: {out['gate']['opened']}")
+    return out
+
+
+# ------------------------------------------------------------------------------------------------------------------
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=STAGES)
@@ -209,8 +348,8 @@ def main() -> None:
         log(f"=== stage {st}")
         if st != "audit":
             require_audit_committed()
-        if st == "audit":
-            stage_audit(a.workers)
+        {"audit": stage_audit, "p1_cal": stage_p1_cal, "p1_vms": stage_p1_vms, "quire_train": stage_quire_train,
+         "quire_test": stage_quire_test, "units_3a": stage_units_3a}[st](a.workers)
         entry = {"finished_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
                  "runtime_s": round(time.time() - t0, 1), "head_at_start": head}
         if st in man["stages"]:
