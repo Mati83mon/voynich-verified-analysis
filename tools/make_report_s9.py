@@ -182,6 +182,24 @@ def section_c(_: dict) -> list[str]:
     for h, v in cmp_["per_hypothesis"].items():
         L.append(f"| {h} | {cat(v['series1_positive'])} | {cat(v['quire_positive'])} | "
                  f"{'—' if v['replicates'] is None else f(v['replicates'])} | {f(v['central'])} |")
+    s1 = json.loads((RESULTS / "test" / "decisions.json").read_text(encoding="utf-8"))
+    qd = load("quire/test/decisions.json")
+    keys = {"H1a": ("E",), "H1b": ("E",), "H1c": ("E",), "H4": ("R", "R_ci"), "H12a": ("dLL", "dLL_ci"),
+            "H12b": ("dLL", "dLL_ci"), "H11": ("accuracy", "random_mean")}
+
+    def det(d, h):
+        if d[h].get("not_computable"):
+            return "nieobliczalna"
+        dd = d[h]["detail"]
+        vals = []
+        for k in keys[h]:
+            x = dd[k]
+            vals.append(f"{k} = " + (f"[{f(x[0])}; {f(x[1])}]" if isinstance(x, list) else f(x)))
+        return ", ".join(vals) + f"; p_Holm = {f(d[h]['p_holm'], 4)}"
+    L += ["", "Wielkości efektów hipotez w centrum (seria 1 → podział po składkach):", "",
+          "| hipoteza | seria 1 | składki |", "|---|---|---|"]
+    for h in keys:
+        L.append(f"| {h} | {det(s1, h)} | {det(qd, h)} |")
     L += ["", f"Hipotezy w centrum: replikacja {cmp_['central_replicated']}/{cmp_['central_n']} porównywalnych"
           + (f"; nieobliczalne: {', '.join(cmp_['central_not_computable'])}" if cmp_["central_not_computable"] else "")
           + ".", "", "Nieobliczalne na tym podziale (R13 D3): " + (", ".join(
