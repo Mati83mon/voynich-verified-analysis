@@ -104,6 +104,31 @@ def test_max_consistent_exact_against_brute_force():
     assert I.max_consistent([[{"a": "x"}]] * 3, node_cap=1)[0] is None
 
 
+def test_clique_index_equals_reference_search():
+    """D9: the bitset clique search returns exactly the reference M for the observed and deranged assignments."""
+    rng = np.random.default_rng(11)
+    letters, units = list("abcdefg"), list("tuvwxyz")
+    for _ in range(25):
+        n = 6
+        C = []
+        for j in range(n):
+            row = []
+            for i in range(n):
+                cs = []
+                for _c in range(int(rng.integers(0, 4))):
+                    ls = rng.choice(letters, size=int(rng.integers(1, 4)), replace=False)
+                    us = rng.choice(units, size=len(ls), replace=False)
+                    cs.append(dict(zip(ls, us)))
+                row.append(cs)
+            C.append(row)
+        idx = I.CliqueIndex(C)
+        for _d in range(5):
+            d = rng.permutation(n)
+            ref, _ = I.max_consistent([C[int(d[i])][i] for i in range(n)])
+            fast, _ = idx.max_signs([idx.cell[int(d[i])][i] for i in range(n)])
+            assert fast == ref
+
+
 def _pages_with_crib(seed, insert=True):
     words = list(L.lm_corpus("LAT"))
     rng = np.random.default_rng(seed)

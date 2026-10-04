@@ -409,3 +409,14 @@ kalibracyjnych (bez VMS):
     segmentacji VD) wobec celu klucza znalezionego — problem wyszukiwania (wyrocznia lepsza) czy modelu (wyrocznia gorsza);
 (iii) odległość Jensena-Shannona rozkładów liter: korpus LM_ℓ vs tekst jawny kalibracji ℓ.
 Wynik: `results/series8/exploratory_es8_1.json`.
+
+## Odchylenie D9 — 2026-10-04, po obliczeniu kalibracji H-K2 dla 7 list (GLOSS, LAT-S, LAT-M, ITA-S, ITA-M, DEU-S, DEU-M) i H-K1, **przed** jakimkolwiek wynikiem H-K2 na VMS
+
+Przeszukiwanie branch-and-bound w H-K2 było zbyt wolne dla krótkich cribów hebrajskich (≈ 0,05 s na jedną statystykę,
+> 1 h na listę w kalibracji; przerwałem etap po 27 min liczenia HEB-S i HEB-M). Zastąpiłem je równoważnym przeszukiwaniem
+maksymalnej kliki z bitsetami (`cribs.isomorph.CliqueIndex`): każdy konflikt mapowań (litera → dwie jednostki, jednostka
+← dwie litery) dotyczy dokładnie dwóch mapowań, więc zgodność parami = zgodność łączna; **statystyka M, zero, ziarna i
+progi bez zmian** (test `test_clique_index_equals_reference_search` porównuje z poprzednią implementacją). Limit
+10⁷ węzłów dotyczy nowego przeszukiwania. Wyniki kalibracji 7 list zapisane w cache starą implementacją są z definicji
+identyczne; sprawdzam to, licząc ponownie jedną listę (LAT-M) i porównując. Etap `cribs` uruchamiam od nowa (H-K1
+liczone ponownie — deterministycznie).

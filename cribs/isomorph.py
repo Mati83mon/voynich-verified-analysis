@@ -111,12 +111,88 @@ def statistic(crib_sets, page_units) -> tuple[int | None, int]:
     return max_consistent([candidates(v, pu) for v, pu in zip(crib_sets, page_units)])
 
 
+class _Cap(Exception):
+    pass
+
+
+class CliqueIndex:
+    """All candidates of all cells (crib set j, page i) with precomputed pairwise compatibility as bitsets.
+    Every conflict (one letter -> two units, or one unit <- two letters) involves exactly two mappings, so pairwise
+    compatibility of all chosen candidates is equivalent to joint consistency: M is the size of a maximum clique with
+    at most one node per page (deviation D9: same statistic as `max_consistent`, faster search)."""
+
+    def __init__(self, C: list[list[list[dict]]]):
+        n = len(C)
+        maps, col = [], []
+        self.cell = [[[] for _ in range(n)] for _ in range(n)]
+        for j in range(n):
+            for i in range(n):
+                for m in C[j][i]:
+                    self.cell[j][i].append(len(maps))
+                    maps.append(m)
+                    col.append(i)
+        inv = [{x: a for a, x in m.items()} for m in maps]
+        adj = [0] * len(maps)
+        for u in range(len(maps)):
+            mu, vu, iu = maps[u], inv[u], col[u]
+            for v in range(u + 1, len(maps)):
+                if col[v] == iu:
+                    continue
+                ok = True
+                for a, x in maps[v].items():
+                    y = mu.get(a)
+                    if y is not None and y != x:
+                        ok = False
+                        break
+                    b = vu.get(x)
+                    if b is not None and b != a:
+                        ok = False
+                        break
+                if ok:
+                    adj[u] |= 1 << v
+                    adj[v] |= 1 << u
+        self.adj = adj
+        self.n_nodes = len(maps)
+
+    def max_signs(self, sets: list[list[int]], node_cap: int = NODE_CAP) -> tuple[int | None, int]:
+        signs = sorted((s for s in range(len(sets)) if sets[s]), key=lambda s: len(sets[s]))
+        masks = [sum(1 << u for u in sets[s]) for s in signs]
+        K = len(signs)
+        best = 0
+        nodes = 0
+
+        def rec(k, allowed, count):
+            nonlocal best, nodes
+            nodes += 1
+            if nodes > node_cap:
+                raise _Cap
+            if k == K:
+                best = max(best, count)
+                return
+            if count + sum(1 for t in range(k, K) if masks[t] & allowed) <= best:
+                return
+            cand = masks[k] & allowed
+            while cand:
+                low = cand & -cand
+                cand ^= low
+                rec(k + 1, allowed & self.adj[low.bit_length() - 1], count + 1)
+                if best == K:
+                    return
+            rec(k + 1, allowed, count)
+        try:
+            rec(0, (1 << self.n_nodes) - 1, 0)
+        except _Cap:
+            return None, nodes
+        return best, nodes
+
+
 def test(crib_sets, page_units, label: str, n_null: int = N_NULL) -> dict:
     n = len(crib_sets)
     if len(page_units) != n:
         raise ValueError("one page group per crib set")
     C = candidate_matrix(crib_sets, page_units)
-    M, nodes = max_consistent([C[i][i] for i in range(n)])
+    idx = CliqueIndex(C)
+    M, nodes = idx.max_signs([idx.cell[i][i] for i in range(n)])
     n_cand = [len(C[i][i]) for i in range(n)]
     if M is None:
         return {"M": None, "nodes": nodes, "p": None, "null_mean": None, "null_max": None, "n_null": 0,
@@ -126,7 +202,7 @@ def test(crib_sets, page_units, label: str, n_null: int = N_NULL) -> dict:
     capped = 0
     for _ in range(n_null):
         d = derangement(rng, n)
-        m, _ = max_consistent([C[int(d[i])][i] for i in range(n)])
+        m, _ = idx.max_signs([idx.cell[int(d[i])][i] for i in range(n)])
         if m is None:
             capped += 1
             m = n                                   # conservative: a capped null replicate counts as maximal
