@@ -87,8 +87,8 @@ def _p9(job):
 
 
 def _run(fn, jobs, workers):
-    out = list(R8.pool_map(fn, jobs, workers))
-    return out
+    """Results in label order (pool_map yields in completion order, which would make the JSON files non-reproducible)."""
+    return sorted(R8.pool_map(fn, jobs, workers), key=lambda r: r["label"])
 
 
 def _slim(r: dict) -> dict:
