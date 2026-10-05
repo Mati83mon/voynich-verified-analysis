@@ -23,6 +23,7 @@ Zmienne stron używane w analizie: `$I` (sekcja), `$L` (język Currier), `$H` (r
 | Plik | Pochodzenie |
 |---|---|
 | `folio_split.json` | wygenerowany przez `tools/make_split.py` (ziarno 1912) z `ZL3b-n.txt`, 2026-09-28 12:0x UTC, przed jakąkolwiek analizą; zamrożony skrótem w `data/SHA256SUMS` |
+| `quire_split.json` | seria 9 (R13 §C): wygenerowany przez `methods/quire_split.py` z nagłówków stron `ZL3b-n.txt` (`$Q`) i liczby czytelnych tokenów tekstu akapitowego; permutacja składek ziarnem `R13\|QUIRE`, próg 55% tokenów; 2026-10-04 23:46 UTC, przed obliczeniami planu 5; skrót w `data/SHA256SUMS`; przy ponownym uruchomieniu porównywany z konstrukcją deterministyczną |
 
 ## data/controls/sources/ — teksty źródłowe kontroli
 
@@ -191,3 +192,11 @@ metoda B — ze stron zodiaku ZL3b i IT2a (`cribs/zodiac.py`) i z list cribów w
 | Beinecke MS 408, manifest IIIF 2002046, płótna 127–134 (strony zodiaku), 114 (f57v), 206 (f116v) | obejrzane przed rejestracją (1600 px) i jeden wycinek podpisu miesiąca na f73r — inspekcja, nie dane | nic (ujawnione w R12 §0.3) |
 | S. Bax (2014), „Month names in the Voynich zodiac pages”, https://stephenbax.net/?p=1226 | odczyty nazw miesięcy (E. Schwerdtfeger) → lista GLOSS | warianty w `cribs/lists.py` |
 | Przypadki „Astra” 2026: https://www.schneier.com/?p=72666, https://www.drweb.de/gpt-6-astra-enigma-nachricht-geknackt/, https://www.theneuron.ai/explainer-articles/astra-1918-wwi-message-recovery-evidence/ | wzorzec warunków (mechanizm, crib, weryfikator) | opis w R12 §0.2 i §4.5 |
+
+## Seria 9 — modele języka z istniejących korpusów (bez nowych pobrań)
+
+Audyt modeli języka (R13 §A) **nie pobiera nowych danych**. Nowe modele powstają z plików już zamrożonych w repozytorium:
+LAT-D i LAT-DM — łacińska część `data/controls/diplomatic/lines.tsv` (rękopisy wg `manuscripts.csv`, bez odłożonych HM
+i HU); ITA-D — włoska część tego pliku (bez IM); DEU-0-15 — rękopisy niemieckie (ReF) z XV w. o parzystym indeksie.
+Wersji z rozwiniętymi skrótami w repozytorium nie ma (transkrypcje dyplomatyczne), więc ten wariant audytu nie był
+wykonywany; dla hebrajskiego i arabskiego nie ma drugiego korpusu.

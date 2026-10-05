@@ -4,11 +4,12 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-## Status (2026-10-04)
+## Status (2026-10-05)
 
 **Manuskrypt nie został odczytany.** Nie ustalono znaczenia żadnego słowa, języka ani szyfru. Seria 7 (metody AI
 i kryptoanalizy, rejestracja R11) i seria 8 (dekoder szyfru rozwlekłego rodziny Naibbe i criby z wnętrza manuskryptu,
-rejestracja R12) kończą się wnioskiem **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**. Repozytorium dokumentuje,
+rejestracja R12) kończą się wnioskiem **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**; seria 9 (audyt modeli
+języka, test okresowości polialfabetu, podział po składkach, inne jednostki; rejestracja R13) — tym samym wnioskiem. Repozytorium dokumentuje,
 które właściwości tekstu są realne (przetrwały test na odłożonych foliach, korektę na wielokrotne porównania i kontrole
 negatywne), a które nie.
 
@@ -229,6 +230,23 @@ Liczby: [`results/series8/SUMMARY_S8.md`](results/series8/SUMMARY_S8.md); wniosk
 
 **Wniosek końcowy R12: 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.**
 
+## Seria 9 (2026-10-04/05): audyt modeli języka, ocena nowych planów (rejestracja R13, plik `R13_SERIES9.md`)
+
+Faza 0 (ocena 7 planów, wybór 1, 5, 3; [`PLAN_S9.md`](PLAN_S9.md)) i rejestracja (`56890bd`) przed kodem (`b4df871`) i
+obliczeniami; odchylenia D1–D2 przed obliczeniami, D3 po błędzie etapu TEST planu 5 (przed obejrzeniem jego wyników).
+Liczby: [`results/series9/SUMMARY_S9.md`](results/series9/SUMMARY_S9.md); wnioski, ślepe plamki, mapa „Astra” i sekcja
+„Zależność wniosków serii 7–8 od wyboru modelu języka”: [`results/series9/CONCLUSIONS_S9.md`](results/series9/CONCLUSIONS_S9.md);
+wyniki negatywne i zdarzenia: [`negative_results/`](negative_results/).
+
+| etap | co zrobiono | wynik |
+|---|---|---|
+| Faza 0.5 — audyt domeny modeli języka | modele łaciny średniowiecznej z korpusu dyplomatycznego (LAT-D, LAT-DM), włoski (ITA-D), niemiecki XV w. (DEU-0-15); całe rękopisy odłożone (HM, HU, IM, DM15); entropia krzyżowa, G prawdy, odzysk VD; pełna kalibracja R12 i VMS dla nowych modeli łaciny | LAT-P (Pliniusz) poza domeną: H na HM 4,308 vs 3,710 (LAT-D); **LAT-D zalicza kalibrację** (τ = 0,275), LAT-DM nie; **VMS z LAT-D: G_TEST < 0 w 10/10** (V1 nie); łacina medyczno-scholastyczna (HM) nieodzyskiwana przez VD przy żadnym modelu (CER 0,816–0,916); pod LAT-P poprawne odszyfrowania HU mają G < τ |
+| Plan 1 — szyfr polialfabetyczny (IC kolumn, p ≤ 30) | kalibracja: Vigenère, Alberti (3 odmiany), mono, 5 języków × 20 replik; zerowe: BANANA-V, NAI-R, NAI-L, K4 | **kalibracja niezaliczona** (wariant C wykrywa NAI-L; wariant W: 2/20 fałszywych w ITA) — **nie zastosowany do VMS** |
+| Plan 5 — podział po składkach | potok serii 1 bez zmian na podziale `R13\|QUIRE` (TEST = składka T) | replikacja 4/6 hipotez w centrum (H1b, H1c, H4, H12b); H1a i H12a zmieniły kategorię przez kontrole ujemne; H11 nieobliczalna (jedna sekcja) |
+| Plan 3a — inne jednostki (U1/U2/U3) | liczba morfów MDL VMS vs szyfry kalibracyjne | VMS 1449–1494 morfów vs limit 721–763 — **bramka zamknięta**, 3b nieuruchomiony |
+
+**Wniosek końcowy R13: 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.**
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -246,6 +264,10 @@ Liczby: [`results/series8/SUMMARY_S8.md`](results/series8/SUMMARY_S8.md); wniosk
   (liczba morfów, reguły krawędzi); niemiecki i hebrajski nietestowane; testy cribów ślepe na szyfr rozwlekły i częściowo
 na homofonię (0–12/20 wykryć); odczyty nazw
   miesięcy z literatury; kalibracja przerwana limitem sesji i wznowiona z cache (N45, `IMPLEMENTATION_ERRORS_S8.md`).
+- Seria 9: łacina średniowieczna tylko w transkrypcjach dyplomatycznych (skróty nierozwinięte; wariantu z rozwiniętymi
+  skrótami brak); brak drugiego korpusu HEB/ARA; m3 to pojedyncze przebiegi; podział po składkach dał TEST z jednej
+  składki; test okresowości nieskalibrowany; etap audytu przerwany restartem kontenera i wznowiony z cache
+  (N46–N52, `IMPLEMENTATION_ERRORS_S9.md`).
 
 ## Jak to jest zbudowane (chronologia w historii gita)
 
@@ -293,6 +315,12 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `82e21d6` → `d9560cd` | wyniki kalibracji (zacommitowane przed VMS) → wyniki VMS |
 | `49f0a40` | odchylenie D9 (równoważne przeszukiwanie H-K2) — przed wynikami H-K2 na VMS |
 | `aae27c3` → następne | wyniki cribów, raport, dokumentacja |
+| `56890bd` 21:22 UTC 4.10 | **seria 9:** ocena planów (`PLAN_S9.md`) i rejestracja R13 — przed kodem i obliczeniami |
+| `b4df871` 21:30 / `40c44c4` 21:41 | kod Fazy 0.5 + D1; kod planów 1, 5, 3a + D2 (testy na danych syntetycznych) |
+| `b687f20` 23:22 | wyniki Fazy 0.5 (PK2) — przed jakąkolwiek kalibracją planów |
+| `d6807e2` → `b66c754` | kalibracja planu 1 (przed VMS) → etap VMS planu 1 (tylko opis) |
+| `4fc2671` → `ffae23d` → `5422db8` | podział po składkach + TRAIN → D3 → TEST planu 5 |
+| `56878ab` → `9ff7e15` → następne | plan 3a → decyzja → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -306,27 +334,31 @@ i brak niezacommitowanych zmian w `analysis/`, `tools/`, `tests/`.
 ```
 voynich-verified-analysis/
 ├── README.md, LICENSE, CHANGELOG.md
-├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10; seria 7: odsyłacz R11; seria 8: odsyłacz R12
+├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10; seria 7: odsyłacz R11; seria 8: odsyłacz R12; seria 9: odsyłacz R13
 ├── R10_AI_DECIPHERMENT.md       seria 7: rejestracja R11 (metody AI i kryptoanalizy) + odchylenia D1–D9 + ES7-1
 ├── R12_VERBOSE_CRIB.md          seria 8: rejestracja R12 (dekoder szyfru rozwlekłego, criby) + odchylenia D1–D9 + ES8-1
+├── PLAN_S9.md, R13_SERIES9.md   seria 9: ocena planów (Faza 0) i rejestracja R13 + odchylenia D1–D3 + uwagi po obliczeniach
 ├── DATA_PROVENANCE.md           źródło, URL, data pobrania i SHA-256 każdego pliku danych
 ├── data/
 │   ├── raw/                     ZL3b-n.txt, IT2a-n.txt (jedyne dane manuskryptu)
 │   ├── controls/                korpusy kontrolne (łacina, Dante, 3× Naibbe, NULL-SHUF, BANANA), losowe słowniki
 │   │   ├── diplomatic/          seria 2: 111 rękopisów (lines.tsv), rejestr rękopisów, skróty plików źródłowych
 │   │   └── allograph/           seria 6: 94 rękopisy hebrajskie + 18 arabskich (lines.tsv), rejestr, ArabicShaping.txt
-│   ├── split/folio_split.json   zamrożony podział foliów
+│   ├── split/folio_split.json   zamrożony podział foliów; quire_split.json — podział po składkach (seria 9)
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
 ├── methods/                     seria 7: przegląd metod (REVIEW.md), HMM klas słów, model języka KN, solver, generatory, PPC;
-│                                seria 8: dekoder szyfru rozwlekłego (verbose_decoder.py), ES8-1
+│                                seria 8: dekoder szyfru rozwlekłego (verbose_decoder.py), ES8-1;
+│                                seria 9: audyt modeli języka (lm_audit.py), test okresowości (periodicity.py),
+│                                podział po składkach (quire_split.py), inwentarze jednostek (unit_inventories.py)
 ├── controls/                    seria 7: normalizacja tekstów 5 języków, BANANA-V, MONO-LAT, NAI-L, pseudo-sekcje
 ├── calibration/                 seria 7: szyfry o znanym kluczu K1–K4, protokół kalibracji i kryteria C1–C6;
-│                                seria 8: szyfry rozwlekłe K4/K5 z prawdą tokenów, protokół i kryteria V1–V5
+│                                seria 8: szyfry rozwlekłe K4/K5 z prawdą tokenów, protokół i kryteria V1–V5;
+│                                seria 9: protokół audytu (protocol_s9.py), szyfry polialfabetyczne (protocol_s9_p1.py)
 ├── cribs/                       seria 8: strony zodiaku, listy cribów, H-K1, H-K2, H-K3, inwentarz, mapa „Astra”
 ├── illustration_analysis/       seria 7: moduł obrazów (oddzielny), COLLECTIONS.md, pule IIIF/Wellcome, DINOv2, 3 poziomy twierdzeń
-├── negative_results/            serie 7–8: wyniki negatywne i błędy implementacji
-├── tests/                       156 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
+├── negative_results/            serie 7–9: wyniki negatywne i błędy implementacji
+├── tests/                       200 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
 ├── docs/ERRATA_voynich-morphemic-decryption.md, docs/s8_prototypes/ (prototypy serii 8 sprzed rejestracji)
@@ -349,8 +381,10 @@ voynich-verified-analysis/
     ├── series7/                 seria 7: structure, calibration, solve_vms, ppc, d6_fit, exploratory_d6b, decisions, manifest
     │                            (JSON), cache/ (każdy przebieg), illustrations/ (pule, wektory cech, wyniki),
     │                            SUMMARY_S7.md, CONCLUSIONS_S7.md
-    └── series8/                 seria 8: calibration, vms, cribs, decisions, exploratory_es8_1, manifest (JSON), cache/A
-                                 (każdy przebieg dekodera), cache/B (testy H-K2), logi, SUMMARY_S8.md, CONCLUSIONS_S8.md
+    ├── series8/                 seria 8: calibration, vms, cribs, decisions, exploratory_es8_1, manifest (JSON), cache/A
+    │                            (każdy przebieg dekodera), cache/B (testy H-K2), logi, SUMMARY_S8.md, CONCLUSIONS_S8.md
+    └── series9/                 seria 9: lm_audit, p1_calibration, p1_vms, quire/{train,test}, units_3a, decisions,
+                                 resume_check, manifest (JSON), cache/ (A9, m3, p1, u3a), logi, SUMMARY_S9.md, CONCLUSIONS_S9.md
 ```
 
 ## Odtworzenie
@@ -405,6 +439,10 @@ bash tools/reproduce_series7.sh              # calibrate (ok. 56 min) → struct
 bash tools/reproduce_series8.sh              # calibrate (110 przebiegów, ok. 2,5 h na 2 rdzeniach) → vms (21 min)
                                              # → cribs (ok. 30 min od zera; 12 min z cache 7 list) → raport;
                                              # ES8-1: python -m methods.exploratory_s8 (ok. 10 min)
+
+# seria 9 — jedno polecenie (bramka: R13_SERIES9.md przed kodem w git; etapy planów wymagają zacommitowanej Fazy 0.5)
+bash tools/reproduce_series9.sh              # audit (z cache: sekundy; od zera ok. 3,4 h CPU) → p1_cal → p1_vms
+                                             # → quire_train → quire_test (ok. 6 min) → units_3a → report
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

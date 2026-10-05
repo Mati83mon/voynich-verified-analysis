@@ -758,3 +758,52 @@ sam dekoder nie znajduje w VMS żadnego dopasowania. Etykiety zodiaku nie są st
 znaleziono jako słów zaszyfrowanych słowo-w-słowo na ich stronach. VMS nie spełnia żadnego z
 warunków, które umożliwiły przypadki „Astra” (znany mechanizm, crib, niezależny weryfikator). Wniosek R12: **„Metoda
 wykrywa strukturę/statystykę, ale nie daje odczytu”**. Manuskrypt pozostaje nieodczytany.
+
+## N46. Z modelem łaciny średniowiecznej VMS nadal nie daje dopasowania (seria 9, V1 niespełnione)
+
+LAT-D: G_TEST VMS ZL3b −0,074…−0,030, IT2a −0,070…−0,025 (10/10 ujemnych), τ = 0,275; strażnik wielokrotności
+niespełniony (mediana −0,052 < 0,126). VMS w zakresie przebiegów zerowych złego języka (NS9-1).
+
+## N47. Dekoder nie odzyskuje łaciny medyczno-scholastycznej przy żadnym modelu; model medyczny niekalibrowalny
+
+HM (4 odłożone rękopisy): CER 0,816–0,916 dla LAT-P, LAT-D, LAT-DM × K4/K5. LAT-DM (7 rękopisów): K4 0/5, K5 1/5 — nie
+zaliczył kalibracji (NS9-2, NS9-3). Ślepa plamka dekodera.
+
+## N48. Negatywne V1 serii 8 dla łaciny i włoskiego dotyczy rejestru tekstów kalibracyjnych
+
+Pod LAT-P poprawne odszyfrowania HU mają G −0,033 i 0,046 < τ 0,071; G prawdy HM −0,246. Pod ITA-V G prawdy IM 0,256 <
+τ_ITA 0,355. Wniosek ITA serii 8 nie obejmuje średniowiecznej prozy włoskiej (pełnej kalibracji ITA-D nie było) (NS9-4).
+
+## N49. Test okresowości polialfabetu nie zaliczył kalibracji — nie zastosowany do VMS
+
+Wariant C wykrywa Naibbe z regułą krawędzi wiersza (NAI-L, p = 0,0100 / 0,0050), wariant W ma 2/20 fałszywych wykryć dla
+C-MONO w ITA. O szyfrze polialfabetycznym w VMS seria 9 nic nie mówi; ślepe plamki: Alberti nieregularny 0–1/20,
+Vigenère z kluczem ciągłym przez akapity 0–20/20 (NS9-6, NS9-7).
+
+## N50. Podział po składkach: H1a i H12a zmieniają kategorię, H11 nieobliczalna
+
+TEST = jedna składka (T). H1a: niedodatnia → dodatnia (BANANA p 0,021 → 0,097); H12a: dodatnia → niedodatnia (NULL-SHUF
+p 0,477 → 0,008); H11: jedna sekcja w TEST (D3) (NS9-8).
+
+## N51. Bramka „inne jednostki” zamknięta; niemiecki bez zmian z modelem XV w.
+
+VMS 1449–1494 morfów MDL przy U1/U2/U3 wobec limitu 721–763; 3b nieuruchomiony. DEU-0-15: K4/K5 CER 0,907/0,827, różnica
+entropii z DEU-0 < 0,05 bita (NS9-5, NS9-9).
+
+## N52. Ograniczenia serii 9
+
+1. Łacina średniowieczna tylko w transkrypcjach dyplomatycznych (skróty nierozwinięte); wariant z rozwiniętymi skrótami
+   niewykonalny w repozytorium; brak drugiego korpusu HEB/ARA (NS9-10).
+2. m3 to pojedyncze przebiegi (HU z LAT-D: K4 0,964 vs K5 0,039).
+3. Podział po składkach dał TEST z jednej składki.
+4. Etap audytu przerwany restartem kontenera i wznowiony z cache (deterministyczność 2/2).
+5. Uwaga arytmetyczna D2 (v) była błędna; prognozy: 7 trafnych, 4 częściowo, 1 chybiona, 1 nierozstrzygalna.
+
+## Wniosek serii 9 (bez nadinterpretacji)
+
+Lepszy model łaciny (średniowieczny) nie zmienia wyniku dekodera na VMS; audyt pokazał natomiast, że negatywne wyniki serii
+7–8 dotyczą tekstu jawnego w rejestrze zbliżonym do tekstów kalibracyjnych, a łacina medyczno-scholastyczna (z
+nierozwiniętymi skrótami) jest ślepą plamką dekodera. Test okresowości polialfabetu nie przeszedł kontroli ujemnych i nie
+był stosowany do VMS. Efekty krawędzi wiersza serii 1 w większości przetrwały podział po składkach (na TEST z jednej
+składki). Inne inwentarze jednostek nie sprowadzają VMS do zasięgu dekodera. Wniosek R13: **„Metoda wykrywa
+strukturę/statystykę, ale nie daje odczytu”**. Manuskrypt pozostaje nieodczytany.

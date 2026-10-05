@@ -373,3 +373,16 @@ wszystkich przebiegów zerowych (tekst losowy, niezaszyfrowany tekst jawny, Naib
 języka, model z przetasowanymi literami): τ = 0,071 (LAT), 0,355 (ITA), 0,212 (ARA). To wynik **metodologiczny** — o
 słabości rodziny Naibbe przy znanej strukturze i języku — a nie o VMS (VMS: N39–N40). Niemiecki i hebrajski kalibracji
 nie zaliczyły (N41); Naibbe łaciny z regułami krawędzi wiersza (NAI-L) nie został odzyskany (N40).
+
+## S9-1. Efekty krawędzi wiersza serii 1 replikują się na podziale po składkach (H1b, H1c, H4, H12b)
+
+Potok serii 1 bez zmian, TRAIN = 15 składek (68,9% tokenów), TEST = składka T (`R13|QUIRE`): H1b (E 12,358 → 39,008),
+H1c (10,312 → 9,406), H4, H12b (dLL 0,256 → 0,286) — dodatnie jak w serii 1; prawa Stalneckera H10 5/5 nadal specyficzne
+dla VMS. Ograniczenie: TEST to jedna składka (jedna sekcja), więc to odporność na przeciek między sąsiednimi foliami tylko
+dla tej składki; H1a i H12a zmieniły kategorię przez kontrole ujemne, H11 nieobliczalna (N50).
+
+## S9-2. Model łaciny średniowiecznej (LAT-D) zalicza kalibrację dekodera i obniża entropię tekstów średniowiecznych
+
+LAT-D (22 rękopisy łacińskie korpusu dyplomatycznego): entropia krzyżowa na odłożonych rękopisach HM / HU 3,710 / 3,465
+bit/symbol (model serii 8: 4,308 / 3,897); pełna kalibracja R12: K4 CER 0,052–0,067, K5 0,023–0,030 (5/5), τ = 0,275.
+To wynik **metodologiczny** (o domenie modelu), nie o VMS — VMS z LAT-D: N46.

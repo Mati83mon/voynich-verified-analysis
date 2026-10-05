@@ -24,8 +24,9 @@ leży w zakresie przebiegów zerowych „złego języka” tego modelu (WL-K5-AR
 
 LAT-DM (7 rękopisów: `med = 1` lub `Medic.`/`Schol.`, 89 961 liter): K4 CER_TEST 0,868, 0,963, 0,859, 0,843, 0,851
 (0/5 udanych), K5 0,841, 0,843, 0,150, 0,846, 0,820 (1/5) → (a) niespełnione; (b) spełnione (0,101 > 0,056), ale bez (a)
-model nie trafił na VMS. Ten sam model nie odzyskuje też GA (K4 0,846, K5 0,842) — korpus jest za mały dla dekodera,
-mimo że ma niższą entropię na HM niż LAT-P (3,827 vs 4,308).
+model nie trafił na VMS. Ten sam model nie odzyskuje też GA w m3 (K4 0,846, K5 0,842), mimo że ma niższą entropię na HM
+niż LAT-P (3,827 vs 4,308). Możliwa przyczyna (nietestowana): korpus za mały dla dekodera (LAT-P ma 52 641 liter, ale
+z jednego, jednorodnego tekstu).
 
 ## NS9-3. Dekoder nie odzyskuje łaciny medyczno-scholastycznej (HM) przy żadnym modelu
 

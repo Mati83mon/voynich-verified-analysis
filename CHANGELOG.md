@@ -177,3 +177,19 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Zdarzenia (`negative_results/IMPLEMENTATION_ERRORS_S8.md`): I1 — kalibracja przerwana limitem sesji i wznowiona z cache
   (bez wpływu na liczby; sprawdzone przeliczeniem jednego przebiegu); I2 — wolne przeszukiwanie H-K2 (D9); I5 — sprostowanie
   opisu liczby tokenów TRAIN w R12 §1.
+
+## [5.0.0] — 2026-10-05 — seria 9: audyt modeli języka i ocena planów (rejestracja R13, `R13_SERIES9.md`; `56890bd` i następne)
+- Faza 0: `PLAN_S9.md` — ocena 7 planów (hipoteza, kalibracja, kontrola dodatnia, koszt, prognoza); wybrane 1, 5, 3;
+  odrzucone 2, 4, 6, 7 z uzasadnieniem. Rejestracja R13 przed kodem i obliczeniami; odchylenia D1 (liczności materiału),
+  D2 (implementacja planów), D3 (H11 nieobliczalna na podziale po składkach, przed obejrzeniem wyników TEST planu 5).
+- Faza 0.5 (`methods/lm_audit.py`, `calibration/protocol_s9.py`): modele LAT-D, LAT-DM, ITA-D, DEU-0-15 z istniejących
+  korpusów; entropia krzyżowa, G prawdy, odzysk VD na odłożonych rękopisach; pełna kalibracja R12 i VMS dla nowych modeli
+  łaciny. LAT-D zalicza (τ = 0,275), LAT-DM nie; VMS z LAT-D: V1 nie (10/10 G_TEST < 0).
+- Plan 1 (`methods/periodicity.py`, `calibration/protocol_s9_p1.py`): IC kolumn, warianty C/W, jednostki U1/U2; kalibracja
+  niezaliczona — niezastosowany do VMS. Plan 5 (`methods/quire_split.py`, `data/split/quire_split.json`): potok serii 1 na
+  podziale po składkach; replikacja 4/6 hipotez w centrum. Plan 3a (`methods/unit_inventories.py`): bramka zamknięta.
+- `analysis/run_series9.py` (etapy audit, p1_cal, p1_vms, quire_train, quire_test, units_3a, report; bramki commitów),
+  `tools/make_report_s9.py`, `tools/reproduce_series9.sh`; 44 nowe testy (razem 200).
+- Dokumentacja: `results/series9/CONCLUSIONS_S9.md` (z sekcją zależności wniosków serii 7–8 od modelu języka),
+  `negative_results/NEGATIVE_RESULTS_S9.md` (NS9-1…NS9-11), `negative_results/IMPLEMENTATION_ERRORS_S9.md` (I1–I10),
+  findings S9-1, S9-2, N46–N52. Wniosek R13: **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**.
