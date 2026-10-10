@@ -1,0 +1,41 @@
+{
+ "conclusion_number": 2,
+ "conclusion": "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
+ "calibration_passes": true,
+ "applied_to_vms": true,
+ "gate_phase2_open": false,
+ "phase2_planned": false,
+ "predictions": [
+  {
+   "prediction": "najlepsza konfiguracja ≤ 6/16 cech na ZL3b (punktowo 4); bramka §4.3 nieotwarta",
+   "result": "najlepsza: LAT|H21-q0.05-N64-p0.5 5/16; bramka otwarta: nie",
+   "verdict": "trafna"
+  },
+  {
+   "prediction": "nieodtworzone F1, F9, F10, F12, F13, F14",
+   "result": "liczba konfiguracji (z 48) odtwarzających: F1 1, F9 0, F10 0, F12 0, F13 21, F14 22; w konfiguracjach wybranych na TRAIN: F1 1, F9 0, F10 0, F12 0, F13 1, F14 1",
+   "verdict": "częściowo trafna"
+  },
+  {
+   "prediction": "DIPL-15-R w granicach ±1 cechy od DIPL-15",
+   "result": "ITA|H21-q0.05-N256-p1: R 2 vs 3; LAT|H21-q0.05-N64-p0.5: R 4 vs 5",
+   "verdict": "trafna"
+  },
+  {
+   "prediction": "E2 (morfy MDL) DIPL-15 poniżej VMS TEST; E1 w zakresie VMS",
+   "result": "VMS ZL3b E2 = 1306; konfiguracji z q97,5 E2 < VMS: 0/48; E1 odtworzone: 0/48",
+   "verdict": "chybiona"
+  },
+  {
+   "prediction": "K1 ≥ 13/16 dla 4 konfiguracji; K2, K3, K4 spełnione",
+   "result": "K1 min 13; K2 max 8 (tak); K3 max 7 (tak); K4 tak",
+   "verdict": "trafna"
+  },
+  {
+   "prediction": "wniosek 2",
+   "result": "wniosek 2",
+   "verdict": "trafna"
+  }
+ ],
+ "caveat": "generator, który odtwarza cechy statystyczne VMS, nie jest dowodem mechanizmu (R14)"
+}
