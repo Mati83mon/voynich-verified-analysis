@@ -11,9 +11,9 @@
    "head_at_start": "b01d7ff25e60ad92e91d140271ce794b338d644a"
   },
   "report": {
-   "finished_utc": "2026-10-10T21:31:34+00:00",
-   "runtime_s": 1.1,
-   "head_at_start": "b01d7ff25e60ad92e91d140271ce794b338d644a"
+   "finished_utc": "2026-10-10T21:47:56+00:00",
+   "runtime_s": 0.9,
+   "head_at_start": "301167e5a26affcd3ffea05feb3f1e989cd68592"
   }
  },
  "registration_commit": "fa6072dad1e43bfd8d598c984d9e75e9b008627a",
@@ -69,6 +69,12 @@
    "finished_utc": "2026-10-10T21:24:15+00:00",
    "runtime_s": 0.8,
    "head_at_start": "dea1f9bea4ed9f4ea6af14b804f7d92d9613e152"
+  },
+  {
+   "stage": "report",
+   "finished_utc": "2026-10-10T21:31:34+00:00",
+   "runtime_s": 1.1,
+   "head_at_start": "b01d7ff25e60ad92e91d140271ce794b338d644a"
   }
  ]
 }
