@@ -1,7 +1,7 @@
 {
  "conclusion_number": 2,
  "conclusion": "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
- "reason": "Metody zastosowane do VMS po zaliczonej kalibracji: LM audit (m5): LAT-D; plan 5: series-1 pipeline on the quire split. Żaden kandydat nie spełnił kryteriów V (A.3 ze strażnikiem); 3b i dekoder polialfabetyczny nieuruchamiane (bramka 3a / brak dodatniej H-P).",
+ "reason": "Metody zastosowane do VMS (audyt LM i plan 1 — po zaliczonej kalibracji; plan 5 bez etapu kalibracji, liczony osobno wg §E): LM audit (m5): LAT-D; plan 5: series-1 pipeline on the quire split. Żaden kandydat nie spełnił kryteriów V (A.3 ze strażnikiem); 3b i dekoder polialfabetyczny nieuruchamiane (bramka 3a / brak dodatniej H-P).",
  "applied_to_vms": {
   "LM audit (m5)": [
    "LAT-D"
@@ -41,12 +41,12 @@
   },
   {
    "prediction": "(D2 v) wariant W nie zaliczy kalibracji (C-ALB-W w ARA: okres 41 > 30)",
-   "result": "C-ALB-W (W): {'ARA': 20, 'DEU': 20, 'HEB': 20, 'ITA': 20, 'LAT': 20}; pary W zaliczone: nie",
+   "result": "C-ALB-W (W): ARA 20/20, DEU 20/20, HEB 20/20, ITA 20/20, LAT 20/20; pary W zaliczone: nie (powód: C-MONO w W: ARA 0/20, DEU 0/20, HEB 0/20, ITA 2/20, LAT 0/20)",
    "verdict": "chybiona"
   },
   {
    "prediction": "(B.3) H-P niedodatnia w obu wariantach; dekoder nieuruchamiany",
-   "result": "zastosowany do VMS: nie; H-P dodatnia: nie; pary zaliczone: []",
+   "result": "zastosowany do VMS: nie; H-P dodatnia: nie; pary zaliczone: żadna",
    "verdict": "trafna"
   },
   {
@@ -85,7 +85,7 @@
    "warunek": "mechanizm znany (skończona przestrzeń kluczy, symulator)",
    "Enigma MVUEH": "tak (Enigma)",
    "ADFGVX 1918": "tak (ADFGVX)",
-   "VMS": "nie: Naibbe (VD) — z nowym modelem LAT-D V1 nie; polialfabet okresowy (p ≤ 30): H-P dodatnia nie; inne jednostki: bramka 3a otwarta dla żadnego"
+   "VMS": "nie: Naibbe (VD) — z nowym modelem LAT-D V1 nie; polialfabet okresowy (p ≤ 30): H-P dodatnia nie; inne jednostki: bramka 3a nieotwarta dla żadnego inwentarza"
   },
   {
    "warunek": "crib w znanym miejscu",

@@ -1,6 +1,6 @@
 # Seria 9 (rejestracja R13) — podsumowanie liczbowe
 
-Rejestracja `56890bd`, kod `b4df871`; etapy: audit 569.3 s (HEAD na starcie `6bf3b75`), p1_cal 855.9 s (HEAD na starcie `b687f20`), p1_vms 0.6 s (HEAD na starcie `d6807e2`), quire_train 207.8 s (HEAD na starcie `b66c754`), quire_test 168.0 s (HEAD na starcie `ffae23d`), units_3a 14.1 s (HEAD na starcie `5422db8`), report 0.1 s (HEAD na starcie `04c545a`).
+Rejestracja `56890bd`, kod `b4df871`. Ostatnie uruchomienie etapów (przebiegi już policzone są czytane z cache): audit 14,7 s (HEAD `30159f0`), p1_cal 0,2 s (HEAD `30159f0`), p1_vms 0,8 s (HEAD `30159f0`), quire_train 393,9 s (HEAD `30159f0`), quire_test 316,5 s (HEAD `30159f0`), units_3a 0,1 s (HEAD `30159f0`), report 0,3 s (HEAD `68adbd2`). Suma czasów przebiegów zapisanych w cache (pierwsze obliczenie, CPU): A9 7447 s, m3 4714 s, p1 1709 s, u3a 26 s.
 
 ## A. Faza 0.5 — audyt domeny modeli języka
 
@@ -12,13 +12,13 @@ H = −log₂ P_LM / N [bit/symbol] na strumieniu G (kawałki 60 liter z separat
 |---|---|---|---|---|---|
 | LAT-P (Pliniusz, seria 8) | 52641 | GA (Gesta + Apicius, TEST R12) | 58890 | 3,590 | 0,432 |
 | LAT-P (Pliniusz, seria 8) | 52641 | HM (odłożone: scholastyka/medycyna) | 43475 | 4,308 | −0,246 |
-| LAT-P (Pliniusz, seria 8) | 52641 | HU (odłożone: łacina literacka XV w.) | 43046 | 3,897 | 0,178 |
+| LAT-P (Pliniusz, seria 8) | 52641 | HU (odłożone: komentarze łacińskie, kopie XV w.) | 43046 | 3,897 | 0,178 |
 | LAT-D (łacina średniowieczna) | 259550 | GA (Gesta + Apicius, TEST R12) | 58890 | 3,511 | 0,525 |
 | LAT-D (łacina średniowieczna) | 259550 | HM (odłożone: scholastyka/medycyna) | 43475 | 3,710 | 0,324 |
-| LAT-D (łacina średniowieczna) | 259550 | HU (odłożone: łacina literacka XV w.) | 43046 | 3,465 | 0,584 |
+| LAT-D (łacina średniowieczna) | 259550 | HU (odłożone: komentarze łacińskie, kopie XV w.) | 43046 | 3,465 | 0,584 |
 | LAT-DM (łacina medyczno-scholastyczna) | 89961 | GA (Gesta + Apicius, TEST R12) | 58890 | 3,788 | 0,263 |
 | LAT-DM (łacina medyczno-scholastyczna) | 89961 | HM (odłożone: scholastyka/medycyna) | 43475 | 3,827 | 0,209 |
-| LAT-DM (łacina medyczno-scholastyczna) | 89961 | HU (odłożone: łacina literacka XV w.) | 43046 | 3,855 | 0,208 |
+| LAT-DM (łacina medyczno-scholastyczna) | 89961 | HU (odłożone: komentarze łacińskie, kopie XV w.) | 43046 | 3,855 | 0,208 |
 | ITA-V (Dante, seria 8) | 268869 | Paradiso (TEST R12) | 60587 | 2,939 | 1,135 |
 | ITA-V (Dante, seria 8) | 268869 | IM (odłożone włoskie) | 24507 | 3,792 | 0,256 |
 | ITA-D (włoski średniowieczny) | 43667 | Paradiso (TEST R12) | 60587 | 3,756 | 0,511 |
@@ -48,22 +48,22 @@ CER_TEST ≤ 0,20 = odzysk (kryterium (a) R12). G_TEST — G odszyfrowania; G pr
 | K5 | GA (Gesta + Apicius, TEST R12) | LAT-D (łacina średniowieczna) | 0,026 | tak | 0,550 | 0,632 | 19136/15690 | 363 |
 | K4 | HM (odłożone: scholastyka/medycyna) | LAT-D (łacina średniowieczna) | 0,916 | nie | 0,042 | 0,491 | 19136/9289 | 385 |
 | K5 | HM (odłożone: scholastyka/medycyna) | LAT-D (łacina średniowieczna) | 0,877 | nie | 0,047 | 0,488 | 19136/9411 | 365 |
-| K4 | HU (odłożone: łacina literacka XV w.) | LAT-D (łacina średniowieczna) | 0,964 | nie | 0,051 | 0,614 | 19136/9082 | 430 |
-| K5 | HU (odłożone: łacina literacka XV w.) | LAT-D (łacina średniowieczna) | 0,039 | tak | 0,477 | 0,611 | 19136/9035 | 395 |
+| K4 | HU (odłożone: komentarze łacińskie, kopie XV w.) | LAT-D (łacina średniowieczna) | 0,964 | nie | 0,051 | 0,614 | 19136/9082 | 430 |
+| K5 | HU (odłożone: komentarze łacińskie, kopie XV w.) | LAT-D (łacina średniowieczna) | 0,039 | tak | 0,477 | 0,611 | 19136/9035 | 395 |
 | K4 | GA (Gesta + Apicius, TEST R12) | LAT-DM (łacina medyczno-scholastyczna) | 0,846 | nie | 0,035 | 0,300 | 19136/15690 | 364 |
 | K5 | GA (Gesta + Apicius, TEST R12) | LAT-DM (łacina medyczno-scholastyczna) | 0,842 | nie | 0,042 | 0,300 | 19136/15690 | 391 |
 | K4 | HM (odłożone: scholastyka/medycyna) | LAT-DM (łacina medyczno-scholastyczna) | 0,816 | nie | −0,014 | 0,311 | 19136/9289 | 351 |
 | K5 | HM (odłożone: scholastyka/medycyna) | LAT-DM (łacina medyczno-scholastyczna) | 0,868 | nie | −0,053 | 0,310 | 19136/9411 | 362 |
-| K4 | HU (odłożone: łacina literacka XV w.) | LAT-DM (łacina medyczno-scholastyczna) | 0,867 | nie | −0,001 | 0,154 | 19136/9082 | 372 |
-| K5 | HU (odłożone: łacina literacka XV w.) | LAT-DM (łacina medyczno-scholastyczna) | 0,811 | nie | −0,005 | 0,153 | 19136/9035 | 366 |
+| K4 | HU (odłożone: komentarze łacińskie, kopie XV w.) | LAT-DM (łacina medyczno-scholastyczna) | 0,867 | nie | −0,001 | 0,154 | 19136/9082 | 372 |
+| K5 | HU (odłożone: komentarze łacińskie, kopie XV w.) | LAT-DM (łacina medyczno-scholastyczna) | 0,811 | nie | −0,005 | 0,153 | 19136/9035 | 366 |
 | K4 | GA (Gesta + Apicius, TEST R12) | LAT-P (Pliniusz, seria 8) | 0,070 | tak | 0,212 | 0,451 | 19136/15690 | 373 |
 | K5 | GA (Gesta + Apicius, TEST R12) | LAT-P (Pliniusz, seria 8) | 0,034 | tak | 0,334 | 0,451 | 19136/15690 | 364 |
 | K4 | HM (odłożone: scholastyka/medycyna) | LAT-P (Pliniusz, seria 8) | 0,863 | nie | −0,289 | 0,029 | 19136/9289 | 389 |
 | K5 | HM (odłożone: scholastyka/medycyna) | LAT-P (Pliniusz, seria 8) | 0,867 | nie | −0,294 | 0,033 | 19136/9411 | 363 |
-| K4 | HU (odłożone: łacina literacka XV w.) | LAT-P (Pliniusz, seria 8) | 0,105 | tak | −0,033 | 0,216 | 19136/9082 | 365 |
-| K5 | HU (odłożone: łacina literacka XV w.) | LAT-P (Pliniusz, seria 8) | 0,064 | tak | 0,046 | 0,217 | 19136/9035 | 370 |
+| K4 | HU (odłożone: komentarze łacińskie, kopie XV w.) | LAT-P (Pliniusz, seria 8) | 0,105 | tak | −0,033 | 0,216 | 19136/9082 | 365 |
+| K5 | HU (odłożone: komentarze łacińskie, kopie XV w.) | LAT-P (Pliniusz, seria 8) | 0,064 | tak | 0,046 | 0,217 | 19136/9035 | 370 |
 
-Najgorzej odzyskiwany tekst łaciński (średni CER z K4 i K5) przy każdym modelu: LAT-P: HM; LAT-D: HM; LAT-DM: GA.
+Najgorzej odzyskiwany tekst łaciński (średni CER z K4 i K5) przy każdym modelu: LAT-D: HM; LAT-DM: GA; LAT-P: HM.
 
 ### (m4) Pełna kalibracja R12 dla nowych modeli łaciny
 
@@ -162,13 +162,13 @@ p-wartości przebiegów zerowych stałych (wariant|jednostki):
 
 | tekst | C|U1 | C|U2 | W|U1 | W|U2 |
 |---|---|---|---|---|
-| BANANA-V-1 | 0,4975 | 0,7711 | 0,7114 | 0,8358 |
-| BANANA-V-2 | 0,8010 | 0,9552 | 0,9254 | 0,8955 |
-| BANANA-V-3 | 0,3682 | 0,6617 | 0,5920 | 0,1692 |
-| NAI-R | 0,0498 | 0,3035 | 0,8955 | 0,9950 |
-| NAI-L | 0,0100 | 0,0050 | 0,8308 | 1,0000 |
-| K4-LAT | 0,7662 | 0,1393 | 0,1891 | 0,7065 |
-| K4-ITA | 0,8607 | 0,4080 | 0,8955 | 0,9751 |
+| BANANA-V-1 | 0,49751 | 0,77114 | 0,71144 | 0,83582 |
+| BANANA-V-2 | 0,80100 | 0,95522 | 0,92537 | 0,89552 |
+| BANANA-V-3 | 0,36816 | 0,66169 | 0,59204 | 0,16915 |
+| NAI-R | 0,04975 | 0,30348 | 0,89552 | 0,99502 |
+| NAI-L | 0,00995 | 0,00498 | 0,83085 | 1,00000 |
+| K4-LAT | 0,76617 | 0,13930 | 0,18905 | 0,70647 |
+| K4-ITA | 0,86070 | 0,40796 | 0,89552 | 0,97512 |
 
 Znormalizowane IC F = IC·A (mediana 20 replik, wariant C nie wpływa na F): C-ALB-W: ARA 1,008, DEU 1,002, HEB 1,001, ITA 1,003, LAT 1,001; C-MONO: ARA 2,666, DEU 1,624, HEB 1,516, ITA 1,518, LAT 1,630; C-VIG-7: ARA 1,294, DEU 1,076, HEB 1,070, ITA 1,111, LAT 1,085.
 
@@ -272,7 +272,7 @@ Liczba morfów MDL (|U| + |P| + |S|) na TRAIN; bramka: VMS (ZL3b i IT2a) ≤ 1,2
 
 **Wniosek 2: „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.**
 
-Metody zastosowane do VMS po zaliczonej kalibracji: LM audit (m5): LAT-D; plan 5: series-1 pipeline on the quire split. Żaden kandydat nie spełnił kryteriów V (A.3 ze strażnikiem); 3b i dekoder polialfabetyczny nieuruchamiane (bramka 3a / brak dodatniej H-P).
+Metody zastosowane do VMS (audyt LM i plan 1 — po zaliczonej kalibracji; plan 5 bez etapu kalibracji, liczony osobno wg §E): LM audit (m5): LAT-D; plan 5: series-1 pipeline on the quire split. Żaden kandydat nie spełnił kryteriów V (A.3 ze strażnikiem); 3b i dekoder polialfabetyczny nieuruchamiane (bramka 3a / brak dodatniej H-P).
 
 ### Prognozy zapisane przed obliczeniem a wyniki
 
@@ -283,8 +283,8 @@ Metody zastosowane do VMS po zaliczonej kalibracji: LM audit (m5): LAT-D; plan 5
 | 3 | (m4) LAT-D zalicza kalibrację; LAT-DM niepewne | LAT-D: tak (τ = 0,275); LAT-DM: nie | trafna (LAT-D); LAT-DM bez prognozy rozstrzygającej |
 | 4 | (m5) V1 niespełnione dla każdego nowego modelu; wniosek 2 bez zmian | LAT-D: V1 nie | trafna |
 | 5 | ITA: ITA-D niższa H na IM, ITA-V niższa na Paradiso; DEU-0-15: |ΔH| < 0,1 | IM: ITA-D 3,488 vs ITA-V 3,792; Paradiso: ITA-V 2,939 vs ITA-D 3,756; DEU |ΔH|: DEU-T 0,047, DM15 0,034 | trafna |
-| 6 | (D2 v) wariant W nie zaliczy kalibracji (C-ALB-W w ARA: okres 41 > 30) | C-ALB-W (W): {'ARA': 20, 'DEU': 20, 'HEB': 20, 'ITA': 20, 'LAT': 20}; pary W zaliczone: nie | chybiona |
-| 7 | (B.3) H-P niedodatnia w obu wariantach; dekoder nieuruchamiany | zastosowany do VMS: nie; H-P dodatnia: nie; pary zaliczone: [] | trafna |
+| 6 | (D2 v) wariant W nie zaliczy kalibracji (C-ALB-W w ARA: okres 41 > 30) | C-ALB-W (W): ARA 20/20, DEU 20/20, HEB 20/20, ITA 20/20, LAT 20/20; pary W zaliczone: nie (powód: C-MONO w W: ARA 0/20, DEU 0/20, HEB 0/20, ITA 2/20, LAT 0/20) | chybiona |
+| 7 | (B.3) H-P niedodatnia w obu wariantach; dekoder nieuruchamiany | zastosowany do VMS: nie; H-P dodatnia: nie; pary zaliczone: żadna | trafna |
 | 8 | (B.3) F VMS w zakresie tekstów jawnych/C-MONO, wyraźnie powyżej szyfrów polialfabetycznych | F VMS (U1): ZL3b|U1 1,912, IT2a|U1 1,608; C-MONO (5 języków, 100 replik) 1,516–2,666; C-VIG-p (5 języków) 1,008–1,867 | częściowo trafna (w zakresie C-MONO, ale nie powyżej wszystkich C-VIG) |
 | 9 | (C.3) H1b, H1c, H12b replikują (dodatnie) | H1b: dodatnia, H1c: dodatnia, H12b: dodatnia | trafna |
 | 10 | (C.3) H11 słabsza trafność, możliwa zmiana na niedodatnią | nieobliczalna: TEST podziału po składkach ma mniej niż dwie sekcje (R13 D3) | nierozstrzygalna |
@@ -296,7 +296,7 @@ Metody zastosowane do VMS po zaliczonej kalibracji: LM audit (m5): LAT-D; plan 5
 
 | warunek | Enigma MVUEH | ADFGVX 1918 | VMS po serii 9 |
 |---|---|---|---|
-| mechanizm znany (skończona przestrzeń kluczy, symulator) | tak (Enigma) | tak (ADFGVX) | nie: Naibbe (VD) — z nowym modelem LAT-D V1 nie; polialfabet okresowy (p ≤ 30): H-P dodatnia nie; inne jednostki: bramka 3a otwarta dla żadnego |
+| mechanizm znany (skończona przestrzeń kluczy, symulator) | tak (Enigma) | tak (ADFGVX) | nie: Naibbe (VD) — z nowym modelem LAT-D V1 nie; polialfabet okresowy (p ≤ 30): H-P dodatnia nie; inne jednostki: bramka 3a nieotwarta dla żadnego inwentarza |
 | crib w znanym miejscu | ROSENOW ROSENOW | klucz z akt | nie: seria 9 nie dodała cribów (H-K1 odrzucona, H-K2 0/20 w serii 8) |
 | weryfikator niezależny | jednoznaczny tekst niemiecki | dziennik HMS Canterbury | nie: brak zapisu zewnętrznego; H-K3 nieliczony |
 | język tekstu jawnego znany | niemiecki | niemiecki | nie: model łaciny średniowiecznej (LAT-D) nie zmienił wyniku; tekst medyczno-scholastyczny HM nieodzyskiwany przez VD przy żadnym modelu (ślepa plamka) |

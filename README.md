@@ -444,7 +444,7 @@ bash tools/reproduce_series8.sh              # calibrate (110 przebiegów, ok. 2
 
 # seria 9 — jedno polecenie (bramka: R13_SERIES9.md przed kodem w git; etapy planów wymagają zacommitowanej Fazy 0.5)
 bash tools/reproduce_series9.sh              # audit (z cache: sekundy; od zera ok. 3,4 h CPU) → p1_cal → p1_vms
-                                             # → quire_train + quire_test (razem ok. 6 min) → units_3a → report
+                                             # → quire_train + quire_test (razem ok. 6–12 min) → units_3a → report
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

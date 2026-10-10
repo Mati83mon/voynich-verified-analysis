@@ -1,0 +1,25 @@
+{
+ "note": "One-command reproduction test of series 9 (tools/reproduce_series9.sh = verify_data + run_series9 --all) on a clean tree after commit 30159f0, with the cache in place.",
+ "attempts": [
+  {
+   "start_head": "acf80cb",
+   "exit_code": 1,
+   "result": "stopped at quire_test: results/series9/quire/train/summary.json rewritten with the D3 field not_computable (I11); fixed in 30159f0"
+  },
+  {
+   "start_head": "30159f0",
+   "exit_code": 0,
+   "files_changed_by_the_run": [
+    "results/series9/manifest.json",
+    "results/series9/SUMMARY_S9.md (header: run times only)"
+   ],
+   "all_other_result_files": "byte-identical (git status clean for results/ and data/ apart from the two files above)"
+  }
+ ],
+ "tests": {
+  "command": "python -m pytest -rA -p no:cacheprovider tests",
+  "passed": 200,
+  "exit_code": 0,
+  "log": "results/series9/log_pytest.txt"
+ }
+}
