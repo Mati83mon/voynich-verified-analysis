@@ -272,3 +272,14 @@ jedna ręka) jest testem odporności na przeciek tylko dla tej składki — ogra
    ta sama (D3 przed ponownym uruchomieniem etapu TEST i przed obejrzeniem jego wyników).
 4. **Przerwanie Fazy 0.5:** restart kontenera ok. 23:05 UTC przerwał etap audytu; wznowiony z cache, deterministyczność
    sprawdzona przeliczeniem dwóch przebiegów (`results/series9/resume_check.json`: 2/2 identyczne).
+
+## Uwagi po weryfikacji faktów (2026-10-10; nie zmieniają decyzji)
+
+1. Do uwagi 1 powyżej: C-ALB-5/15 wykryte 19–20/20 (wariant C 20/20; wariant W: C-ALB-15 19/20 w LAT i DEU), a okresy
+   C-ALB-n wynoszą ≥ 55 (HEB, N = 22, parzyste r), nie ≥ 110 jak w D2 (v).
+2. Do D2: w chwili commitu D2 (21:41 UTC) dziennik postępu Fazy 0.5 zawierał już wartości G_TEST i CER sześciu przebiegów
+   m3 (LAT-P na GA, HM, HU); test jednostkowy planu 5 budował rzeczywisty podział po składkach (bez żadnej statystyki).
+   Sformułowanie D2 „bez oglądania jej wyników poza dziennikiem postępu” należy czytać z tym zastrzeżeniem.
+3. „G prawdy” w m2 (cały tekst odłożony) i w m3 (część TEST strumienia szyfrogramu) to różne wielkości (np. HM pod LAT-P:
+   −0,246 w m2, 0,029 / 0,033 w m3); dokumenty serii 9 rozróżniają je po weryfikacji.
+4. DEU-0-15 jest podzbiorem rękopisów DEU-0 (D1 (ii)), więc audyt niemieckiego sprawdza tylko zawężenie do XV w.

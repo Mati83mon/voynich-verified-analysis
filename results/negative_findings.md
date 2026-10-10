@@ -771,12 +771,13 @@ zaliczył kalibracji (NS9-2, NS9-3). Ślepa plamka dekodera.
 
 ## N48. Negatywne V1 serii 8 dla łaciny i włoskiego dotyczy rejestru tekstów kalibracyjnych
 
-Pod LAT-P poprawne odszyfrowania HU mają G −0,033 i 0,046 < τ 0,071; G prawdy HM −0,246. Pod ITA-V G prawdy IM 0,256 <
-τ_ITA 0,355. Wniosek ITA serii 8 nie obejmuje średniowiecznej prozy włoskiej (pełnej kalibracji ITA-D nie było) (NS9-4).
+Pod LAT-P poprawne odszyfrowania HU mają G −0,033 i 0,046 < τ 0,071; G prawdy całego HM (m2) −0,246. Pod ITA-V G prawdy
+całego IM (m2) 0,256 < τ_ITA 0,355. Wniosek ITA serii 8 prawdopodobnie nie obejmuje średniowiecznej prozy włoskiej (pełnej
+kalibracji ITA-D ani szyfru IM w m3 nie było) (NS9-4).
 
 ## N49. Test okresowości polialfabetu nie zaliczył kalibracji — nie zastosowany do VMS
 
-Wariant C wykrywa Naibbe z regułą krawędzi wiersza (NAI-L, p = 0,0100 / 0,0050), wariant W ma 2/20 fałszywych wykryć dla
+Wariant C wykrywa Naibbe z regułą krawędzi wiersza (NAI-L, p = 2/201 ≈ 0,00995 / 1/201 ≈ 0,0050), wariant W ma 2/20 fałszywych wykryć dla
 C-MONO w ITA. O szyfrze polialfabetycznym w VMS seria 9 nic nie mówi; ślepe plamki: Alberti nieregularny 0–1/20,
 Vigenère z kluczem ciągłym przez akapity 0–20/20 (NS9-6, NS9-7).
 
@@ -785,10 +786,10 @@ Vigenère z kluczem ciągłym przez akapity 0–20/20 (NS9-6, NS9-7).
 TEST = jedna składka (T). H1a: niedodatnia → dodatnia (BANANA p 0,021 → 0,097); H12a: dodatnia → niedodatnia (NULL-SHUF
 p 0,477 → 0,008); H11: jedna sekcja w TEST (D3) (NS9-8).
 
-## N51. Bramka „inne jednostki” zamknięta; niemiecki bez zmian z modelem XV w.
+## N51. Bramka „inne jednostki” zamknięta; niemiecki bez zmian po zawężeniu modelu do XV w.
 
-VMS 1449–1494 morfów MDL przy U1/U2/U3 wobec limitu 721–763; 3b nieuruchomiony. DEU-0-15: K4/K5 CER 0,907/0,827, różnica
-entropii z DEU-0 < 0,05 bita (NS9-5, NS9-9).
+VMS 1449–1494 morfów MDL przy U1/U2/U3 wobec limitu 721–763; 3b nieuruchomiony. DEU-0-15 (podzbiór DEU-0): K4/K5 CER
+0,907/0,827, różnica entropii z DEU-0 < 0,05 bita; innej domeny niemieckiej nie testowano (NS9-5, NS9-9).
 
 ## N52. Ograniczenia serii 9
 
@@ -801,9 +802,10 @@ entropii z DEU-0 < 0,05 bita (NS9-5, NS9-9).
 
 ## Wniosek serii 9 (bez nadinterpretacji)
 
-Lepszy model łaciny (średniowieczny) nie zmienia wyniku dekodera na VMS; audyt pokazał natomiast, że negatywne wyniki serii
-7–8 dotyczą tekstu jawnego w rejestrze zbliżonym do tekstów kalibracyjnych, a łacina medyczno-scholastyczna (z
-nierozwiniętymi skrótami) jest ślepą plamką dekodera. Test okresowości polialfabetu nie przeszedł kontroli ujemnych i nie
+Lepszy model łaciny (średniowieczny) nie zmienia wyniku dekodera na VMS (VMS nadal poza zasięgiem jego mocy); audyt pokazał
+natomiast, że negatywne V1 dekodera serii 8 dla łaciny (i prawdopodobnie włoskiego) dotyczy tekstu jawnego w rejestrze
+zbliżonym do tekstów kalibracyjnych, a łacina medyczno-scholastyczna (z nierozwiniętymi skrótami) jest ślepą plamką
+dekodera; solvera serii 7 nie przeliczano. Test okresowości polialfabetu nie przeszedł kontroli ujemnych i nie
 był stosowany do VMS. Efekty krawędzi wiersza serii 1 w większości przetrwały podział po składkach (na TEST z jednej
 składki). Inne inwentarze jednostek nie sprowadzają VMS do zasięgu dekodera. Wniosek R13: **„Metoda wykrywa
 strukturę/statystykę, ale nie daje odczytu”**. Manuskrypt pozostaje nieodczytany.

@@ -233,7 +233,9 @@ Liczby: [`results/series8/SUMMARY_S8.md`](results/series8/SUMMARY_S8.md); wniosk
 ## Seria 9 (2026-10-04/05): audyt modeli języka, ocena nowych planów (rejestracja R13, plik `R13_SERIES9.md`)
 
 Faza 0 (ocena 7 planów, wybór 1, 5, 3; [`PLAN_S9.md`](PLAN_S9.md)) i rejestracja (`56890bd`) przed kodem (`b4df871`) i
-obliczeniami; odchylenia D1–D2 przed obliczeniami, D3 po błędzie etapu TEST planu 5 (przed obejrzeniem jego wyników).
+obliczeniami (git pokazuje kolejność commitów; to, że R13 powstało przed napisaniem kodu, deklaruję); D1 przed
+obliczeniami; D2 przed obliczeniami planów 1, 5, 3 (w trakcie Fazy 0.5 — dziennik postępu zawierał już wyniki 6 przebiegów
+m3); D3 po błędzie etapu TEST planu 5 (przed obejrzeniem jego wyników).
 Liczby: [`results/series9/SUMMARY_S9.md`](results/series9/SUMMARY_S9.md); wnioski, ślepe plamki, mapa „Astra” i sekcja
 „Zależność wniosków serii 7–8 od wyboru modelu języka”: [`results/series9/CONCLUSIONS_S9.md`](results/series9/CONCLUSIONS_S9.md);
 wyniki negatywne i zdarzenia: [`negative_results/`](negative_results/).
@@ -316,7 +318,7 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `49f0a40` | odchylenie D9 (równoważne przeszukiwanie H-K2) — przed wynikami H-K2 na VMS |
 | `aae27c3` → następne | wyniki cribów, raport, dokumentacja |
 | `56890bd` 21:22 UTC 4.10 | **seria 9:** ocena planów (`PLAN_S9.md`) i rejestracja R13 — przed kodem i obliczeniami |
-| `b4df871` 21:30 / `40c44c4` 21:41 | kod Fazy 0.5 + D1; kod planów 1, 5, 3a + D2 (testy na danych syntetycznych) |
+| `b4df871` 21:30 / `40c44c4` 21:41 | kod Fazy 0.5 + D1; kod planów 1, 5, 3a + D2 (testy syntetyczne i strukturalne na korpusach, bez statystyk audytu i planów) |
 | `b687f20` 23:22 | wyniki Fazy 0.5 (PK2) — przed jakąkolwiek kalibracją planów |
 | `d6807e2` → `b66c754` | kalibracja planu 1 (przed VMS) → etap VMS planu 1 (tylko opis) |
 | `4fc2671` → `ffae23d` → `5422db8` | podział po składkach + TRAIN → D3 → TEST planu 5 |
@@ -392,7 +394,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 156 testów, ok. 15 min (test DINOv2 wymaga wag z przebiegu części E)
+python -m pytest -q                          # 200 testów, ok. 7 min (test DINOv2 wymaga wag z przebiegu części E)
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN
@@ -442,7 +444,7 @@ bash tools/reproduce_series8.sh              # calibrate (110 przebiegów, ok. 2
 
 # seria 9 — jedno polecenie (bramka: R13_SERIES9.md przed kodem w git; etapy planów wymagają zacommitowanej Fazy 0.5)
 bash tools/reproduce_series9.sh              # audit (z cache: sekundy; od zera ok. 3,4 h CPU) → p1_cal → p1_vms
-                                             # → quire_train → quire_test (ok. 6 min) → units_3a → report
+                                             # → quire_train + quire_test (razem ok. 6 min) → units_3a → report
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

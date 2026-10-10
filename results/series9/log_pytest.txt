@@ -1,0 +1,210 @@
+........................................................................ [ 36%]
+........................................................................ [ 72%]
+........................................................                 [100%]
+==================================== PASSES ====================================
+________________ test_dino_embedding_unit_norm_if_model_cached _________________
+----------------------------- Captured stderr call -----------------------------
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:   4%|▍         | 9/223 [00:00<00:03, 54.52it/s]Loading weights:   8%|▊         | 18/223 [00:00<00:07, 27.17it/s]Loading weights:  13%|█▎        | 30/223 [00:00<00:05, 37.68it/s]Loading weights:  18%|█▊        | 40/223 [00:01<00:07, 25.77it/s]Loading weights:  20%|█▉        | 44/223 [00:01<00:07, 23.48it/s]Loading weights:  21%|██        | 47/223 [00:01<00:08, 19.84it/s]Loading weights:  24%|██▍       | 54/223 [00:02<00:06, 26.51it/s]Loading weights:  27%|██▋       | 60/223 [00:02<00:05, 30.97it/s]Loading weights:  29%|██▉       | 65/223 [00:02<00:06, 23.81it/s]Loading weights:  32%|███▏      | 71/223 [00:02<00:07, 20.39it/s]Loading weights:  36%|███▌      | 80/223 [00:02<00:05, 28.58it/s]Loading weights:  39%|███▉      | 88/223 [00:03<00:05, 22.64it/s]Loading weights:  44%|████▍     | 98/223 [00:03<00:04, 30.97it/s]Loading weights:  48%|████▊     | 106/223 [00:03<00:03, 36.11it/s]Loading weights:  50%|█████     | 112/223 [00:03<00:03, 36.41it/s]Loading weights:  52%|█████▏    | 117/223 [00:04<00:03, 34.00it/s]Loading weights:  55%|█████▍    | 122/223 [00:04<00:03, 28.61it/s]Loading weights:  60%|██████    | 134/223 [00:04<00:02, 33.97it/s]Loading weights:  62%|██████▏   | 138/223 [00:04<00:02, 33.96it/s]Loading weights:  68%|██████▊   | 151/223 [00:04<00:01, 42.35it/s]Loading weights:  70%|██████▉   | 156/223 [00:05<00:02, 23.00it/s]Loading weights:  77%|███████▋  | 172/223 [00:05<00:01, 36.00it/s]Loading weights:  80%|███████▉  | 178/223 [00:05<00:01, 37.82it/s]Loading weights:  83%|████████▎ | 184/223 [00:06<00:01, 30.30it/s]Loading weights:  87%|████████▋ | 193/223 [00:06<00:00, 32.29it/s]Loading weights:  91%|█████████▏| 204/223 [00:06<00:00, 39.36it/s]Loading weights:  95%|█████████▌| 212/223 [00:07<00:00, 30.65it/s]Loading weights: 100%|██████████| 223/223 [00:07<00:00, 31.69it/s]
+=========================== short test summary info ============================
+PASSED tests/test_data_and_corpus.py::test_hashes_match_provenance
+PASSED tests/test_data_and_corpus.py::test_unreadable_token_keeps_its_position
+PASSED tests/test_data_and_corpus.py::test_uncertain_space_modes
+PASSED tests/test_data_and_corpus.py::test_drawing_gap_flag_and_split
+PASSED tests/test_data_and_corpus.py::test_zl3b_loads_paragraph_text_only
+PASSED tests/test_data_and_corpus.py::test_split_is_disjoint_and_complete
+PASSED tests/test_data_and_corpus.py::test_shuffle_within_lines_keeps_line_multisets_and_changes_order
+PASSED tests/test_data_and_corpus.py::test_banana_keeps_lengths_and_destroys_tokens
+PASSED tests/test_data_and_corpus.py::test_reline_preserves_stream
+PASSED tests/test_exploratory.py::test_banana_sweep_is_roughly_uniform_on_null_and_detects_nothing
+PASSED tests/test_exploratory.py::test_s_prefix_without_sh_detects_planted_s_prefix
+PASSED tests/test_exploratory.py::test_h8_artefact_unknown_tokens_gain_without_positional_structure
+PASSED tests/test_h10_h11.py::test_h10_port_reproduces_published_ratios_exactly
+PASSED tests/test_h10_h11.py::test_h10_permutation_detects_planted_line_final_am_and_loses_it_after_shuffle
+PASSED tests/test_h10_h11.py::test_h10_depletion_direction
+PASSED tests/test_h10_h11.py::test_h11_section_vocabulary_beats_random_dictionaries
+PASSED tests/test_h10_h11.py::test_h11_no_section_signal_no_effect
+PASSED tests/test_h1_h3_h4.py::test_h1a_detects_planted_line_initial_y_and_not_after_shuffle
+PASSED tests/test_h1_h3_h4.py::test_h1b_detects_planted_final_m_and_banana_kills_it
+PASSED tests/test_h1_h3_h4.py::test_h1c_detects_paragraph_initial_gallows
+PASSED tests/test_h1_h3_h4.py::test_h1_null_corpus_is_not_significant
+PASSED tests/test_h1_h3_h4.py::test_h3_u_positive_with_effect_and_near_zero_after_shuffle
+PASSED tests/test_h1_h3_h4.py::test_h4_detects_within_line_only_dependence_and_accepts_arbitrary_breaks
+PASSED tests/test_h1_h3_h4.py::test_h4_interval_contains_point_estimate
+PASSED tests/test_h5_h8_h12.py::test_h5_prefix_detected_and_absent_without_prefix
+PASSED tests/test_h5_h8_h12.py::test_h6_gallows_prefix_detected
+PASSED tests/test_h5_h8_h12.py::test_h7_final_substitution_detected_and_banana_null
+PASSED tests/test_h5_h8_h12.py::test_h8_gain_positive_with_positional_vocabulary_and_null_without
+PASSED tests/test_h5_h8_h12.py::test_h12_prefers_transformation_when_prefix_is_planted
+PASSED tests/test_h5_h8_h12.py::test_h12_no_transformation_gain_when_positional_words_are_separate
+PASSED tests/test_h5_h8_h12.py::test_h12_null_after_shuffle_is_small
+PASSED tests/test_h5_h8_h12.py::test_h12_line_final_substitution
+PASSED tests/test_run_all_gate.py::test_test_stage_refuses_without_train_manifest
+PASSED tests/test_run_all_gate.py::test_test_stage_refuses_when_preregistration_changed
+PASSED tests/test_run_all_gate.py::test_registration_is_append_only
+PASSED tests/test_run_all_gate.py::test_recorded_registrations_of_all_series_are_intact
+PASSED tests/test_series2.py::test_tokenize_punctuation_pilcrow_hyphen_and_abbreviations
+PASSED tests/test_series2.py::test_graphemes_codec_and_abbreviation_classes
+PASSED tests/test_series2.py::test_alto_parser_paragraphs
+PASSED tests/test_series2.py::test_p1_sel_finds_planted_marker_and_loses_it_when_shuffled
+PASSED tests/test_series2.py::test_p2_sel_finds_paragraph_marker
+PASSED tests/test_series2.py::test_h8b_detects_positional_vocabulary_and_not_shuffled_or_unseen_words
+PASSED tests/test_series2.py::test_h12_generalised_alphabet_is_invariant_to_relabelling
+PASSED tests/test_series2.py::test_unit_analysis_flags_planted_effects_only
+PASSED tests/test_series2.py::test_classification_rules
+PASSED tests/test_series2.py::test_naibbe_l_changes_only_edges_at_the_fitted_rates
+PASSED tests/test_series2.py::test_banana50_summary_rule
+PASSED tests/test_series2.py::test_banana_pair_keeps_lengths_and_positions
+PASSED tests/test_series2.py::test_diplomatic_loader_integrity
+PASSED tests/test_series2.py::test_series2_test_stage_gate
+PASSED tests/test_series2.py::test_exploratory_s2_e5_e6_on_fake_units
+PASSED tests/test_series3.py::test_p4b_detects_reset_and_not_continuous_text
+PASSED tests/test_series3.py::test_p4b_is_calibrated_on_heterogeneous_lines_where_h4_is_not
+PASSED tests/test_series3.py::test_p4b_two_glyph_filter_and_minimum
+PASSED tests/test_series3.py::test_shuffle_order_keeps_lines
+PASSED tests/test_series3.py::test_stratified_shuffle_keeps_pair_masks_and_removes_count_imbalance
+PASSED tests/test_series3.py::test_e8e_marginal_adjusted_dependence
+PASSED tests/test_series3.py::test_nullshuf50_rule_and_one_seed
+PASSED tests/test_series3.py::test_series3_gate
+PASSED tests/test_series3.py::test_validity_summary_and_answer_logic
+PASSED tests/test_series4.py::test_formula_register_reset_is_attributed_to_the_formula
+PASSED tests/test_series4.py::test_reset_without_formula_is_not_attributed_to_a_formula
+PASSED tests/test_series4.py::test_detector_sees_no_formula_after_shuffling_inside_lines
+PASSED tests/test_series4.py::test_formula_set_thresholds
+PASSED tests/test_series4.py::test_repetition_density_sees_repeated_phrases
+PASSED tests/test_series4.py::test_series4_gate
+PASSED tests/test_series5.py::test_run_masked_reproduces_p4b_strat
+PASSED tests/test_series5.py::test_phrase_sets_threshold_scales_with_size
+PASSED tests/test_series5.py::test_phrase_driven_reset_is_liquidated_specifically
+PASSED tests/test_series5.py::test_juncture_reset_survives_phrase_removal
+PASSED tests/test_series5.py::test_control_masks
+PASSED tests/test_series5.py::test_answer_rule
+PASSED tests/test_series5.py::test_series5_gate_requires_registration
+PASSED tests/test_series6.py::test_arabic_positional_forms
+PASSED tests/test_series6.py::test_arabic_cleaning_and_unk
+PASSED tests/test_series6.py::test_hebrew_variants
+PASSED tests/test_series6.py::test_codec_is_one_char_per_glyph
+PASSED tests/test_series6.py::test_word_level_allography_does_not_produce_p5_but_planted_line_allography_does
+PASSED tests/test_series6.py::test_plant_rates_and_positions
+PASSED tests/test_series6.py::test_series6_gate_requires_registration
+PASSED tests/test_series7_controls.py::test_truncate_whole_paragraphs
+PASSED tests/test_series7_controls.py::test_pseudo_groups_contiguous_and_proportional
+PASSED tests/test_series7_controls.py::test_permute_page_labels_keeps_counts
+PASSED tests/test_series7_controls.py::test_mono_permutation_bijective
+PASSED tests/test_series7_controls.py::test_shuffle_lines_keeps_multiset
+PASSED tests/test_series7_controls.py::test_bootstrap_deltas_and_decision
+PASSED tests/test_series7_controls.py::test_ari_requires_common_types
+PASSED tests/test_series7_controls.py::test_select_k_and_stability_on_synthetic_classes
+PASSED tests/test_series7_hmm.py::test_forward_matches_brute_force[B0]
+PASSED tests/test_series7_hmm.py::test_forward_matches_brute_force[B1]
+PASSED tests/test_series7_hmm.py::test_forward_matches_brute_force[B1ind]
+PASSED tests/test_series7_hmm.py::test_forward_matches_brute_force[B2s]
+PASSED tests/test_series7_hmm.py::test_positions
+PASSED tests/test_series7_hmm.py::test_em_monotone_and_class_recovery
+PASSED tests/test_series7_hmm.py::test_synthetic_dependency_detected_and_absent
+PASSED tests/test_series7_hmm.py::test_monoalphabetic_invariance
+PASSED tests/test_series7_hmm.py::test_init_from_b1_shapes
+PASSED tests/test_series7_illustrations.py::test_plant_crop_finds_coloured_object
+PASSED tests/test_series7_illustrations.py::test_plant_crop_falls_back_without_colour
+PASSED tests/test_series7_illustrations.py::test_pad_square_and_classical_features
+PASSED tests/test_series7_illustrations.py::test_calibration_passes_on_structured_and_fails_on_random
+PASSED tests/test_series7_illustrations.py::test_level1_assigns_to_nearest_pool_and_controls
+PASSED tests/test_series7_illustrations.py::test_level2_unreliable_when_random_plants_equally_similar
+PASSED tests/test_series7_illustrations.py::test_level2_reports_candidates_only_above_thresholds
+PASSED tests/test_series7_illustrations.py::test_wellcome_titles_are_nfc_normalised
+PASSED tests/test_series7_illustrations.py::test_source_helpers
+PASSED tests/test_series7_illustrations.py::test_dino_embedding_unit_norm_if_model_cached
+PASSED tests/test_series7_ppc.py::test_features_known_values
+PASSED tests/test_series7_ppc.py::test_features_synthetic_control_banana
+PASSED tests/test_series7_ppc.py::test_features_reject_small_sample
+PASSED tests/test_series7_ppc.py::test_reproduced_rule
+PASSED tests/test_series7_ppc.py::test_decision_rule
+PASSED tests/test_series7_ppc.py::test_similarity_substitution_and_units
+PASSED tests/test_series7_ppc.py::test_generators_shapes
+PASSED tests/test_series7_ppc.py::test_self_citation_copies_locally
+PASSED tests/test_series7_ppc.py::test_length_controlled_self_citation
+PASSED tests/test_series7_solver.py::test_lm_normalised
+PASSED tests/test_series7_solver.py::test_ngram_counts_padding
+PASSED tests/test_series7_solver.py::test_g_positive_for_language_and_small_for_random
+PASSED tests/test_series7_solver.py::test_cipher_families_and_inverse
+PASSED tests/test_series7_solver.py::test_solver_recovers_synthetic_key[V1-K1-0.95]
+PASSED tests/test_series7_solver.py::test_solver_recovers_synthetic_key[V2-K2-0.85]
+PASSED tests/test_series7_solver.py::test_solver_recovers_synthetic_key[V3-K3-0.85]
+PASSED tests/test_series7_solver.py::test_solver_on_random_text_is_not_solve_like
+PASSED tests/test_series7_solver.py::test_delta_matches_full_rescoring
+PASSED tests/test_series7_solver.py::test_key_agreement_and_accuracy
+PASSED tests/test_series7_solver.py::test_language_normalisation
+PASSED tests/test_series7_solver.py::test_calibration_plaintext_rule
+PASSED tests/test_series7_solver.py::test_conclusion_rule
+PASSED tests/test_series7_solver.py::test_job_labels_unique
+PASSED tests/test_series7_solver.py::test_evaluate_calibration_criteria
+PASSED tests/test_series8_cribs.py::test_zodiac_layout
+PASSED tests/test_series8_cribs.py::test_crib_lists_normalised
+PASSED tests/test_series8_cribs.py::test_s1_and_s2
+PASSED tests/test_series8_cribs.py::test_background_null_and_pool
+PASSED tests/test_series8_cribs.py::test_mechanism_map_deterministic_code_recurs
+PASSED tests/test_series8_cribs.py::test_pattern_candidates_compatibility
+PASSED tests/test_series8_cribs.py::test_max_consistent_exact_against_brute_force
+PASSED tests/test_series8_cribs.py::test_clique_index_equals_reference_search
+PASSED tests/test_series8_cribs.py::test_isomorph_test_detects_planted_cribs_and_not_absent_ones
+PASSED tests/test_series8_cribs.py::test_decide_vms_holm_and_replication
+PASSED tests/test_series8_cribs.py::test_semiglobal_and_hk3
+PASSED tests/test_series8_decoder.py::test_k4_truth_alignment_and_split
+PASSED tests/test_series8_decoder.py::test_k5_tables_and_encryption
+PASSED tests/test_series8_decoder.py::test_letters_of_rejects_foreign_letters
+PASSED tests/test_series8_decoder.py::test_mdl_local_optimum_and_recovery
+PASSED tests/test_series8_decoder.py::test_kernels_bookkeeping_matches_objective
+PASSED tests/test_series8_decoder.py::test_vd_recovers_synthetic_verbose_cipher_and_rejects_random
+PASSED tests/test_series8_decoder.py::test_metrics_and_key_permutation
+PASSED tests/test_series8_decoder.py::test_protocol_jobs_and_nulls
+PASSED tests/test_series8_decoder.py::test_evaluate_calibration_rules
+PASSED tests/test_series8_decoder.py::test_conclusion_rule
+PASSED tests/test_series9_audit.py::test_heldout_manuscripts_exist_and_are_disjoint_from_models
+PASSED tests/test_series9_audit.py::test_latdm_selection_rule
+PASSED tests/test_series9_audit.py::test_deu15_model_is_subset_of_series8_model_and_disjoint_from_dm15
+PASSED tests/test_series9_audit.py::test_size_condition_returns_none
+PASSED tests/test_series9_audit.py::test_model_and_text_words_use_r12_alphabet
+PASSED tests/test_series9_audit.py::test_cross_entropy_orders_matched_and_unmatched_text
+PASSED tests/test_series9_audit.py::test_scrambled_words_keep_letters_and_change_order
+PASSED tests/test_series9_audit.py::test_register_cipher_truth_aligned[HM-K4]
+PASSED tests/test_series9_audit.py::test_register_cipher_truth_aligned[HM-K5]
+PASSED tests/test_series9_audit.py::test_register_cipher_truth_aligned[HU-K4]
+PASSED tests/test_series9_audit.py::test_register_cipher_truth_aligned[HU-K5]
+PASSED tests/test_series9_audit.py::test_register_cipher_short_text_is_not_computed
+PASSED tests/test_series9_audit.py::test_register_cipher_ga_is_the_r12_seed1_cipher
+PASSED tests/test_series9_audit.py::test_m3_jobs_registered_grid
+PASSED tests/test_series9_audit.py::test_calibration_jobs_and_labels
+PASSED tests/test_series9_audit.py::test_evaluate_model_pass_and_fail
+PASSED tests/test_series9_audit.py::test_guard_uses_null_maximum_of_all_latin_models
+PASSED tests/test_series9_periodicity.py::test_ic_profile_matches_brute_force
+PASSED tests/test_series9_periodicity.py::test_build_stream_drops_unk_and_empty_lines
+PASSED tests/test_series9_periodicity.py::test_positions_reset_per_paragraph_and_line
+PASSED tests/test_series9_periodicity.py::test_shuffle_keeps_line_totals_and_edges
+PASSED tests/test_series9_periodicity.py::test_encipher_keeps_structure_and_mono_is_bijection
+PASSED tests/test_series9_periodicity.py::test_vigenere_key_restarts_per_paragraph_but_not_for_x
+PASSED tests/test_series9_periodicity.py::test_vigenere_detected_by_variant_c_mono_not
+PASSED tests/test_series9_periodicity.py::test_alberti_line_reset_detected_by_w_not_by_c
+PASSED tests/test_series9_periodicity.py::test_kasiski_finds_period_of_repeated_block
+PASSED tests/test_series9_periodicity.py::test_evaluate_calibration_rules
+PASSED tests/test_series9_periodicity.py::test_evaluate_vms_holm_and_replication
+PASSED tests/test_series9_periodicity.py::test_jobs_and_labels
+PASSED tests/test_series9_plans.py::test_quire_split_rule_and_determinism
+PASSED tests/test_series9_plans.py::test_compare_decisions
+PASSED tests/test_series9_plans.py::test_units[qokaiin-U3-expect0]
+PASSED tests/test_series9_plans.py::test_units[chaiiin-U3-expect1]
+PASSED tests/test_series9_plans.py::test_units[daiir-U3-expect2]
+PASSED tests/test_series9_plans.py::test_units[okain-U3-expect3]
+PASSED tests/test_series9_plans.py::test_units[dair-U3-expect4]
+PASSED tests/test_series9_plans.py::test_units[diin-U3-expect5]
+PASSED tests/test_series9_plans.py::test_units[qokaiin-U2-expect6]
+PASSED tests/test_series9_plans.py::test_units[cthy-U2-expect7]
+PASSED tests/test_series9_plans.py::test_units[shckhey-U2-expect8]
+PASSED tests/test_series9_plans.py::test_units[chol-U1-expect9]
+PASSED tests/test_series9_plans.py::test_encoding_is_injective_on_units
+PASSED tests/test_series9_plans.py::test_mdl_splits_only_at_unit_boundaries
+PASSED tests/test_series9_plans.py::test_gate_rule
+PASSED tests/test_stats.py::test_perm_p_bounds
+PASSED tests/test_stats.py::test_holm_monotone_and_capped
+PASSED tests/test_stats.py::test_mi_detects_dependence_and_not_independence
+PASSED tests/test_stats.py::test_rng_is_deterministic_per_name
+200 passed in 407.23s (0:06:47)
+EXIT_PLAIN 0

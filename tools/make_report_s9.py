@@ -21,7 +21,7 @@ MODEL_PL = {"LAT-P": "LAT-P (Pliniusz, seria 8)", "LAT-D": "LAT-D (łacina śred
             "ITA-D": "ITA-D (włoski średniowieczny)", "DEU-0": "DEU-0 (seria 8)", "DEU-0-15": "DEU-0-15 (XV w.)",
             "HEB-S8": "HEB (seria 8)", "ARA-S8": "ARA (seria 8)"}
 TEXT_PL = {"GA": "GA (Gesta + Apicius, TEST R12)", "HM": "HM (odłożone: scholastyka/medycyna)",
-           "HU": "HU (odłożone: łacina literacka XV w.)", "IM": "IM (odłożone włoskie)", "PAR": "Paradiso (TEST R12)",
+           "HU": "HU (odłożone: komentarze łacińskie, kopie XV w.)", "IM": "IM (odłożone włoskie)", "PAR": "Paradiso (TEST R12)",
            "DEU-T": "DEU TEST R12", "DM15": "DM15 (odłożone XV w.)", "HEB-T": "HEB TEST R12", "ARA-T": "ARA TEST R12"}
 
 
@@ -139,7 +139,7 @@ def section_b(_: dict) -> list[str]:
     L += ["", "p-wartości przebiegów zerowych stałych (wariant|jednostki):", "",
           "| tekst | " + " | ".join(ev["per_pair"]) + " |", "|---|" + "---|" * len(ev["per_pair"])]
     for t in next(iter(ev["per_pair"].values()))["fixed_null_p"]:
-        L.append(f"| {t} | " + " | ".join(f(pp["fixed_null_p"][t], 4) for pp in ev["per_pair"].values()) + " |")
+        L.append(f"| {t} | " + " | ".join(f(pp["fixed_null_p"][t], 5) for pp in ev["per_pair"].values()) + " |")
     fm = {}
     for r in cal["rows"]:
         if r["kind"] == "cipher" and r["cipher"] in ("C-MONO", "C-VIG-7", "C-ALB-W"):
@@ -260,9 +260,15 @@ def main() -> None:
     L = ["# Seria 9 (rejestracja R13) — podsumowanie liczbowe", ""]
     if (S9 / "manifest.json").exists():
         man = load("manifest.json")
-        L += [f"Rejestracja `{man['registration_commit'][:7]}`, kod `{man['code_commit'][:7]}`; etapy: " + ", ".join(
-            f"{k} {v['runtime_s']} s (HEAD na starcie `{v['head_at_start'][:7]}`)" for k, v in man["stages"].items()) + ".",
-              ""]
+        cpu = {}
+        for sub in sorted(p.name for p in (S9 / "cache").iterdir() if p.is_dir()):
+            cpu[sub] = sum(json.loads(q.read_text(encoding="utf-8")).get("runtime_s", 0.0)
+                           for q in (S9 / "cache" / sub).glob("*.json"))
+        L += [f"Rejestracja `{man['registration_commit'][:7]}`, kod `{man['code_commit'][:7]}`. Ostatnie uruchomienie etapów "
+              "(przebiegi już policzone są czytane z cache): " + ", ".join(
+                  f"{k} {f(float(v['runtime_s']), 1)} s (HEAD `{v['head_at_start'][:7]}`)" for k, v in man["stages"].items())
+              + ". Suma czasów przebiegów zapisanych w cache (pierwsze obliczenie, CPU): "
+              + ", ".join(f"{k} {f(v, 0)} s" for k, v in cpu.items()) + ".", ""]
     if set(keys) != set(SECTIONS):
         L += [f"**Raport cząstkowy** (sekcje: {', '.join(keys)}); pozostałe etapy jeszcze nieobliczone.", ""]
     for k in keys:

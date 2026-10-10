@@ -377,7 +377,8 @@ def stage_report(workers: int) -> dict:
         num, reason = 3, f"Kandydat z audytu LM: {cand_a}."
     elif any(applied.values()):
         num = 2
-        reason = ("Metody zastosowane do VMS po zaliczonej kalibracji: "
+        reason = ("Metody zastosowane do VMS (audyt LM i plan 1 — po zaliczonej kalibracji; plan 5 bez etapu kalibracji, "
+                  + "liczony osobno wg §E): "
                   + "; ".join(f"{k}: {', '.join(v)}" for k, v in applied.items() if v)
                   + ". Żaden kandydat nie spełnił kryteriów V (A.3 ze strażnikiem); 3b i dekoder polialfabetyczny "
                   + "nieuruchamiane (bramka 3a / brak dodatniej H-P).")
@@ -437,11 +438,13 @@ def stage_report(workers: int) -> dict:
                    + (", ".join(f"{t} {_v(x)}" for t, x in deu.items()) if deu else "model nie zbudowany"),
          "verdict": "trafna" if ita_ok and deu and all(x < 0.1 for x in deu.values()) else "częściowo trafna"},
         {"prediction": "(D2 v) wariant W nie zaliczy kalibracji (C-ALB-W w ARA: okres 41 > 30)",
-         "result": f"C-ALB-W (W): {det['W']['C-ALB-W']}; pary W zaliczone: {_v(w_pass)}",
+         "result": "C-ALB-W (W): " + ", ".join(f"{lg} {n}/20" for lg, n in sorted(det["W"]["C-ALB-W"].items()))
+                   + f"; pary W zaliczone: {_v(w_pass)} (powód: C-MONO w W: "
+                   + ", ".join(f"{lg} {n}/20" for lg, n in sorted(det["W"]["C-MONO"].items())) + ")",
          "verdict": "trafna" if not w_pass and det["W"]["C-ALB-W"]["ARA"] < 18 else "chybiona"},
         {"prediction": "(B.3) H-P niedodatnia w obu wariantach; dekoder nieuruchamiany",
          "result": f"zastosowany do VMS: {_v(p1v['evaluation']['applied'])}; H-P dodatnia: "
-                   f"{_v(p1v['evaluation']['H-P_positive'])}; pary zaliczone: {p1c['passing_pairs']}",
+                   f"{_v(p1v['evaluation']['H-P_positive'])}; pary zaliczone: {', '.join('|'.join(x) for x in p1c['passing_pairs']) or 'żadna'}",
          "verdict": "trafna" if not p1v["evaluation"]["H-P_positive"] else "chybiona"},
         {"prediction": "(B.3) F VMS w zakresie tekstów jawnych/C-MONO, wyraźnie powyżej szyfrów polialfabetycznych",
          "result": f"F VMS (U1): " + ", ".join(f"{k} {_v(x)}" for k, x in f_vms.items())
@@ -478,7 +481,8 @@ def stage_report(workers: int) -> dict:
          "ADFGVX 1918": "tak (ADFGVX)",
          "VMS": "nie: Naibbe (VD) — z nowym modelem LAT-D V1 " + (_v(lat_d["evaluation"]["V1"]) if lat_d.get("applied") else "—")
                 + f"; polialfabet okresowy (p ≤ 30): H-P dodatnia {_v(p1v['evaluation']['H-P_positive'])}; "
-                + f"inne jednostki: bramka 3a otwarta dla {u['opened'] or 'żadnego'}"},
+                + ("inne jednostki: bramka 3a otwarta dla " + ", ".join(u["opened"]) if u["opened"]
+                   else "inne jednostki: bramka 3a nieotwarta dla żadnego inwentarza")},
         {"warunek": "crib w znanym miejscu", "Enigma MVUEH": "ROSENOW ROSENOW", "ADFGVX 1918": "klucz z akt",
          "VMS": "nie: seria 9 nie dodała cribów (H-K1 odrzucona, H-K2 0/20 w serii 8)"},
         {"warunek": "weryfikator niezależny", "Enigma MVUEH": "jednoznaczny tekst niemiecki",

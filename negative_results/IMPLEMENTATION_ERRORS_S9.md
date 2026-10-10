@@ -35,8 +35,10 @@ w osobnym procesie (jeden policzony przed przerwaniem, jeden po) — identyczne 
 
 ## I6. Błędna uwaga arytmetyczna w D2 (v)
 
-Zapisałem przed kalibracją, że C-ALB-W w ARA (okres 41) i C-ALB-n (okresy ≥ 110) są niewykrywalne przy p ≤ 30. Kalibracja
-wykryła je 20/20: przy krótkich wierszach i akapitach kolumna zawiera litery tylko kilku przesunięć (częściowa okresowość).
+Zapisałem przed kalibracją, że C-ALB-W w ARA (okres 41) i C-ALB-n (okresy „≥ 110”; w rzeczywistości ≥ 55 — HEB, N = 22,
+przy parzystym r) są niewykrywalne przy p ≤ 30. Kalibracja wykryła je 19–20/20 (C-ALB-W 20/20 w obu wariantach; C-ALB-5/15
+20/20 w wariancie C, w wariancie W C-ALB-15 19/20 w LAT i DEU): przy krótkich wierszach i akapitach kolumna zawiera litery
+tylko kilku przesunięć (częściowa okresowość — wyjaśnienie nietestowane osobno).
 Uwaga nie była regułą — nie zmieniła decyzji; prognoza oznaczona jako chybiona.
 
 ## I7. Etap TEST planu 5 zatrzymany na H11 → D3

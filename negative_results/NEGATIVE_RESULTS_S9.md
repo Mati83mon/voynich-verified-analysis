@@ -18,7 +18,8 @@ V1 (G ≥ τ w ≥ 4/5 ziaren) nie; V2 nie (zgodność odszyfrowań 0,369 < 0,8)
 zerowych 0,126); V5 nieliczone (warunek V1); strażnik wielokrotności (A.3): mediana −0,052 < 0,126 — nie. G_TEST jest
 bliższe zeru niż z modelem serii 8 (ZL3b −0,523…−0,478), ale to skutek innego modelu (τ wzrosło 0,071 → 0,275), a VMS
 leży w zakresie przebiegów zerowych „złego języka” tego modelu (WL-K5-ARA −0,154 … WL-K5-ITA 0,126). Morfy VMS 1462–1487
-(szyfry kalibracyjne m4: 346–389, m3: 348–435) — VMS nadal poza zasięgiem mocy (NS8-2).
+(szyfry kalibracyjne m4: 346–389, m3: 348–435) — VMS nadal poza zasięgiem mocy (NS8-2), więc brak dopasowania to brak
+wykrycia, nie dowód przeciw szyfrowi rodziny Naibbe.
 
 ## NS9-2. Model medyczno-scholastyczny (LAT-DM) nie zaliczył kalibracji
 
@@ -32,38 +33,42 @@ z jednego, jednorodnego tekstu).
 
 m3, jeden przebieg na parę, TEST 9 289 (K4) / 9 411 (K5) tokenów:
 
-| model | K4 CER | K5 CER | G prawdy TEST (K4 / K5) |
+| model | K4 CER | K5 CER | G prawdy TEST m3 (K4 / K5) |
 |---|---|---|---|
 | LAT-P | 0,863 | 0,867 | 0,029 / 0,033 |
 | LAT-D | 0,916 | 0,877 | 0,491 / 0,488 |
 | LAT-DM | 0,816 | 0,868 | 0,311 / 0,310 |
 
-Lepszy model (LAT-D: entropia na HM niższa o 0,598 bita, G prawdy 0,49) nie wystarcza. Prawdopodobna przyczyna (nie
+Lepszy model (LAT-D: entropia na HM niższa o 0,598 bita, G prawdy TEST w m3 0,49; G prawdy całego tekstu w m2 0,324) nie
+wystarcza. Prawdopodobna przyczyna (nie
 testowana): transkrypcje dyplomatyczne z nierozwiniętymi skrótami (urwane słowa po usunięciu znaków skrótu) i słownictwo
 specjalistyczne. **Ślepa plamka:** szyfr Naibbe-podobny na takim tekście nie zostałby rozpoznany przez VD.
 
 ## NS9-4. Pod modelem serii 8 poprawne odszyfrowania tekstów średniowiecznych nie przechodzą progu
 
 LAT-P, tekst HU: K4 CER 0,105 i K5 0,064 (odzysk), ale G_TEST −0,033 i 0,046 < τ_LAT-P 0,071; G prawdy HM pod LAT-P
-−0,246. Włoski: G prawdy IM (proza średniowieczna) pod ITA-V 0,256 < τ_ITA serii 8 0,355. Negatywne V1 serii 8 dla łaciny
-i włoskiego dotyczyło więc tekstu jawnego w rejestrze bliskim tekstom kalibracyjnym (GA, Paradiso), nie łaciny/włoskiego
-w ogóle. Pełnej kalibracji z ITA-D R13 nie przewidywała — luka pozostaje.
+(m2, cały tekst) −0,246. Włoski: G prawdy IM (m2, cały tekst; proza średniowieczna) pod ITA-V 0,256 < τ_ITA serii 8 0,355
+(szyfru IM w m3 nie liczono). Negatywne V1 serii 8 dla łaciny dotyczyło więc tekstu jawnego w rejestrze bliskim tekstom
+kalibracyjnym (GA), a dla włoskiego prawdopodobnie też (Paradiso) — nie łaciny/włoskiego w ogóle. Pełnej kalibracji
+z ITA-D R13 nie przewidywała — luka pozostaje.
 
-## NS9-5. Niemiecki: model z XV wieku nie pomaga (0/2)
+## NS9-5. Niemiecki: zawężenie modelu do rękopisów XV wieku nie pomaga (0/2)
 
 DEU-0-15 (rękopisy parzyste z XV w., 520 260 liter): K4 CER 0,907, K5 0,827 (DEU-0: 0,809, 0,831); entropia krzyżowa
-różni się od DEU-0 o 0,047 (DEU-T) i 0,034 (DM15) bita. Porażka DEU z serii 8 nie wynika z wieku ani domeny modelu.
+różni się od DEU-0 o 0,047 (DEU-T) i 0,034 (DM15) bita. DEU-0-15 jest podzbiorem rękopisów DEU-0 (ten sam korpus ReF),
+więc wynik mówi tylko, że zawężenie do XV w. nie pomaga; innej domeny niemieckiej nie testowano.
 
 ## NS9-6. Test okresowości (plan 1) nie zaliczył kalibracji — nie zastosowany do VMS
 
 | para | moc (szyfry wymagane) | C-MONO ≤ 1/20 | zerowe stałe | wynik |
 |---|---|---|---|---|
-| C, U1 | tak | tak | NAI-L wykryty (p = 0,0100) | nie |
-| C, U2 | tak | tak | NAI-L wykryty (p = 0,0050) | nie |
+| C, U1 | tak | tak | NAI-L wykryty (p = 2/201 ≈ 0,00995) | nie |
+| C, U2 | tak | tak | NAI-L wykryty (p = 1/201 ≈ 0,0050) | nie |
 | W, U1 | tak | nie (ITA 2/20) | 0 | nie |
 | W, U2 | tak | nie (ITA 2/20) | 0 | nie |
 
-Wariant C reaguje na regułę krawędzi wiersza (NAI-L), której zero (tasowanie słów w wierszu) nie zachowuje — VMS ma silne
+Wariant C najpewniej reaguje na regułę krawędzi wiersza (NAI-L), której zero (tasowanie słów w wierszu) nie zachowuje (nie
+testowane osobno; w wariancie W, którego zero zachowuje skrajne słowa wiersza, NAI-L ma p = 0,8308) — VMS ma silne
 efekty krawędzi wiersza (seria 1: H12a/b), więc wynik dodatni na VMS byłby nieinterpretowalny. Wariant W przekroczył
 dopuszczalny odsetek fałszywie dodatnich na tekście monoalfabetycznym w jednym języku. Skutek: o szyfrze polialfabetycznym
 w VMS seria 9 **nic nie mówi**. Opis VMS (bez p): D (W) = 1,049 przy p = 27, D (C) = 1,0045 przy p = 30 (ZL3b U1).
@@ -89,8 +94,8 @@ jednostki (`ch`, `sh`, galowe, `aiin`…) nie zmniejszają liczby morfów VMS do
 ## NS9-10. Materiał niedostępny (zapisane wprost, bez okrajania)
 
 Wersja łaciny z rozwiniętymi skrótami — brak w repozytorium (wymagałaby nowego źródła). Hebrajski i arabski — brak drugiego
-korpusu, audyt ograniczony do m1–m2. Prozy humanistycznej XV w. w korpusie nie ma (HU to łacina literacka/gramatyczna
-w kopiach XV w.).
+korpusu, audyt ograniczony do m1–m2. Prozy humanistycznej XV w. w korpusie nie ma (HU to komentarze gramatyczne — Donat do
+Terencjusza — i komentarze Treveta w kopiach XV w.).
 
 ## NS9-11. Prognozy
 
