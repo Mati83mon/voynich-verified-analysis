@@ -172,3 +172,28 @@ K1 wpływa tylko na interpretację.
 Próbki: 48 × 40 (TEST) + 48 × 10 (TRAIN) + DIPL-15-R (≥ 2 × 40) + 6 pseudo-VMS ≈ 2 500 próbek × (cechy + MDL);
 pomiar przed rejestracją: cechy ok. 1 s, MDL ok. 1 s na próbkę długości VMS TEST → szacunek 1,5–3 h CPU; jeżeli przekroczy limit sesji, etap jest wznawiany z cache (każda próbka zapisywana osobno).
 Zmiany liczby replik tylko jako odchylenie przed obliczeniem, którego dotyczą.
+
+---
+
+## Odchylenia
+
+**D1 (2026-10-10, przed wygenerowaniem jakiejkolwiek próbki do porównań; tylko doprecyzowania implementacji — reguły bez
+zmian).** (i) Identyfikatory wariantów w kodzie mają skrócony zapis liczb (`p1` = `p1.0`, `q0.2` = `q0.20`); konfiguracje K1:
+`H32-q0.05-N64-p1` i `H42-q0.2-N256-p0.5`. (ii) Zapis znaków (§2.3): |A_U| = 22 znaki niesystematyczne o największej
+oczekiwanej częstości dostają jednostki A_U w losowej permutacji, pozostałe — różne losowe ciągi 2 jednostek (różne też od
+kodów 1-jednostkowych); oczekiwana częstość liczona na całym korpusie tekstu jawnego danego języka (`&`: słowa `et`/`e`;
+`9`: słowa zaczynające się od `con`/`com`; sylaby `qu`+V: liczba wystąpień w słowach); bazy par V+C (13) i znaki samogłosek
+(5) losowane z A_U bez zwracania (kody mogą pokrywać się z innymi znakami); w nomenklatorze wspólny element kategorii to
+1–2 losowe jednostki (ze zwracaniem), jednostki rozróżniające są różne w obrębie kategorii. DIPL-15-R: kody V+C = 65 różnych
+losowych ciągów 2 jednostek; kody nomenklatora = różne w obrębie kategorii losowe ciągi tej samej liczby jednostek co kod
+prawdziwy. Zestawienie jednostek nie zawsze jest jednoznaczne przy odczycie (np. `s`+`h` = `sh`) — cechy liczone są na
+znakach EVA, jak dla VMS. (iii) Kolejność kodowania słowa dokładnie jak §2.2: słowo D → `&` → słowo F → litery od lewej
+(sylaba `qu`+V [p_code] → `9` na początku słowa [p_code] → podwojenie → para V+C [p_vc] → homofon); null po każdym znaku
+rzeczywistym z prawdopodobieństwem q. (iv) Próbka: początek bloku losowany jednostajnie, potem klucz, szyfrowanie, cięcie
+na wiersze (jeden generator z etykiety próbki `R14|G|<ℓ>|<wariant>|<r>`). (v) E2: ziarno MDL z etykiety próbki
+(`<etykieta>|mdl`); E5: R² dopasowania log–log na rangach 1…min(500, liczba typów). Etykiety cech VMS: `VMS-TEST-<tr>`
+(jak seria 7) i `VMS-TRAIN-<tr>`. (vi) K3: próbki generatorów serii 7 z ziarnem domyślnym `R11|D|<rodzina>|<ℓ>|41`, cechy
+z etykietą `R14|K3|<rodzina>|<ℓ>|41`. K2: rodziny odniesienia z replik serii 7 (`results/series7/cache/D`, 40 replik na
+konfigurację rodzina·język). (vii) Werdykty prognoz liczone w `stage_report` (kod zacommitowany przed obliczeniami):
+„częściowo trafna” dla prognozy o F1/F9/F10/F12/F13/F14 — gdy co najmniej 3 z 6 cech nie są odtworzone w żadnej z 48
+konfiguracji; dla E1/E2 — gdy spełniona jest jedna z dwóch części. (viii) Wybór na TRAIN (§4.2) porównuje z VMS TRAIN ZL3b.
