@@ -18,8 +18,10 @@
  ],
  "tests": {
   "command": "python -m pytest -rA -p no:cacheprovider tests",
+  "head": "4269674",
   "passed": 200,
   "exit_code": 0,
-  "log": "results/series9/log_pytest.txt"
+  "log": "results/series9/log_pytest.txt",
+  "earlier_run": "200 passed, exit 0 on acf80cb (before the fact-check fixes)"
  }
 }

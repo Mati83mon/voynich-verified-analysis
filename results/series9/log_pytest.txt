@@ -1,10 +1,11 @@
+HEAD 4269674
 ........................................................................ [ 36%]
 ........................................................................ [ 72%]
 ........................................................                 [100%]
 ==================================== PASSES ====================================
 ________________ test_dino_embedding_unit_norm_if_model_cached _________________
 ----------------------------- Captured stderr call -----------------------------
-Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights:   4%|▍         | 9/223 [00:00<00:03, 54.52it/s]Loading weights:   8%|▊         | 18/223 [00:00<00:07, 27.17it/s]Loading weights:  13%|█▎        | 30/223 [00:00<00:05, 37.68it/s]Loading weights:  18%|█▊        | 40/223 [00:01<00:07, 25.77it/s]Loading weights:  20%|█▉        | 44/223 [00:01<00:07, 23.48it/s]Loading weights:  21%|██        | 47/223 [00:01<00:08, 19.84it/s]Loading weights:  24%|██▍       | 54/223 [00:02<00:06, 26.51it/s]Loading weights:  27%|██▋       | 60/223 [00:02<00:05, 30.97it/s]Loading weights:  29%|██▉       | 65/223 [00:02<00:06, 23.81it/s]Loading weights:  32%|███▏      | 71/223 [00:02<00:07, 20.39it/s]Loading weights:  36%|███▌      | 80/223 [00:02<00:05, 28.58it/s]Loading weights:  39%|███▉      | 88/223 [00:03<00:05, 22.64it/s]Loading weights:  44%|████▍     | 98/223 [00:03<00:04, 30.97it/s]Loading weights:  48%|████▊     | 106/223 [00:03<00:03, 36.11it/s]Loading weights:  50%|█████     | 112/223 [00:03<00:03, 36.41it/s]Loading weights:  52%|█████▏    | 117/223 [00:04<00:03, 34.00it/s]Loading weights:  55%|█████▍    | 122/223 [00:04<00:03, 28.61it/s]Loading weights:  60%|██████    | 134/223 [00:04<00:02, 33.97it/s]Loading weights:  62%|██████▏   | 138/223 [00:04<00:02, 33.96it/s]Loading weights:  68%|██████▊   | 151/223 [00:04<00:01, 42.35it/s]Loading weights:  70%|██████▉   | 156/223 [00:05<00:02, 23.00it/s]Loading weights:  77%|███████▋  | 172/223 [00:05<00:01, 36.00it/s]Loading weights:  80%|███████▉  | 178/223 [00:05<00:01, 37.82it/s]Loading weights:  83%|████████▎ | 184/223 [00:06<00:01, 30.30it/s]Loading weights:  87%|████████▋ | 193/223 [00:06<00:00, 32.29it/s]Loading weights:  91%|█████████▏| 204/223 [00:06<00:00, 39.36it/s]Loading weights:  95%|█████████▌| 212/223 [00:07<00:00, 30.65it/s]Loading weights: 100%|██████████| 223/223 [00:07<00:00, 31.69it/s]
+Loading weights:   0%|          | 0/223 [00:00<?, ?it/s]Loading weights: 100%|██████████| 223/223 [00:00<00:00, 3121.75it/s]
 =========================== short test summary info ============================
 PASSED tests/test_data_and_corpus.py::test_hashes_match_provenance
 PASSED tests/test_data_and_corpus.py::test_unreadable_token_keeps_its_position
@@ -206,5 +207,5 @@ PASSED tests/test_stats.py::test_perm_p_bounds
 PASSED tests/test_stats.py::test_holm_monotone_and_capped
 PASSED tests/test_stats.py::test_mi_detects_dependence_and_not_independence
 PASSED tests/test_stats.py::test_rng_is_deterministic_per_name
-200 passed in 407.23s (0:06:47)
+200 passed in 336.02s (0:05:36)
 EXIT_PLAIN 0
