@@ -1,6 +1,6 @@
 # Seria 10 (rejestracja R14) — podsumowanie liczbowe
 
-Rejestracja `fa6072d`, kod `7f2994e`. Ostatnie uruchomienie etapów: calibrate 3,9 s (HEAD `3e66d12`), vms 450,2 s (HEAD `a7e7b80`), report 0,9 s (HEAD `5dcd019`). Próbki w cache: 2486, czas jednej (generacja + cechy): mediana 2,9 s.
+Rejestracja `fa6072d`, kod `7f2994e`. Ostatnie uruchomienie etapów: calibrate 3,7 s (HEAD `4b16ad4`), vms 7,0 s (HEAD `ad62321`), report 0,8 s (HEAD `0a4b1e9`). Próbki w cache: 2486, czas jednej (generacja + cechy): mediana 2,9 s.
 
 ## 1. Kalibracja procedury porównania (R14 §5, przed VMS)
 
@@ -18,7 +18,7 @@ Pseudo-VMS = próbka długości VMS TEST z repliką 41 (poza 40 replikami porów
 | D3 · LAT | 7/16 (LAT · H21-q0.2-N256-p0.5) |
 | D7 · DEU | 5/16 (LAT · H32-q0.2-N64-p0.5) |
 
-K4 (cechy VMS TEST identyczne z serią 7): ZL3b tak (max |różnica| 5,6·10⁻¹⁷), IT2a tak (max |różnica| 2,8·10⁻¹⁷).
+K4 (cechy VMS TEST identyczne z serią 7): ZL3b tak (max |różnica| 5,6·10⁻¹⁷), IT2a tak (max |różnica| 1,4·10⁻¹⁷).
 
 K1 ≥ 13/16 dla wszystkich: tak (min 13); K2 < 13: tak (max 8); K3 < 13: tak (max 7); K4: tak.
 
