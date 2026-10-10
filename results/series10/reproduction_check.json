@@ -1,0 +1,19 @@
+{
+ "note": "One-command reproduction test of series 10 (tools/reproduce_series10.sh = verify_data + run_series10 --all) on a clean tree, cache in place.",
+ "attempts": [
+  {
+   "start_head": "1d08c85",
+   "exit_code": 1,
+   "result": "stopped at the vms stage: calibration.json differed only in the order of pseudo-VMS keys (pool completion order, I9); fixed in the runner, file regenerated (content identical)"
+  },
+  {
+   "start_head": "6fa0e95",
+   "exit_code": 0,
+   "files_changed_by_the_run": [
+    "results/series10/manifest.json",
+    "results/series10/SUMMARY_S10.md (header: run times only)"
+   ],
+   "all_other_result_files": "byte-identical"
+  }
+ ]
+}
