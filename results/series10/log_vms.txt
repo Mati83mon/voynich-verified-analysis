@@ -1,0 +1,2 @@
+[21:09:28] === stage vms
+[21:16:58] VMS: best ZL3b 5 (LAT|H21-q0.05-N64-p0.5); selected {'LAT': {'config': 'LAT|H21-q0.05-N64-p0.5', 'ZL3b': 5, 'IT2a': 5}, 'ITA': {'config': 'ITA|H21-q0.05-N256-p1', 'ZL3b': 3, 'IT2a': 3}}; gate False
