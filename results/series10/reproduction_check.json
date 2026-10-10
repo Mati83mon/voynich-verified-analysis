@@ -14,6 +14,23 @@
     "results/series10/SUMMARY_S10.md (header: run times only)"
    ],
    "all_other_result_files": "byte-identical"
+  },
+  {
+   "start_head": "512e155",
+   "exit_code": 0,
+   "files_changed_by_the_run": [
+    "results/series10/manifest.json",
+    "results/series10/SUMMARY_S10.md (header: run times only)"
+   ],
+   "all_other_result_files": "byte-identical",
+   "note": "after the fact-check fixes"
   }
- ]
+ ],
+ "tests": {
+  "command": "python -m pytest -rA -p no:cacheprovider tests",
+  "head": "512e155",
+  "passed": 214,
+  "exit_code": 0,
+  "log": "results/series10/log_pytest.txt"
+ }
 }
