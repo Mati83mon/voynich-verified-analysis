@@ -238,7 +238,7 @@
    },
    "IT2a": {
     "bitwise_identical": false,
-    "max_abs_diff": 2.7755575615628914e-17,
+    "max_abs_diff": 1.3877787807814457e-17,
     "identical": true
    }
   },

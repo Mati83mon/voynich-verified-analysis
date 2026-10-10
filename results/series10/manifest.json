@@ -1,9 +1,9 @@
 {
  "stages": {
   "calibrate": {
-   "finished_utc": "2026-10-10T21:09:12+00:00",
-   "runtime_s": 3.9,
-   "head_at_start": "3e66d12b60d59ce0b2e9a1a6c3cbcec6e7c220ae"
+   "finished_utc": "2026-10-10T21:24:05+00:00",
+   "runtime_s": 3.7,
+   "head_at_start": "4b16ad456816d9cc23403881190cd0255f3e5e1c"
   },
   "vms": {
    "finished_utc": "2026-10-10T21:16:58+00:00",
@@ -33,6 +33,12 @@
    "finished_utc": "2026-10-10T21:19:38+00:00",
    "runtime_s": 0.9,
    "head_at_start": "5dcd019584f52dff1a40eb61b082d8ac4b530edf"
+  },
+  {
+   "stage": "calibrate",
+   "finished_utc": "2026-10-10T21:09:12+00:00",
+   "runtime_s": 3.9,
+   "head_at_start": "3e66d12b60d59ce0b2e9a1a6c3cbcec6e7c220ae"
   }
  ]
 }
