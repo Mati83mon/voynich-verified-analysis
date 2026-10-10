@@ -7,6 +7,7 @@ Requires calibration.json, vms.json, decisions.json and manifest.json (fail-fast
 from __future__ import annotations
 
 import json
+import re
 from statistics import median
 
 from analysis.paths import RESULTS
@@ -16,6 +17,14 @@ from tools.make_report_s2 import f
 S10 = RESULTS / "series10"
 E_NAMES = {"E1": "liczba typów znaków EVA", "E2": "liczba morfów MDL", "E3": "entropia warunkowa znaku w słowie (= F4)",
            "E4": "nachylenie Zipfa (= F5)", "E5": "R² dopasowania Zipfa"}
+
+
+def clean(line: str) -> str:
+    """Configuration keys such as 'LAT|H21-…' contain '|', which breaks Markdown tables: '|' between two non-space
+    characters (never a column separator here) becomes ' · '; 'D0|None' becomes 'D0'."""
+    if re.fullmatch(r"\|[-|]+\|", line):
+        return line
+    return re.sub(r"(?<=\S)\|(?=\S)", " · ", line).replace(" · None", "")
 
 
 def load(rel: str):
@@ -120,6 +129,7 @@ def main() -> None:
          + ", ".join(f"{k} {f(float(v['runtime_s']), 1)} s (HEAD `{v['head_at_start'][:7]}`)" for k, v in man["stages"].items())
          + (f". Próbki w cache: {len(rt)}, czas jednej (generacja + cechy): mediana {f(median(rt), 1)} s" if rt else "") + ".", ""]
     L += calibration(cal) + comparison(vm) + decision(d)
+    L = [clean(x) for x in L]
     (S10 / "SUMMARY_S10.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("wrote", S10 / "SUMMARY_S10.md")
 
