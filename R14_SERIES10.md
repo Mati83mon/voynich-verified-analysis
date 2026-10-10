@@ -205,3 +205,10 @@ zmiennoprzecinkowej. Sprawdzenie opisane w §0 (przed rejestracją) używało to
 nieprecyzyjnym zapisem tego sprawdzenia. Reguła: K4 spełnione, gdy max |różnica| ≤ 10⁻¹² dla każdej cechy obu
 transliteracji; wynik bitowy raportuję obok (`bitwise_identical`). Przy ścisłym, bitowym odczycie K4 kalibracja byłaby
 niezaliczona (wniosek 1) — zapisuję to wprost.
+
+## Uwagi po obliczeniach (nie zmieniają decyzji)
+
+1. Kalibracja: K1 13–16/16, K2 ≤ 8/16, K3 ≤ 7/16, K4 w tolerancji D2 — zaliczona. Porównanie z VMS: najlepsza konfiguracja
+   5/16 (ZL3b), bramka Fazy 2 zamknięta; wniosek 2 (`results/series10/decisions.json`).
+2. Prognoza E1/E2 była odwrotna do wyniku: DIPL-15 ma 18 znaków EVA (VMS 25) i wielokrotnie więcej morfów MDL niż VMS.
+3. Czas D2: commit `3e66d12` o 20:16:58 UTC (tekst D2 podaje „ok. 20:17”); K4 w dzienniku o 20:16:04; K1–K3 o 21:07.

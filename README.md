@@ -4,12 +4,13 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-## Status (2026-10-05)
+## Status (2026-10-10)
 
 **Manuskrypt nie został odczytany.** Nie ustalono znaczenia żadnego słowa, języka ani szyfru. Seria 7 (metody AI
 i kryptoanalizy, rejestracja R11) i seria 8 (dekoder szyfru rozwlekłego rodziny Naibbe i criby z wnętrza manuskryptu,
 rejestracja R12) kończą się wnioskiem **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**; seria 9 (audyt modeli
-języka, test okresowości polialfabetu, podział po składkach, inne jednostki; rejestracja R13) — tym samym wnioskiem. Repozytorium dokumentuje,
+języka, test okresowości polialfabetu, podział po składkach, inne jednostki; rejestracja R13) i seria 10 (generator szyfru
+dyplomatycznego XV w. wg karty klucza Tranchedino; rejestracja R14) — tym samym wnioskiem. Repozytorium dokumentuje,
 które właściwości tekstu są realne (przetrwały test na odłożonych foliach, korektę na wielokrotne porównania i kontrole
 negatywne), a które nie.
 
@@ -249,6 +250,23 @@ wyniki negatywne i zdarzenia: [`negative_results/`](negative_results/).
 
 **Wniosek końcowy R13: 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.**
 
+## Seria 10 (2026-10-10): generator szyfru dyplomatycznego XV w. DIPL-15 (rejestracja R14, plik `R14_SERIES10.md`)
+
+Wzorzec: karta klucza „Cum Nicodemo Tranchedino de Pontremulo” (ÖNB Cod. 2398, skan 17; transkrypcja struktury
+[`docs/s10_key_card/KEY_CARD_TRANSCRIPTION.md`](docs/s10_key_card/KEY_CARD_TRANSCRIPTION.md) — odczyt roboczy ze zrzutu
+ekranu, **niezweryfikowany przez paleografa**). Rejestracja (`fa6072d`) przed kodem (`7f2994e`); D1 przed obliczeniami,
+D2 (tolerancja K4) po wyniku K4, przed K1–K3. Liczby: [`results/series10/SUMMARY_S10.md`](results/series10/SUMMARY_S10.md);
+wnioski: [`results/series10/CONCLUSIONS_S10.md`](results/series10/CONCLUSIONS_S10.md).
+
+| etap | co zrobiono | wynik |
+|---|---|---|
+| generator DIPL-15 | warstwy karty: homofony, 12 podwojeń, 8 nulli, sylaby `qu`+V i częste słowa, 65 par samogłoska+spółgłoska, nomenklator; siatka 24 wariantów × LAT-D / Dante; znaki zapisane jednostkami VMS | 1920 próbek długości VMS TEST + 480 długości TRAIN |
+| kalibracja procedury (K1–K4) | pseudo-VMS z DIPL-15 i z generatorów serii 7 | K1 13–16/16, K2 ≤ 8, K3 ≤ 7, K4 (D2) — zaliczona |
+| porównanie z VMS TEST | cechy F1–F16 serii 7, przedział 2,5–97,5% z 40 replik | najlepsza konfiguracja **5/16** (LAT; ITA ≤ 3/16); rodziny serii 7 ≤ 4/16; **bramka Fazy 2 zamknięta**; efekty wiersza F9–F12 nieosiągalne; VMS ma zwarty słownik (1306 morfów vs mediany 4768–9444,5) |
+
+**Wniosek końcowy R14: 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.** Generator, który odtwarza cechy
+statystyczne, nie jest dowodem mechanizmu.
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -270,6 +288,9 @@ na homofonię (0–12/20 wykryć); odczyty nazw
   skrótami brak); brak drugiego korpusu HEB/ARA; m3 to pojedyncze przebiegi; podział po składkach dał TEST z jednej
   składki; test okresowości nieskalibrowany; etap audytu przerwany restartem kontenera i wznowiony z cache
   (N46–N52, `IMPLEMENTATION_ERRORS_S9.md`).
+- Seria 10: transkrypcja karty klucza ze zrzutu ekranu, bez paleografa; zapis znaków klucza w jednostkach VMS i granice
+  słów to założenia; włoski tekst jawny to Dante (ITA-D za krótki); K4 zaliczone po odchyleniu D2 (N53–N56,
+  `IMPLEMENTATION_ERRORS_S10.md`).
 
 ## Jak to jest zbudowane (chronologia w historii gita)
 
@@ -323,6 +344,9 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `d6807e2` → `b66c754` | kalibracja planu 1 (przed VMS) → etap VMS planu 1 (tylko opis) |
 | `4fc2671` → `ffae23d` → `5422db8` | podział po składkach + TRAIN → D3 → TEST planu 5 |
 | `56878ab` → `9ff7e15` → następne | plan 3a → decyzja → dokumentacja |
+| `fa6072d` 20:10 UTC 10.10 | **seria 10:** rejestracja R14 + transkrypcja karty klucza — przed kodem i generowaniem tekstów |
+| `7f2994e` → `3e66d12` → `a7e7b80` | kod + D1 → D2 (po wyniku K4) → kalibracja (przed VMS) |
+| `5dcd019` → `a4a484e` → następne | porównanie z VMS → decyzja → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -336,10 +360,11 @@ i brak niezacommitowanych zmian w `analysis/`, `tools/`, `tests/`.
 ```
 voynich-verified-analysis/
 ├── README.md, LICENSE, CHANGELOG.md
-├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10; seria 7: odsyłacz R11; seria 8: odsyłacz R12; seria 9: odsyłacz R13
+├── PRE_REGISTRATIONS.md         hipotezy H0–H12 z progami + poprawki R2–R4; seria 2: R5, R6; seria 3: R7; seria 4: R8; seria 5: R9; seria 6: R10; seria 7: odsyłacz R11; seria 8: odsyłacz R12; seria 9: odsyłacz R13; seria 10: odsyłacz R14
 ├── R10_AI_DECIPHERMENT.md       seria 7: rejestracja R11 (metody AI i kryptoanalizy) + odchylenia D1–D9 + ES7-1
 ├── R12_VERBOSE_CRIB.md          seria 8: rejestracja R12 (dekoder szyfru rozwlekłego, criby) + odchylenia D1–D9 + ES8-1
 ├── PLAN_S9.md, R13_SERIES9.md   seria 9: ocena planów (Faza 0) i rejestracja R13 + odchylenia D1–D3 + uwagi po obliczeniach
+├── R14_SERIES10.md              seria 10: rejestracja R14 (generator DIPL-15) + odchylenia D1–D2 + uwagi po obliczeniach
 ├── DATA_PROVENANCE.md           źródło, URL, data pobrania i SHA-256 każdego pliku danych
 ├── data/
 │   ├── raw/                     ZL3b-n.txt, IT2a-n.txt (jedyne dane manuskryptu)
@@ -347,20 +372,22 @@ voynich-verified-analysis/
 │   │   ├── diplomatic/          seria 2: 111 rękopisów (lines.tsv), rejestr rękopisów, skróty plików źródłowych
 │   │   └── allograph/           seria 6: 94 rękopisy hebrajskie + 18 arabskich (lines.tsv), rejestr, ArabicShaping.txt
 │   ├── split/folio_split.json   zamrożony podział foliów; quire_split.json — podział po składkach (seria 9)
+│   ├── key_card/                seria 10: struktura karty klucza Tranchedino (JSON, odczyt roboczy)
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
 ├── methods/                     seria 7: przegląd metod (REVIEW.md), HMM klas słów, model języka KN, solver, generatory, PPC;
 │                                seria 8: dekoder szyfru rozwlekłego (verbose_decoder.py), ES8-1;
 │                                seria 9: audyt modeli języka (lm_audit.py), test okresowości (periodicity.py),
 │                                podział po składkach (quire_split.py), inwentarze jednostek (unit_inventories.py)
+│                                seria 10: generator szyfru dyplomatycznego DIPL-15 (dipl15.py)
 ├── controls/                    seria 7: normalizacja tekstów 5 języków, BANANA-V, MONO-LAT, NAI-L, pseudo-sekcje
 ├── calibration/                 seria 7: szyfry o znanym kluczu K1–K4, protokół kalibracji i kryteria C1–C6;
 │                                seria 8: szyfry rozwlekłe K4/K5 z prawdą tokenów, protokół i kryteria V1–V5;
 │                                seria 9: protokół audytu (protocol_s9.py), szyfry polialfabetyczne (protocol_s9_p1.py)
 ├── cribs/                       seria 8: strony zodiaku, listy cribów, H-K1, H-K2, H-K3, inwentarz, mapa „Astra”
 ├── illustration_analysis/       seria 7: moduł obrazów (oddzielny), COLLECTIONS.md, pule IIIF/Wellcome, DINOv2, 3 poziomy twierdzeń
-├── negative_results/            serie 7–9: wyniki negatywne i błędy implementacji
-├── tests/                       200 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
+├── negative_results/            serie 7–10: wyniki negatywne i błędy implementacji
+├── tests/                       214 testów pytest (dane syntetyczne z wszczepionym efektem, „banana”, tasowanie)
 ├── tools/                       podział, budowa kontroli, pobieranie danych i skanów, H0, raport
 ├── third_party/naibbe/          oryginalny kod szyfru Naibbe (M. Greshko, licencja MIT z obowiązkiem cytowania)
 ├── docs/ERRATA_voynich-morphemic-decryption.md, docs/s8_prototypes/ (prototypy serii 8 sprzed rejestracji)
@@ -385,8 +412,10 @@ voynich-verified-analysis/
     │                            SUMMARY_S7.md, CONCLUSIONS_S7.md
     ├── series8/                 seria 8: calibration, vms, cribs, decisions, exploratory_es8_1, manifest (JSON), cache/A
     │                            (każdy przebieg dekodera), cache/B (testy H-K2), logi, SUMMARY_S8.md, CONCLUSIONS_S8.md
-    └── series9/                 seria 9: lm_audit, p1_calibration, p1_vms, quire/{train,test}, units_3a, decisions,
-                                 resume_check, manifest (JSON), cache/ (A9, m3, p1, u3a), logi, SUMMARY_S9.md, CONCLUSIONS_S9.md
+    ├── series9/                 seria 9: lm_audit, p1_calibration, p1_vms, quire/{train,test}, units_3a, decisions,
+    │                            resume_check, manifest (JSON), cache/ (A9, m3, p1, u3a), logi, SUMMARY_S9.md, CONCLUSIONS_S9.md
+    └── series10/                seria 10: calibration (+ przebieg bitowy K4), vms, decisions, manifest (JSON), cache/ (test,
+                                 train, pseudo — każda próbka), logi, SUMMARY_S10.md, CONCLUSIONS_S10.md
 ```
 
 ## Odtworzenie
@@ -394,7 +423,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 200 testów, ok. 7 min (test DINOv2 wymaga wag z przebiegu części E)
+python -m pytest -q                          # 214 testów, ok. 7 min (test DINOv2 wymaga wag z przebiegu części E)
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN
@@ -445,6 +474,9 @@ bash tools/reproduce_series8.sh              # calibrate (110 przebiegów, ok. 2
 # seria 9 — jedno polecenie (bramka: R13_SERIES9.md przed kodem w git; etapy planów wymagają zacommitowanej Fazy 0.5)
 bash tools/reproduce_series9.sh              # audit (z cache: sekundy; od zera ok. 3,4 h CPU) → p1_cal → p1_vms
                                              # → quire_train + quire_test (razem ok. 6–12 min) → units_3a → report
+
+# seria 10 — jedno polecenie (bramka: R14_SERIES10.md przed kodem w git; etap vms wymaga zacommitowanej kalibracji)
+bash tools/reproduce_series10.sh             # calibrate (od zera ok. 50 min na 2 rdzeniach; z cache sekundy) → vms → report
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;
