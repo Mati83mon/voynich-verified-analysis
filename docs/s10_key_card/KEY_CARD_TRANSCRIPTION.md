@@ -109,3 +109,10 @@ Przejmuje: warstwy i liczności (22 litery + `&` + `9`; 2 homofony, samogłoski 
 ze wspólnym prefiksem/sufiksem kodu i kodami 2–3 znaków). Nie przejmuje: kształtów znaków, przypisań znak → litera, nazw
 własnych nomenklatora (teksty jawne LAT-D i ITA-V ich praktycznie nie zawierają), ostatniego znaku skrótu warstwy A
 (wartość niepewna), układu na karcie.
+
+## Uwaga po weryfikacji faktów (2026-10-10)
+
+Sekcja „Co przejmuje generator” upraszcza kartę: układ „baza + znak samogłoski” jest na karcie wyraźny dla 8 spółgłosek
+(prawdopodobny dla `f`, nieobecny dla `b`, `c`, `d`, `m`), a generator stosuje go do wszystkich 13; kody nomenklatora na
+karcie mają 1–3 znaki (np. `Sol`), w generatorze 2–3 jednostki; widocznych pozycji nomenklatora jest ≈ 63 (generator:
+N_nom ∈ {64, 256}).

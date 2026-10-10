@@ -212,3 +212,15 @@ niezaliczona (wniosek 1) — zapisuję to wprost.
    5/16 (ZL3b), bramka Fazy 2 zamknięta; wniosek 2 (`results/series10/decisions.json`).
 2. Prognoza E1/E2 była odwrotna do wyniku: DIPL-15 ma 18 znaków EVA (VMS 25) i wielokrotnie więcej morfów MDL niż VMS.
 3. Czas D2: commit `3e66d12` o 20:16:58 UTC (tekst D2 podaje „ok. 20:17”); K4 w dzienniku o 20:16:04; K1–K3 o 21:07.
+
+## Uwagi po weryfikacji faktów (2026-10-10; nie zmieniają decyzji)
+
+1. Do uwagi 2 powyżej: prognoza E2 była odwrotna do wyniku; E1 miało być w zakresie VMS, a jest poza nim (18 wobec 25;
+   IT2a 21) — nie „odwrotnie”.
+2. Uproszczenia względem karty, nieujawnione wcześniej: generator stosuje układ „baza + znak samogłoski” do wszystkich 13
+   spółgłosek (na karcie wyraźny dla 8, prawdopodobny dla `f`, nieobecny dla `b`, `c`, `d`, `m`); kody nomenklatora mają
+   2–3 jednostki (na karcie 1–3 znaki, np. `Sol`); N_nom = 64 odpowiada ≈ 63 widocznym pozycjom.
+3. Szczegóły implementacji, nieujawnione w D1: (a) podwojenie (B) nie jest użyte, gdy pierwszą jego literę zużyła wcześniej
+   sylaba `qu`+V, znak `9` albo para V+C (pierwszeństwo od lewej, np. `alla` → para `al` z p_vc = 0,5); (b) etykieta prób
+   DIPL-15-R: `R14|G|<ℓ>|<wariant>-R|<r>`; (c) warunek (ii) bramki §4.3 liczony jako prosta przewaga ≥ 2 nad najlepszą rodziną
+   (bez członu złożoności z `decide` R11) — bez wpływu, bo (i) nie jest spełnione w żadnej konfiguracji.

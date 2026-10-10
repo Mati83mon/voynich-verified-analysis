@@ -23,19 +23,21 @@ krawędzi wiersza ani resetu zależności — ta sama granica, co dla D1/2–D5 
 ## NS10-3. VMS ma zwarty słownik, DIPL-15 — rozproszony (opisowo, prognoza E2 chybiona)
 
 VMS ZL3b: 1306 morfów MDL, F4 (entropia warunkowa znaku w słowie) 2,068, F6 (TTR) 0,284, F7 (hapaksy) 0,684. DIPL-15:
-mediany morfów 4768–9444,5, F4 2,92–3,10, F6 i F7 powyżej przedziału VMS we wszystkich 48 konfiguracjach. Homofony,
-nulle i pary V+C mnożą warianty zapisu tego samego słowa, więc szyfr ma wielokrotnie więcej typów i morfów niż VMS.
+mediany morfów 4768–9444,5 (3,65–7,23 razy więcej), mediany F4 2,92–3,10; dla F6 i F7 wartość VMS leży poniżej przedziałów
+replik we wszystkich 48 konfiguracjach (mediany TTR DIPL-15 1,43–2,72 razy wyższe, udział hapaksów 1,25–1,36 razy wyższy).
+Możliwe wyjaśnienie (nietestowane — bez ablacji warstw): homofony, nulle i pary V+C mnożą warianty zapisu tego samego słowa.
 Prognoza R14 („E2 DIPL-15 poniżej VMS”) była odwrotna do wyniku.
 
 ## NS10-4. Inwentarz znaków: 18 wobec 25 (prognoza E1 chybiona)
 
 Zapis w 22 jednostkach A_U (`o e y a d i ch l k r n t q sh s p m cth ckh f cph h`) daje 18 różnych znaków EVA we wszystkich
-próbkach; VMS ZL3b ma 25 (IT2a 21). Rzadkie glify VMS spoza A_U nie mają odpowiednika w tym zapisie.
+2004 próbkach długości VMS TEST (E1 liczona tylko dla nich; dla próbek TRAIN z konstrukcji tak samo); VMS ZL3b ma 25 (IT2a 21). Rzadkie glify VMS spoza A_U nie mają odpowiednika w tym zapisie.
 
-## NS10-5. Struktura karty w zapisie kodów nie ma wpływu (DIPL-15-R)
+## NS10-5. Struktura karty w zapisie kodów zmienia tylko F15 (DIPL-15-R)
 
-Kontrola z losowymi kodami par V+C i nomenklatora: LAT 4/16 (vs 5/16), ITA 2/16 (vs 3/16). Układ „baza + znak samogłoski”
-i wspólne afiksy kategorii zmieniają wynik o ≤ 1 cechę — cechy F1–F16 ich nie rozróżniają.
+Kontrola z losowymi kodami par V+C i nomenklatora, liczona dla 2 konfiguracji wybranych na TRAIN: LAT 4/16 (vs 5/16), ITA
+2/16 (vs 3/16). W obu przypadkach -R traci tę samą cechę — F15 (gęstość wariantów, sąsiad Levenshtein = 1): układ „baza +
+znak samogłoski” i wspólne afiksy kategorii podnoszą gęstość wariantów. Na pozostałe cechy wpływu nie widać.
 
 ## NS10-6. ITA-D niewykonalny; włoski = Dante
 
@@ -50,5 +52,6 @@ zapisano po zobaczeniu K4, przed wynikami K1–K3.
 
 ## NS10-8. Prognozy
 
-Trafne 4/6 (≤ 6/16 i bramka zamknięta; DIPL-15-R ±1; K1–K4 z D2; wniosek 2); częściowo trafna 1 (F13, F14 odtworzone w 21
-i 22 konfiguracjach, wbrew prognozie); chybiona 1 (E1, E2).
+Trafne 4/6 (≤ 6/16 i bramka zamknięta; DIPL-15-R ±1; K1–K4 z D2; wniosek 2); częściowo trafna 1 (F9, F10, F12 nieodtworzone
+w żadnej konfiguracji; F13, F14 i F1 odtworzone w 21, 22 i 1, wbrew prognozie); chybiona 1 (E1 poza zakresem VMS, E2
+odwrotnie niż prognoza).

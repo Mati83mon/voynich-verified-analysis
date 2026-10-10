@@ -404,6 +404,9 @@ def main() -> None:
             man.setdefault("history", []).append({"stage": st, **man["stages"][st]})
         man["stages"][st] = entry
         R8.dump(man_path, man)
+        if st == "report":                                  # header of SUMMARY_S10 shows the current report entry
+            import subprocess
+            subprocess.run([sys.executable, "-m", "tools.make_report_s10"], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

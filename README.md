@@ -262,7 +262,7 @@ wnioski: [`results/series10/CONCLUSIONS_S10.md`](results/series10/CONCLUSIONS_S1
 |---|---|---|
 | generator DIPL-15 | warstwy karty: homofony, 12 podwojeń, 8 nulli, sylaby `qu`+V i częste słowa, 65 par samogłoska+spółgłoska, nomenklator; siatka 24 wariantów × LAT-D / Dante; znaki zapisane jednostkami VMS | 1920 próbek długości VMS TEST + 480 długości TRAIN |
 | kalibracja procedury (K1–K4) | pseudo-VMS z DIPL-15 i z generatorów serii 7 | K1 13–16/16, K2 ≤ 8, K3 ≤ 7, K4 (D2) — zaliczona |
-| porównanie z VMS TEST | cechy F1–F16 serii 7, przedział 2,5–97,5% z 40 replik | najlepsza konfiguracja **5/16** (LAT; ITA ≤ 3/16); rodziny serii 7 ≤ 4/16; **bramka Fazy 2 zamknięta**; efekty wiersza F9–F12 nieosiągalne; VMS ma zwarty słownik (1306 morfów vs mediany 4768–9444,5) |
+| porównanie z VMS TEST | cechy F1–F16 serii 7, przedział 2,5–97,5% z 40 replik | najlepsza konfiguracja **5/16** (LAT; ITA ≤ 3/16); rodziny serii 7 ≤ 4/16; **bramka Fazy 2 zamknięta**; efekty wiersza F9–F12 nieodtworzone w żadnej z 48 konfiguracji; VMS ma zwarty słownik (1306 morfów vs mediany 4768–9444,5) |
 
 **Wniosek końcowy R14: 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.** Generator, który odtwarza cechy
 statystyczne, nie jest dowodem mechanizmu.
@@ -372,7 +372,7 @@ voynich-verified-analysis/
 │   │   ├── diplomatic/          seria 2: 111 rękopisów (lines.tsv), rejestr rękopisów, skróty plików źródłowych
 │   │   └── allograph/           seria 6: 94 rękopisy hebrajskie + 18 arabskich (lines.tsv), rejestr, ArabicShaping.txt
 │   ├── split/folio_split.json   zamrożony podział foliów; quire_split.json — podział po składkach (seria 9)
-│   ├── key_card/                seria 10: struktura karty klucza Tranchedino (JSON, odczyt roboczy)
+│   ├── key_card/                seria 10: struktura karty klucza Tranchedino (JSON, odczyt roboczy; opis: docs/s10_key_card/)
 │   └── SHA256SUMS
 ├── analysis/                    kod analiz (każdy moduł statystyczny ma test „wykrywa efekt / nie wykrywa na losowych danych”)
 ├── methods/                     seria 7: przegląd metod (REVIEW.md), HMM klas słów, model języka KN, solver, generatory, PPC;
@@ -414,7 +414,7 @@ voynich-verified-analysis/
     │                            (każdy przebieg dekodera), cache/B (testy H-K2), logi, SUMMARY_S8.md, CONCLUSIONS_S8.md
     ├── series9/                 seria 9: lm_audit, p1_calibration, p1_vms, quire/{train,test}, units_3a, decisions,
     │                            resume_check, manifest (JSON), cache/ (A9, m3, p1, u3a), logi, SUMMARY_S9.md, CONCLUSIONS_S9.md
-    └── series10/                seria 10: calibration (+ przebieg bitowy K4), vms, decisions, manifest (JSON), cache/ (test,
+    └── series10/                seria 10: calibration (+ przebieg bitowy K4), vms, decisions, reproduction_check, manifest (JSON), cache/ (test,
                                  train, pseudo — każda próbka), logi, SUMMARY_S10.md, CONCLUSIONS_S10.md
 ```
 

@@ -48,8 +48,9 @@ def calibration(cal: dict) -> list[str]:
         best = max(v, key=v.get)
         L.append(f"| {k} | {v[best]}/16 ({best}) |")
     k4 = cal["K4"]["per_translit"]
-    L += ["", f"K4 (cechy VMS TEST identyczne z serią 7): " + ", ".join(
-        f"{tr} {f(v['identical'])} (max |różnica| {f(v['max_abs_diff'])})" for tr, v in k4.items()) + ".", "",
+    L += ["", f"K4 (cechy VMS TEST zgodne z serią 7 w tolerancji 10⁻¹², odchylenie D2; bitowo — osobno): " + ", ".join(
+        f"{tr} {f(v['identical'])} (bitowo {f(v['bitwise_identical'])}; max |różnica| {f(v['max_abs_diff'])})"
+        for tr, v in k4.items()) + ".", "",
           f"K1 ≥ 13/16 dla wszystkich: {f(cal['K1']['all_ge_13'])} (min {cal['K1']['min']}); K2 < 13: {f(cal['K2']['ok'])} "
           f"(max {cal['K2']['max']}); K3 < 13: {f(cal['K3']['ok'])} (max {cal['K3']['max']}); K4: {f(cal['K4']['ok'])}.", "",
           f"**Kalibracja zaliczona: {f(cal['passes'])}.** Replik: {cal['n_replicates']} ({cal['n_configs']} konfiguracji × 40).", ""]

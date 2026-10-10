@@ -206,4 +206,5 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   cech (LAT), ITA ≤ 3/16, rodziny serii 7 ≤ 4/16; bramka Fazy 2 zamknięta. Wniosek R14: **„Metoda wykrywa
   strukturę/statystykę, ale nie daje odczytu”**.
 - Dokumentacja: `results/series10/CONCLUSIONS_S10.md`, `negative_results/NEGATIVE_RESULTS_S10.md` (NS10-1…NS10-8),
-  `negative_results/IMPLEMENTATION_ERRORS_S10.md` (I1–I8), findings S10-1, N53–N56.
+  `negative_results/IMPLEMENTATION_ERRORS_S10.md` (I1–I9), `results/series10/reproduction_check.json`, findings S10-1,
+  N53–N56; poprawki po niezależnej weryfikacji faktów (CONCLUSIONS_S10, ostatnia sekcja).

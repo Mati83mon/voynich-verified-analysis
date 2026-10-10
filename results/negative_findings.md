@@ -820,9 +820,9 @@ strukturę/statystykę, ale nie daje odczytu”**. Manuskrypt pozostaje nieodczy
 F9–F12 VMS wielokrotnie powyżej przedziałów replik (F9 0,188 wobec ≤ 0,004); VMS ma 1306 morfów MDL wobec median DIPL-15
 4768–9444,5 i niższą entropię warunkową znaku w słowie (2,068 wobec 2,92–3,10). Prognozy E1/E2 chybione (NS10-2–NS10-4).
 
-## N55. Struktura karty (baza + znak samogłoski, wspólne afiksy nomenklatora) nie wpływa na cechy
+## N55. Struktura karty (baza + znak samogłoski, wspólne afiksy nomenklatora) zmienia tylko F15
 
-DIPL-15-R z losowymi kodami: LAT 4/16 vs 5/16, ITA 2/16 vs 3/16 (NS10-5).
+DIPL-15-R z losowymi kodami (2 konfiguracje wybrane na TRAIN): LAT 4/16 vs 5/16, ITA 2/16 vs 3/16 — w obu traci F15 (NS10-5).
 
 ## N56. Ograniczenia serii 10
 
@@ -835,6 +835,7 @@ DIPL-15-R z losowymi kodami: LAT 4/16 vs 5/16, ITA 2/16 vs 3/16 (NS10-5).
 
 Generator szyfru dyplomatycznego zbudowany według warstw karty klucza z kancelarii Sforzów (homofony, podwojenia, nulle,
 słowa kodowe, pary samogłoska+spółgłoska, nomenklator), zapisany jednostkami pisma VMS, odtwarza najwyżej 5 z 16 cech
-VMS — tyle co rodziny serii 7. Procedura porównania rozpoznaje ten mechanizm, gdy on rzeczywiście działa. VMS ma efekty
-wiersza i zwarty słownik, których taki szyfr nie wytwarza. Wniosek R14: **„Metoda wykrywa strukturę/statystykę, ale nie
+VMS — o 1 cechę więcej niż najlepsza rodzina serii 7 (D7 4/16), daleko od progu 13. W 4 sprawdzonych konfiguracjach procedura
+porównania nie odrzuca prawdziwego generatora (13–16/16). VMS ma efekty wiersza i zwarty słownik, których ten generator
+w badanej siatce nie wytwarza. Wniosek R14: **„Metoda wykrywa strukturę/statystykę, ale nie
 daje odczytu”**. Manuskrypt pozostaje nieodczytany.
