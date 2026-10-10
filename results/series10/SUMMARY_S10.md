@@ -1,6 +1,6 @@
 # Seria 10 (rejestracja R14) — podsumowanie liczbowe
 
-Rejestracja `fa6072d`, kod `7f2994e`. Ostatnie uruchomienie etapów: calibrate 3,7 s (HEAD `4b16ad4`), vms 7,0 s (HEAD `ad62321`), report 0,8 s (HEAD `0a4b1e9`). Próbki w cache: 2486, czas jednej (generacja + cechy): mediana 2,9 s.
+Rejestracja `fa6072d`, kod `7f2994e`. Ostatnie uruchomienie etapów: calibrate 14,1 s (HEAD `9d2b1e8`), vms 11,8 s (HEAD `b01d7ff`), report 0,8 s (HEAD `dea1f9b`). Próbki w cache: 2486, czas jednej (generacja + cechy): mediana 2,9 s.
 
 ## 1. Kalibracja procedury porównania (R14 §5, przed VMS)
 
