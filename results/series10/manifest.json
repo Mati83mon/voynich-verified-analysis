@@ -6,9 +6,9 @@
    "head_at_start": "4b16ad456816d9cc23403881190cd0255f3e5e1c"
   },
   "vms": {
-   "finished_utc": "2026-10-10T21:16:58+00:00",
-   "runtime_s": 450.2,
-   "head_at_start": "a7e7b807e6df09ffd35b3ead170214b909315517"
+   "finished_utc": "2026-10-10T21:24:13+00:00",
+   "runtime_s": 7.0,
+   "head_at_start": "ad62321b555884abc8e2fc3e4125ce3eeb4e00a3"
   },
   "report": {
    "finished_utc": "2026-10-10T21:20:27+00:00",
@@ -39,6 +39,12 @@
    "finished_utc": "2026-10-10T21:09:12+00:00",
    "runtime_s": 3.9,
    "head_at_start": "3e66d12b60d59ce0b2e9a1a6c3cbcec6e7c220ae"
+  },
+  {
+   "stage": "vms",
+   "finished_utc": "2026-10-10T21:16:58+00:00",
+   "runtime_s": 450.2,
+   "head_at_start": "a7e7b807e6df09ffd35b3ead170214b909315517"
   }
  ]
 }
