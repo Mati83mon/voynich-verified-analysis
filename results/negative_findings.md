@@ -809,3 +809,32 @@ dekodera; solvera serii 7 nie przeliczano. Test okresowości polialfabetu nie pr
 był stosowany do VMS. Efekty krawędzi wiersza serii 1 w większości przetrwały podział po składkach (na TEST z jednej
 składki). Inne inwentarze jednostek nie sprowadzają VMS do zasięgu dekodera. Wniosek R13: **„Metoda wykrywa
 strukturę/statystykę, ale nie daje odczytu”**. Manuskrypt pozostaje nieodczytany.
+
+## N53. Szyfr dyplomatyczny XV w. wg karty Tranchedino (DIPL-15) nie odtwarza VMS (seria 10)
+
+48 konfiguracji (24 warianty × LAT-D / Dante): LAT 2–5/16, ITA 1–3/16 cech VMS TEST (ZL3b); najlepsza 5/16 przy progu
+13/16; rodziny serii 7 ≤ 4/16. Bramka Fazy 2 (kalibracja dekodera) zamknięta (NS10-1).
+
+## N54. Efekty wiersza i zwarty słownik VMS poza zasięgiem DIPL-15
+
+F9–F12 VMS wielokrotnie powyżej przedziałów replik (F9 0,188 wobec ≤ 0,004); VMS ma 1306 morfów MDL wobec median DIPL-15
+4768–9444,5 i niższą entropię warunkową znaku w słowie (2,068 wobec 2,92–3,10). Prognozy E1/E2 chybione (NS10-2–NS10-4).
+
+## N55. Struktura karty (baza + znak samogłoski, wspólne afiksy nomenklatora) nie wpływa na cechy
+
+DIPL-15-R z losowymi kodami: LAT 4/16 vs 5/16, ITA 2/16 vs 3/16 (NS10-5).
+
+## N56. Ograniczenia serii 10
+
+1. Transkrypcja karty ze zrzutu ekranu, bez paleografa; obraz ONB niedostępny z sesji.
+2. Zapis znaków w jednostkach VMS, granice słów, zastępczy nomenklator, Dante jako tekst włoski (ITA-D za krótki).
+3. K4 zaliczone dopiero po odchyleniu D2 (tolerancja 10⁻¹²); bitowo — nie (NS10-7).
+4. Prognozy: 4 trafne, 1 częściowo, 1 chybiona (E1/E2).
+
+## Wniosek serii 10 (bez nadinterpretacji)
+
+Generator szyfru dyplomatycznego zbudowany według warstw karty klucza z kancelarii Sforzów (homofony, podwojenia, nulle,
+słowa kodowe, pary samogłoska+spółgłoska, nomenklator), zapisany jednostkami pisma VMS, odtwarza najwyżej 5 z 16 cech
+VMS — tyle co rodziny serii 7. Procedura porównania rozpoznaje ten mechanizm, gdy on rzeczywiście działa. VMS ma efekty
+wiersza i zwarty słownik, których taki szyfr nie wytwarza. Wniosek R14: **„Metoda wykrywa strukturę/statystykę, ale nie
+daje odczytu”**. Manuskrypt pozostaje nieodczytany.

@@ -193,3 +193,17 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Dokumentacja: `results/series9/CONCLUSIONS_S9.md` (z sekcją zależności wniosków serii 7–8 od modelu języka),
   `negative_results/NEGATIVE_RESULTS_S9.md` (NS9-1…NS9-11), `negative_results/IMPLEMENTATION_ERRORS_S9.md` (I1–I10),
   findings S9-1, S9-2, N46–N52. Wniosek R13: **„Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”**.
+
+## [6.0.0] — 2026-10-10 — seria 10: generator szyfru dyplomatycznego XV w. DIPL-15 (rejestracja R14, `R14_SERIES10.md`; `fa6072d` i następne)
+- Transkrypcja struktury karty klucza „Cum Nicodemo Tranchedino de Pontremulo” (ÖNB Cod. 2398, skan 17) ze zrzutu ekranu:
+  `docs/s10_key_card/KEY_CARD_TRANSCRIPTION.md`, `data/key_card/tranchedino_nicodemo.json` (odczyt roboczy, do weryfikacji
+  paleografa). Rejestracja R14 przed kodem; odchylenia D1 (implementacja, przed obliczeniami), D2 (tolerancja K4, po wyniku
+  K4, przed K1–K3).
+- `methods/dipl15.py` (warstwy A–F karty, siatka 24 wariantów, zapis jednostkami VMS, kontrola DIPL-15-R),
+  `analysis/run_series10.py` (etapy calibrate, vms, report; bramka; cache każdej próbki; stałe ziarno haszowania),
+  `tools/make_report_s10.py`, `tools/reproduce_series10.sh`; 14 testów (razem 214).
+- Wyniki: kalibracja procedury zaliczona (K1 13–16/16, K2 ≤ 8, K3 ≤ 7, K4 w tolerancji); VMS: najlepsza konfiguracja 5/16
+  cech (LAT), ITA ≤ 3/16, rodziny serii 7 ≤ 4/16; bramka Fazy 2 zamknięta. Wniosek R14: **„Metoda wykrywa
+  strukturę/statystykę, ale nie daje odczytu”**.
+- Dokumentacja: `results/series10/CONCLUSIONS_S10.md`, `negative_results/NEGATIVE_RESULTS_S10.md` (NS10-1…NS10-8),
+  `negative_results/IMPLEMENTATION_ERRORS_S10.md` (I1–I8), findings S10-1, N53–N56.

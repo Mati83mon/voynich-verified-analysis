@@ -99,6 +99,7 @@ być poniżej VMS — jest wielokrotnie powyżej; E1 miało być w zakresie VMS 
 2. Zapis znaków klucza w jednostkach VMS i granice słów to założenia; siatka 24 wariantów × 2 języki.
 3. Rodziny odniesienia serii 7 mają inne teksty jawne (LAT-R, Dante, DEU, HEB, ARA) niż DIPL-15 (LAT-D, Dante).
 4. K4 spełnione dopiero po odchyleniu D2 (tolerancja 10⁻¹²; bitowo — nie; przy ścisłym odczycie wniosek byłby 1).
-5. Cechy VMS liczone na nowo w każdym uruchomieniu różnią się w ostatnim bicie między uruchomieniami (IT2a: 1,4·10⁻¹⁷ i
-   2,8·10⁻¹⁷ od serii 7) — bez wpływu na decyzje, ale pliki JSON z tymi wartościami nie są bajtowo stałe.
+5. Cechy F9/F10 (kod serii 7) zależą w ostatnim bicie od losowego ziarna haszowania napisów w procesie; runner serii 10
+   ustala je teraz (`PYTHONHASHSEED=0`, I8), a etapy ponowiono z cache bez zmiany decyzji. Cechy próbek DIPL-15 w cache
+   policzono przy losowych ziarnach — zimne przeliczenie może różnić się od nich w ostatnim bicie F9/F10.
 6. TEST VMS był używany do ewaluacji w seriach 1–9 (nigdy do dopasowania parametrów tej serii; wybór konfiguracji — na TRAIN).

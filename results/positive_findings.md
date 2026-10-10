@@ -386,3 +386,9 @@ dla tej składki; H1a i H12a zmieniły kategorię przez kontrole ujemne, H11 nie
 LAT-D (22 rękopisy łacińskie korpusu dyplomatycznego): entropia krzyżowa na odłożonych rękopisach HM / HU 3,710 / 3,465
 bit/symbol (model serii 8: 4,308 / 3,897); pełna kalibracja R12: K4 CER 0,052–0,067, K5 0,023–0,030 (5/5), τ = 0,275.
 To wynik **metodologiczny** (o domenie modelu), nie o VMS — VMS z LAT-D: N46.
+
+## S10-1. Procedura porównania cech (PPC serii 7) rozpoznaje mechanizm szyfru dyplomatycznego DIPL-15
+
+Kalibracja R14 §5: próbka DIPL-15 spoza 40 replik mieści się w przedziałach swojej konfiguracji w 13–16 z 16 cech (4
+konfiguracje), rodziny serii 7 odtwarzają ją najwyżej w 8/16, a konfiguracje DIPL-15 odtwarzają próbki D3 (LAT) i D7 (DEU)
+najwyżej w 7/16. To wynik **metodologiczny** (procedura ma moc dla tej rodziny), nie o VMS — VMS: N53.
