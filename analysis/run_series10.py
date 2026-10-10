@@ -372,6 +372,12 @@ def stage_report(workers: int) -> dict:
 
 # ------------------------------------------------------------------------------------------------------------------
 def main() -> None:
+    # F9/F10 of methods.ppc sum over a set of glyphs; with Python's randomised string hashing the summation order, and so
+    # the last bit of these features, changes between processes (IMPLEMENTATION_ERRORS_S10 I8). A fixed hash seed makes
+    # every JSON written by this runner byte-reproducible.
+    if os.environ.get("PYTHONHASHSEED") != "0":
+        os.environ["PYTHONHASHSEED"] = "0"
+        os.execv(sys.executable, [sys.executable, "-m", "analysis.run_series10", *sys.argv[1:]])
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=STAGES)
     ap.add_argument("--all", action="store_true")
