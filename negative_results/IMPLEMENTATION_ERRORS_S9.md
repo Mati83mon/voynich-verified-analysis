@@ -64,3 +64,10 @@ części (dawała „trafna”). Poprawione przed publikacją: obie części (`0
 odtwarzalny bajt w bajt, a etapy planów sprawdzają, czy ten plik nie ma niezacommitowanych zmian — ponowne uruchomienie
 `--all` mogło zostać zablokowane. Poprawka (`_run` sortuje po etykiecie), plik wygenerowany ponownie z cache: zawartość
 identyczna z poprzednią po uporządkowaniu (sprawdzone porównaniem), zmieniła się tylko kolejność. Decyzje bez zmian.
+
+## I11. Plik `quire/train/summary.json` zapisany kodem sprzed D3 (wykryte przez test odtworzenia jednym poleceniem)
+
+Etap TRAIN planu 5 został policzony przed dodaniem pola `not_computable` (D3). Ponowne uruchomienie `tools/reproduce_series9.sh`
+zapisało ten plik z nowym, pustym polem (`"not_computable": {}`), więc etap TEST odmówił pracy (plik TRAIN „ma
+niezacommitowane zmiany”). Pozostałe pliki TRAIN (H1–H12, corpora) zostały odtworzone bajt w bajt. Zacommitowano plik
+w wersji z nowym polem (żadna liczba się nie zmieniła) i powtórzono odtworzenie.
