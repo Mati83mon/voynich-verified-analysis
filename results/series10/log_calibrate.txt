@@ -11,3 +11,7 @@
 [21:24:04] K4: {'ZL3b': {'bitwise_identical': False, 'max_abs_diff': 5.551115123125783e-17, 'identical': True}, 'IT2a': {'bitwise_identical': False, 'max_abs_diff': 1.3877787807814457e-17, 'identical': True}}
 [21:24:04] 1920 replicates
 [21:24:05] calibration passes=True K1min=13 K2max=8 K3max=7
+[21:31:03] === stage calibrate
+[21:31:15] K4: {'ZL3b': {'bitwise_identical': False, 'max_abs_diff': 5.551115123125783e-17, 'identical': True}, 'IT2a': {'bitwise_identical': False, 'max_abs_diff': 1.3877787807814457e-17, 'identical': True}}
+[21:31:16] 1920 replicates
+[21:31:17] calibration passes=True K1min=13 K2max=8 K3max=7
