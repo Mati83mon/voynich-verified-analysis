@@ -1,0 +1,9 @@
+[20:16:02] === stage calibrate
+[20:16:04] K4: {'ZL3b': {'identical': False, 'max_abs_diff': 5.551115123125783e-17}, 'IT2a': {'identical': False, 'max_abs_diff': 1.3877787807814457e-17}}
+[21:06:59] 1920 replicates
+[21:07:09] calibration passes=False K1min=13 K2max=8 K3max=7
+[21:09:08] --- re-run of the calibrate stage with the D2 rule (code 3e66d12); first run (code 7f2994e, bitwise K4) kept as calibration_k4_bitwise_7f2994e.json
+[21:09:08] === stage calibrate
+[21:09:11] K4: {'ZL3b': {'bitwise_identical': False, 'max_abs_diff': 5.551115123125783e-17, 'identical': True}, 'IT2a': {'bitwise_identical': False, 'max_abs_diff': 2.7755575615628914e-17, 'identical': True}}
+[21:09:12] 1920 replicates
+[21:09:12] calibration passes=True K1min=13 K2max=8 K3max=7
