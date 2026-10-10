@@ -52,3 +52,9 @@ K4) i cechy VMS w `vms.json` nie były bajtowo stałe między uruchomieniami, wi
 (ponowne wywołanie procesu). Kodu cech serii 7 nie zmieniałem. Etapy ponowiono z cache; decyzje i liczby cech odtworzonych
 bez zmian (różnice ≤ 5,6·10⁻¹⁷ w F9/F10 VMS). Cechy próbek DIPL-15 w cache policzono przy losowych ziarnach haszowania —
 zimne przeliczenie może różnić się od nich w ostatnim bicie F9/F10.
+
+## I9. Kolejność kluczy w `calibration.json` zależała od kolejności ukończenia zadań (wykryte testem odtworzenia)
+
+Pierwszy test `tools/reproduce_series10.sh` zatrzymał się na kontroli zacommitowanej kalibracji: `calibration.json` różnił
+się wyłącznie kolejnością pseudo-VMS (słownik budowany w kolejności ukończenia zadań w puli procesów). Poprawka: wyniki
+puli sortowane po etykiecie; plik wygenerowany ponownie z cache (zawartość bez zmian), test odtworzenia powtórzony.

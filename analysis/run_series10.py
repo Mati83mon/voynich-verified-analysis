@@ -131,7 +131,8 @@ def _s7_pseudo(job):
 
 
 def _run(fn, jobs, workers):
-    return list(R8.pool_map(fn, jobs, workers))
+    """Results in label order (pool_map yields in completion order; IMPLEMENTATION_ERRORS_S10 I9)."""
+    return sorted(R8.pool_map(fn, jobs, workers), key=lambda r: r["label"])
 
 
 def vms_features(part: str, with_e: bool) -> dict:
