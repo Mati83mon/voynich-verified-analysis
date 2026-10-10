@@ -882,3 +882,10 @@ Pełna treść: **`R13_SERIES9.md`**; ocena planów: **`PLAN_S9.md`**. Zakres: o
 pomiary dla włoskiego i niemieckiego; brak alternatywnych korpusów dla hebrajskiego i arabskiego), a po nim plany:
 1 — okresowość polialfabetyczna, 5 — podział po składkach, 3 — inne jednostki niż glif (bramka 3a → 3b).
 Zasady zmian jak dla R1–R12: tylko odchylenia dopisywane na końcu `R13_SERIES9.md`.
+
+## Rejestracja R14 — 2026-10-10, zapisana i zacommitowana **przed** napisaniem kodu serii 10 i przed wygenerowaniem jakiegokolwiek tekstu tej serii
+
+Pełna treść: **`R14_SERIES10.md`**; transkrypcja struktury karty klucza: `docs/s10_key_card/KEY_CARD_TRANSCRIPTION.md`
+i `data/key_card/tranchedino_nicodemo.json`. Zakres: generator szyfru dyplomatycznego XV w. (DIPL-15, wzorzec: ÖNB
+Cod. 2398, karta „Cum Nicodemo Tranchedino de Pontremulo”) — część opisowa i kalibracyjna, porównanie cech F1–F16 z VMS
+TEST; bez dekodowania. Zasady zmian jak dla R1–R13: tylko odchylenia dopisywane na końcu `R14_SERIES10.md`.

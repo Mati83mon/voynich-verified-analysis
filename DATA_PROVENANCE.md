@@ -200,3 +200,18 @@ LAT-D i LAT-DM — łacińska część `data/controls/diplomatic/lines.tsv` (rę
 i HU); ITA-D — włoska część tego pliku (bez IM); DEU-0-15 — rękopisy niemieckie (ReF) z XV w. o parzystym indeksie.
 Wersji z rozwiniętymi skrótami w repozytorium nie ma (transkrypcje dyplomatyczne), więc ten wariant audytu nie był
 wykonywany; dla hebrajskiego i arabskiego nie ma drugiego korpusu.
+
+## Seria 10 — karta klucza (ÖNB Cod. 2398, skan 17 / 358)
+
+Transkrypcja struktury (`docs/s10_key_card/KEY_CARD_TRANSCRIPTION.md`, `data/key_card/tranchedino_nicodemo.json`) powstała
+z **zrzutów ekranu z telefonu** przekazanych przez użytkownika 2026-10-10 (przeglądarka https://viewer.onb.ac.at/117E434F/);
+obrazy nie są w repozytorium (prawa ONB). Pobranie strony i manifestu IIIF ONB z sesji nie powiodło się.
+
+| zrzut | treść | SHA-256 |
+|---|---|---|
+| skan 17 / 358 | karta klucza „Cum Nicodemo Tranchedino de Pontremulo” (podstawa transkrypcji) | `bd7bc0cd14c52eb5e65cb68fa3080788ca0be1ff277a8f587835a38d99a26f47` |
+| skan 11 / 358 | spis korespondentów (niewykorzystany) | `9c31c63b99c85db11dab6264a531a8d77a8c79d6828fd927456b687c78cf60c0` |
+| skan 13 / 358 | spis korespondentów (niewykorzystany) | `b985e0a4cf6f9bbc1a4c86cd206fc3ce21cebafbd87f812379c7dc75b3603ebd` |
+
+Teksty jawne generatora: korpus modelu LAT-D (seria 9, z `data/controls/diplomatic/lines.tsv`) i korpus ITA-V (Dante,
+`data/controls/sources/italian_dante_commedia.txt`) — bez nowych pobrań.

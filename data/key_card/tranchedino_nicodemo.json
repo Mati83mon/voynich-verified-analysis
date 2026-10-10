@@ -1,0 +1,63 @@
+{
+ "source": {
+  "library": "Wien, Österreichische Nationalbibliothek",
+  "shelfmark": "Cod. 2398",
+  "viewer_url": "https://viewer.onb.ac.at/117E434F/",
+  "scan": "17/358",
+  "card_title": "Cum Nicodemo Tranchedino de Pontremulo",
+  "basis": "mobile screenshot supplied by the user (1080 x 2340 px, sha256 bd7bc0cd14c52eb5e65cb68fa3080788ca0be1ff277a8f587835a38d99a26f47); not a full-resolution image; lower part of the nomenclator cut off",
+  "status": "working transcription of the structure only; NOT verified by a palaeographer; 'uncertain' marks uncertain readings",
+  "human_readable": "docs/s10_key_card/KEY_CARD_TRANSCRIPTION.md"
+ },
+ "layer_A_alphabet": {
+  "letters": ["a", "b", "c", "d", "e", "f", "g", "h", "i", "l", "m", "n", "o", "p", "q", "r", "s", "t", "u", "x", "y", "z"],
+  "extra_signs": [
+   {"sign": "&", "value": "et", "uncertain": false},
+   {"sign": "9", "value": "con-/com-", "uncertain": true},
+   {"sign": "last column (abbreviation sign)", "value": null, "uncertain": true}
+  ],
+  "vowels": ["a", "e", "i", "o", "u"],
+  "homophones": {"per_letter_or_sign": 2, "per_vowel": 3, "confidence": "medium",
+                 "note": "two full rows of cipher signs under all 25 columns, a third row only under the five vowels; assignment of single signs to columns partly uncertain"}
+ },
+ "layer_B_doubles": {"pairs": ["bb", "cc", "dd", "ff", "gg", "ll", "mm", "nn", "pp", "rr", "ss", "tt"], "confidence": "high"},
+ "layer_C_nulls": {"count": 8, "confidence": "high"},
+ "layer_D_syllables_words": {
+  "syllables": ["qua", "que", "qui", "quo"],
+  "words": ["che", "per", "quando", "come", "prima", "non", "sempre", "li", "mai", "perfecto", "concludo"],
+  "uncertain_items": ["quando", "prima", "perfecto", "concludo"],
+  "confidence": "medium",
+  "note": "the card writes abbreviated forms (p~, q~n, p-ma, no~, semp-, may, per-ffecto, co~cludo)"
+ },
+ "layer_E_vowel_consonant_pairs": {
+  "consonants": ["b", "c", "d", "f", "g", "l", "m", "n", "p", "q", "r", "s", "t"],
+  "vowels": ["a", "e", "i", "o", "u"],
+  "count": 65,
+  "code_structure": "consonant base sign + vowel mark",
+  "structure_clearly_visible_for": ["g", "l", "n", "p", "q", "r", "s", "t"],
+  "structure_probable_for": ["f"],
+  "structure_absent_for": ["b", "c", "d", "m"],
+  "confidence": "medium"
+ },
+ "layer_F_nomenclator": {
+  "visible_entries": 63,
+  "formulas": 2,
+  "complete": false,
+  "code_length_signs": {"min": 1, "max": 3, "mode": 2},
+  "category_structure": "entries of one category share a code element (prefix or suffix) plus a distinguishing sign",
+  "categories_observed": [
+   {"entries": ["Papa", "Imperatore", "Re de Franza", "Re Ferrando"], "shared": "prefix"},
+   {"entries": ["Re de Aragona", "Re de Inghilterra", "Re de Hungaria", "Re Renato"], "shared": "prefix"},
+   {"entries": ["Duca de Berri", "Duca de Bergogna", "Duca de Bretagna", "Duca Johanne", "Duca de Ferrara"], "shared": "suffix"},
+   {"entries": ["S. Constantio", "Conte d'Urbino", "Napoleon Orsino", "S. Roberto"], "shared": "suffix"},
+   {"entries": ["S. de Imola", "S. de Faenza", "S. de Forli"], "shared": "prefix"},
+   {"entries": ["Fiorentini", "Venetiani", "Luchesi"], "shared": "prefix"},
+   {"entries": ["Marchese de Mantua", "Marchese de Monferra"], "shared": "prefix"},
+   {"entries": ["Pace", "Liga", "Guerra", "Pratica"], "shared": "prefix"},
+   {"entries": ["Ambasciatore", "Ambasciata"], "shared": "prefix"},
+   {"entries": ["Toscana", "Reame"], "shared": "prefix"},
+   {"entries": ["Romagna", "Marca"], "shared": "prefix"}
+  ],
+  "confidence": "medium"
+ }
+}
