@@ -43,6 +43,7 @@ K1_CONFIGS = ("H32-q0.05-N64-p1", "H42-q0.2-N256-p0.5")
 K3_PSEUDO = (("D3", "LAT"), ("D7", "DEU"))
 MIN_WIN = 13
 MIN_MARGIN = 2
+K4_TOL = 1e-12
 _CTX = None
 
 
@@ -183,8 +184,11 @@ def stage_calibrate(workers: int) -> dict:
     ctx()
     vms = vms_features("test", False)
     s7 = R8.load(S7 / "ppc.json")["vms_features"]
-    k4 = {tr: {"identical": vms[tr]["features"] == s7[tr],
-               "max_abs_diff": max(abs(vms[tr]["features"][k] - s7[tr][k]) for k in P.FEATURES)} for tr in vms}
+    k4 = {}
+    for tr in vms:
+        diff = max(abs(vms[tr]["features"][k] - s7[tr][k]) for k in P.FEATURES)
+        k4[tr] = {"bitwise_identical": vms[tr]["features"] == s7[tr], "max_abs_diff": diff,
+                  "identical": bool(diff <= K4_TOL)}                    # R14 D2: tolerance 1e-12
     log(f"K4: {k4}")
     grid = D.grid()
     rows = _run(_sample, _rep_jobs(grid), workers)

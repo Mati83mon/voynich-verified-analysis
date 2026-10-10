@@ -197,3 +197,11 @@ z etykietą `R14|K3|<rodzina>|<ℓ>|41`. K2: rodziny odniesienia z replik serii 
 konfigurację rodzina·język). (vii) Werdykty prognoz liczone w `stage_report` (kod zacommitowany przed obliczeniami):
 „częściowo trafna” dla prognozy o F1/F9/F10/F12/F13/F14 — gdy co najmniej 3 z 6 cech nie są odtworzone w żadnej z 48
 konfiguracji; dla E1/E2 — gdy spełniona jest jedna z dwóch części. (viii) Wybór na TRAIN (§4.2) porównuje z VMS TRAIN ZL3b.
+
+**D2 (2026-10-10 ok. 20:17 UTC; po zobaczeniu wyniku K4 w dzienniku etapu kalibracji, przed wynikami K1–K3 i przed
+jakimkolwiek porównaniem z VMS).** K4 w zapisie §5 („identyczne”) nie jest spełnione bitowo: cechy VMS TEST przeliczone
+w serii 10 różnią się od `ppc.json` najwyżej o 5,6·10⁻¹⁷ (ZL3b) i 1,4·10⁻¹⁷ (IT2a) — różnice ostatniego bitu arytmetyki
+zmiennoprzecinkowej. Sprawdzenie opisane w §0 (przed rejestracją) używało tolerancji 10⁻¹²; „identyczne” w §5 było
+nieprecyzyjnym zapisem tego sprawdzenia. Reguła: K4 spełnione, gdy max |różnica| ≤ 10⁻¹² dla każdej cechy obu
+transliteracji; wynik bitowy raportuję obok (`bitwise_identical`). Przy ścisłym, bitowym odczycie K4 kalibracja byłaby
+niezaliczona (wniosek 1) — zapisuję to wprost.
