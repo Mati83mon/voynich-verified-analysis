@@ -1,0 +1,528 @@
+{
+  "latin_reference_tokens": 108639,
+  "latin_top20": [
+    [
+      "et",
+      5741
+    ],
+    [
+      "in",
+      2506
+    ],
+    [
+      "est",
+      1823
+    ],
+    [
+      "non",
+      1420
+    ],
+    [
+      "ut",
+      1270
+    ],
+    [
+      "dixit",
+      1026
+    ],
+    [
+      "ad",
+      987
+    ],
+    [
+      "de",
+      959
+    ],
+    [
+      "cum",
+      948
+    ],
+    [
+      "qui",
+      907
+    ],
+    [
+      "quod",
+      758
+    ],
+    [
+      "enim",
+      722
+    ],
+    [
+      "ait",
+      720
+    ],
+    [
+      "si",
+      684
+    ],
+    [
+      "nam",
+      537
+    ],
+    [
+      "sed",
+      447
+    ],
+    [
+      "a",
+      443
+    ],
+    [
+      "quam",
+      442
+    ],
+    [
+      "nec",
+      425
+    ],
+    [
+      "per",
+      420
+    ]
+  ],
+  "S1_positive_control": {
+    "top_frequency_keys_correct100": {
+      "n_pairs": 1524,
+      "obs": -0.19358010016067928,
+      "null_mean": -0.6856442107601688,
+      "z": 4.951367011625043,
+      "p": 0.0
+    },
+    "top_frequency_keys_correct30": {
+      "n_pairs": 1524,
+      "obs": -0.65760300580269,
+      "null_mean": -0.6842068457015714,
+      "z": 0.26359523448314565,
+      "p": 0.362
+    },
+    "rank_spread_keys_correct100": {
+      "n_pairs": 212,
+      "obs": -0.32151834994474454,
+      "null_mean": -0.8918541210529092,
+      "z": 4.961722620392656,
+      "p": 0.002
+    },
+    "rank_spread_keys_correct30": {
+      "n_pairs": 212,
+      "obs": -0.5825106909156079,
+      "null_mean": -0.8896284834255112,
+      "z": 2.762256032368232,
+      "p": 0.026
+    }
+  },
+  "results": {
+    "VOYNICH_UNIFIED_CLEAN_COMPLETE.csv": {
+      "label": "VOYNICH_UNIFIED_CLEAN_COMPLETE.csv",
+      "attested_usable_keys": 61,
+      "S1_all": {
+        "n_pairs": 1496,
+        "obs_mean_pmi": -0.6210910419069283,
+        "null_mean": -0.7146318746501996,
+        "null_sd": 0.09639467754382962,
+        "z": 0.9703941662208403,
+        "p_one_sided": 0.1645
+      },
+      "S1_in_sample": {
+        "n_pairs": 588,
+        "obs_mean_pmi": -0.5544929450977795,
+        "null_mean": -0.7149253073284828,
+        "null_sd": 0.11217421967626946,
+        "z": 1.4302070715865467,
+        "p_one_sided": 0.0875
+      },
+      "S1_out_of_sample": {
+        "n_pairs": 908,
+        "obs_mean_pmi": -0.6642184438053638,
+        "null_mean": -0.7150605129636847,
+        "null_sd": 0.09982977707305744,
+        "z": 0.509287615869498,
+        "p_one_sided": 0.278
+      },
+      "S2": {
+        "tag_counts": {
+          "None": 34,
+          "RECIPE": 25,
+          "BOTANIC": 1,
+          "THEOLOGY": 1
+        },
+        "obs_share_in_expected_sections": 0.4993279569892473,
+        "null_mean": 0.5559463557514372,
+        "null_sd": 0.05968659438916602,
+        "p_one_sided": 0.824,
+        "theology_gloss_tokens_in_MS": 24
+      },
+      "S3": {
+        "spearman_rho": -0.034650925317573356,
+        "p_one_sided": 0.5945,
+        "top_keys": [
+          [
+            "daiin",
+            "datis",
+            846,
+            0.0
+          ],
+          [
+            "ol",
+            "ego",
+            546,
+            74.0
+          ],
+          [
+            "chedy",
+            "coquere",
+            506,
+            1.0
+          ],
+          [
+            "shedy",
+            "sic",
+            434,
+            197.0
+          ],
+          [
+            "chol",
+            "coctum",
+            395,
+            12.0
+          ],
+          [
+            "or",
+            "vel",
+            377,
+            405.0
+          ],
+          [
+            "dar",
+            "dare",
+            322,
+            18.0
+          ],
+          [
+            "qokain",
+            "quomodo",
+            279,
+            76.0
+          ],
+          [
+            "dy",
+            "facere",
+            274,
+            114.0
+          ],
+          [
+            "qokedy",
+            "quomodo facere",
+            274,
+            95.0
+          ],
+          [
+            "okaiin",
+            "mutatis",
+            214,
+            0.0
+          ],
+          [
+            "chor",
+            "coquens",
+            211,
+            0.0
+          ],
+          [
+            "qokal",
+            "quomodo",
+            195,
+            76.0
+          ],
+          [
+            "o",
+            "o",
+            191,
+            65.0
+          ],
+          [
+            "shol",
+            "species",
+            185,
+            15.0
+          ]
+        ]
+      }
+    },
+    "moj_slownik_bazowy.json": {
+      "label": "moj_slownik_bazowy.json",
+      "attested_usable_keys": 46,
+      "S1_all": {
+        "n_pairs": 447,
+        "obs_mean_pmi": -0.9860524465403513,
+        "null_mean": -0.8262716354498333,
+        "null_sd": 0.10315245959442726,
+        "z": -1.548977229614698,
+        "p_one_sided": 0.9905
+      },
+      "S1_in_sample": {
+        "n_pairs": 251,
+        "obs_mean_pmi": -0.9825529052809395,
+        "null_mean": -0.8252624959665877,
+        "null_sd": 0.13029538299385546,
+        "z": -1.207183291535122,
+        "p_one_sided": 0.964
+      },
+      "S1_out_of_sample": {
+        "n_pairs": 196,
+        "obs_mean_pmi": -0.9905340019286796,
+        "null_mean": -0.8203584669500182,
+        "null_sd": 0.10072019808048348,
+        "z": -1.689586976811518,
+        "p_one_sided": 0.994
+      },
+      "S2": {
+        "tag_counts": {
+          "None": 34,
+          "BOTANIC": 1,
+          "RECIPE": 10,
+          "ASTRO": 1
+        },
+        "obs_share_in_expected_sections": 0.43424657534246575,
+        "null_mean": 0.5626944444256368,
+        "null_sd": 0.1240450229613945,
+        "p_one_sided": 0.849,
+        "theology_gloss_tokens_in_MS": 0
+      },
+      "S3": {
+        "spearman_rho": 0.042110510868758264,
+        "p_one_sided": 0.407,
+        "top_keys": [
+          [
+            "ol",
+            "ego",
+            546,
+            74.0
+          ],
+          [
+            "dar",
+            "dare",
+            322,
+            18.0
+          ],
+          [
+            "qokeedy",
+            "quomodo facere",
+            307,
+            95.0
+          ],
+          [
+            "qokeey",
+            "quomodo",
+            307,
+            76.0
+          ],
+          [
+            "shey",
+            "sic modo",
+            278,
+            143.0
+          ],
+          [
+            "qokedy",
+            "procedura quomodo",
+            274,
+            38.0
+          ],
+          [
+            "qokal",
+            "colligere",
+            195,
+            1.0
+          ],
+          [
+            "o",
+            "o",
+            191,
+            65.0
+          ],
+          [
+            "cheey",
+            "calidus",
+            185,
+            0.0
+          ],
+          [
+            "otedy",
+            "iterare",
+            156,
+            0.0
+          ],
+          [
+            "qoky",
+            "methodus",
+            146,
+            0.0
+          ],
+          [
+            "oky",
+            "oleum",
+            103,
+            76.0
+          ],
+          [
+            "cthy",
+            "cum illo",
+            103,
+            487.0
+          ],
+          [
+            "otain",
+            "iterare cum",
+            96,
+            474.0
+          ],
+          [
+            "qoty",
+            "extrahere",
+            88,
+            0.0
+          ]
+        ]
+      }
+    },
+    "COMPLETE_VOYNICH_DICTIONARY_v4.json": {
+      "label": "COMPLETE_VOYNICH_DICTIONARY_v4.json",
+      "attested_usable_keys": 21,
+      "S1_all": {
+        "n_pairs": 359,
+        "obs_mean_pmi": -0.6449973509277349,
+        "null_mean": -0.7643664798093692,
+        "null_sd": 0.1458841827819627,
+        "z": 0.8182458619248835,
+        "p_one_sided": 0.2
+      },
+      "S1_in_sample": {
+        "n_pairs": 192,
+        "obs_mean_pmi": -0.5998756737128467,
+        "null_mean": -0.7604345120959227,
+        "null_sd": 0.1679736183705406,
+        "z": 0.9558574729806204,
+        "p_one_sided": 0.173
+      },
+      "S1_out_of_sample": {
+        "n_pairs": 167,
+        "obs_mean_pmi": -0.6968737702406601,
+        "null_mean": -0.7618533738428773,
+        "null_sd": 0.14848558505851375,
+        "z": 0.43761556771056725,
+        "p_one_sided": 0.2735
+      },
+      "S2": {
+        "tag_counts": {
+          "THEOLOGY": 1,
+          "None": 12,
+          "RECIPE": 7,
+          "BOTANIC": 1
+        },
+        "obs_share_in_expected_sections": 0.5104493207941484,
+        "null_mean": 0.5770597970434497,
+        "null_sd": 0.1174408467677719,
+        "p_one_sided": 0.686,
+        "theology_gloss_tokens_in_MS": 24
+      },
+      "S3": {
+        "spearman_rho": 0.20481965186774212,
+        "p_one_sided": 0.185,
+        "top_keys": [
+          [
+            "daiin",
+            "datis",
+            846,
+            0.0
+          ],
+          [
+            "chedy",
+            "coquere",
+            506,
+            1.0
+          ],
+          [
+            "shedy",
+            "sic",
+            434,
+            197.0
+          ],
+          [
+            "dar",
+            "dare",
+            322,
+            18.0
+          ],
+          [
+            "qokain",
+            "quomodo",
+            279,
+            76.0
+          ],
+          [
+            "okaiin",
+            "mutatis",
+            214,
+            0.0
+          ],
+          [
+            "otar",
+            "ad",
+            146,
+            987.0
+          ],
+          [
+            "qol",
+            "quod",
+            142,
+            758.0
+          ],
+          [
+            "okedy",
+            "mutare",
+            115,
+            6.0
+          ],
+          [
+            "cheor",
+            "coquens",
+            94,
+            0.0
+          ],
+          [
+            "qotaiin",
+            "extractis",
+            79,
+            0.0
+          ],
+          [
+            "cheedy",
+            "decoquere",
+            59,
+            0.0
+          ],
+          [
+            "ytaiin",
+            "faciendum",
+            39,
+            2.0
+          ],
+          [
+            "otor",
+            "operator",
+            39,
+            0.0
+          ],
+          [
+            "ytedy",
+            "deinde",
+            24,
+            27.0
+          ]
+        ]
+      }
+    }
+  }
+}

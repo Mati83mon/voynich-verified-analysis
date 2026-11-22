@@ -1,0 +1,1085 @@
+{
+  "per_folio": {
+    "f26r": {
+      "ZL3b": {
+        "tokens": 89,
+        "legible": 89,
+        "lines": 10,
+        "ytedy": 4,
+        "yshedy": 0,
+        "yt_words": 4,
+        "y_gallows_words": 9,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 85,
+        "legible": 85,
+        "lines": 10,
+        "ytedy": 3,
+        "yshedy": 0,
+        "yt_words": 3,
+        "y_gallows_words": 8,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-C": {
+        "tokens": 85,
+        "legible": 85,
+        "lines": 10,
+        "ytedy": 4,
+        "yshedy": 0,
+        "yt_words": 4,
+        "y_gallows_words": 9,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 90,
+        "legible": 90,
+        "lines": 10,
+        "ytedy": 3,
+        "yshedy": 0,
+        "yt_words": 3,
+        "y_gallows_words": 8,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 86,
+        "legible": 85,
+        "lines": 10,
+        "ytedy": 3,
+        "yshedy": 0,
+        "yt_words": 3,
+        "y_gallows_words": 8,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 183,
+        "ytedy": 48,
+        "yshedy": 0,
+        "immediate_repeats": 26,
+        "ytedy_ytedy": 19
+      }
+    },
+    "f67v1": {
+      "ZL3b": {
+        "tokens": 73,
+        "legible": 73,
+        "lines": 29,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 5,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 69,
+        "legible": 69,
+        "lines": 29,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 5,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 71,
+        "legible": 69,
+        "lines": 29,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 5,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-U": {
+        "tokens": 78,
+        "legible": 77,
+        "lines": 29,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 5,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-V": {
+        "tokens": 70,
+        "legible": 67,
+        "lines": 29,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 5,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 94,
+        "ytedy": 0,
+        "yshedy": 6,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      }
+    },
+    "f67v2": {
+      "ZL3b": {
+        "tokens": 59,
+        "legible": 59,
+        "lines": 22,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 2,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 60,
+        "legible": 60,
+        "lines": 20,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 2,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-C": {
+        "tokens": 47,
+        "legible": 40,
+        "lines": 19,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 1,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 61,
+        "legible": 60,
+        "lines": 20,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 2,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-U": {
+        "tokens": 51,
+        "legible": 51,
+        "lines": 18,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 1,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-V": {
+        "tokens": 59,
+        "legible": 58,
+        "lines": 20,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 1,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 94,
+        "ytedy": 0,
+        "yshedy": 6,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      }
+    },
+    "f103r": {
+      "ZL3b": {
+        "tokens": 523,
+        "legible": 523,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 4,
+        "immediate_repeats": 4,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 522,
+        "legible": 522,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 4,
+        "immediate_repeats": 5,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 520,
+        "legible": 506,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 4,
+        "immediate_repeats": 4,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 525,
+        "legible": 522,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 4,
+        "immediate_repeats": 5,
+        "ytedy_ytedy": 0
+      },
+      "LSI-U": {
+        "tokens": 90,
+        "legible": 81,
+        "lines": 8,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 1,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 681,
+        "ytedy": 0,
+        "yshedy": 0,
+        "immediate_repeats": 20,
+        "ytedy_ytedy": 0
+      }
+    },
+    "f108r": {
+      "ZL3b": {
+        "tokens": 493,
+        "legible": 493,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 10,
+        "immediate_repeats": 7,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 491,
+        "legible": 491,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 3,
+        "y_gallows_words": 10,
+        "immediate_repeats": 7,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 493,
+        "legible": 492,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 3,
+        "y_gallows_words": 10,
+        "immediate_repeats": 6,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 491,
+        "legible": 491,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 3,
+        "y_gallows_words": 10,
+        "immediate_repeats": 7,
+        "ytedy_ytedy": 0
+      },
+      "LSI-T": {
+        "tokens": 470,
+        "legible": 470,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 9,
+        "immediate_repeats": 7,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1124,
+        "ytedy": 298,
+        "yshedy": 0,
+        "immediate_repeats": 138,
+        "ytedy_ytedy": 127
+      }
+    },
+    "f108v": {
+      "ZL3b": {
+        "tokens": 580,
+        "legible": 580,
+        "lines": 53,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 11,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 570,
+        "legible": 570,
+        "lines": 53,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 11,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 566,
+        "legible": 565,
+        "lines": 53,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 10,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 570,
+        "legible": 570,
+        "lines": 53,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 11,
+        "ytedy_ytedy": 0
+      },
+      "LSI-U": {
+        "tokens": 18,
+        "legible": 18,
+        "lines": 2,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 0,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-T": {
+        "tokens": 533,
+        "legible": 532,
+        "lines": 53,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 10,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1190,
+        "ytedy": 530,
+        "yshedy": 0,
+        "immediate_repeats": 262,
+        "ytedy_ytedy": 245
+      }
+    },
+    "f111r": {
+      "ZL3b": {
+        "tokens": 620,
+        "legible": 620,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 6,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 614,
+        "legible": 614,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 7,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 607,
+        "legible": 601,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 6,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 615,
+        "legible": 614,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 7,
+        "ytedy_ytedy": 0
+      },
+      "LSI-T": {
+        "tokens": 584,
+        "legible": 584,
+        "lines": 54,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 6,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1091,
+        "ytedy": 525,
+        "yshedy": 0,
+        "immediate_repeats": 288,
+        "ytedy_ytedy": 270
+      }
+    },
+    "f111v": {
+      "ZL3b": {
+        "tokens": 565,
+        "legible": 565,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 561,
+        "legible": 561,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 1,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 561,
+        "legible": 560,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 3,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 561,
+        "legible": 561,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 1,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-T": {
+        "tokens": 524,
+        "legible": 524,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 2,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1084,
+        "ytedy": 585,
+        "yshedy": 0,
+        "immediate_repeats": 331,
+        "ytedy_ytedy": 313
+      }
+    },
+    "f112r": {
+      "ZL3b": {
+        "tokens": 397,
+        "legible": 397,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 4,
+        "y_gallows_words": 9,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 394,
+        "legible": 394,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 4,
+        "y_gallows_words": 8,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 391,
+        "legible": 389,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 4,
+        "y_gallows_words": 8,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 396,
+        "legible": 394,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 4,
+        "y_gallows_words": 8,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LSI-T": {
+        "tokens": 371,
+        "legible": 371,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 4,
+        "y_gallows_words": 9,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1080,
+        "ytedy": 667,
+        "yshedy": 0,
+        "immediate_repeats": 473,
+        "ytedy_ytedy": 452
+      }
+    },
+    "f112v": {
+      "ZL3b": {
+        "tokens": 418,
+        "legible": 418,
+        "lines": 47,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 6,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 415,
+        "legible": 415,
+        "lines": 47,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 6,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 404,
+        "legible": 398,
+        "lines": 46,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 5,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 404,
+        "legible": 404,
+        "lines": 46,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 6,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "LSI-U": {
+        "tokens": 38,
+        "legible": 38,
+        "lines": 4,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 1,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LSI-T": {
+        "tokens": 382,
+        "legible": 382,
+        "lines": 46,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 6,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1074,
+        "ytedy": 842,
+        "yshedy": 0,
+        "immediate_repeats": 682,
+        "ytedy_ytedy": 670
+      }
+    },
+    "f113r": {
+      "ZL3b": {
+        "tokens": 528,
+        "legible": 528,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 7,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 518,
+        "legible": 518,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 7,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 522,
+        "legible": 520,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 7,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 518,
+        "legible": 518,
+        "lines": 51,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 7,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-T": {
+        "tokens": 357,
+        "legible": 355,
+        "lines": 36,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 5,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 838,
+        "ytedy": 4,
+        "yshedy": 0,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      }
+    },
+    "f114v": {
+      "ZL3b": {
+        "tokens": 373,
+        "legible": 373,
+        "lines": 41,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 5,
+        "y_gallows_words": 6,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 362,
+        "legible": 362,
+        "lines": 41,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 5,
+        "y_gallows_words": 6,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 372,
+        "legible": 367,
+        "lines": 41,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 4,
+        "y_gallows_words": 5,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 362,
+        "legible": 362,
+        "lines": 41,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 5,
+        "y_gallows_words": 6,
+        "immediate_repeats": 1,
+        "ytedy_ytedy": 0
+      },
+      "LSI-U": {
+        "tokens": 40,
+        "legible": 40,
+        "lines": 4,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 1,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1440,
+        "ytedy": 993,
+        "yshedy": 0,
+        "immediate_repeats": 746,
+        "ytedy_ytedy": 735
+      }
+    },
+    "f115r": {
+      "ZL3b": {
+        "tokens": 460,
+        "legible": 460,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 3,
+        "immediate_repeats": 4,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 444,
+        "legible": 444,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 4,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 466,
+        "legible": 466,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 3,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 444,
+        "legible": 444,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 1,
+        "y_gallows_words": 4,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LSI-U": {
+        "tokens": 19,
+        "legible": 19,
+        "lines": 2,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 0,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1291,
+        "ytedy": 1014,
+        "yshedy": 0,
+        "immediate_repeats": 816,
+        "ytedy_ytedy": 815
+      }
+    },
+    "f115v": {
+      "ZL3b": {
+        "tokens": 408,
+        "legible": 408,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 1,
+        "yt_words": 4,
+        "y_gallows_words": 10,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 399,
+        "legible": 399,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 1,
+        "yt_words": 4,
+        "y_gallows_words": 10,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 420,
+        "legible": 418,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 1,
+        "yt_words": 4,
+        "y_gallows_words": 10,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 399,
+        "legible": 399,
+        "lines": 45,
+        "ytedy": 0,
+        "yshedy": 1,
+        "yt_words": 4,
+        "y_gallows_words": 10,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 1214,
+        "ytedy": 954,
+        "yshedy": 0,
+        "immediate_repeats": 772,
+        "ytedy_ytedy": 768
+      }
+    },
+    "f116r": {
+      "ZL3b": {
+        "tokens": 545,
+        "legible": 545,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 5,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "IT2a": {
+        "tokens": 537,
+        "legible": 537,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 5,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LSI-F": {
+        "tokens": 524,
+        "legible": 513,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 4,
+        "immediate_repeats": 4,
+        "ytedy_ytedy": 0
+      },
+      "LSI-H": {
+        "tokens": 539,
+        "legible": 537,
+        "lines": 50,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 2,
+        "y_gallows_words": 5,
+        "immediate_repeats": 3,
+        "ytedy_ytedy": 0
+      },
+      "LSI-U": {
+        "tokens": 27,
+        "legible": 26,
+        "lines": 3,
+        "ytedy": 0,
+        "yshedy": 0,
+        "yt_words": 0,
+        "y_gallows_words": 0,
+        "immediate_repeats": 0,
+        "ytedy_ytedy": 0
+      },
+      "LLM raw (repo)": {
+        "tokens": 883,
+        "ytedy": 3,
+        "yshedy": 2,
+        "immediate_repeats": 2,
+        "ytedy_ytedy": 0
+      }
+    }
+  },
+  "totals": {
+    "LSI-C Currier (+list)": {
+      "tokens": 18116,
+      "legible": 17889,
+      "lines": 2550,
+      "ytedy": 22,
+      "yshedy": 9,
+      "yt_words": 263,
+      "y_gallows_words": 615,
+      "immediate_repeats": 176,
+      "ytedy_ytedy": 1,
+      "folios": 145
+    },
+    "LSI-F First Study Group (Friedman)": {
+      "tokens": 33319,
+      "legible": 33017,
+      "lines": 4073,
+      "ytedy": 23,
+      "yshedy": 11,
+      "yt_words": 437,
+      "y_gallows_words": 999,
+      "immediate_repeats": 275,
+      "ytedy_ytedy": 0,
+      "folios": 202
+    },
+    "LSI-H Takahashi": {
+      "tokens": 37909,
+      "legible": 37747,
+      "lines": 5215,
+      "ytedy": 24,
+      "yshedy": 10,
+      "yt_words": 526,
+      "y_gallows_words": 1261,
+      "immediate_repeats": 307,
+      "ytedy_ytedy": 1,
+      "folios": 225
+    },
+    "LSI-U Stolfi": {
+      "tokens": 11045,
+      "legible": 10580,
+      "lines": 1889,
+      "ytedy": 7,
+      "yshedy": 0,
+      "yt_words": 197,
+      "y_gallows_words": 477,
+      "immediate_repeats": 79,
+      "ytedy_ytedy": 0,
+      "folios": 122
+    },
+    "LSI-V Grove": {
+      "tokens": 9553,
+      "legible": 9473,
+      "lines": 1833,
+      "ytedy": 8,
+      "yshedy": 4,
+      "yt_words": 79,
+      "y_gallows_words": 211,
+      "immediate_repeats": 79,
+      "ytedy_ytedy": 1,
+      "folios": 67
+    },
+    "ZL3b": {
+      "tokens": 38189,
+      "legible": 38189,
+      "lines": 5225,
+      "ytedy": 24,
+      "yshedy": 7,
+      "yt_words": 508,
+      "y_gallows_words": 1232,
+      "immediate_repeats": 297,
+      "ytedy_ytedy": 1,
+      "folios": 226
+    },
+    "IT2a": {
+      "tokens": 37759,
+      "legible": 37759,
+      "lines": 5215,
+      "ytedy": 24,
+      "yshedy": 10,
+      "yt_words": 526,
+      "y_gallows_words": 1261,
+      "immediate_repeats": 308,
+      "ytedy_ytedy": 1,
+      "folios": 225
+    }
+  },
+  "transcriber_names": {
+    "C": "Currier (+list)",
+    "F": "First Study Group (Friedman)",
+    "H": "Takahashi",
+    "U": "Stolfi",
+    "V": "Grove",
+    "T": "Tiltman",
+    "L": "Latham",
+    "R": "Roe",
+    "N": "Landini",
+    "K": "Kluge",
+    "Z": "Zandbergen"
+  }
+}

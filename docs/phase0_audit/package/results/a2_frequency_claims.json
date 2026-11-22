@@ -1,0 +1,624 @@
+{
+  "totals": {
+    "ZL3b_tokens": 38189,
+    "ZL3b_types": 7918,
+    "IT2a_tokens": 37759,
+    "IT2a_types": 8026,
+    "LLM_recipe_files": [
+      "voynich_108r_raw.txt",
+      "voynich_108v_raw.txt",
+      "voynich_111r_raw.txt",
+      "voynich_111v_raw.txt",
+      "voynich_112r_raw.txt",
+      "voynich_112v_raw.txt",
+      "voynich_113r_raw.txt",
+      "voynich_113v_raw.txt",
+      "voynich_114r_raw.txt",
+      "voynich_114v_raw.txt",
+      "voynich_115r_raw.txt",
+      "voynich_115v_raw.txt",
+      "voynich_116r_raw.txt",
+      "voynich_116v_raw.txt"
+    ],
+    "LLM_recipe_tokens": 14086
+  },
+  "claims": [
+    {
+      "claim": "ytedy tokens (whole MS)",
+      "claimed": 6421,
+      "ZL3b": 24,
+      "IT2a": 24,
+      "LLM files 108r-116v": 6421,
+      "source": "README.md l.17; VOYNICH_MANUSCRIPT_ARXIV_PAPER_FINAL.md l.18,127",
+      "ratio_claim_to_ZL3b": 267.5
+    },
+    {
+      "claim": "ytedy share of all tokens (%)",
+      "claimed": 41.3,
+      "ZL3b": 0.063,
+      "IT2a": 0.064,
+      "LLM files 108r-116v": 45.6,
+      "source": "VOYNICH_MANUSCRIPT_ARXIV_PAPER_FINAL.md l.127",
+      "ratio_claim_to_ZL3b": 655.6
+    },
+    {
+      "claim": "chedy tokens",
+      "claimed": 1306,
+      "ZL3b": 506,
+      "IT2a": 501,
+      "LLM files 108r-116v": 316,
+      "source": "PAPER l.127, l.515",
+      "ratio_claim_to_ZL3b": 2.6
+    },
+    {
+      "claim": "ytol tokens",
+      "claimed": 1495,
+      "ZL3b": 15,
+      "IT2a": 12,
+      "LLM files 108r-116v": 1495,
+      "source": "COMPLETE_VOYNICH_DICTIONARY_v4.json",
+      "ratio_claim_to_ZL3b": 99.7
+    },
+    {
+      "claim": "dar tokens",
+      "claimed": 819,
+      "ZL3b": 322,
+      "IT2a": 318,
+      "LLM files 108r-116v": 819,
+      "source": "COMPLETE_VOYNICH_DICTIONARY_v4.json",
+      "ratio_claim_to_ZL3b": 2.5
+    },
+    {
+      "claim": "ytair tokens",
+      "claimed": 127,
+      "ZL3b": 4,
+      "IT2a": 3,
+      "LLM files 108r-116v": 2,
+      "source": "PAPER l.206, l.496, l.505",
+      "ratio_claim_to_ZL3b": 31.8
+    },
+    {
+      "claim": "ytar tokens",
+      "claimed": 94,
+      "ZL3b": 23,
+      "IT2a": 26,
+      "LLM files 108r-116v": 21,
+      "source": "PAPER l.505",
+      "ratio_claim_to_ZL3b": 4.1
+    },
+    {
+      "claim": "ytain tokens",
+      "claimed": 67,
+      "ZL3b": 13,
+      "IT2a": 13,
+      "LLM files 108r-116v": 124,
+      "source": "PAPER l.505",
+      "ratio_claim_to_ZL3b": 5.2
+    },
+    {
+      "claim": "yteol tokens",
+      "claimed": 28,
+      "ZL3b": 5,
+      "IT2a": 6,
+      "LLM files 108r-116v": 0,
+      "source": "PAPER l.505",
+      "ratio_claim_to_ZL3b": 5.6
+    },
+    {
+      "claim": "ytor tokens",
+      "claimed": 19,
+      "ZL3b": 14,
+      "IT2a": 14,
+      "LLM files 108r-116v": 8,
+      "source": "PAPER l.505",
+      "ratio_claim_to_ZL3b": 1.4
+    },
+    {
+      "claim": "yt- prefixed tokens",
+      "claimed": 848,
+      "ZL3b": 508,
+      "IT2a": 526,
+      "LLM files 108r-116v": 8394,
+      "source": "README.md l.74, l.155",
+      "ratio_claim_to_ZL3b": 1.7
+    },
+    {
+      "claim": "yt- prefixed tokens (dictionary v4 morpheme table)",
+      "claimed": 8200,
+      "ZL3b": 508,
+      "IT2a": 526,
+      "LLM files 108r-116v": 8394,
+      "source": "COMPLETE_VOYNICH_DICTIONARY_v4.json morphemes[yt-]",
+      "ratio_claim_to_ZL3b": 16.1
+    },
+    {
+      "claim": "ar tokens in astronomical sections (A+Z+C)",
+      "claimed": 372,
+      "ZL3b": 80,
+      "IT2a": 72,
+      "LLM files 108r-116v": null,
+      "source": "README.md l.72",
+      "ratio_claim_to_ZL3b": 4.7
+    },
+    {
+      "claim": "ytain tokens in astro section",
+      "claimed": 290,
+      "ZL3b": 2,
+      "IT2a": 2,
+      "LLM files 108r-116v": null,
+      "source": "data/v2/transcriptions/full_manuscript_extraction/Odczyty_Perplexity/analiza.md l.1523",
+      "ratio_claim_to_ZL3b": 145.0
+    },
+    {
+      "claim": "ytol tokens in astro section",
+      "claimed": 224,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM files 108r-116v": null,
+      "source": "data/v2/transcriptions/full_manuscript_extraction/Odczyty_Perplexity/analiza.md l.1523",
+      "ratio_claim_to_ZL3b": "inf"
+    },
+    {
+      "claim": "ytchedy tokens in astro section",
+      "claimed": 137,
+      "ZL3b": 1,
+      "IT2a": 0,
+      "LLM files 108r-116v": null,
+      "source": "data/v2/transcriptions/full_manuscript_extraction/Odczyty_Perplexity/analiza.md l.1523",
+      "ratio_claim_to_ZL3b": 137.0
+    },
+    {
+      "claim": "ytaiin tokens in astro section",
+      "claimed": 106,
+      "ZL3b": 5,
+      "IT2a": 5,
+      "LLM files 108r-116v": null,
+      "source": "data/v2/transcriptions/full_manuscript_extraction/Odczyty_Perplexity/analiza.md l.1523",
+      "ratio_claim_to_ZL3b": 21.2
+    },
+    {
+      "claim": "yshedy tokens in zodiac section",
+      "claimed": 54,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM files 108r-116v": null,
+      "source": "YSHEDY_ULTIMATE_SUMMARY.md l.49",
+      "ratio_claim_to_ZL3b": "inf"
+    },
+    {
+      "claim": "yshedy-family tokens in zodiac (yshed*, oyshed*, ysh*)",
+      "claimed": 54,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM files 108r-116v": null,
+      "source": "YSHEDY_ULTIMATE_SUMMARY.md variants table",
+      "ratio_claim_to_ZL3b": "inf"
+    },
+    {
+      "claim": "yshedy tokens (whole MS, 'approx. 200')",
+      "claimed": 200,
+      "ZL3b": 7,
+      "IT2a": 10,
+      "LLM files 108r-116v": null,
+      "source": "YSHEDY_ULTIMATE_SUMMARY.md l.60",
+      "ratio_claim_to_ZL3b": 28.6
+    },
+    {
+      "claim": "bigram 'othey yshedy'",
+      "claimed": 17,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM files 108r-116v": null,
+      "source": "YSHEDY_ULTIMATE_SUMMARY.md l.134",
+      "ratio_claim_to_ZL3b": "inf"
+    },
+    {
+      "claim": "tokens containing 'sand' (Petla Sandaraki: sandara/sandar/sand)",
+      "claimed": 3,
+      "ZL3b": 0,
+      "IT2a": 1,
+      "LLM files 108r-116v": null,
+      "source": "README.md 'Physical Proof'; PAPER l.167-169",
+      "ratio_claim_to_ZL3b": "inf"
+    },
+    {
+      "claim": "unique word types in manuscript (coverage denominator)",
+      "claimed": 948,
+      "ZL3b": 7918,
+      "IT2a": 8026,
+      "LLM files 108r-116v": 348,
+      "source": "PAPER l.18 '806/948 unique words'",
+      "ratio_claim_to_ZL3b": 0.1
+    },
+    {
+      "claim": "ytedy tokens in recipe section S (claimed dominant)",
+      "claimed": null,
+      "ZL3b": 1,
+      "IT2a": 1,
+      "LLM files 108r-116v": 6421,
+      "source": "morphological_analysis.py l.410 'ytedy is by far the most common word in the recipe section'",
+      "ratio_claim_to_ZL3b": ""
+    }
+  ],
+  "dictionary_v4": [
+    {
+      "voynich": "ytedy",
+      "latin": "deinde",
+      "claimed": 6421,
+      "ZL3b": 24,
+      "IT2a": 24,
+      "LLM_108r_116v": 6421
+    },
+    {
+      "voynich": "ytol",
+      "latin": "illud",
+      "claimed": 1495,
+      "ZL3b": 15,
+      "IT2a": 12,
+      "LLM_108r_116v": 1495
+    },
+    {
+      "voynich": "dar",
+      "latin": "dare",
+      "claimed": 819,
+      "ZL3b": 322,
+      "IT2a": 318,
+      "LLM_108r_116v": 819
+    },
+    {
+      "voynich": "daiin",
+      "latin": "datis",
+      "claimed": 376,
+      "ZL3b": 846,
+      "IT2a": 863,
+      "LLM_108r_116v": 376
+    },
+    {
+      "voynich": "shedy",
+      "latin": "sic",
+      "claimed": 371,
+      "ZL3b": 434,
+      "IT2a": 426,
+      "LLM_108r_116v": 371
+    },
+    {
+      "voynich": "qol",
+      "latin": "quod",
+      "claimed": 326,
+      "ZL3b": 142,
+      "IT2a": 151,
+      "LLM_108r_116v": 326
+    },
+    {
+      "voynich": "chedy",
+      "latin": "coquere",
+      "claimed": 316,
+      "ZL3b": 506,
+      "IT2a": 501,
+      "LLM_108r_116v": 316
+    },
+    {
+      "voynich": "qokain",
+      "latin": "quomodo",
+      "claimed": 296,
+      "ZL3b": 279,
+      "IT2a": 279,
+      "LLM_108r_116v": 296
+    },
+    {
+      "voynich": "otar",
+      "latin": "ad",
+      "claimed": 270,
+      "ZL3b": 146,
+      "IT2a": 141,
+      "LLM_108r_116v": 216
+    },
+    {
+      "voynich": "ytaiin",
+      "latin": "faciendum",
+      "claimed": 238,
+      "ZL3b": 39,
+      "IT2a": 43,
+      "LLM_108r_116v": 190
+    },
+    {
+      "voynich": "goffedag",
+      "latin": "CIVITAS",
+      "claimed": 127,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM_108r_116v": 0
+    },
+    {
+      "voynich": "go",
+      "latin": "LEX",
+      "claimed": 156,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM_108r_116v": 0
+    },
+    {
+      "voynich": "lloc",
+      "latin": "REX",
+      "claimed": 98,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM_108r_116v": 0
+    },
+    {
+      "voynich": "geagag",
+      "latin": "HUMANUS",
+      "claimed": 87,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM_108r_116v": 0
+    },
+    {
+      "voynich": "ceadllag",
+      "latin": "ANIMA",
+      "claimed": 72,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM_108r_116v": 0
+    },
+    {
+      "voynich": "cheog",
+      "latin": "RADIX",
+      "claimed": 85,
+      "ZL3b": 2,
+      "IT2a": 0,
+      "LLM_108r_116v": 0
+    },
+    {
+      "voynich": "okaiin",
+      "latin": "mutatis",
+      "claimed": 194,
+      "ZL3b": 214,
+      "IT2a": 212,
+      "LLM_108r_116v": 122
+    },
+    {
+      "voynich": "otor",
+      "latin": "operator",
+      "claimed": 188,
+      "ZL3b": 39,
+      "IT2a": 46,
+      "LLM_108r_116v": 118
+    },
+    {
+      "voynich": "qotaiin",
+      "latin": "extractis",
+      "claimed": 168,
+      "ZL3b": 79,
+      "IT2a": 79,
+      "LLM_108r_116v": 167
+    },
+    {
+      "voynich": "ofor",
+      "latin": "offerens",
+      "claimed": 136,
+      "ZL3b": 1,
+      "IT2a": 2,
+      "LLM_108r_116v": 0
+    },
+    {
+      "voynich": "czor",
+      "latin": "[uncertain]",
+      "claimed": 133,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM_108r_116v": 3
+    },
+    {
+      "voynich": "ytain",
+      "latin": "faciendo",
+      "claimed": 132,
+      "ZL3b": 13,
+      "IT2a": 13,
+      "LLM_108r_116v": 124
+    },
+    {
+      "voynich": "okedy",
+      "latin": "mutare",
+      "claimed": 129,
+      "ZL3b": 115,
+      "IT2a": 118,
+      "LLM_108r_116v": 129
+    },
+    {
+      "voynich": "cheor",
+      "latin": "coquens",
+      "claimed": 127,
+      "ZL3b": 94,
+      "IT2a": 100,
+      "LLM_108r_116v": 127
+    },
+    {
+      "voynich": "aiin",
+      "latin": "[accusative marker]",
+      "claimed": 117,
+      "ZL3b": 497,
+      "IT2a": 469,
+      "LLM_108r_116v": 112
+    },
+    {
+      "voynich": "ofol",
+      "latin": "oblatum",
+      "claimed": 106,
+      "ZL3b": 1,
+      "IT2a": 1,
+      "LLM_108r_116v": 93
+    },
+    {
+      "voynich": "ofchedy",
+      "latin": "offerre coquere",
+      "claimed": 90,
+      "ZL3b": 6,
+      "IT2a": 7,
+      "LLM_108r_116v": 31
+    },
+    {
+      "voynich": "ofedy",
+      "latin": "offerre",
+      "claimed": 82,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM_108r_116v": 80
+    },
+    {
+      "voynich": "ofoledy",
+      "latin": "oblatum [verb]",
+      "claimed": 80,
+      "ZL3b": 0,
+      "IT2a": 0,
+      "LLM_108r_116v": 0
+    },
+    {
+      "voynich": "cheedy",
+      "latin": "decoquere",
+      "claimed": 80,
+      "ZL3b": 59,
+      "IT2a": 59,
+      "LLM_108r_116v": 80
+    }
+  ],
+  "dictionary_v4_exact_matches_with_LLM_files": 11,
+  "dictionary_v4_exact_matches_with_ZL3b": 0,
+  "spearman_claimed_vs_LLMfiles": 0.8414383413328212,
+  "spearman_claimed_vs_ZL3b": 0.6185402316892601,
+  "ZL3b_top15": [
+    [
+      "daiin",
+      846
+    ],
+    [
+      "ol",
+      546
+    ],
+    [
+      "chedy",
+      506
+    ],
+    [
+      "aiin",
+      497
+    ],
+    [
+      "shedy",
+      434
+    ],
+    [
+      "chol",
+      395
+    ],
+    [
+      "ar",
+      391
+    ],
+    [
+      "or",
+      377
+    ],
+    [
+      "chey",
+      352
+    ],
+    [
+      "s",
+      348
+    ],
+    [
+      "dar",
+      322
+    ],
+    [
+      "qokeey",
+      307
+    ],
+    [
+      "qokeedy",
+      307
+    ],
+    [
+      "y",
+      303
+    ],
+    [
+      "qokain",
+      279
+    ]
+  ],
+  "LLM_recipe_top15": [
+    [
+      "ytedy",
+      6421
+    ],
+    [
+      "ytol",
+      1495
+    ],
+    [
+      "dar",
+      819
+    ],
+    [
+      "daiin",
+      376
+    ],
+    [
+      "shedy",
+      371
+    ],
+    [
+      "qol",
+      326
+    ],
+    [
+      "chedy",
+      316
+    ],
+    [
+      "qokain",
+      296
+    ],
+    [
+      "ol",
+      228
+    ],
+    [
+      "otar",
+      216
+    ],
+    [
+      "ytaiin",
+      190
+    ],
+    [
+      "qotaiin",
+      167
+    ],
+    [
+      "okedy",
+      129
+    ],
+    [
+      "cheor",
+      127
+    ],
+    [
+      "ytain",
+      124
+    ]
+  ],
+  "real_ytedy_by_section": {
+    "H": 13,
+    "B": 8,
+    "T": 2,
+    "S": 1
+  },
+  "real_yshedy_by_section": {
+    "B": 5,
+    "H": 1,
+    "S": 1
+  }
+}

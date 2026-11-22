@@ -1,0 +1,96 @@
+{
+  "zipf": {
+    "rows": [
+      {
+        "text": "VMS ZL3b (real)",
+        "tokens": 38189,
+        "slope_top50": 0.5085807705328887,
+        "R2_top50": 0.9591359671206126,
+        "slope_all": 0.9155408320731999,
+        "R2_all": 0.9151679386549487
+      },
+      {
+        "text": "Latin (Albertanus)",
+        "tokens": 38189,
+        "slope_top50": 0.8389674795720647,
+        "R2_top50": 0.9848818810653003,
+        "slope_all": 0.7835778673175717,
+        "R2_all": 0.9150619834310565
+      },
+      {
+        "text": "Italian (Dante)",
+        "tokens": 38189,
+        "slope_top50": 0.8598740278178796,
+        "R2_top50": 0.9848707628284378,
+        "slope_all": 0.9248897470109582,
+        "R2_all": 0.9520246267241422
+      },
+      {
+        "text": "Naibbe ciphertext",
+        "tokens": 38189,
+        "slope_top50": 0.5598803532763927,
+        "R2_top50": 0.9706432608977967,
+        "slope_all": 0.9903602133820705,
+        "R2_all": 0.9659333008319766
+      },
+      {
+        "text": "VMS word-shuffle",
+        "tokens": 38189,
+        "slope_top50": 0.5085807705328887,
+        "R2_top50": 0.9591359671206126,
+        "slope_all": 0.9155408320731999,
+        "R2_all": 0.9151679386549487
+      },
+      {
+        "text": "Monkey typing (Li 1992)",
+        "tokens": 38189,
+        "slope_top50": 1.0420084100574067,
+        "R2_top50": 0.9055666294841047,
+        "slope_all": 0.2910610932464196,
+        "R2_all": 0.5276795220302264
+      }
+    ],
+    "repo_figure_all50": {
+      "slope": 1.6530877435902926,
+      "R2": 0.9670828656029924
+    },
+    "repo_figure_first20_only(non-extrapolated)": {
+      "slope": 1.3509093221121389,
+      "R2": 0.9275974125661481
+    }
+  },
+  "bayes": {
+    "prior": 0.05,
+    "lrs_claimed": {
+      "ytedy=deinde": 8,
+      "La Testa d'Oro": 6,
+      "Baccanelli": 12,
+      "Statistical": 4
+    },
+    "lrs_with_grok": {
+      "ytedy=deinde": 8,
+      "La Testa d'Oro": 6,
+      "Baccanelli": 12,
+      "Statistical": 4,
+      "GROK AI confirmation": 2
+    },
+    "repo_arithmetic": {
+      "claimed_before": 0.98,
+      "claimed_after": 0.998,
+      "repo_product_before": 115.2,
+      "repo_product_after": 230.4
+    },
+    "correct_odds_form_before": 0.991820921222557,
+    "correct_odds_form_after": 0.9958936676031986,
+    "sensitivity_if_all_LR_1": 0.05000000000000001,
+    "lr_honest": {
+      "ytedy=deinde (premise false: 24 tokens, 1 in recipes)": 1.0,
+      "La Testa d'Oro (not about MS 408)": 1.0,
+      "Baccanelli triad (not about MS 408; 'sandara' absent from MS)": 1.0,
+      "Statistical/Zipf (non-discriminative)": 1.0,
+      "GROK/Perplexity agreement": 1.0
+    },
+    "posterior_if_LR_ytedy_0.5": 0.02564102564102564,
+    "note": "LRs in the repository are asserted, not estimated; items are not conditionally independent."
+  }
+}

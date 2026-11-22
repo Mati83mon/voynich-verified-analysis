@@ -1,0 +1,331 @@
+{
+  "profiles": {
+    "LLM-in (repo raw files)": {
+      "ch-": 0.05735053149027352,
+      "qo-": 0.1124742657871518,
+      "yt-": 0.41775555648922313,
+      "sh-": 0.047687071971765894,
+      "ot-": 0.04701483130960884,
+      "ok-": 0.05403134322087307,
+      "of-": 0.03361203310785261,
+      "cz-": 0.015881685643460357,
+      "-edy": 0.4555270786941725,
+      "-ol": 0.1489853367505567,
+      "-aiin": 0.08474433847317339,
+      "-ain": 0.05138439561362968,
+      "-ar": 0.10524767866896349,
+      "-or": 0.041931011302046135,
+      "any claimed prefix": 0.7858073190202093,
+      "any claimed suffix": 0.887819839502542,
+      "prefix+suffix parse": 0.7176169068526532,
+      "ytedy share": 0.2861224318305954,
+      "ytedy rank": 1,
+      "n_tokens": 23801
+    },
+    "real-in (ZL3b same folios)": {
+      "ch-": 0.15173079242552165,
+      "qo-": 0.1498612953805331,
+      "yt-": 0.00958871065010252,
+      "sh-": 0.08617778313834278,
+      "ot-": 0.07544325171873116,
+      "ok-": 0.07236762754794356,
+      "of-": 0.0023519478953081653,
+      "cz-": 0.0,
+      "-edy": 0.14443372331443735,
+      "-ol": 0.07031721143408515,
+      "-aiin": 0.08213725726691594,
+      "-ain": 0.05355204438547823,
+      "-ar": 0.07604631528163068,
+      "-or": 0.035339524785912436,
+      "any claimed prefix": 0.5475214087564829,
+      "any claimed suffix": 0.4618260764684598,
+      "prefix+suffix parse": 0.25105536123507416,
+      "ytedy share": 0.0005427572066095766,
+      "ytedy rank": 259,
+      "n_tokens": 16582
+    },
+    "real-out (ZL3b other folios)": {
+      "ch-": 0.16476141991021429,
+      "qo-": 0.1280140695145092,
+      "yt-": 0.01615217290692831,
+      "sh-": 0.08284352293238302,
+      "ot-": 0.053362336279909287,
+      "ok-": 0.05817559124357847,
+      "of-": 0.0020363771000138846,
+      "cz-": 0.0,
+      "-edy": 0.08039061415282084,
+      "-ol": 0.10607673439163234,
+      "-aiin": 0.11487018095987411,
+      "-ain": 0.03535891146387745,
+      "-ar": 0.06729300689591336,
+      "-or": 0.07205998056185496,
+      "any claimed prefix": 0.5053454898875365,
+      "any claimed suffix": 0.4760494284259731,
+      "prefix+suffix parse": 0.23251723978340352,
+      "ytedy share": 0.0006942194659138243,
+      "ytedy rank": 234,
+      "n_tokens": 21607
+    },
+    "Naibbe ciphertext (Latin)": {
+      "ch-": 0.09570972370065256,
+      "qo-": 0.18077474892395984,
+      "yt-": 0.010089322904614246,
+      "sh-": 0.08321377331420372,
+      "ot-": 0.06294256490952006,
+      "ok-": 0.052992085898088584,
+      "of-": 0.003100846947748415,
+      "cz-": 0.0,
+      "-edy": 0.14203730272596843,
+      "-ol": 0.07233766834822049,
+      "-aiin": 0.10112463553478039,
+      "-ain": 0.06858888323228583,
+      "-ar": 0.08784190308696256,
+      "-or": 0.043041606886657105,
+      "any claimed prefix": 0.48882306659878744,
+      "any claimed suffix": 0.5149719998148748,
+      "prefix+suffix parse": 0.274170407738233,
+      "ytedy share": 9.256259545517657e-05,
+      "ytedy rank": 1966,
+      "n_tokens": 21607
+    },
+    "real recipe section S (all)": {
+      "ch-": 0.16209218021750388,
+      "qo-": 0.16649404453650957,
+      "yt-": 0.007681684791990333,
+      "sh-": 0.07379596064215432,
+      "ot-": 0.07267391679613326,
+      "ok-": 0.0697393405834628,
+      "of-": 0.0015535991714137752,
+      "cz-": 0.0,
+      "-edy": 0.13680303814949077,
+      "-ol": 0.05722423614707405,
+      "-aiin": 0.11436216122906957,
+      "-ain": 0.06438805454859313,
+      "-ar": 0.08613844294838598,
+      "-or": 0.03521491455204557,
+      "any claimed prefix": 0.554030726739168,
+      "any claimed suffix": 0.4941308475746591,
+      "prefix+suffix parse": 0.2667011910926981,
+      "ytedy share": 8.631106507854307e-05,
+      "ytedy rank": 1662,
+      "n_tokens": 11586
+    },
+    "real recipe section S (out-of-sample)": {
+      "ch-": 0.14979859013091643,
+      "qo-": 0.1593655589123867,
+      "yt-": 0.010574018126888218,
+      "sh-": 0.06747230614300101,
+      "ot-": 0.07653575025176233,
+      "ok-": 0.06520644511581067,
+      "of-": 0.0012588116817724068,
+      "cz-": 0.0,
+      "-edy": 0.11681772406847936,
+      "-ol": 0.059164149043303124,
+      "-aiin": 0.1445115810674723,
+      "-ain": 0.04934541792547835,
+      "-ar": 0.08434038267875126,
+      "-or": 0.03927492447129909,
+      "any claimed prefix": 0.5302114803625377,
+      "any claimed suffix": 0.49345417925478346,
+      "prefix+suffix parse": 0.25251762336354483,
+      "ytedy share": 0.00025176233635448137,
+      "ytedy rank": 921,
+      "n_tokens": 3972
+    }
+  },
+  "line_initial": {
+    "yt- words": {
+      "in": {
+        "occurrences_in_paragraph_lines": 113,
+        "line_initial": 28,
+        "line_initial_rate": 0.24778761061946902,
+        "baseline_rate": 0.10970187331438151,
+        "enrichment": 2.258736365507306
+      },
+      "out": {
+        "occurrences_in_paragraph_lines": 342,
+        "line_initial": 81,
+        "line_initial_rate": 0.23684210526315788,
+        "baseline_rate": 0.1238451698488653,
+        "enrichment": 1.9124048644948253
+      },
+      "all": {
+        "occurrences_in_paragraph_lines": 455,
+        "line_initial": 109,
+        "line_initial_rate": 0.23956043956043957,
+        "baseline_rate": 0.11827370355481537,
+        "enrichment": 2.0254750833046535
+      }
+    },
+    "ytedy": {
+      "in": {
+        "occurrences_in_paragraph_lines": 8,
+        "line_initial": 1,
+        "line_initial_rate": 0.125,
+        "baseline_rate": 0.10970187331438151,
+        "enrichment": 1.139451827242525
+      },
+      "out": {
+        "occurrences_in_paragraph_lines": 15,
+        "line_initial": 1,
+        "line_initial_rate": 0.06666666666666667,
+        "baseline_rate": 0.1238451698488653,
+        "enrichment": 0.5383065544503953
+      },
+      "all": {
+        "occurrences_in_paragraph_lines": 23,
+        "line_initial": 2,
+        "line_initial_rate": 0.08695652173913043,
+        "baseline_rate": 0.11827370355481537,
+        "enrichment": 0.7352143301983385
+      }
+    },
+    "yshedy": {
+      "in": {
+        "occurrences_in_paragraph_lines": 4,
+        "line_initial": 4,
+        "line_initial_rate": 1.0,
+        "baseline_rate": 0.10970187331438151,
+        "enrichment": 9.1156146179402
+      },
+      "out": {
+        "occurrences_in_paragraph_lines": 3,
+        "line_initial": 3,
+        "line_initial_rate": 1.0,
+        "baseline_rate": 0.1238451698488653,
+        "enrichment": 8.07459831675593
+      },
+      "all": {
+        "occurrences_in_paragraph_lines": 7,
+        "line_initial": 7,
+        "line_initial_rate": 1.0,
+        "baseline_rate": 0.11827370355481537,
+        "enrichment": 8.454964797280894
+      }
+    },
+    "y- words (control)": {
+      "in": {
+        "occurrences_in_paragraph_lines": 519,
+        "line_initial": 207,
+        "line_initial_rate": 0.3988439306358382,
+        "baseline_rate": 0.10970187331438151,
+        "enrichment": 3.6357075643807732
+      },
+      "out": {
+        "occurrences_in_paragraph_lines": 1221,
+        "line_initial": 400,
+        "line_initial_rate": 0.3276003276003276,
+        "baseline_rate": 0.1238451698488653,
+        "enrichment": 2.645241053810296
+      },
+      "all": {
+        "occurrences_in_paragraph_lines": 1740,
+        "line_initial": 607,
+        "line_initial_rate": 0.3488505747126437,
+        "baseline_rate": 0.11827370355481537,
+        "enrichment": 2.949519328706611
+      }
+    },
+    "qo- words (control)": {
+      "in": {
+        "occurrences_in_paragraph_lines": 2433,
+        "line_initial": 198,
+        "line_initial_rate": 0.08138101109741061,
+        "baseline_rate": 0.10970187331438151,
+        "enrichment": 0.7418379343823097
+      },
+      "out": {
+        "occurrences_in_paragraph_lines": 2755,
+        "line_initial": 326,
+        "line_initial_rate": 0.11833030852994555,
+        "baseline_rate": 0.1238451698488653,
+        "enrichment": 0.9554697100771082
+      },
+      "all": {
+        "occurrences_in_paragraph_lines": 5188,
+        "line_initial": 524,
+        "line_initial_rate": 0.10100231303006939,
+        "baseline_rate": 0.11827370355481537,
+        "enrichment": 0.8539710011131819
+      }
+    },
+    "ch- words (control)": {
+      "in": {
+        "occurrences_in_paragraph_lines": 2103,
+        "line_initial": 49,
+        "line_initial_rate": 0.02330004755111745,
+        "baseline_rate": 0.10970187331438151,
+        "enrichment": 0.21239425405566797
+      },
+      "out": {
+        "occurrences_in_paragraph_lines": 3511,
+        "line_initial": 91,
+        "line_initial_rate": 0.025918541726003986,
+        "baseline_rate": 0.1238451698488653,
+        "enrichment": 0.2092818133935601
+      },
+      "all": {
+        "occurrences_in_paragraph_lines": 5614,
+        "line_initial": 140,
+        "line_initial_rate": 0.02493765586034913,
+        "baseline_rate": 0.11827370355481537,
+        "enrichment": 0.21084700242595744
+      }
+    }
+  },
+  "layout_effects": {
+    "-m tokens": 903,
+    "-m line-final": 631,
+    "-m line-final share": 0.698781838316722,
+    "baseline line-final share": 0.11827370355481537,
+    "-m line-final enrichment": 5.908175843947114,
+    "paragraph-initial words starting with gallows p/t/k/f": "200/260",
+    "paragraph-initial gallows share": 0.7692307692307693,
+    "gallows-initial share of all words": 0.08019870211910642,
+    "adjacent identical-word repeats (VMS)": 0.00824096939068512
+  },
+  "recipe_top10_real": [
+    [
+      "aiin",
+      216
+    ],
+    [
+      "chedy",
+      198
+    ],
+    [
+      "ar",
+      170
+    ],
+    [
+      "qokeey",
+      165
+    ],
+    [
+      "al",
+      145
+    ],
+    [
+      "qokeedy",
+      136
+    ],
+    [
+      "daiin",
+      129
+    ],
+    [
+      "chey",
+      127
+    ],
+    [
+      "qokaiin",
+      125
+    ],
+    [
+      "ol",
+      117
+    ]
+  ],
+  "recipe_ytedy_real": 1,
+  "recipe_tokens_real": 11586
+}

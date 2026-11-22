@@ -1,0 +1,98 @@
+{
+ "26r": {
+  "canvas_index": 51,
+  "service": "https://collections.library.yale.edu/iiif/2/1006124",
+  "w": 2727,
+  "h": 3743
+ },
+ "67v": {
+  "canvas_index": 122,
+  "service": "https://collections.library.yale.edu/iiif/2/1006195",
+  "w": 5059,
+  "h": 3753
+ },
+ "103r": {
+  "canvas_index": 183,
+  "service": "https://collections.library.yale.edu/iiif/2/1006254",
+  "w": 2688,
+  "h": 3805
+ },
+ "108r": {
+  "canvas_index": 193,
+  "service": "https://collections.library.yale.edu/iiif/2/1006264",
+  "w": 2641,
+  "h": 3787
+ },
+ "108v": {
+  "canvas_index": 194,
+  "service": "https://collections.library.yale.edu/iiif/2/1006265",
+  "w": 2649,
+  "h": 3706
+ },
+ "111r": {
+  "canvas_index": 195,
+  "service": "https://collections.library.yale.edu/iiif/2/1006266",
+  "w": 2622,
+  "h": 3783
+ },
+ "111v": {
+  "canvas_index": 196,
+  "service": "https://collections.library.yale.edu/iiif/2/1006267",
+  "w": 2666,
+  "h": 3697
+ },
+ "112r": {
+  "canvas_index": 197,
+  "service": "https://collections.library.yale.edu/iiif/2/1006268",
+  "w": 2602,
+  "h": 3787
+ },
+ "112v": {
+  "canvas_index": 198,
+  "service": "https://collections.library.yale.edu/iiif/2/1006269",
+  "w": 2664,
+  "h": 3697
+ },
+ "113r": {
+  "canvas_index": 199,
+  "service": "https://collections.library.yale.edu/iiif/2/1006270",
+  "w": 2582,
+  "h": 3787
+ },
+ "114v": {
+  "canvas_index": 202,
+  "service": "https://collections.library.yale.edu/iiif/2/1006273",
+  "w": 2671,
+  "h": 3697
+ },
+ "115r": {
+  "canvas_index": 203,
+  "service": "https://collections.library.yale.edu/iiif/2/1006274",
+  "w": 2584,
+  "h": 3786
+ },
+ "115v": {
+  "canvas_index": 204,
+  "service": "https://collections.library.yale.edu/iiif/2/1006275",
+  "w": 2676,
+  "h": 3697
+ },
+ "116r": {
+  "canvas_index": 205,
+  "service": "https://collections.library.yale.edu/iiif/2/1006276",
+  "w": 2559,
+  "h": 3787
+ },
+ "75r": {
+  "canvas_index": 135,
+  "service": "https://collections.library.yale.edu/iiif/2/1006208",
+  "w": 2852,
+  "h": 3759
+ },
+ "81v": {
+  "canvas_index": 148,
+  "service": "https://collections.library.yale.edu/iiif/2/1006221",
+  "w": 2835,
+  "h": 3705
+ }
+}

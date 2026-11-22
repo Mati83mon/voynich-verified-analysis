@@ -1,0 +1,16 @@
+{
+  "audited_repo": "/home/claude/voynich-morphemic-decryption",
+  "audited_commit": "aa6dedc5b46da4f61db41e8abd4adafb00c09484",
+  "steps": {
+    "gen_naibbe": 1.93,
+    "a1_transcription_fidelity": 0.97,
+    "a2_frequency_claims": 0.2,
+    "a3_dictionary_coverage": 0.97,
+    "a4_semantic_tests": 37.52,
+    "a5_entropy_ngrams": 3.2,
+    "a6_morphology_oos": 0.31,
+    "a7_zipf_bayes": 0.54,
+    "a8_repo_tests_mutation": 0.0,
+    "figures": 0.85
+  }
+}

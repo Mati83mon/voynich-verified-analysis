@@ -1,0 +1,187 @@
+# Dziennik badania — wszystkie kroki od audytu do serii 10
+
+Ten plik opisuje **w kolejności chronologicznej** każdy krok badania tekstu Rękopisu Voynicha (Beinecke MS 408)
+prowadzonego od 28 IX do 10 X 2026: co było pytaniem, jak je zarejestrowano przed obliczeniami, co policzono, jaki był
+wynik, jaki wniosek i gdzie leżą dowody. Liczby pochodzą z plików wynikowych w `results/` (wskazanych przy każdym kroku);
+przy rozbieżności rozstrzyga plik JSON, nie ten dziennik. Pełna historia commitów: [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md).
+
+**Wynik całości: manuskrypt nie został odczytany.** Nie ustalono znaczenia żadnego słowa, języka ani szyfru. Każda seria
+z metodami kryptoanalitycznymi (7–10) zakończyła się zarejestrowanym wnioskiem 2: *„Metoda wykrywa strukturę/statystykę,
+ale nie daje odczytu”*.
+
+---
+
+## Zasady, które obowiązywały we wszystkich krokach
+
+1. **Pre-rejestracja przed kodem.** Hipotezy, progi, podziały TRAIN/TEST, kontrole i reguła decyzyjna zapisane i
+   zacommitowane przed napisaniem kodu analizy. Bramka w kodzie (`analysis/run_series*.py`) odmawia pracy, jeśli commit
+   rejestracji nie jest przodkiem commitu z kodem albo jeśli tekst rejestracji zmieniono (pliki są „tylko dopisywane”).
+   Git dowodzi kolejności commitów, nie kolejności pisania — to drugie jest deklaracją.
+2. **Tylko zweryfikowane dane.** Transliteracje ZL3b (Zandbergen–Landini) i IT2a (Takahashi), oficjalne skany Yale.
+   Zakazane: dane starego repozytorium `voynich-morphemic-decryption`, pliki z modeli wizyjnych, słowniki YSHEDY.
+3. **Zamrożony podział.** 191 foliów tekstu akapitowego: TRAIN 99 / TEST 92 (`data/split/folio_split.json`, ziarno 1912).
+   Na TEST nic nie jest dopasowywane.
+4. **Kalibracja przed VMS.** Każda metoda najpierw na tekstach o znanym rozwiązaniu i na przebiegach zerowych (BANANA,
+   NULL-SHUF, Naibbe, szyfr złego języka, model z przetasowanymi literami); dopiero po zaliczeniu — na VMS.
+5. **Porównanie z maksimum przebiegów zerowych, nie z zerem.**
+6. **Odchylenia jawne.** Każda zmiana po rejestracji jako „D1, D2…” z informacją, czy powstała przed, czy po obejrzeniu
+   wyników; analizy post hoc oznaczone („E”, „ES”) i niezmieniające decyzji.
+7. **Wyniki negatywne i błędy implementacji publikowane tak samo szczegółowo jak pozytywne** (`negative_results/`,
+   `results/negative_findings.md`).
+8. **Niezależna weryfikacja faktów** każdej serii przez osobnego agenta (liczby dokumentów kontra JSON, kod i git);
+   rozbieżności poprawiane i opisywane.
+9. **Słowa „złamane / odszyfrowane / odczyt” zakazane**, dopóki wynik nie przejdzie: zbioru TEST, modeli kontrolnych,
+   kontroli negatywnej, zamiany hipotezy na losowe odpowiedniki i odtworzenia jednym poleceniem.
+10. **Odtwarzalność:** każdy wynik odtwarza się jednym poleceniem (`tools/reproduce_series*.sh`, `analysis/run_all.py`);
+    każdy przebieg kosztowny jest zapisany w `results/series*/cache/`.
+
+---
+
+## Krok 0 (28 IX 2026) — audyt starego repozytorium (hipoteza YSHEDY / „ytedy = deinde”)
+
+**Pytanie:** czy twierdzenia repozytorium `Mati83mon/voynich-morphemic-decryption` mają oparcie w tekście manuskryptu?
+**Co zrobiono:** niezależny audyt (pakiet `voynich_audit`): porównanie plików „transkrypcji” z ZL3b, IT2a i
+transkrypcjami Interlinear Archive; liczności słów; pokrycie słowników; testy permutacyjne znaczenia; entropia i n-gramy
+na tle łaciny, włoskiego, Naibbe i losowości; test mutacyjny testów repozytorium; weryfikacja na skanach Beinecke
+(dopasowanie stron ORB + RANSAC, pomiar wierszy bez rozpoznawania glifów).
+**Wynik:** „transkrypcje” były wytworem modeli wizyjnych (podobieństwo do deklarowanego folio 0,159; IT2a 0,912);
+`ytedy` występuje 24× w ZL3b i IT2a, nie 6421×; słowniki nie pokrywają tekstu lepiej niż losowe (p = 0,48–0,87);
+test „smoking gun” był tautologią.
+**Wniosek:** hipoteza wycofana; errata do starego repozytorium.
+**Pliki:** [`docs/phase0_audit/`](docs/phase0_audit/) (raporty `RAPORT_AUDYT_VOYNICH.md`, `RAPORT_WERYFIKACJA_OBRAZOW.md`
+i kod audytu — dołączone do tego repozytorium 22 XI 2026 z paczki z 28 IX, SHA-256 paczki
+`b8232911b8989269e4155d6462284f0c30c0944f878f5a736eac0c235e6ca541`), [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
+
+## Krok 1 — seria 1 (28 IX): struktura tekstu na TRAIN/TEST (rejestracja R1, poprawki R2–R4)
+
+**Pytanie:** które właściwości tekstu VMS są realne? Hipotezy H0–H12 z progami (`PRE_REGISTRATIONS.md`).
+**Kolejność w git:** R1 `87ccba0` (12:11) → R2 + korpusy kontrolne `b9968a3` → R3 + kod i testy `66b9af5` → TRAIN + R4
+`f82357e` (R4 po TRAIN, przed TEST) → TEST i decyzje `61c36cc` → eksploracja E1–E3 `fd791ab` → H0 (odczyt skanów)
+`fb9ce21`, porównanie `598ffbe` → raport → poprawki 13 rozbieżności po weryfikacji faktów `5201891`.
+**Wynik na TEST** (`results/test/decisions.json`): dodatnie H1b (końcowe `m` na końcu wiersza, E = 12,4), H1c (galgant
+na początku akapitu, E = 10,3), H3, H4, H5b-s, H11 (słowa przewidują sekcję: 0,64 vs 0,37), H12a, H12b, H9; ujemne
+H1a (kontrola BANANA p = 0,021), H5a, H5b-d/o/q, H6, H7, H8. H0: odczyt skanów zgadza się z ZL3b w 100% / 99,2% / 95,7%.
+Opublikowany Naibbe (3 warianty) nie odtwarza H1a–c.
+**Wniosek:** tekst ma silną strukturę na poziomie wiersza; to ograniczenie dla każdej hipotezy, nie odczyt.
+**Pliki:** `results/train/`, `results/test/`, `results/SUMMARY.md`, `results/positive_findings.md` (P1–P9),
+`results/negative_findings.md`, `results/scan_check/`.
+
+## Krok 2 — seria 2 (28–29 IX): czy to zwykła konwencja skrybalna? (rejestracje R5, R6)
+
+**Pytanie:** czy efekty brzegowe VMS występują w prawdziwych rękopisach średniowiecznych?
+**Co zrobiono:** testy P1–P5 na transkrypcjach dyplomatycznych 111 rękopisów (łacina, włoski, ibero-romański, francuski,
+niemiecki); zbiór główny `LAT-DIPL` = 23 rękopisy łacińskie prozą XIV–XV w.; H8b, Naibbe-L, BANANA-50.
+**Wynik:** reguła R5.4 — **mieszany**: na tle łaciny XIV–XV w. 2 z 7 efektów VMS wyjątkowe (P3-first, P5a), 5
+nierozstrzygniętych; na tle wszystkich rękopisów 5 z 7 ma odpowiednik równie silny. Eksploracyjnie: żaden rękopis nie
+dorównuje VMS w więcej niż 3 z 7 testów. Naibbe-L odtwarza `m`, galgant i P5, nie odtwarza P4 i psuje słownictwo.
+**Pliki:** `results/series2/` (`SUMMARY_S2.md`, `MANUSCRIPTS.md`, `PER_MANUSCRIPT.md`), `data/controls/diplomatic/`.
+
+## Krok 3 — seria 3 (3 X): kontrole wieloziarnowe i poprawiony test resetu (rejestracja R7)
+
+**Co zrobiono:** NULL-SHUF-50 i BANANA-50 dla wszystkich decyzji kontrolnych; nowy test P4b zerowania zależności na
+granicy wiersza; post hoc E8 (wariant P4b-S).
+**Wynik:** reklasyfikacje — H1a dodatnia, H8b dodatnia (na progu), H4 i H12a ujemne. Reset na granicy wiersza (Δ = 0,180
+bita) **nie jest unikalny dla VMS**: mają go wersy Dantego i 3 z 96 rękopisów (w P4b-S: 2 rejestry z formułą „Item”).
+**Pliki:** `results/series3/SUMMARY_S3.md`; bramka „tylko dopisywanie” rejestracji `2359dfc`.
+
+## Krok 4 — seria 4 (3 X): czy reset w rejestrach wyjaśniają formuły wierszowe? (R8)
+
+**Wynik:** rejestry z resetem mają najwięcej formuł, ale test podziału formuła/kontynuacja **nie potwierdził** mechanizmu;
+VMS nie ma formuł wierszowych (Φ_init = 0). **Pliki:** `results/series4/SUMMARY_S4.md`.
+
+## Krok 5 — seria 5 (3 X): czy reset wytwarzają stałe zwroty w wierszu? (R9)
+
+**Wynik:** NIEPOTWIERDZONA — usunięcie powtarzanych zwrotów nie likwiduje resetu w żadnym wariancie; VMS nie ma zwrotów
+o tej częstości. Wątek mechanizmu resetu zamknięty jako nierozwiązany. **Pliki:** `results/series5/SUMMARY_S5.md`.
+
+## Krok 6 — seria 6 (3 X): alografia pozycyjna (hebrajski, arabski) jako kontrola P5 (R10)
+
+**Wynik:** alografia słowna **nie** wytwarza efektu P5 (ΔLL z formami końcowymi i bez nich różni się ≤ 0,012 bita, przy
+wykrywanym wszczepie o natężeniu VMS); efekt P5b VMS to zjawisko poziomu wiersza. **Pliki:** `results/series6/SUMMARY_S6.md`,
+`data/controls/allograph/`.
+
+## Krok 7 — seria 7 (3 X): metody AI i kryptoanalizy (R11, `R10_AI_DECIPHERMENT.md`)
+
+**Co zrobiono:** przegląd metod (A); HMM klas słów bez języka docelowego (B); solver podstawieniowy z wyżarzaniem:
+mono-, homofoniczny, pozycyjny × 5 języków (C); kontrole predykcyjne 7 rodzin mechanizmów, cechy F1–F16 (D); ilustracje
+przez DINOv2 z trzema poziomami twierdzeń (E).
+**Wynik:** HMM wykrywa klasy, pozycję w wierszu i rękę; solver skalibrowany dla 11 par, na VMS **0/22** konfiguracji
+„solve-like”; żadna rodzina mechanizmów nie odtwarza więcej niż 4/16 cech; ilustracje — poziom 2 zablokowany.
+**Wniosek R11: 2.** **Pliki:** `results/series7/` (`SUMMARY_S7.md`, `CONCLUSIONS_S7.md`), `methods/REVIEW.md`,
+`negative_results/NEGATIVE_RESULTS_S7.md`, `IMPLEMENTATION_ERRORS_S7.md`.
+
+## Krok 8 — seria 8 (4 X): dekoder szyfru rozwlekłego i criby z wnętrza manuskryptu (R12)
+
+**Co zrobiono:** dekoder VD (segmentacja MDL ≤ 2 morfy + wyszukiwanie klucza z modelem języka bez spacji), kalibracja na
+Naibbe (K4) i uogólnionym K5 w 5 językach, 68 przebiegów zerowych; criby: H-K1 (etykiety zodiaku jako stały kod dni),
+H-K2 (izomorfy nazw znaków i miesięcy, 10 list), H-K3; mapa warunków przypadków „Astra” (Enigma MVUEH, ADFGVX 1918).
+**Wynik:** kalibracja zaliczona dla LAT, ITA, ARA (CER 0,01–0,08); na VMS **G_TEST < 0 w 30/30** przebiegach; VMS
+wymaga ≈ 1500 morfów (2,4–4,2 raza więcej niż szyfry kalibracyjne); H-K1 odrzucona, H-K2 0/20.
+**Wniosek R12: 2.** **Pliki:** `R12_VERBOSE_CRIB.md`, `results/series8/`, `negative_results/*_S8.md`.
+
+## Krok 9 — seria 9 (4–5 X): audyt modeli języka i ocena nowych planów (R13)
+
+**Co zrobiono:** Faza 0 — ocena 7 planów (`PLAN_S9.md`), wybrane 1, 5, 3. Faza 0.5 — nowe modele łaciny średniowiecznej
+(LAT-D, LAT-DM), włoski (ITA-D), niemiecki XV w.; całe rękopisy odłożone; pełna kalibracja i VMS. Plan 1 — test
+okresowości polialfabetu (IC kolumn). Plan 5 — potok serii 1 na podziale po składkach. Plan 3a — inne inwentarze jednostek.
+**Wynik:** LAT-D zalicza kalibrację (τ = 0,275), VMS z LAT-D: G_TEST < 0 w 10/10; łacina medyczno-scholastyczna jest ślepą
+plamką dekodera (CER 0,816–0,916 przy każdym modelu); test polialfabetu nie przeszedł kalibracji (nie stosowany do VMS);
+na podziale po składkach replikuje 4/6 hipotez w centrum; bramka jednostek zamknięta (VMS 1449–1494 morfów vs limit 721–763).
+**Wniosek R13: 2.** **Pliki:** `R13_SERIES9.md`, `results/series9/` (`CONCLUSIONS_S9.md` z sekcją zależności wniosków
+serii 7–8 od modelu języka), `negative_results/*_S9.md`.
+
+## Krok 10 — seria 10 (10 X): generator szyfru dyplomatycznego XV w. DIPL-15 (R14)
+
+**Co zrobiono:** transkrypcja struktury karty klucza „Cum Nicodemo Tranchedino de Pontremulo” (ÖNB Cod. 2398, skan 17;
+odczyt roboczy ze zrzutu ekranu, **niezweryfikowany przez paleografa**); generator z warstwami karty (homofony,
+podwojenia, nulle, słowa kodowe, pary samogłoska+spółgłoska, nomenklator), 24 warianty × LAT-D / Dante, znaki zapisane
+jednostkami VMS; kalibracja procedury K1–K4; porównanie F1–F16 z VMS TEST.
+**Wynik:** kalibracja zaliczona (K1 13–16/16); najlepsza konfiguracja odtwarza **5/16** cech VMS (rodziny serii 7 ≤ 4/16);
+bramka Fazy 2 (kalibracja dekodera) zamknięta; efekty wiersza i zwarty słownik VMS (1306 morfów vs mediany 4768–9444,5)
+poza zasięgiem generatora.
+**Wniosek R14: 2.** **Pliki:** `R14_SERIES10.md`, `docs/s10_key_card/`, `data/key_card/`, `results/series10/`,
+`negative_results/*_S10.md`.
+
+---
+
+## Co wiadomo po 10 krokach
+
+- **Realne (przetrwały TEST, korektę na wielokrotność i kontrole):** końcowe `m`/`g` na końcu wiersza, galgant na początku
+  akapitu, `y` na początku wiersza, informacja o pierwszym/ostatnim glifie zależna od pozycji, zmiana glifu na końcu
+  wiersza (H12b), słownictwo zależne od sekcji (H11), klasy słów i wpływ ręki pisarskiej (HMM).
+- **Nieunikalne:** reset zależności na granicy wiersza (Dante, 2–3 rejestry niemieckie).
+- **Nie znaleziono:** dopasowania do szyfru podstawieniowego (mono-, homo-, pozycyjnego) w 5 językach; do szyfru
+  rozwlekłego rodziny Naibbe (z łaciną klasyczną i średniowieczną); do szyfru dyplomatycznego XV w. w badanej siatce;
+  okresowości polialfabetu (test nieskalibrowany — brak odpowiedzi); cribów w etykietach zodiaku.
+- **Ślepe plamki:** łacina medyczno-scholastyczna z nierozwiniętymi skrótami; VMS ma 2,3–2,5 raza więcej morfów MDL niż
+  zasięg mocy dekodera; Alberti z nieregularną zmianą klucza; warianty spoza zarejestrowanych siatek.
+- **Brakujące warunki odczytu** (mapa „Astra”): znany mechanizm, crib w znanym miejscu, niezależny weryfikator, znany język.
+
+## Stan literatury (sprawdzenie arXiv 12 XI 2026 — tylko tytuły i streszczenia, prace nieprzeczytane w całości)
+
+Wyszukiwanie znalazło m.in.: arXiv 2610.34499 („Does the Voynich Manuscript Mean Anything? Calibrated Tests Find Little
+Trace of Language”), 2609.20835 („A Generative Grammar Underlying the Voynich Manuscript, the Pastiche Hypothesis”),
+2608.17096 („A Glyph Is Not a Letter, a Token Is Not a Word, a Space Is Not a Space”), 2604.19762 (C. Parisel, „Layered
+Positional and Directional Constraints… Cipher-Like Structure”: kierunek prawo→lewo wewnątrz słów i lewo→prawo na
+granicach słów; generator slotowy i kratka Cardana nie odtwarzają czterech sygnatur naraz), 2604.25979 (potwierdzenie
+rozróżnienia języków Curriera), 2509.10573 („Directionality of the Voynich Script”), 2610.08861. Pełne teksty nie zostały
+przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozytorium**; to lista do następnej serii.
+
+## Jak odtworzyć każdy krok
+
+| krok | polecenie | czas (2 rdzenie) |
+|---|---|---|
+| dane | `python -m tools.verify_data` | sekundy |
+| 1 | `python -m analysis.run_all --stage train` → commit → `--stage test` | ok. 4 + 4 min |
+| 2 | `python -m analysis.run_series2 --stage train` → commit → `--stage test` | ok. 35 + 50 min |
+| 3 | `python -m analysis.run_series3 --stage train` → commit → `--stage test` | ok. 3 + 35 min |
+| 4 / 5 / 6 | `python -m analysis.run_series4` / `run_series5` / `run_series6` | ok. 20 / 12 / 56 min |
+| 7 | `bash tools/reproduce_series7.sh` | ok. 2,5 h (z ilustracjami) |
+| 8 | `bash tools/reproduce_series8.sh` | od zera ok. 3 h; z cache krócej |
+| 9 | `bash tools/reproduce_series9.sh` | od zera ok. 2 h; z cache ok. 10 min |
+| 10 | `bash tools/reproduce_series10.sh` | od zera ok. 1 h; z cache ok. 1 min |
+| testy | `python -m pytest -q` | 214 testów, ok. 4–7 min |
+| krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
+
+Szczegóły każdej serii: `README.md`, `CHANGELOG.md`, rejestracje (`PRE_REGISTRATIONS.md`, `R10_AI_DECIPHERMENT.md`,
+`R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`), wyniki negatywne (`negative_results/`).

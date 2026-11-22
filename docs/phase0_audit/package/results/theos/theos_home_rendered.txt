@@ -1,0 +1,278 @@
+Skip to research
+THEOS
+RESEARCH
+EVIDENCE
+ABOUT
+PUBLICATIONS
+CONTACT
+JOIN TEAM
+MS 408 / 2026 / EVIDENCE
+RESEARCHER FILE · ORCID VERIFIED
+
+THE VOYNICH PROJECT
+
+After 600 years of silence,
+the Voynich Manuscript is speaking.
+
+Frederick Davis Stalnecker presents a pre-registered, reproducible candidate decipherment of Beinecke MS 408—published for scrutiny, replication, and scholarly challenge.
+
+MANUSCRIPT REPORTED UNDER REVIEW
+PUBLIC REPRODUCTION REPOSITORY
+VIEW THE EVIDENCE
+ABOUT THE RESEARCHER
+FOLLOW THE EVIDENCE
+
+THE EVIDENCE SPEAKS
+
+A claim designed to be tested.
+
+The historical site made an audacious case. The recovered repository now provides scripts, pre-registration history, negative results, corrections, and explicit limitations so readers can examine the record themselves.
+
+JUNE 2026 PROJECT RECORD
+01
+2,646
+PROPOSED GRAMMAR LAWS
+
+Candidate linguistic rules reported by the June 2026 project page.
+
+02
+8.43 × 10⁻¹²
+R=14 JOINT PROBABILITY
+
+Nine pre-registered class-marker cribs converge on one of 17 rotations.
+
+03
+98.6%
+CANDIDATE READINGS ATTEMPTED
+
+The historical project record reported proposed readings for 191 of 194 folios.
+
+CURRENT REPRODUCTION RECORD
+
+Five pre-registered statistical tests
+
+These are the results the public repository currently identifies as independently reproducible. They support the project’s model; they do not establish scholarly consensus.
+
+Open the full repository
+01
+Cipher calibration
+
+R=14 uniquely satisfies 9 class-marker cribs
+
+p = (1/17)⁹
+02
+Syllabary anchors
+
+19 of 23 characters are T1-confirmed
+
+Alternative sweep
+03
+Vocabulary distribution
+
+Eleven proposed items show section-consistent placement
+
+χ² sections
+04
+Pharmacological gradient
+
+Herbal-section ordering across eight quires
+
+rₛ = 0.850
+05
+Three-humor architecture
+
+Section distributions differ in the registered model
+
+p = 4 × 10⁻²⁴
+RESEARCH STATUS
+Reported under formal peer review at Cryptologia
+
+Submission ID 264889452 was displayed on the recovered June 2026 site. “Under review” does not mean accepted or published.
+
+[HISTORICAL] INDEPENDENT MANUSCRIPT RECORD
+
+Beinecke MS 408
+
+Yale’s Beinecke Library describes the manuscript as an illustrated codex in an unidentified script by an unknown author. Its text remains undeciphered in the institutional catalog. That neutral record is the baseline against which this project’s hypothesis should be judged.
+
+Explore Yale’s complete digitization
+MS 408, folio 2v
+[MANUSCRIPT IMAGE] HERBAL SECTION · YALE UNIVERSITY LIBRARY
+MS 408, folio 57v
+[MANUSCRIPT IMAGE] CIRCULAR DIAGRAM / PROPOSED WHEEL REFERENCE · YALE UNIVERSITY LIBRARY
+MS 408, folio 67r
+[MANUSCRIPT IMAGE] ASTRONOMICAL SECTION · YALE UNIVERSITY LIBRARY
+MS 408, folio 75r
+[MANUSCRIPT IMAGE] BALNEOLOGICAL SECTION · YALE UNIVERSITY LIBRARY
+MS 408, folio 88r
+[MANUSCRIPT IMAGE] PHARMACEUTICAL SECTION · YALE UNIVERSITY LIBRARY
+MS 408, folios 100v–101r
+[MANUSCRIPT IMAGE] PHARMACEUTICAL / RECIPE TRANSITION · YALE UNIVERSITY LIBRARY
+
+[THEOS INTERPRETATION] WHAT THE PROJECT PROPOSES
+
+A pharmaceutical text beneath a rotating cipher.
+
+The candidate model proposes a hybrid Classical Mongolian and Tibetan Sowa Rigpa register, transformed through an Alberti-type seventeen-position wheel whose corpus baseline is R=14.
+
+The project interprets the manuscript as a pharmacopoeia or prescription journal in which botanical, astronomical, balneological, pharmaceutical, and recipe sections form one proposed medical architecture. These are the author’s conclusions under review, not Yale’s catalog position or established scholarly consensus.
+
+CIPHER APPARATUS
+17 positions
+
+R=14 baseline; later model reports section-specific rotations.
+
+LANGUAGE HYPOTHESIS
+Mongolian · Tibetan
+
+Proposed Sowa Rigpa pharmaceutical register.
+
+INTERPRETIVE MODEL
+Medical corpus
+
+Botanical, humor, preparation, timing, and recipe structures.
+
+REPRODUCE AND CHALLENGE
+
+Do not take the claim on faith.
+
+Clone the repository, run the complete verification suite, inspect every pass and failure, then substitute your own transcription or data. The shipped corpus is hash-checked and the scripts use Python’s standard library.
+
+TERMINAL
+COPY
+INSPECT THE REPOSITORY
+01 / PRE-REGISTRATION
+Hypotheses before outcomes
+
+Commit hashes preserve the registered sequence and test chronology.
+
+02 / NEGATIVE RESULTS
+Failures are published
+
+Registered hypotheses that failed remain part of the scientific record.
+
+03 / CORRECTIONS
+Errata are explicit
+
+Two early plant identifications and working-note token counts were corrected.
+
+04 / KNOWN LIMITATIONS
+Five units remain unmapped
+
+Forthcoming decoded folio pages are not in the public repository; the candidate language and medical interpretation remain open to external validation.
+
+05 / FALSIFIABILITY
+What would falsify the model?
+
+A competing cipher that explains the registered cribs without post-hoc fitting; failed independent linguistic replication; non-reproducing section distributions; or manuscript evidence incompatible with the proposed pharmaceutical architecture would require the model to be revised or withdrawn.
+
+FREDERICK DAVIS STALNECKER · INDEPENDENT RESEARCHER · ORCID 0009-0009-9063-7438
+
+ABOUT THE RESEARCHER
+
+Frederick Davis Stalnecker
+
+An independent AI research scientist, inventor, and cognitive-systems architect—and the creator of THEOS, the Temporal Hierarchical Emergent Optimization System.
+
+The recovered project narrative describes the Voynich Manuscript as a deliberate falsification challenge for THEOS: a centuries-old, data-rich problem chosen because confident pattern-matching would not be enough. The current evidence repository publishes the resulting statistical model, scripts, corrections, and limitations for independent inspection.
+
+Stalnecker’s ORCID record connects the Voynich project, THEOS Research Institute, and the public evidence repository. Independent patent indexes also document his earlier granted safety-technology patents.
+
+ORCID
+0009-0009-9063-7438
+THEOS FILING
+U.S. Application No. 18/919,771
+AFFILIATION
+THEOS Research Institute
+RESEARCH STATUS
+Cryptologia — reported under review
+View ORCID
+Review inventor record
+
+THE COGNITIVE ARCHITECTURE
+
+THEOS
+
+Temporal Hierarchical Emergent Optimization System—presented by its creator as an architecture intended to accumulate structured wisdom and reason across time.
+
+PUBLICATIONS AND RECORD
+
+From recovered claim to inspectable source.
+
+The original site connected the candidate decipherment to a manuscript under review, a planned facsimile reference work, and THEOS standards work. The replacement distinguishes published public evidence from works still in preparation.
+
+PUBLIC · REPRODUCIBLE
+Voynich Manuscript Decipherment — Evidence Repository
+
+Scripts, corpus, evidence matrix, claim-to-script map, pre-registration chain, negative results, corrections, limitations, citation, and license.
+
+UNDER REVIEW
+Cryptologia manuscript
+
+The recovered site reported submission ID 264889452. Publication or acceptance has not been independently confirmed.
+
+IN PREPARATION
+ASTROMEDICA
+
+The historical site described a full-color folio facsimile with proposed translations and scholarly commentary. Repository history also records an Atlas Astromedica companion concept; no completed public edition of either work was recovered.
+
+RELATED WORK
+THEOS Certification
+
+Proposed standards for reasoning capability, ethical alignment, and structured knowledge synthesis in AI systems.
+
+JOIN THE RESEARCH TEAM
+
+Challenge the mechanism. Test the language. Inspect the medicine.
+
+This project welcomes independent review from specialists able to test the proposed cipher, linguistic readings, manuscript structure, botanical classifications, and Sowa Rigpa interpretation.
+
+PROPOSE A COLLABORATION
+No surviving database-backed application workflow was recovered. Collaboration inquiries are sent directly to the verified research address.
+01
+Mongolian linguistics
+
+Evaluate phonology, morphology, and historical register.
+
+02
+Tibetan medicine
+
+Assess Sowa Rigpa vocabulary and proposed pharmaceutical context.
+
+03
+Cryptanalysis
+
+Challenge the wheel model, crib independence, and rotation logic.
+
+04
+Manuscript studies
+
+Test codicology, chronology, section boundaries, and paleographic assumptions.
+
+05
+Reproducibility
+
+Run, audit, vary, and independently report the statistical pipeline.
+
+CONTACT AND SOURCE RECORD
+
+Scrutiny is part of the work.
+
+For methodology, reproduction, academic review, media, or general project inquiries, contact the researcher directly or inspect the source record first.
+
+RESEARCH EMAIL
+frederick.stalnecker@theosresearch.org
+REPRODUCTION
+GitHub evidence repository
+RESEARCH IDENTITY
+ORCID 0009-0009-9063-7438
+MANUSCRIPT SOURCE
+Yale Beinecke MS 408
+THEOS Research
+THE VOYNICH PROJECT
+
+© 2026 THEOS Research Institute. Candidate decipherment under review. Reproduction scripts licensed separately in the public repository.
+
+GitHub
+ORCID
+Yale MS 408

@@ -1,0 +1,34 @@
+{
+  "deinde": {
+    "returned_latin": "deinde",
+    "confidence": 0.998,
+    "evidence": [
+      "Direct morpheme match: MorphemeType.ROOT"
+    ]
+  },
+  "banana": {
+    "returned_latin": "banana",
+    "confidence": 0.998,
+    "evidence": [
+      "Direct morpheme match: MorphemeType.ROOT"
+    ]
+  },
+  "Mateusz": {
+    "returned_latin": "Mateusz",
+    "confidence": 0.998,
+    "evidence": [
+      "Direct morpheme match: MorphemeType.ROOT"
+    ]
+  },
+  "radix": {
+    "returned_latin": "radix",
+    "confidence": 0.998,
+    "evidence": [
+      "Direct morpheme match: MorphemeType.ROOT"
+    ]
+  },
+  "no_injection": {
+    "returned_latin": null,
+    "confidence": 0.0
+  }
+}

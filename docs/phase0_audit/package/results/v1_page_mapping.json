@@ -1,0 +1,194 @@
+{
+  "26r": {
+    "best_page": "page-052.jpg",
+    "inliers": 1133,
+    "second": "page-044.jpg",
+    "second_inliers": 8,
+    "beinecke_canvas": 51,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006124",
+    "beinecke_px": [
+      2727,
+      3743
+    ]
+  },
+  "67v": {
+    "best_page": "page-123.jpg",
+    "inliers": 1088,
+    "second": "page-138.jpg",
+    "second_inliers": 8,
+    "beinecke_canvas": 122,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006195",
+    "beinecke_px": [
+      5059,
+      3753
+    ]
+  },
+  "103r": {
+    "best_page": "page-184.jpg",
+    "inliers": 625,
+    "second": "page-209.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 183,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006254",
+    "beinecke_px": [
+      2688,
+      3805
+    ]
+  },
+  "108r": {
+    "best_page": "page-194.jpg",
+    "inliers": 548,
+    "second": "page-052.jpg",
+    "second_inliers": 8,
+    "beinecke_canvas": 193,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006264",
+    "beinecke_px": [
+      2641,
+      3787
+    ]
+  },
+  "108v": {
+    "best_page": "page-195.jpg",
+    "inliers": 534,
+    "second": "page-183.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 194,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006265",
+    "beinecke_px": [
+      2649,
+      3706
+    ]
+  },
+  "111r": {
+    "best_page": "page-196.jpg",
+    "inliers": 579,
+    "second": "page-177.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 195,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006266",
+    "beinecke_px": [
+      2622,
+      3783
+    ]
+  },
+  "111v": {
+    "best_page": "page-197.jpg",
+    "inliers": 630,
+    "second": "page-196.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 196,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006267",
+    "beinecke_px": [
+      2666,
+      3697
+    ]
+  },
+  "112r": {
+    "best_page": "page-198.jpg",
+    "inliers": 692,
+    "second": "page-210.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 197,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006268",
+    "beinecke_px": [
+      2602,
+      3787
+    ]
+  },
+  "112v": {
+    "best_page": "page-199.jpg",
+    "inliers": 603,
+    "second": "page-213.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 198,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006269",
+    "beinecke_px": [
+      2664,
+      3697
+    ]
+  },
+  "113r": {
+    "best_page": "page-200.jpg",
+    "inliers": 653,
+    "second": "page-207.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 199,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006270",
+    "beinecke_px": [
+      2582,
+      3787
+    ]
+  },
+  "114v": {
+    "best_page": "page-203.jpg",
+    "inliers": 675,
+    "second": "page-214.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 202,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006273",
+    "beinecke_px": [
+      2671,
+      3697
+    ]
+  },
+  "115r": {
+    "best_page": "page-204.jpg",
+    "inliers": 700,
+    "second": "page-202.jpg",
+    "second_inliers": 9,
+    "beinecke_canvas": 203,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006274",
+    "beinecke_px": [
+      2584,
+      3786
+    ]
+  },
+  "115v": {
+    "best_page": "page-205.jpg",
+    "inliers": 685,
+    "second": "page-183.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 204,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006275",
+    "beinecke_px": [
+      2676,
+      3697
+    ]
+  },
+  "116r": {
+    "best_page": "page-206.jpg",
+    "inliers": 753,
+    "second": "page-210.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 205,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006276",
+    "beinecke_px": [
+      2559,
+      3787
+    ]
+  },
+  "75r": {
+    "best_page": "page-136.jpg",
+    "inliers": 929,
+    "second": "page-214.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 135,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006208",
+    "beinecke_px": [
+      2852,
+      3759
+    ]
+  },
+  "81v": {
+    "best_page": "page-149.jpg",
+    "inliers": 1114,
+    "second": "page-214.jpg",
+    "second_inliers": 7,
+    "beinecke_canvas": 148,
+    "beinecke_iiif": "https://collections.library.yale.edu/iiif/2/1006221",
+    "beinecke_px": [
+      2835,
+      3705
+    ]
+  }
+}
