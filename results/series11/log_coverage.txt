@@ -1,0 +1,3 @@
+[05:13:46] === stage coverage
+[05:19:49] coverage: truth done
+[06:21:12] coverage: M* = N (SKALIBROWANY); admissible ['P', 'N', 'BC']
