@@ -1,0 +1,2 @@
+[14:49:44] === stage tune
+[14:57:09] tune: HOM|R45 lambda_a=0.6328 rho=0.442, HOM|R50 lambda_a=0.6797 rho=0.496, HOM|R55 lambda_a=0.7090 rho=0.549, HOM|R65 lambda_a=0.7793 rho=0.653, HOM|R80 lambda_a=0.8672 rho=0.803, HET|R50 lambda_a=0.8438 rho=0.500, HET|R80 lambda_a=1.1016 rho=0.812
