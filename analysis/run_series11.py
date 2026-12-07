@@ -510,7 +510,7 @@ def apply_series5(recs: dict, m_star: str) -> dict:
             cls = co.decide(full_m, after_m, share, spec["NCR"], spec["NCF"])
             out[unitkey][v] = {"class_R15": cls, "reset_full_M": full_reset_m, "reset_after_M": after_reset_m,
                                "removed_within_share": share, "specificity_R9.2prime": spec,
-                               "class_R9": _load("results/series5/decisions.json")["per_unit"][unitkey][v]["class"]}
+                               "class_R9": _load("results/series5/decisions.json")["per_unit"].get(unitkey, {}).get(v, {}).get("class")}
     test_dec = {k.split("|")[0]: {v: out[k][v]["class_R15"] for v in R5.VARIANTS} for k in out if k.endswith("|test")}
     return {"per_unit": out, "answer_R15": co.answer(test_dec)}
 

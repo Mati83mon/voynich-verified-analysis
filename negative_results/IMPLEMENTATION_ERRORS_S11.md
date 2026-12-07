@@ -41,3 +41,10 @@ równoległym obciążeniu).
 mnożenie czynników bigramów kolumnami w tej samej kolejności, liczności ze słownika bazy); sprawdzenie bitowej zgodności
 powtórzone: 2 przebiegi VMS, 10 przebiegów serii 6, ziarno 0 NULL-SHUF i BANANA VMS, ziarna 0–2 HEB-L NULL-SHUF z cache
 — wszystkie identyczne. ARA-AL BANANA: 5,4 s na ziarno. Etap `calibrate` wznowiony z cache.
+
+## I4 — etap `apply`: jednostka bez decyzji R9 (2026-12-07 13:02 UTC)
+
+**Co:** `results/series5/removal.json` zawiera `ITA-V|test` i `ITA-V|train` (opisowo), których nie ma w
+`results/series5/decisions.json["per_unit"]`; odczyt klasy R9 rzucał `KeyError` po części P4b etapu `apply`.
+**Wpływ:** żaden wynik nie został zapisany (etap przerwany). **Naprawa:** klasa R9 = brak (`None`) dla jednostek bez
+decyzji R9; ponowny etap `apply`.
