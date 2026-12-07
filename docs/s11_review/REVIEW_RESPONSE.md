@@ -145,7 +145,7 @@ interpretacja inna; **otwarte** — słuszne, nie wykonane w serii 11.
 | 1. Jedna tabela statusów z osobnymi kolumnami i etykietami | **zrobione** — `STATUS_TABLE.md` (67 wierszy, 7 etykiet; etykieta „NIE DOTYCZY” dodana do sześciu z przeglądu) |
 | 2. Wnioskowanie o resecie: hipotezy zerowe, pokrycie, rola ρ, detektor, liczba permutacji | **zrobione** (pkt 3–4; liczba permutacji: Holm na B = 20 000) |
 | 3. Kalibracja pełnych procedur solverów i generatorów | **otwarte** — nie wykonane w serii 11 |
-| 4. Korekta języka wniosków | **zrobione** — erraty (110 miejsc), README, RESEARCH_LOG, dopiski w CONCLUSIONS_S7–S10 |
+| 4. Korekta języka wniosków | **zrobione** — erraty (113 miejsc), README, RESEARCH_LOG, dopiski w CONCLUSIONS_S7–S10 |
 
 ## Błędy implementacji w serii 11 (jawnie)
 

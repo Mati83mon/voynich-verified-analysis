@@ -64,7 +64,7 @@ z kalibracją potwierdzoną na 1000 ziarnach przy α = 0,01: H1a, H1b, H12b, P1-
     0,909, κ = 0,862). Nadal tylko 4 folia i odczyt przez model znający hipotezy.
 11. **Tabela statusów** (`STATUS_TABLE.md`, 67 wierszy, serie 1–10) z siedmioma etykietami, dwiema kolumnami
     niezależności i jednym zdaniem dopuszczalnego wniosku dla każdego wyniku; **erraty terminologiczne**
-    (`TERMINOLOGY_ERRATA.md`, 110 miejsc) — rejestracje i raporty generowane nie są edytowane.
+    (`TERMINOLOGY_ERRATA.md`, 113 miejsc) — rejestracje i raporty generowane nie są edytowane.
 
 ## Przewidywania R15 §9 a wyniki
 
