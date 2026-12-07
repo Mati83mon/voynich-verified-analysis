@@ -109,16 +109,56 @@ class FastTransformModel(h12.TransformModel):
                 seen.add(rest)
                 rests.append(rest)
         if rests:
-            acc = np.zeros(len(rests))
-            first = True
-            for h in self.alphabet:
-                cand = [h + r for r in rests] if self.edge == "F" else [r + h for r in rests]
-                v = batch_base_prob(self.base, cand)
-                acc = v.copy() if first else acc + v
-                first = False
+            acc = subst_sums(self.base, self.edge, self.alphabet, rests)
             for r, x in zip(rests, acc):
                 self._sub_cache[r] = x
         return super()._features(words)
+
+
+def subst_sums(base: h12.InteriorModel, edge: str, alphabet: str, rests: list[str]) -> np.ndarray:
+    """sum_h P_I(h + rest) (edge F) or sum_h P_I(rest + h) (edge L) for many rests: per word the bigram factors are
+    multiplied left to right as in CharBigram.prob, the count term is added as in InteriorModel.prob, and the sum runs
+    over the alphabet in its order starting from the first term (0 + x = x), so every value is bit-identical (I3)."""
+    q = base.q
+    end = q.idx[h12.END]
+    n = len(rests)
+    pos = {r: i for i, r in enumerate(rests)}
+    hidx = {h: j for j, h in enumerate(alphabet)}
+    cnt = np.zeros((len(alphabet), n))
+    for w, c in base.c.items():
+        h, r = (w[0], w[1:]) if edge == "F" else (w[-1], w[:-1])
+        i, j = pos.get(r), hidx.get(h)
+        if i is not None and j is not None:
+            cnt[j, i] = c
+    groups: dict[int, list[int]] = {}
+    for i, r in enumerate(rests):
+        groups.setdefault(len(r), []).append(i)
+    mats = {L: (np.array(ids), np.array([[q.idx[ch] for ch in rests[i]] for i in ids], dtype=np.int64).reshape(len(ids), L))
+            for L, ids in groups.items()}
+    acc = None
+    for j, h in enumerate(alphabet):
+        hi = q.idx[h]
+        v = np.empty(n)
+        for L, (ids, R) in mats.items():
+            if edge == "F":
+                p = np.full(len(ids), q.start[hi])
+                prev = np.full(len(ids), hi, dtype=np.int64)
+                for col in range(L):
+                    p = p * q.trans[prev, R[:, col]]
+                    prev = R[:, col]
+                p = p * q.trans[prev, end]
+            else:
+                if L == 0:
+                    p = np.full(len(ids), q.start[hi])
+                else:
+                    p = q.start[R[:, 0]].copy()
+                    for col in range(1, L):
+                        p = p * q.trans[R[:, col - 1], R[:, col]]
+                    p = p * q.trans[R[:, L - 1], hi]
+                p = p * q.trans[hi, end]
+            v[ids] = (cnt[j, ids] + base.a * p) / (base.N + base.a)
+        acc = v if acc is None else acc + v
+    return acc
 
 
 def _shared(base: h12.InteriorModel, edge: str, cache: dict | None) -> h12.TransformModel:

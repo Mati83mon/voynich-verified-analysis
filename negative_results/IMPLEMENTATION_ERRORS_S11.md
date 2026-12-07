@@ -37,3 +37,7 @@ bitu z wynikami w cache etapu `regress` (liczonymi starym kodem); ziarno 0 NULL-
 `calibrate`; test `test_fast_transform_model_is_bit_identical`. Czas ARA-AL BANANA: 19,1 s → 8,3 s na ziarno (przy
 równoległym obciążeniu).
 **Wpływ na wyniki:** żaden. Etap `calibrate` przerwany przed częścią D3(c) i wznowiony z cache z nowym kodem.
+**Uzupełnienie I3 (09:30 UTC):** druga wersja przyspieszenia (`subst_sums`: macierze indeksów reszt budowane raz,
+mnożenie czynników bigramów kolumnami w tej samej kolejności, liczności ze słownika bazy); sprawdzenie bitowej zgodności
+powtórzone: 2 przebiegi VMS, 10 przebiegów serii 6, ziarno 0 NULL-SHUF i BANANA VMS, ziarna 0–2 HEB-L NULL-SHUF z cache
+— wszystkie identyczne. ARA-AL BANANA: 5,4 s na ziarno. Etap `calibrate` wznowiony z cache.
