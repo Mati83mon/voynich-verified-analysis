@@ -211,3 +211,11 @@ C jest skalibrowane (część C). Gdy kryterium jest spełnione, a (a) lub (b) n
 KALIBRACJA NIEROZSTRZYGNIĘTA; gdy którakolwiek rodzina jest NIEZWALIDOWANE — NIESKALIBROWANY. Etykieta GÓRNA GRANICA
 PONIŻEJ PROGU dostaje dopisek „pokrycie zwalidowane w badanej rodzinie symulacji” tylko przy statusie ZWALIDOWANE rodziny
 RR (H5–H7) albo LL (seria 6) z części E; inaczej „pokrycie niezwalidowane” (CZĘŚCIOWO albo NIEZWALIDOWANE, z nazwą).
+
+**D2 (2026-12-07 ok. 20:58 UTC; po etapie `validate`, przed wynikiem etapu `exclusion`, `calibrate` i `apply`).**
+Scenariusz E1 RR = 2,0 jest niewykonalny: odsetek trafień B w H5a VMS TEST wynosi 0,652, więc odsetek A = 2,0 · 0,652 > 1.
+Rejestracja tego nie sprawdziła (błąd projektu, `negative_results/IMPLEMENTATION_ERRORS_S12.md`). Pierwszy przebieg
+etapu `exclusion` zatrzymał się na tym scenariuszu. Zmiana: scenariusz o RR · odsetek_B ≥ 1 jest zapisywany jako
+NIEWYKONALNY (z powodem) i nie wchodzi do statusu rodziny RR. Rodzina RR jest oceniana na RR ∈ {1,0; 1,5} × σ ∈ {0; 0,5}.
+Nowego scenariusza nie dodaję. RR = 1,5 jest jedynym, przy którym liczy się fałszywe wykluczenie, więc reguła E3 nie traci
+swojej części decyzyjnej.
