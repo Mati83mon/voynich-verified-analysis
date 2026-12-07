@@ -1,6 +1,6 @@
 # SUMMARY_S11 — seria 11: korekta metodologiczna po przeglądzie zewnętrznym (generowane przez `tools/make_report_s11.py`)
 
-Rejestracja `R15_SERIES11.md` (commit 1fa7740) → kod (commit 5818d09). Etapy: regress 2026-12-07T05:13:38+00:00, coverage 2026-12-07T06:21:12+00:00, calibrate 2026-12-07T12:58:25+00:00, apply 2026-12-07T13:01:24+00:00, report 2026-12-07T13:01:49+00:00.
+Rejestracja `R15_SERIES11.md` (commit 1fa7740) → kod (commit 5818d09). Etapy: regress 2026-12-07T13:02:40+00:00, coverage 2026-12-07T13:02:42+00:00, calibrate 2026-12-07T13:02:43+00:00, apply 2026-12-07T13:02:48+00:00, report 2026-12-07T13:02:24+00:00.
 
 **Wniosek końcowy projektu po serii 11 (R15 §10): 2** — „metoda wykrywa strukturę/statystykę, ale nie daje odczytu”. Seria 11 nie zawiera próby odczytu.
 

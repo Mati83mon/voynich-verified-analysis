@@ -1,0 +1,20 @@
+{
+ "command": "bash tools/reproduce_series11.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-07T13:02:55+00:00",
+ "head": "8d94e9b2bd58fa289d34de1bcbf76f07dda27e0f",
+ "byte_identical_to_committed": {
+  "regression.json": true,
+  "coverage.json": true,
+  "calibration.json": true,
+  "apply.json": true,
+  "STATUS_TABLE.json": true,
+  "STATUS_TABLE.md": true,
+  "TERMINOLOGY_ERRATA.md": true,
+  "decisions.json": true
+ },
+ "changed": [
+  "results/series11/manifest.json (stage times)",
+  "results/series11/SUMMARY_S11.md (stage times in the header only)"
+ ]
+}

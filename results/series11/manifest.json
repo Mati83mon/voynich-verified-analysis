@@ -1,29 +1,29 @@
 {
  "stages": {
   "regress": {
-   "finished_utc": "2026-12-07T05:13:38+00:00",
-   "runtime_s": 2.4,
-   "head_at_start": "254f01be84924c2d303e672284f9f6e8f4cf80ff"
+   "finished_utc": "2026-12-07T13:02:40+00:00",
+   "runtime_s": 3.5,
+   "head_at_start": "8d94e9b2bd58fa289d34de1bcbf76f07dda27e0f"
   },
   "coverage": {
-   "finished_utc": "2026-12-07T06:21:12+00:00",
-   "runtime_s": 4045.5,
-   "head_at_start": "8e3789c695fa9c237aad03b0e394b545c1940e93"
+   "finished_utc": "2026-12-07T13:02:42+00:00",
+   "runtime_s": 1.8,
+   "head_at_start": "8d94e9b2bd58fa289d34de1bcbf76f07dda27e0f"
   },
   "calibrate": {
-   "finished_utc": "2026-12-07T12:58:25+00:00",
-   "runtime_s": 12867.4,
-   "head_at_start": "e782cb244cfdd15cbb4ae04e6fd060103bb50405"
+   "finished_utc": "2026-12-07T13:02:43+00:00",
+   "runtime_s": 0.8,
+   "head_at_start": "8d94e9b2bd58fa289d34de1bcbf76f07dda27e0f"
   },
   "apply": {
-   "finished_utc": "2026-12-07T13:01:24+00:00",
+   "finished_utc": "2026-12-07T13:02:48+00:00",
    "runtime_s": 4.9,
-   "head_at_start": "56ef56039763cb72c6b021afca076357e111305c"
+   "head_at_start": "8d94e9b2bd58fa289d34de1bcbf76f07dda27e0f"
   },
   "report": {
-   "finished_utc": "2026-12-07T13:02:24+00:00",
-   "runtime_s": 1.0,
-   "head_at_start": "609ef1163a4c031ad2b3fa2846aeb1337eb46b7b"
+   "finished_utc": "2026-12-07T13:02:49+00:00",
+   "runtime_s": 1.1,
+   "head_at_start": "8d94e9b2bd58fa289d34de1bcbf76f07dda27e0f"
   }
  },
  "registration_commit": "1fa774045827ee0049153b251e78bbcaa03fadad",
@@ -37,6 +37,36 @@
    "finished_utc": "2026-12-07T13:01:49+00:00",
    "runtime_s": 1.7,
    "head_at_start": "268b98ca900a8370f55436ecb2763448f183de75"
+  },
+  {
+   "stage": "regress",
+   "finished_utc": "2026-12-07T05:13:38+00:00",
+   "runtime_s": 2.4,
+   "head_at_start": "254f01be84924c2d303e672284f9f6e8f4cf80ff"
+  },
+  {
+   "stage": "coverage",
+   "finished_utc": "2026-12-07T06:21:12+00:00",
+   "runtime_s": 4045.5,
+   "head_at_start": "8e3789c695fa9c237aad03b0e394b545c1940e93"
+  },
+  {
+   "stage": "calibrate",
+   "finished_utc": "2026-12-07T12:58:25+00:00",
+   "runtime_s": 12867.4,
+   "head_at_start": "e782cb244cfdd15cbb4ae04e6fd060103bb50405"
+  },
+  {
+   "stage": "apply",
+   "finished_utc": "2026-12-07T13:01:24+00:00",
+   "runtime_s": 4.9,
+   "head_at_start": "56ef56039763cb72c6b021afca076357e111305c"
+  },
+  {
+   "stage": "report",
+   "finished_utc": "2026-12-07T13:02:24+00:00",
+   "runtime_s": 1.0,
+   "head_at_start": "609ef1163a4c031ad2b3fa2846aeb1337eb46b7b"
   }
  ]
 }
