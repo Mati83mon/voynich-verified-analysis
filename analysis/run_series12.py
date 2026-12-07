@@ -214,6 +214,10 @@ def _rr_job(spec):
     from analysis.controls import vms
     def run():
         des = EX.rr_design(vms("test"), h5.interior_vocabulary(vms("train")))
+        if rr * des["rate_B"] >= 1:      # R16 D2: a rate above 1 cannot be simulated; recorded, not dropped silently
+            return {"label": f"RR={rr}, sigma={sigma}", "truth": rr, "infeasible": True, "status": "NIEWYKONALNY",
+                    "reason": f"RR x rate_B = {rr} x {des['rate_B']:.4f} >= 1",
+                    "design": {"rate_B": des["rate_B"], "n_folios": des["n_folios"]}}
         r = EX.rr_sim(des, rr, sigma)
         r["status"] = EX.status(r)
         r["design"] = {"rate_B": des["rate_B"], "n_folios": des["n_folios"], "n_A": int(des["n_A_f"].sum()),
@@ -243,7 +247,7 @@ def stage_exclusion(workers: int) -> dict:
     ll = dict(_pool_map(_ll_job, [(s, m) for s in LL_SOURCES for m in EX.MU_SCEN], workers))
     fam = {}
     for name, d in (("RR", rr), ("LL", ll)):
-        sts = [v["status"] for v in d.values()]
+        sts = [v["status"] for v in d.values() if v["status"] != "NIEWYKONALNY"]
         fam[name] = ("NIEZWALIDOWANE" if "NIEZWALIDOWANE" in sts else
                      "ZWALIDOWANE W BADANEJ RODZINIE" if all(s == "ZWALIDOWANE" for s in sts) else "CZĘŚCIOWO ZWALIDOWANE")
     out = {"RR": rr, "LL": ll, "families": fam}
