@@ -9,11 +9,16 @@
    "finished_utc": "2026-12-07T06:21:12+00:00",
    "runtime_s": 4045.5,
    "head_at_start": "8e3789c695fa9c237aad03b0e394b545c1940e93"
+  },
+  "calibrate": {
+   "finished_utc": "2026-12-07T12:58:25+00:00",
+   "runtime_s": 12867.4,
+   "head_at_start": "e782cb244cfdd15cbb4ae04e6fd060103bb50405"
   }
  },
  "registration_commit": "1fa774045827ee0049153b251e78bbcaa03fadad",
  "code_commit": "5818d0921e50cc3eb77acf059b0767ea12811ae0",
  "python": "3.13.18",
  "numpy": "2.5.3",
- "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+ "platform": "Linux-6.18.44-fc-v1300-x86_64-with-glibc2.39"
 }

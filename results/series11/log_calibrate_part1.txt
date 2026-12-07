@@ -1,0 +1,3 @@
+[06:21:13] === stage calibrate
+[06:43:11] calibrate: NULL-SHUF done
+[07:17:24] calibrate: BANANA done

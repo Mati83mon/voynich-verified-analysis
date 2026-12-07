@@ -1,0 +1,12 @@
+[08:39:16] === stage calibrate
+[08:39:17] calibrate: NULL-SHUF done
+[08:39:17] calibrate: BANANA done
+[08:39:51] === stage calibrate
+[08:39:51] calibrate: NULL-SHUF done
+[08:39:51] calibrate: BANANA done
+[09:11:45] calibrate: P4b validity done
+[09:23:58] === stage calibrate
+[09:23:58] calibrate: NULL-SHUF done
+[09:23:58] calibrate: BANANA done
+[09:23:58] calibrate: P4b validity done
+[12:58:25] calibrate: series-6 controls done
