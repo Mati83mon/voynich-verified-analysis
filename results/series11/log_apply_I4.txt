@@ -1,0 +1,18 @@
+[13:00:59] === stage apply
+[13:01:03] apply: P4b done
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series11.py", line 746, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series11.py", line 736, in main
+    fns[st](a.workers)
+    ~~~~~~~^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series11.py", line 690, in stage_apply
+    out["series5"] = apply_series5(recs, m_star)
+                     ~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series11.py", line 513, in apply_series5
+    "class_R9": _load("results/series5/decisions.json")["per_unit"][unitkey][v]["class"]}
+                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'ITA-V|test'
