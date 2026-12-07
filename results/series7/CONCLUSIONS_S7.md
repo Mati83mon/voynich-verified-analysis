@@ -1,5 +1,7 @@
 # Seria 7 (rejestracja R11, `R10_AI_DECIPHERMENT.md`) — wnioski
 
+> **Dopisek serii 11 (2026-12-07):** aktualny status każdego wyniku tej serii (etykieta, siła kalibracji, niezależność danych, dopuszczalny wniosek) — [`results/series11/STATUS_TABLE.md`](../series11/STATUS_TABLE.md); poprawione sformułowania — [`results/series11/TERMINOLOGY_ERRATA.md`](../series11/TERMINOLOGY_ERRATA.md). Tekst poniżej jest zapisem historycznym; gdzie mówi „VMS nie zachowuje się jak…”, obowiązuje „solver/dekoder nie odzyskał … w skalibrowanych warunkach”.
+
 Liczby: [`SUMMARY_S7.md`](SUMMARY_S7.md) (generowane z JSON) i pliki JSON w tym katalogu (część liczb poniżej, np. zakresy
 z kontroli, krzywe walidacji, liczby jednostek, pochodzi wprost z JSON). Rejestracja `48fab9e` (18:36 UTC) → kod `cd25481`
 (20:18 UTC) → obliczenia (od 20:18:34 UTC). Odchylenia D1–D9 zapisane przed policzeniem jakiejkolwiek statystyki,

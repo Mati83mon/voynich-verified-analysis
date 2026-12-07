@@ -1,5 +1,7 @@
 # Seria 9 (rejestracja R13, `R13_SERIES9.md`) — wnioski
 
+> **Dopisek serii 11 (2026-12-07):** aktualny status każdego wyniku tej serii (etykieta, siła kalibracji, niezależność danych, dopuszczalny wniosek) — [`results/series11/STATUS_TABLE.md`](../series11/STATUS_TABLE.md); poprawione sformułowania — [`results/series11/TERMINOLOGY_ERRATA.md`](../series11/TERMINOLOGY_ERRATA.md). Tekst poniżej jest zapisem historycznym; gdzie mówi „VMS nie zachowuje się jak…”, obowiązuje „solver/dekoder nie odzyskał … w skalibrowanych warunkach”.
+
 Liczby: [`SUMMARY_S9.md`](SUMMARY_S9.md) (generowane z JSON) i pliki JSON w tym katalogu (`lm_audit.json`,
 `p1_calibration.json`, `p1_vms.json`, `quire/{train,test}/`, `units_3a.json`, `decisions.json`, `resume_check.json`;
 każdy przebieg dekodera w `cache/A9/` i `cache/m3/`, każdy test okresowości w `cache/p1/`, każda segmentacja MDL w

@@ -1,5 +1,7 @@
 # Seria 10 (rejestracja R14, `R14_SERIES10.md`) — wnioski
 
+> **Dopisek serii 11 (2026-12-07):** aktualny status każdego wyniku tej serii (etykieta, siła kalibracji, niezależność danych, dopuszczalny wniosek) — [`results/series11/STATUS_TABLE.md`](../series11/STATUS_TABLE.md); poprawione sformułowania — [`results/series11/TERMINOLOGY_ERRATA.md`](../series11/TERMINOLOGY_ERRATA.md). Tekst poniżej jest zapisem historycznym; gdzie mówi „VMS nie zachowuje się jak…”, obowiązuje „solver/dekoder nie odzyskał … w skalibrowanych warunkach”.
+
 Liczby: [`SUMMARY_S10.md`](SUMMARY_S10.md) (generowane z JSON) i pliki JSON w tym katalogu (`calibration.json`,
 `calibration_k4_bitwise_7f2994e.json`, `vms.json`, `decisions.json`, `manifest.json`; każda próbka w `cache/test/`,
 `cache/train/`, `cache/pseudo/`). Transkrypcja karty: [`docs/s10_key_card/KEY_CARD_TRANSCRIPTION.md`](../../docs/s10_key_card/KEY_CARD_TRANSCRIPTION.md).

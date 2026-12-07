@@ -1,7 +1,7 @@
-# Dziennik badania — wszystkie kroki od audytu do serii 10
+# Dziennik badania — wszystkie kroki od audytu do serii 11
 
 Ten plik opisuje **w kolejności chronologicznej** każdy krok badania tekstu Rękopisu Voynicha (Beinecke MS 408)
-prowadzonego od 28 IX do 10 X 2026: co było pytaniem, jak je zarejestrowano przed obliczeniami, co policzono, jaki był
+prowadzonego od 28 IX do 7 XII 2026: co było pytaniem, jak je zarejestrowano przed obliczeniami, co policzono, jaki był
 wynik, jaki wniosek i gdzie leżą dowody. Liczby pochodzą z plików wynikowych w `results/` (wskazanych przy każdym kroku);
 przy rozbieżności rozstrzyga plik JSON, nie ten dziennik. Pełna historia commitów: [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md).
 
@@ -59,10 +59,12 @@ i kod audytu — dołączone do tego repozytorium 22 XI 2026 z paczki z 28 IX, S
 `f82357e` (R4 po TRAIN, przed TEST) → TEST i decyzje `61c36cc` → eksploracja E1–E3 `fd791ab` → H0 (odczyt skanów)
 `fb9ce21`, porównanie `598ffbe` → raport → poprawki 13 rozbieżności po weryfikacji faktów `5201891`.
 **Wynik na TEST** (`results/test/decisions.json`): dodatnie H1b (końcowe `m` na końcu wiersza, E = 12,4), H1c (galgant
-na początku akapitu, E = 10,3), H3, H4, H5b-s, H11 (słowa przewidują sekcję: 0,64 vs 0,37), H12a, H12b, H9; ujemne
+na początku akapitu, E = 10,3), H3, H4, H5b-s, H11 (związek słownictwa z sekcją: trafność 0,64 vs 0,37 — nie dotyczy znaczenia), H12a, H12b, H9; ujemne
 H1a (kontrola BANANA p = 0,021), H5a, H5b-d/o/q, H6, H7, H8. H0: odczyt skanów zgadza się z ZL3b w 100% / 99,2% / 95,7%.
 Opublikowany Naibbe (3 warianty) nie odtwarza H1a–c.
 **Wniosek:** tekst ma silną strukturę na poziomie wiersza; to ograniczenie dla każdej hipotezy, nie odczyt.
+**Po serii 11 (R15):** H4 i H12a nieskalibrowane (kontrola liberalna na 1000 ziarnach); H1a–H1c to replikacja efektów
+znanych przed rejestracją (analiza odporności), nie odkrycie; status każdego testu: `results/series11/STATUS_TABLE.md`.
 **Pliki:** `results/train/`, `results/test/`, `results/SUMMARY.md`, `results/positive_findings.md` (P1–P9),
 `results/negative_findings.md`, `results/scan_check/`.
 
@@ -71,8 +73,8 @@ Opublikowany Naibbe (3 warianty) nie odtwarza H1a–c.
 **Pytanie:** czy efekty brzegowe VMS występują w prawdziwych rękopisach średniowiecznych?
 **Co zrobiono:** testy P1–P5 na transkrypcjach dyplomatycznych 111 rękopisów (łacina, włoski, ibero-romański, francuski,
 niemiecki); zbiór główny `LAT-DIPL` = 23 rękopisy łacińskie prozą XIV–XV w.; H8b, Naibbe-L, BANANA-50.
-**Wynik:** reguła R5.4 — **mieszany**: na tle łaciny XIV–XV w. 2 z 7 efektów VMS wyjątkowe (P3-first, P5a), 5
-nierozstrzygniętych; na tle wszystkich rękopisów 5 z 7 ma odpowiednik równie silny. Eksploracyjnie: żaden rękopis nie
+**Wynik:** reguła R5.4 — **mieszany**: na tle badanych rękopisów łacińskich XIV–XV w. 2 z 7 efektów VMS przekraczają
+wszystkie badane jednostki (P3-first, P5a; P5a po serii 11 nieskalibrowany), 5 nierozstrzygniętych; na tle wszystkich rękopisów 5 z 7 ma odpowiednik równie silny. Eksploracyjnie: żaden rękopis nie
 dorównuje VMS w więcej niż 3 z 7 testów. Naibbe-L odtwarza `m`, galgant i P5, nie odtwarza P4 i psuje słownictwo.
 **Pliki:** `results/series2/` (`SUMMARY_S2.md`, `MANUSCRIPTS.md`, `PER_MANUSCRIPT.md`), `data/controls/diplomatic/`.
 
@@ -87,17 +89,18 @@ bita) **nie jest unikalny dla VMS**: mają go wersy Dantego i 3 z 96 rękopisów
 ## Krok 4 — seria 4 (3 X): czy reset w rejestrach wyjaśniają formuły wierszowe? (R8)
 
 **Wynik:** rejestry z resetem mają najwięcej formuł, ale test podziału formuła/kontynuacja **nie potwierdził** mechanizmu;
-VMS nie ma formuł wierszowych (Φ_init = 0). **Pliki:** `results/series4/SUMMARY_S4.md`.
+VMS nie ma formuł wierszowych (Φ_init = 0) — po serii 11 etykieta „nie dotyczy”, nie „brak mechanizmu”. **Pliki:** `results/series4/SUMMARY_S4.md`.
 
 ## Krok 5 — seria 5 (3 X): czy reset wytwarzają stałe zwroty w wierszu? (R9)
 
-**Wynik:** NIEPOTWIERDZONA — usunięcie powtarzanych zwrotów nie likwiduje resetu w żadnym wariancie; VMS nie ma zwrotów
-o tej częstości. Wątek mechanizmu resetu zamknięty jako nierozwiązany. **Pliki:** `results/series5/SUMMARY_S5.md`.
+**Wynik:** NIEPOTWIERDZONA — usunięcie powtarzanych zwrotów nie likwiduje resetu w żadnym wariancie (po serii 11: swoiście
+go osłabia w rejestrach); VMS nie ma zwrotów o tej częstości (test w VMS nieinformatywny). Wątek mechanizmu resetu zamknięty jako nierozwiązany. **Pliki:** `results/series5/SUMMARY_S5.md`.
 
 ## Krok 6 — seria 6 (3 X): alografia pozycyjna (hebrajski, arabski) jako kontrola P5 (R10)
 
-**Wynik:** alografia słowna **nie** wytwarza efektu P5 (ΔLL z formami końcowymi i bez nich różni się ≤ 0,012 bita, przy
-wykrywanym wszczepie o natężeniu VMS); efekt P5b VMS to zjawisko poziomu wiersza. **Pliki:** `results/series6/SUMMARY_S6.md`,
+**Wynik:** standardowe formy pozycyjne w badanych reprezentacjach **nie** wytwarzają efektu P5 w skali VMS (ΔLL z formami
+końcowymi i bez nich różni się ≤ 0,012 bita, przy wykrywanym wszczepie o natężeniu VMS; po serii 11 hebrajski i arabski P5b
+nieskalibrowane, skala VMS wykluczona we wszystkich przypadkach); efekt P5b VMS to zjawisko poziomu wiersza. **Pliki:** `results/series6/SUMMARY_S6.md`,
 `data/controls/allograph/`.
 
 ## Krok 7 — seria 7 (3 X): metody AI i kryptoanalizy (R11, `R10_AI_DECIPHERMENT.md`)
@@ -144,12 +147,33 @@ poza zasięgiem generatora.
 
 ---
 
-## Co wiadomo po 10 krokach
+## Krok 11 — seria 11 (7 XII): korekta metodologiczna po przeglądzie zewnętrznym (R15, `R15_SERIES11.md`)
 
-- **Realne (przetrwały TEST, korektę na wielokrotność i kontrole):** końcowe `m`/`g` na końcu wiersza, galgant na początku
-  akapitu, `y` na początku wiersza, informacja o pierwszym/ostatnim glifie zależna od pozycji, zmiana glifu na końcu
-  wiersza (H12b), słownictwo zależne od sekcji (H11), klasy słów i wpływ ręki pisarskiej (HMM).
-- **Nieunikalne:** reset zależności na granicy wiersza (Dante, 2–3 rejestry niemieckie).
+**Pytanie:** które zarzuty zewnętrznego przeglądu (Perplexity, 7 XII; `docs/s11_review/`) są słuszne i co zmieniają?
+**Kolejność w git:** R15 + tekst przeglądu `1fa7740` → kod + D1 `5818d09` → regresja (598 wyników P4b, 220 H12, 7 H5
+odtworzone z tolerancją 10⁻¹²; I1) → symulacja pokrycia (`2ab9f25`) → kalibracja 1000 ziaren (`87cb791`; I2, I3) →
+zastosowanie (I4) → raport → odtworzenie jednym poleceniem (kod 0, JSON identyczne) → 236 testów zaliczonych.
+**Wynik:** zarejestrowany przedział P4b (Q) nie przeszedł symulacji pokrycia (0,926 < 0,95); wybrany przedział normalny N;
+reset VMS się utrzymuje (Δ = 0,180 [0,147; 0,212]); decyzji „reset” 73 → 70. Na 1000 ziarnach H4/P4 i H12a/P5a mają
+liberalne kontrole (nieskalibrowane); potwierdzona kalibracja przy α = 0,01: H1a, H1b, H12b/P5b, P1-sel, H8b, reset P4b.
+Względem niezależności przy marginesach VMS nie ma zależności przez granicę wiersza (−0,009 bita, p = 0,92), a dwa
+rejestry niemieckie mają (p = 0,0005). H5–H7 odporne na skupienie w foliach; sześć z nich ma wykluczony efekt o wielkości
+progu. Etykiety serii 4–6 rozdzielone (NIE DOTYCZY / NIE POTWIERDZONO / NIESKALIBROWANY / skala VMS wykluczona).
+**Wniosek (R15 §10):** 2 — bez zmian. Otwarte: kalibracja pełnych potoków solverów i generatorów (serie 7–10).
+**Pliki:** `results/series11/` (`CONCLUSIONS_S11.md`, `SUMMARY_S11.md`, `STATUS_TABLE.md`, `TERMINOLOGY_ERRATA.md`),
+`docs/s11_review/REVIEW_RESPONSE.md`, `negative_results/IMPLEMENTATION_ERRORS_S11.md`.
+
+## Co wiadomo po 11 krokach
+
+- **Realne, z kalibracją potwierdzoną na 1000 ziarnach przy α = 0,01 (seria 11):** `y` na początku wiersza (H1a),
+  końcowe `m` na końcu wiersza (H1b), zmiana glifu na końcu wiersza (H12b/P5b), znacznik końca wiersza `g` (P1-sel),
+  przewaga modelu z pozycją (H8b), zerowanie na granicy wiersza nadwyżki zależności glifów nad tasowaniem (P4b).
+- **Realne, kalibracja przy α = 0,01 nierozstrzygnięta (odsetek alarmów 1,2–1,5%):** galgant na początku akapitu (H1c),
+  zależność glifu od pozycji (H3/P3), znacznik początku akapitu (P2-sel). Diagnostycznie: słownictwo zależne od sekcji
+  (H11, nie znaczenie), klasy słów i wpływ ręki (HMM).
+- **Nieskalibrowane (kontrola liberalna):** H4/P4 (miara R) i H12a/P5a.
+- **Nieunikalne:** reset na granicy wiersza wg kryterium P4b (3 z 96 rękopisów; kryterium oznacza „poniżej połowy
+  zależności w wierszu”); względem marginesów brak zależności przez granicę mają VMS i Algorismus, nie rejestry.
 - **Nie znaleziono:** dopasowania do szyfru podstawieniowego (mono-, homo-, pozycyjnego) w 5 językach; do szyfru
   rozwlekłego rodziny Naibbe (z łaciną klasyczną i średniowieczną); do szyfru dyplomatycznego XV w. w badanej siatce;
   okresowości polialfabetu (test nieskalibrowany — brak odpowiedzi); cribów w etykietach zodiaku.
@@ -180,8 +204,9 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 8 | `bash tools/reproduce_series8.sh` | od zera ok. 3 h; z cache krócej |
 | 9 | `bash tools/reproduce_series9.sh` | od zera ok. 2 h; z cache ok. 10 min |
 | 10 | `bash tools/reproduce_series10.sh` | od zera ok. 1 h; z cache ok. 1 min |
-| testy | `python -m pytest -q` | 214 testów, ok. 4–7 min |
+| 11 | `bash tools/reproduce_series11.sh` | od zera ok. 8 h (pokrycie 1 h, kalibracja ok. 6 h); z cache ok. 1 min |
+| testy | `python -m pytest -q` | 236 testów (+1 pominięty bez `transformers`), ok. 3–7 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 
 Szczegóły każdej serii: `README.md`, `CHANGELOG.md`, rejestracje (`PRE_REGISTRATIONS.md`, `R10_AI_DECIPHERMENT.md`,
-`R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`), wyniki negatywne (`negative_results/`).
+`R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`, `R15_SERIES11.md`), wyniki negatywne (`negative_results/`).

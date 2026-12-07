@@ -1,5 +1,7 @@
 # Seria 8 (rejestracja R12, `R12_VERBOSE_CRIB.md`) — wnioski
 
+> **Dopisek serii 11 (2026-12-07):** aktualny status każdego wyniku tej serii (etykieta, siła kalibracji, niezależność danych, dopuszczalny wniosek) — [`results/series11/STATUS_TABLE.md`](../series11/STATUS_TABLE.md); poprawione sformułowania — [`results/series11/TERMINOLOGY_ERRATA.md`](../series11/TERMINOLOGY_ERRATA.md). Tekst poniżej jest zapisem historycznym; gdzie mówi „VMS nie zachowuje się jak…”, obowiązuje „solver/dekoder nie odzyskał … w skalibrowanych warunkach”.
+
 Liczby: [`SUMMARY_S8.md`](SUMMARY_S8.md) (generowane z JSON) i pliki JSON w tym katalogu (`calibration.json`, `vms.json`,
 `cribs.json`, `decisions.json`, `exploratory_es8_1.json`; każdy przebieg dekodera w `cache/A/`, każdy test H-K2 w
 `cache/B/`; H-K1 tylko w `cribs.json`). Chronologia w git: rejestracja `3ff24b2` (14:13 UTC) → kod i odchylenia D1–D8

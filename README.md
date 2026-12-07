@@ -4,10 +4,23 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 10):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 11):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-10-10)
+## Status (2026-12-07, po serii 11)
+
+**Seria 11 — korekta metodologiczna po zewnętrznym przeglądzie** (rejestracja `R15_SERIES11.md` przed kodem): przegląd
+[`docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md`](docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md), odpowiedź punkt po
+punkcie [`docs/s11_review/REVIEW_RESPONSE.md`](docs/s11_review/REVIEW_RESPONSE.md), **aktualny status każdego wyniku serii
+1–10:** [`results/series11/STATUS_TABLE.md`](results/series11/STATUS_TABLE.md), wnioski
+[`results/series11/CONCLUSIONS_S11.md`](results/series11/CONCLUSIONS_S11.md). Najważniejsze zmiany: przedział P4b z
+surowych kwantyli podpróbek nie przeszedł symulacji pokrycia (zastąpiony przedziałem normalnym; reset VMS się utrzymuje);
+na 1000 ziarnach kontrole H4/P4 i H12a/P5a są liberalne (te testy są teraz „nieskalibrowane”); etykiety „brak
+mechanizmu” / „brak efektu” rozdzielone na „nie dotyczy”, „nie potwierdzono”, „nieskalibrowany”, „efekt o wielkości progu
+wykluczony”. Wniosek końcowy bez zmian: **2**. Tabela niżej i opisy serii 1–10 są zapisem historycznym; tam, gdzie
+słownictwo zostało poprawione, obowiązuje `STATUS_TABLE.md` i `results/series11/TERMINOLOGY_ERRATA.md`.
+
+### Status serii 1–10 (2026-10-10)
 
 **Manuskrypt nie został odczytany.** Nie ustalono znaczenia żadnego słowa, języka ani szyfru. Seria 7 (metody AI
 i kryptoanalizy, rejestracja R11) i seria 8 (dekoder szyfru rozwlekłego rodziny Naibbe i criby z wnętrza manuskryptu,
@@ -24,10 +37,10 @@ Najważniejsze wyniki (szczegóły i wszystkie liczby: [`results/positive_findin
 |---|---|---|---|
 | końcowe `m` na końcu wiersza (H1b) | E = 12,4 (257/1852), p = 1·10⁻⁴ | NULL-SHUF E = 0,85; BANANA E = 1,24 | E ≤ 1,28 — nie odtwarza |
 | galgant na początku akapitu (H1c) | E = 10,3 (283/316), p = 1·10⁻⁴ | 1,14; 1,02 | E ≤ 0,89 — nie odtwarza |
-| `y` na początku wiersza (H1a) | E = 5,0, p = 1·10⁻⁴ — w serii 1 formalnie negatywny (BANANA, 1 ziarno: p = 0,021); **wg R7 (seria 3) pozytywny** | NULL-SHUF-50 2/50; BANANA-50 1/50 | E ≤ 0,99 |
-| granica wiersza zeruje zależność sąsiednich słów (H4; seria 3: P4b) | MI 0,182 bita w wierszu vs −0,009 przez granicę; **test H4 wg R7 negatywny**; P4b: Δ = 0,180 bita, reset — ale też w 3 rękopisach niemieckich (w poprawionym post hoc P4b-S: 2) i u Dantego | H4: NULL-SHUF-50 **7/50**; P4b: kalibracja 4/50, BANANA-50 2/50 | brak zależności do zerowania |
-| krawędź wiersza zmienia glif słowa (H12) | +0,36 / +0,26 bita/token ponad pamięć słów pozycji; **wg R7: H12a negatywny, H12b pozytywny** | NULL-SHUF-50 **6/50** / 0/50 | ΔLL ≤ 0 |
-| słowa przewidują sekcję (H11, jedyny test „znaczenia”) | trafność 0,64 vs 0,37 dla losowych słowników o tej samej częstości | permutacja sekcji 0,31 | — |
+| `y` na początku wiersza (H1a) | E = 5,0, p = 1·10⁻⁴ — w serii 1 formalnie negatywny (BANANA, 1 ziarno: p = 0,021); **wg R7 (seria 3) pozytywny**; seria 11: kalibracja potwierdzona (1000 ziaren) | NULL-SHUF-50 2/50; BANANA-50 1/50 | E ≤ 0,99 |
+| granica wiersza zeruje nadwyżkę zależności glifów sąsiednich słów nad tasowaniem w wierszu (H4; seria 3: P4b; seria 11: przedział N, reset utrzymany, H4 nieskalibrowany) | MI 0,182 bita w wierszu vs −0,009 przez granicę; **test H4 wg R7 negatywny**; P4b: Δ = 0,180 bita, reset — ale też w 3 rękopisach niemieckich (w poprawionym post hoc P4b-S: 2) i u Dantego | H4: NULL-SHUF-50 **7/50**; P4b: kalibracja 4/50, BANANA-50 2/50 | brak zależności do zerowania |
+| krawędź wiersza zmienia glif słowa (H12) | +0,36 / +0,26 bita/token ponad pamięć słów pozycji; **wg R7: H12a negatywny, H12b pozytywny**; seria 11: H12a nieskalibrowany, H12b potwierdzony | NULL-SHUF-50 **6/50** / 0/50 | ΔLL ≤ 0 |
+| związek słownictwa z sekcją (H11; nie dotyczy znaczenia) | trafność 0,64 vs 0,37 dla losowych słowników o tej samej częstości | permutacja sekcji 0,31 | — |
 | odczyt skanów vs ZL3b (H0) | zgodność 100% / 99,2% / 95,7% (y / galgant / m), 123 wiersze | | — |
 
 Wnioski w jednym akapicie: tekst VMS ma silną strukturę na poziomie wiersza — początek i koniec wiersza podnoszą
@@ -37,7 +50,9 @@ zależność między sąsiednimi słowami. Opublikowany szyfr Naibbe (Greshko 20
 w żadnym z trzech sprawdzonych ustawień, łacińska proza też nie; wersety Dantego odtwarzają część tych cech, a zerowanie
 zależności na granicy wiersza — także dwa niemieckie rejestry z formułowymi początkami wierszy (seria 3; w wariancie
 rejestrowanym dodatkowo podręcznik rachunków). To są
-ograniczenia dla każdej przyszłej hipotezy, nie odczytanie.
+ograniczenia dla każdej przyszłej hipotezy, nie odczytanie. (Seria 11: „zerowanie” = nadwyżka nad tasowaniem w wierszu
+poniżej połowy tej w wierszu; względem niezależności przy marginesach brak zależności przez granicę mają VMS
+i Algorismus, a rejestry niemieckie ją mają — `results/series11/CONCLUSIONS_S11.md`.)
 
 ## Seria 2 (2026-09-28/29): czy to zwykła konwencja skrybalna? — kontrola na 111 prawdziwych rękopisach
 
@@ -49,7 +64,7 @@ danych (wcześniej policzone były tylko liczebności — ujawnione w R5.0).
 [`results/series2/SUMMARY_S2.md`](results/series2/SUMMARY_S2.md); rękopis po rękopisie:
 [`results/series2/PER_MANUSCRIPT.md`](results/series2/PER_MANUSCRIPT.md).
 
-| TEST | VMS | `LAT-DIPL` (łacina XIV–XV w.) | najsilniejszy rękopis (pozytywny) | klasa R5.4: REF-LAT / REF-ALL |
+| TEST | VMS | `LAT-DIPL` (łacina XIV–XV w.) | najsilniejszy rękopis (pozytywny) | klasa R5.4: REF-LAT / REF-ALL (seria 11: „wyjątkowy” = przekracza wszystkie badane jednostki) |
 |---|---|---|---|---|
 | P1 znacznik końca wiersza | `g`, E = 22,3 | `u`, E = 2,7 | Hartlieb, cpg 478: `n̄`, E = ∞ | nierozstrz. / **niewyjątkowy** |
 | P2 znacznik początku akapitu | `p`, E = 22,4 | `E`, E = 14,4 (2 tokeny) | Megenberg, cgm 38: `D`, E = ∞ | nierozstrz. / **niewyjątkowy** |
@@ -59,8 +74,9 @@ danych (wcześniej policzone były tylko liczebności — ujawnione w R5.0).
 | P5a dopisanie glifu na początku wiersza | +0,364 | +0,015 (n.s.) | BnF esp. 65: +0,125 | **wyjątkowy** / **wyjątkowy** |
 | P5b zmiana glifu na końcu wiersza | +0,256 | **+0,032** | Nürnberg Cent. IV 38: +0,278 | nierozstrz. / **niewyjątkowy** |
 
-**Konkluzja serii 2 (jedno zdanie):** według pre-rejestrowanej reguły wynik jest **mieszany** — na tle łacińskich
-rękopisów XIV–XV w. dwa z siedmiu efektów VMS są wyjątkowe (P3-first, P5a), a pięć nierozstrzygniętych, a na tle
+**Konkluzja serii 2 (jedno zdanie):** według pre-rejestrowanej reguły wynik jest **mieszany** — na tle badanych łacińskich
+rękopisów XIV–XV w. dwa z siedmiu efektów VMS przekraczają wszystkie badane jednostki (P3-first, P5a; P5a po serii 11
+nieskalibrowany), a pięć nierozstrzygniętych, a na tle
 wszystkich 92 rękopisów XIV–XV w. (werdykt raportowany obok: „niewyjątkowe”) pięć z siedmiu ma w co najmniej jednym
 prawdziwym rękopisie odpowiednik równie silny i statystycznie potwierdzony, więc pojedyncze efekty brzegowe VMS mieszczą
 się w średniowiecznych konwencjach skrybalnych, a nietypowe jest ich łączne natężenie (oba ostatnie stwierdzenia
@@ -126,15 +142,15 @@ wykrycia przy 1456 parach, nie dowód braku.
 
 Rejestracja R8 (`025fab6`) przed kodem i obliczeniami; liczby: [`results/series4/SUMMARY_S4.md`](results/series4/SUMMARY_S4.md);
 omówienie: `positive_findings.md` (S4-1, S4-2), `negative_findings.md` (N20–N22). Dane były oglądane w seriach 2–3 —
-seria wyjaśnia znany wynik, nie jest niezależną replikacją.
+seria wyjaśnia znany wynik, nie jest niezależną replikacją (analiza obserwacyjna — formułowość nie jest losowo przydzielona).
 
-| TEST | Φ_init (wiersze od formuły) | R3 (powtórzenia fraz) | test podziału: formuła vs kontynuacja | decyzja R8.2 |
+| TEST | Φ_init (wiersze od formuły) | R3 (powtórzenia fraz) | test podziału: formuła vs kontynuacja | decyzja R8.2 → seria 11 |
 |---|---|---|---|---|
-| Runtingerbuch | **0,468** (`It̄` 42%) — 1. z 96 | 0,117 — 1. z 84 | D = 0,097, p = 0,13; ρ*_kontynuacji 0,31 | brak mechanizmu formułowego |
-| Landregister Sorau | **0,424** (`Jt̄` 38%) — 2. z 96 | 0,055 — 5. z 84 | D = −0,111, p = 0,91; ρ*_kontynuacji 0,29 | brak mechanizmu formułowego |
-| Algorismus | 0,070 | 0,007 | podzbiór formułowy < 30 par | brak mechanizmu formułowego |
-| VMS | **0** | **0,000** | brak formuł | brak mechanizmu formułowego |
-| VMS receptury (S/B) | 0,138 (`daiin`, `saiin`, `y`, `dain`) | 0,000 | D = 0,024, p = 0,42 | brak mechanizmu formułowego |
+| Runtingerbuch | **0,468** (`It̄` 42%) — 1. z 96 | 0,117 — 1. z 84 | D = 0,097, p = 0,13; ρ*_kontynuacji 0,31 | brak mech. → **nie potwierdzono** |
+| Landregister Sorau | **0,424** (`Jt̄` 38%) — 2. z 96 | 0,055 — 5. z 84 | D = −0,111, p = 0,91; ρ*_kontynuacji 0,29 | brak mech. → **nie potwierdzono** |
+| Algorismus | 0,070 | 0,007 | podzbiór formułowy < 30 par | brak mech. → **nie dotyczy** (Φ_init < 0,2) |
+| VMS | **0** | **0,000** | brak formuł | brak mech. → **nie dotyczy** |
+| VMS receptury (S/B) | 0,138 (`daiin`, `saiin`, `y`, `dain`) | 0,000 | D = 0,024, p = 0,42 | brak mech. → **nie dotyczy** (Φ_init < 0,2) |
 
 **Odpowiedź:** tak — dwa rejestry z resetem mają najwyższy odsetek formuł wierszowych w całym zbiorze (90. percentyl
 populacji = 0,035), ale pre-rejestrowany test **nie potwierdził**, że formuła wytwarza reset: na TEST wiersze-kontynuacje
@@ -164,7 +180,8 @@ o 16–26% (TEST, analizy z ≥ 1% usuniętych par), a spadek Δ jest większy n
 par w 7 z 8 analiz (wyjątek: Landregister C1 TEST, 0,9% usuniętych par) — ale reset zostaje we wszystkich wariantach
 i w obu połówkach; losowe usunięcie nie zlikwidowało go w żadnym ze 100 losowań. Formalna klasa to „nie likwiduje”,
 a nie „osłabia”, bo zarejestrowane kryterium swoistości wymagało też wzrostu ρ, a przy adj_a ≤ 0 (TEST) osłabienie
-przesuwa ρ w dół — opisane w N23. VMS nie ma ani jednego trigramu czy bigramu o częstości, przy której rejestry mają
+przesuwa ρ w dół — opisane w N23. **Seria 11 (R9.2′, bez ilorazu):** Runtingerbuch C1, C2 i Landregister C2 (TEST) →
+„osłabia”; reset zostaje; VMS — nic nie usunięto, więc test w VMS jest nieinformatywny. VMS nie ma ani jednego trigramu czy bigramu o częstości, przy której rejestry mają
 20–25 typów bigramów i 1–6 typów trigramów, więc jego reset nie pochodzi od zwrotów o tej częstości (rzadszych
 powtórzeń, np. `or aiin` 23× w 1893 wierszach, nie testowano). Po serii 4 (formuły na początku wiersza) i serii 5
 (zwroty w wierszu) mechanizm resetu — w rejestrach i w VMS — pozostaje niewyjaśniony.
@@ -184,7 +201,10 @@ magrebijskim (RASAM, Apache-2.0); formy końcowe / kontekstowe zachowane albo wy
 | P5b (koniec wiersza) | HEB 0,001 / ARA −0,003 | HEB 0,005 / ARA 0,008 | 0,256 (pozytywny) |
 | kontrola pozytywna (wszczep o natężeniu VMS) | P5a 0,445 / 0,603; P5b 0,276 / 0,543 | — | — |
 
-**Odpowiedź Q1: NIE** — alografia słowna nie wytwarza efektu P5: z formami końcowymi i bez nich ΔLL jest praktycznie taki
+**Odpowiedź Q1: NIE** (seria 11: hebrajski P5a/P5b i arabski P5b mają liberalne kontrole na 1000 ziarnach —
+„nieskalibrowane”, nie „brak efektu”; we wszystkich czterech przypadkach efekt w skali VMS wykluczony; wniosek dotyczy
+standardowych form pozycyjnych w badanych reprezentacjach, nie „alografii jako takiej”) — alografia słowna nie wytwarza
+efektu P5: z formami końcowymi i bez nich ΔLL jest praktycznie taki
 sam (różnica co do wartości bezwzględnej ≤ 0,012 bita), a ten sam test wykrywa na tych tekstach wszczepiony efekt
 o natężeniu VMS. Efekt P5b VMS (jedyny z pary P5, który w VMS przechodzi kontrole) nie jest więc alografią słowną —
 w obu sprawdzonych pismach; jest zjawiskiem poziomu wiersza. Przy okazji: kontrole P5 na tych korpusach zawodzą często
@@ -270,6 +290,27 @@ wnioski: [`results/series10/CONCLUSIONS_S10.md`](results/series10/CONCLUSIONS_S1
 **Wniosek końcowy R14: 2 — „Metoda wykrywa strukturę/statystykę, ale nie daje odczytu”.** Generator, który odtwarza cechy
 statystyczne, nie jest dowodem mechanizmu.
 
+## Seria 11 (2026-12-07): korekta metodologiczna po przeglądzie zewnętrznym (rejestracja R15, plik `R15_SERIES11.md`)
+
+Rejestracja `1fa7740` (z tekstem przeglądu) przed kodem `5818d09` (bramka w git); liczby:
+[`results/series11/SUMMARY_S11.md`](results/series11/SUMMARY_S11.md); status każdego wyniku serii 1–10:
+[`results/series11/STATUS_TABLE.md`](results/series11/STATUS_TABLE.md); wnioski:
+[`results/series11/CONCLUSIONS_S11.md`](results/series11/CONCLUSIONS_S11.md); odpowiedź na przegląd:
+[`docs/s11_review/REVIEW_RESPONSE.md`](docs/s11_review/REVIEW_RESPONSE.md). Nie zawiera próby odczytu.
+
+| część | co zrobiono | wynik |
+|---|---|---|
+| A — przedziały P4b | regresja 598 zapisanych wyników (zgodność 10⁻¹²); symulacja pokrycia 5 metod na danych o znanej zależności (16 komórek, 1000/500 powtórzeń) | zarejestrowana metoda Q **niedopuszczalna** (min. pokrycie 0,926); wybrana N; „reset” 73 → 70; **reset VMS utrzymany** (Δ = 0,180 [0,147; 0,212]) |
+| A8 — hipotezy zerowe | MI surowa / nadwyżka nad marginesami / nadwyżka nad tasowaniem | przez granicę wg marginesów: VMS −0,009 (p = 0,92), rejestry 0,172 i 0,318 (p = 0,0005) |
+| B — kalibracja | 1000 ziaren NULL-SHUF i BANANA, α = 0,05 i 0,01, przedziały Cloppera–Pearsona | potwierdzona przy 0,01: H1a, H1b, H12b/P5b, P1-sel, H8b, reset P4b; **liberalne: H4/P4, H12a/P5a** |
+| C — H12 | zagnieżdżone LOO po foliach | b′ i ΔLL VMS bez zmian |
+| D — serie 4–6 | etykiety rozdzielone; swoistość bez ilorazu; kontrast parowany D | seria 4: „nie dotyczy” 104 / „nie potwierdzono” 4; seria 5: rejestry „osłabia”; seria 6: hebrajski i arabski P5b nieskalibrowane, skala VMS wykluczona 4/4 |
+| E — H5–H7 | permutacja w obrębie folio, bootstrap po foliach, typy | H5b-s odporny; 6 testów: efekt o wielkości progu wykluczony |
+| F, G — H0, H11, słownictwo | macierze pomyłek; tabela statusów (67 wierszy, 7 etykiet, 2 kolumny niezależności); erraty | wniosek końcowy **2** bez zmian |
+
+Otwarte: kalibracja pełnych potoków solverów i generatorów (serie 7–10, z wyborem konfiguracji), test równoważności dla
+mechanizmów serii 4–5, walidacja H0 przez człowieka.
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -277,7 +318,10 @@ statystyczne, nie jest dowodem mechanizmu.
   jest zdominowana przez niemiecki ReF (52 ze 105 rękopisów) i ma tylko 15 rękopisów medyczno-astrologicznych; test P4
   jest źle skalibrowany na rękopisach (N14), a jego następca P4b ma wadę obciążenia przy filtrze ≥ 2 glify (N18, N19).
 - Reguła wieloziarnowa R7 i wariant P4b-S powstały po obejrzeniu wyników (ujawnione w R7.0 i w E8).
-- Projekt H12 i przedział w H4 poprawiono (R2–R4); R4 powstała po obejrzeniu wyników TRAIN (przed TEST).
+- Projekt H12 i przedział w H4 poprawiono (R2–R4); R4 powstała po obejrzeniu wyników TRAIN (przed TEST). Uzasadnienie
+  „przedział z podpróbek jest konserwatywny” (R4) okazało się błędne — seria 11, część A.
+- Testy VMS serii 2–11 używają TEST znanego z serii 1 (projekt sekwencyjny): to sprawdzanie metod i analiza odporności,
+  nie niezależne potwierdzenia (kolumny niezależności w `results/series11/STATUS_TABLE.md`).
 - Odczyt skanów (H0) wykonał model językowy znający hipotezę; wycinki są w `results/scan_check/` do weryfikacji.
 - Jeden losowy podział foliów (ziarno 1912); H11 miesza sekcję z ręką pisarską tam, gdzie się pokrywają.
 - Seria 7: TEST VMS był wcześniej używany do ewaluacji (nie do dopasowania); progi ARI a priori; K HMM na górnej granicy
@@ -350,6 +394,9 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `fa6072d` 20:10 UTC 10.10 | **seria 10:** rejestracja R14 + transkrypcja karty klucza — przed kodem i generowaniem tekstów |
 | `7f2994e` → `3e66d12` → `a7e7b80` | kod + D1 → D2 (po wyniku K4) → kalibracja (przed VMS) |
 | `5dcd019` → `a4a484e` → następne | porównanie z VMS → decyzja → dokumentacja |
+| `1fa7740` 04:54 UTC 7.12 | **seria 11:** rejestracja R15 + tekst przeglądu zewnętrznego — przed kodem i obliczeniami |
+| `5818d09` → `8e3789c` → `2ab9f25` | kod + D1 → regresja (po I1) → symulacja pokrycia (M* = N) |
+| `87cb791` → następne | kalibracja 1000 ziaren (I2, I3) → zastosowanie (I4) → raport → odtworzenie → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -480,6 +527,8 @@ bash tools/reproduce_series9.sh              # audit (z cache: sekundy; od zera 
 
 # seria 10 — jedno polecenie (bramka: R14_SERIES10.md przed kodem w git; etap vms wymaga zacommitowanej kalibracji)
 bash tools/reproduce_series10.sh             # calibrate (od zera ok. 50 min na 2 rdzeniach; z cache sekundy) → vms → report
+# seria 11 — jedno polecenie (bramka: R15_SERIES11.md przed kodem w git; etap apply wymaga zacommitowanych coverage i calibration)
+bash tools/reproduce_series11.sh             # regress → coverage → calibrate → apply → report (z cache ok. 1 min; od zera ok. 8 h)
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

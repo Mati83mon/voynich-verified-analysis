@@ -208,3 +208,18 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Dokumentacja: `results/series10/CONCLUSIONS_S10.md`, `negative_results/NEGATIVE_RESULTS_S10.md` (NS10-1…NS10-8),
   `negative_results/IMPLEMENTATION_ERRORS_S10.md` (I1–I9), `results/series10/reproduction_check.json`, findings S10-1,
   N53–N56; poprawki po niezależnej weryfikacji faktów (CONCLUSIONS_S10, ostatnia sekcja).
+
+## [7.0.0] — 2026-12-07 — seria 11: korekta metodologiczna po przeglądzie zewnętrznym (`1fa7740` → następne)
+- Rejestracja R15 (`R15_SERIES11.md`) z tekstem przeglądu (`docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md`) przed kodem;
+  odstępstwo D1 (nakładanie się kategorii statusu kalibracji) przed obliczeniami.
+- Kod: `analysis/s11_p4b.py` (repliki P4b/P4b-S z zachowaniem replik podpróbek, 5 metod przedziałów),
+  `analysis/s11_coverage.py` (generator o znanej zależności, pokrycie, reguła wyboru), `analysis/s11_h12.py` (H12 z
+  zagnieżdżonym LOO, szybkie i bitowo identyczne sumy podstawień, kontrast parowany), `analysis/s11_h5.py`,
+  `analysis/s11_calibration.py`, `analysis/s11_status.py`, `analysis/run_series11.py`, `tools/make_report_s11.py`,
+  `tools/reproduce_series11.sh`; 22 testy (razem 236).
+- Wyniki: przedział Q niedopuszczalny (pokrycie 0,926), wybrany N; reset VMS utrzymany, decyzji „reset” 73 → 70;
+  kontrole H4/P4 i H12a/P5a liberalne na 1000 ziarnach; H5–H7 odporne (6 testów: efekt o wielkości progu wykluczony);
+  etykiety serii 4–6 rozdzielone; tabela statusów serii 1–10 (67 wierszy) i erraty terminologiczne. Wniosek R15: 2.
+- Dokumentacja: `results/series11/CONCLUSIONS_S11.md`, `docs/s11_review/REVIEW_RESPONSE.md`,
+  `negative_results/NEGATIVE_RESULTS_S11.md`, `negative_results/IMPLEMENTATION_ERRORS_S11.md` (I1–I4),
+  `results/series11/reproduction_check.json`; dopiski w README, RESEARCH_LOG i CONCLUSIONS_S7–S10.
