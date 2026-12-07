@@ -195,7 +195,7 @@ def compare_to_stored(new: dict, old: dict, tol: float = 1e-12) -> list[str]:
             "delta", "rho", "p_w", "p_delta", "adj_w_ci", "adj_a_ci", "delta_ci", "rho_ci", "n_half_used",
             "crit_within_dependence", "crit_delta", "crit_rho", "reset")
     for k in keys:
-        if k not in old and k not in new:
+        if k not in old:            # stored views may hold a subset of the fields (series 4 mechanism.json)
             continue
         a, b = new.get(k), old.get(k)
         if isinstance(b, (list, tuple)):

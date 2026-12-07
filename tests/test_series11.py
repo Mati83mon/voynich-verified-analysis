@@ -294,3 +294,11 @@ def test_gate_registration_precedes_code():
     from analysis import run_series11 as R11
     g = R11.check_gate()
     assert g["registration_commit"] != g["code_commit"]
+
+
+def test_compare_ignores_fields_absent_from_stored_view():
+    c = _reset_text(5, 300)
+    a = S.run(c, "folio", B=30, n_half=20, b_inner=5, unit="V")
+    view = {k: a[k] for k in ("evaluated", "adj_w", "delta", "rho", "rho_ci", "reset")}
+    assert S.compare_to_stored(a, view, 0.0) == []
+    assert S.compare_to_stored(a, dict(view, rho=a["rho"] + 1.0), 0.0) == ["rho"]
