@@ -337,3 +337,10 @@ z cache — `reproduction_check.json`. Pełny zestaw testów (`pytest`) przed od
 ## Odstępstwa
 
 (dopisywane poniżej, z czasem i powodem, przed obliczeniem statystyki, której dotyczą)
+
+**D1 (2026-12-07, przed jakimkolwiek obliczeniem serii 11; wykryte przy pisaniu testów jednostkowych reguły B3).**
+Kategorie B3 nakładają się, gdy α < lo i hi ≤ 2α (odsetek alarmów istotnie powyżej α, ale w zarejestrowanej tolerancji
+2α). Rozstrzygnięcie: obowiązuje kolejność zapisu (pierwsza pasująca kategoria: POTWIERDZONA, potem LIBERALNA), a każdy
+taki przypadek dostaje flagę `rate_significantly_above_alpha` raportowaną w tabeli kalibracji i w tabeli statusów
+(dopisek „odsetek istotnie > α”). Powód: tolerancja 2α była zarejestrowana jako akceptowalny poziom błędu; flaga
+ujawnia nadwyżkę, zamiast ją ukrywać.
