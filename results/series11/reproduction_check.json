@@ -1,8 +1,8 @@
 {
  "command": "bash tools/reproduce_series11.sh",
  "exit_code": 0,
- "finished_utc": "2026-12-07T13:02:55+00:00",
- "head": "8d94e9b2bd58fa289d34de1bcbf76f07dda27e0f",
+ "finished_utc": "2026-12-07T13:20:43+00:00",
+ "head": "58365781526c9cd409bdd3044efea998fc66bb31",
  "byte_identical_to_committed": {
   "regression.json": true,
   "coverage.json": true,
