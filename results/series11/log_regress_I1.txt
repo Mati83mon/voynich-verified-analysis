@@ -1,0 +1,16 @@
+[05:02:51] === stage regress
+[05:02:51] regress: 566 stored P4b/P4b-S entries
+[05:09:42] regress: H12 done
+[05:09:50] regress: passes=False (P4b mismatching records 108/598, H12 0, H5 0)
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series11.py", line 746, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series11.py", line 736, in main
+    fns[st](a.workers)
+    ~~~~~~~^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series11.py", line 244, in stage_regress
+    raise RuntimeError("regression failed - see results/series11/regression.json")
+RuntimeError: regression failed - see results/series11/regression.json

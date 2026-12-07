@@ -1,0 +1,4 @@
+[05:13:35] === stage regress
+[05:13:35] regress: 566 stored P4b/P4b-S entries
+[05:13:38] regress: H12 done
+[05:13:38] regress: passes=True (P4b mismatching records 0/598, H12 0, H5 0)

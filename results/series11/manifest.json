@@ -1,0 +1,14 @@
+{
+ "stages": {
+  "regress": {
+   "finished_utc": "2026-12-07T05:13:38+00:00",
+   "runtime_s": 2.4,
+   "head_at_start": "254f01be84924c2d303e672284f9f6e8f4cf80ff"
+  }
+ },
+ "registration_commit": "1fa774045827ee0049153b251e78bbcaa03fadad",
+ "code_commit": "5818d0921e50cc3eb77acf059b0767ea12811ae0",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39"
+}
