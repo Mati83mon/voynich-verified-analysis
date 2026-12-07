@@ -202,3 +202,12 @@ etykietę WYKRYTY z siłą ZWALIDOWANA W BADANYCH KONTROLACH; w przeciwnym razie
 ## Odstępstwa
 
 (dopisywane poniżej)
+
+**D1 (2026-12-07 ok. 14:55 UTC; po etapie `regress`, w trakcie `tune`, przed jakimkolwiek wynikiem walidacji,
+kalibracji i zastosowania).** Uzupełnienie A2 o regułę, której R16 nie zapisała wprost: decyzja resetu (kryterium C) i
+decyzje serii 5 dostają etykietę WYKRYTY tylko wtedy, gdy oprócz siły kalibracji (część D) (a) status przedziałów N w
+rodzinach HOM i HET (`line`) jest ZWALIDOWANE W BADANEJ RODZINIE — dla serii 5 także w rodzinie MASK — oraz (b) kryterium
+C jest skalibrowane (część C). Gdy kryterium jest spełnione, a (a) lub (b) nie, etykieta brzmi KRYTERIUM SPEŁNIONE,
+KALIBRACJA NIEROZSTRZYGNIĘTA; gdy którakolwiek rodzina jest NIEZWALIDOWANE — NIESKALIBROWANY. Etykieta GÓRNA GRANICA
+PONIŻEJ PROGU dostaje dopisek „pokrycie zwalidowane w badanej rodzinie symulacji” tylko przy statusie ZWALIDOWANE rodziny
+RR (H5–H7) albo LL (seria 6) z części E; inaczej „pokrycie niezwalidowane” (CZĘŚCIOWO albo NIEZWALIDOWANE, z nazwą).
