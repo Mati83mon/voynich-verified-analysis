@@ -1,0 +1,2 @@
+[20:55:25] === stage exclusion
+[20:55:30] exclusion: {'RR': 'ZWALIDOWANE W BADANEJ RODZINIE', 'LL': 'CZĘŚCIOWO ZWALIDOWANE'}

@@ -1,0 +1,41 @@
+[20:51:29] === stage exclusion
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series12.py", line 222, in _rr_job
+    return f"RR|{rr}|{sigma}", cached("excl", f"RR|{rr}|{sigma}", run)
+                               ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series12.py", line 76, in cached
+    res = fn()
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series12.py", line 217, in run
+    r = EX.rr_sim(des, rr, sigma)
+  File "/home/claude/work/voynich-verified-analysis/analysis/s12_exclusion.py", line 55, in rr_sim
+    mu_a, mu_b = rr_params(design["rate_B"], rr, sigma)
+                 ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/s12_exclusion.py", line 49, in rr_params
+    raise ValueError("RR scenario needs a rate above 1")
+ValueError: RR scenario needs a rate above 1
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series12.py", line 597, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series12.py", line 587, in main
+    fns[st](a.workers)
+    ~~~~~~~^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series12.py", line 242, in stage_exclusion
+    rr = dict(_pool_map(_rr_job, [(r, s) for r in EX.RR_SCEN for s in EX.SIGMAS], workers))
+              ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series12.py", line 85, in _pool_map
+    return list(pool.imap(fn, jobs, chunksize=1))
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+ValueError: RR scenario needs a rate above 1

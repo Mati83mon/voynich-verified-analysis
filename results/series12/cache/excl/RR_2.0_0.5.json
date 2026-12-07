@@ -1,0 +1,11 @@
+{
+ "label": "RR=2.0, sigma=0.5",
+ "truth": 2.0,
+ "infeasible": true,
+ "status": "NIEWYKONALNY",
+ "reason": "RR x rate_B = 2.0 x 0.6518 >= 1",
+ "design": {
+  "rate_B": 0.6517571884984026,
+  "n_folios": 85
+ }
+}

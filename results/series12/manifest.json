@@ -14,6 +14,11 @@
    "finished_utc": "2026-12-07T20:51:27+00:00",
    "runtime_s": 21242.5,
    "head_at_start": "ed9b9718bc18358dc22a690d697570e84fc053bd"
+  },
+  "exclusion": {
+   "finished_utc": "2026-12-07T20:55:30+00:00",
+   "runtime_s": 5.3,
+   "head_at_start": "08ba67f37f1dffdbd2852e5a3b4cf7b9df5c45c1"
   }
  },
  "registration_commit": "5275bd2cd977b064e40548e4fc2ac5553599fb0a",
