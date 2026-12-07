@@ -126,8 +126,9 @@ def summary(reg: dict, cov: dict, cal: dict, ap: dict, rows: list[dict], concl: 
     for cell, c in cov["cells"].items():
         t = c["truth"]
         for m, r in c["methods"].items():
+            rho_t = "nd. (λ_w = 0)" if "|ZERO|" in cell else f3(t["rho"])
             rows_c.append([cell, f"{c['n_evaluated']}/{c['n']}", f"{f3(t['adj_w'], 4)} / {f3(t['adj_a'], 4)} / "
-                           f"{f3(t['rho'])}", m, f3(r["one_sided_adj_w_lower"]), f3(r.get("one_sided_rho_upper")),
+                           f"{rho_t}", m, f3(r["one_sided_adj_w_lower"]), f3(r.get("one_sided_rho_upper")),
                            f3(r["delta"]["two_sided"]), f3(r["adj_w"]["two_sided"]), f3(r["adj_a"]["two_sided"]),
                            f3(r["rho"]["two_sided"]) if "rho" in r else "—", f3(r["reset_rate"]),
                            f3(r["reset_rate_ratio_free"])])

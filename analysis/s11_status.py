@@ -417,8 +417,12 @@ def series3_rows(ap: dict, cov: dict) -> list[dict]:
                              f"({', '.join(ans['reset_units_M']) or '—'}); po Holmie (B = 20 000): {len(holm_r)}",
                     decision_original="nie utrzymuje się (3 resety; po Holmie przy B = 400: 0)",
                     reclassifications=f"R15: {ans['verdict_0_of_N']}",
-                    calibration=K_worst(ans["validity"]["VMS"]["overall"], ans["validity"]["LAT-DIPL"]["overall"]),
-                    calibration_detail=f"V1 wg M*: {'zaliczone' if ans['validity']['V1_passes'] else 'niezaliczone'}",
+                    calibration=K_worst(ans["validity"]["VMS"]["false_reset_M"], ans["validity"]["LAT-DIPL"]["false_reset_M"]),
+                    calibration_detail=(f"fałszywe „reset” (1000 ziaren, VMS i LAT-DIPL): "
+                                        f"{ans['validity']['VMS']['false_reset_M']} / {ans['validity']['LAT-DIPL']['false_reset_M']}; "
+                                        f"p_Δ pod BANANA na LAT-DIPL: {ans['validity']['LAT-DIPL']['banana_p_delta_0.01']} "
+                                        f"(dlatego klasa P4 w R5.4 = nierozstrzygnięta); V1 wg M*: "
+                                        f"{'zaliczone' if ans['validity']['V1_passes'] else 'niezaliczone'}"),
                     indep_model="nie dotyczy", indep_design="rękopisy: ślepy (seria 2); VMS: TEST znany",
                     label=lab0, conclusion=("Reset nie jest unikatowy dla VMS w badanym zbiorze: " +
                                             ", ".join(ans["reset_units_M"]) + " też go spełniają."
