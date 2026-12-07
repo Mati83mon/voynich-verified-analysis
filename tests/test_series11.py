@@ -302,3 +302,17 @@ def test_compare_ignores_fields_absent_from_stored_view():
     view = {k: a[k] for k in ("evaluated", "adj_w", "delta", "rho", "rho_ci", "reset")}
     assert S.compare_to_stored(a, view, 0.0) == []
     assert S.compare_to_stored(a, dict(view, rho=a["rho"] + 1.0), 0.0) == ["rho"]
+
+
+def test_fast_transform_model_is_bit_identical():
+    tr, te = _h12_corpora()
+    for edge in ("F", "L"):
+        col = h12.collect(tr, edge)
+        base = h12.InteriorModel(col["int_even"])
+        slow = h12.TransformModel(base, edge).fit(col["edge"])
+        fast = H.FastTransformModel(base, edge).fit(col["edge"])
+        assert np.array_equal(slow.probs(col["int_odd"]), fast.probs(col["int_odd"]))
+        assert all(slow._sub_cache[k] == fast._sub_cache[k] for k in slow._sub_cache)
+    words = ["ab", "b", "abc"]
+    base = h12.InteriorModel(["ab", "ba", "abc", "c"])
+    assert np.array_equal(H.batch_base_prob(base, words), np.array([base.prob(w) for w in words]))

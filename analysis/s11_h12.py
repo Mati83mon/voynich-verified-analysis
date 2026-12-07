@@ -73,9 +73,67 @@ def fold_of(groups: list[str], k_folds: int = K_FOLDS) -> tuple[np.ndarray, int]
     return np.array([rank[g] % k for g in groups], dtype=int), k
 
 
+def batch_base_prob(base: h12.InteriorModel, words: list[str]) -> np.ndarray:
+    """P_I(w) for many words with exactly the floating-point operations of InteriorModel.prob / CharBigram.prob
+    (same factors, same left-to-right order, elementwise), so every value is bit-identical (I3)."""
+    q = base.q
+    end = q.idx[h12.END]
+    out = np.empty(len(words))
+    by_len: dict[int, list[int]] = {}
+    for i, w in enumerate(words):
+        if not w:
+            raise ValueError("empty word")
+        by_len.setdefault(len(w), []).append(i)
+    for L, ids in by_len.items():
+        m = np.array([[q.idx[ch] for ch in words[i]] for i in ids], dtype=np.int64)
+        p = q.start[m[:, 0]].copy()
+        for j in range(1, L):
+            p = p * q.trans[m[:, j - 1], m[:, j]]
+        p = p * q.trans[m[:, L - 1], end]
+        cnt = np.array([base.c.get(words[i], 0) for i in ids], dtype=np.float64)
+        out[ids] = (cnt + base.a * p) / (base.N + base.a)
+    return out
+
+
+class FastTransformModel(h12.TransformModel):
+    """TransformModel whose substitution sums sum_h P_I(h + rest) are filled in batches before the per-word loop of
+    _features; the sums are accumulated over the alphabet in the original order, so the cache values (and every result)
+    are bit-identical to the original implementation; only the speed changes (I3)."""
+
+    def _features(self, words):
+        rests = []
+        seen = set()
+        for w in words:
+            rest = w[1:] if self.edge == "F" else w[:-1]
+            if rest not in self._sub_cache and rest not in seen:
+                seen.add(rest)
+                rests.append(rest)
+        if rests:
+            acc = np.zeros(len(rests))
+            first = True
+            for h in self.alphabet:
+                cand = [h + r for r in rests] if self.edge == "F" else [r + h for r in rests]
+                v = batch_base_prob(self.base, cand)
+                acc = v.copy() if first else acc + v
+                first = False
+            for r, x in zip(rests, acc):
+                self._sub_cache[r] = x
+        return super()._features(words)
+
+
+def _shared(base: h12.InteriorModel, edge: str, cache: dict | None) -> h12.TransformModel:
+    """A TransformModel whose substitution-sum cache is shared with other models on the same base and edge. The cached
+    value sum_h P_I(h + rest) is a deterministic function of (base, edge, rest) computed in the same order, so sharing
+    only avoids recomputation (performance, I3); every number is bit-identical."""
+    tm = FastTransformModel(base, edge)
+    if cache is not None:
+        tm._sub_cache = cache
+    return tm
+
+
 def oof_backoff(base: h12.InteriorModel, edge: str, words: list[str], groups: list[str],
-                k_folds: int = K_FOLDS) -> tuple[np.ndarray, dict]:
-    tm = h12.TransformModel(base, edge)
+                k_folds: int = K_FOLDS, cache: dict | None = None) -> tuple[np.ndarray, dict]:
+    tm = _shared(base, edge, cache)
     p0, add, sub, g = tm._features(words)
     kk = len(tm.alphabet)
     fold, k = fold_of(groups, k_folds)
@@ -97,11 +155,12 @@ def run(train: Corpus, test: Corpus, edge: str, n_boot: int = N_BOOT, alphabet: 
     if te_ids["edge"] != te["edge"] or te_ids["group"] != te["group"]:
         raise RuntimeError("collect_ids does not reproduce h12.collect")
     base = h12.InteriorModel(tr["int_even"], alphabet)
-    m0 = h12.TransformModel(base, edge).fit(tr["int_odd"])
-    mtr = h12.TransformModel(base, edge).fit(tr["edge"])
+    shared: dict = {}
+    m0 = _shared(base, edge, shared).fit(tr["int_odd"])
+    mtr = _shared(base, edge, shared).fit(tr["edge"])
     voc = h12.MemoryModel(tr["edge"], m0.probs(tr["edge"]))
     both = h12.MemoryModel(tr["edge"], mtr.probs(tr["edge"]))
-    oof, finfo = oof_backoff(base, edge, tr["edge"], tr["group"], k_folds)
+    oof, finfo = oof_backoff(base, edge, tr["edge"], tr["group"], k_folds, shared)
     both_n = h12.MemoryModel(tr["edge"], oof)
     words = te["edge"]
     p_m0, p_tr = m0.probs(words), mtr.probs(words)
