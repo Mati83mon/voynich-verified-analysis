@@ -1,0 +1,3 @@
+[14:57:25] === stage validate
+[16:08:32] validate: truth done
+[20:51:27] validate: HOM: CZĘŚCIOWO ZWALIDOWANE; HET: NIEZWALIDOWANE; MASK: NIEZWALIDOWANE; criterion C calibrated: False
