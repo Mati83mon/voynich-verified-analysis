@@ -1,0 +1,27 @@
+{
+ "conclusion_number": 2,
+ "conclusion": "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
+ "rule": "R15 §10",
+ "M_star": "N",
+ "interval_status": "SKALIBROWANY",
+ "labels": {
+  "WYKRYTY": 25,
+  "NIEWYKRYTY": 14,
+  "NIESKALIBROWANY": 5,
+  "NIEWYKRYTY + EFEKT ≥ PROGU WYKLUCZONY": 7,
+  "NIE DOTYCZY": 4,
+  "opis": 1,
+  "ZA MAŁO DANYCH": 3,
+  "NIESKALIBROWANY + EFEKT ≥ PROGU WYKLUCZONY": 3,
+  "POZA ZAKRESEM METODY": 5
+ },
+ "rows_detected_with_confirmed_calibration": [
+  "S1-H1a",
+  "S1-H1b",
+  "S1-H12b",
+  "S2-P1-sel",
+  "S2-P5b",
+  "S2-H8b",
+  "S3-P4b-VMS"
+ ]
+}
