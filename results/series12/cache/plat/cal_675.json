@@ -1,0 +1,227 @@
+[
+ {
+  "i": 675,
+  "evaluated": true,
+  "p_delta": 0.3341645885286783,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 676,
+  "evaluated": true,
+  "p_delta": 0.683291770573566,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 677,
+  "evaluated": true,
+  "p_delta": 0.314214463840399,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 678,
+  "evaluated": true,
+  "p_delta": 0.6408977556109726,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 679,
+  "evaluated": true,
+  "p_delta": 0.23940149625935161,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 680,
+  "evaluated": true,
+  "p_delta": 0.7630922693266833,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 681,
+  "evaluated": true,
+  "p_delta": 0.2543640897755611,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 682,
+  "evaluated": true,
+  "p_delta": 0.3915211970074813,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 683,
+  "evaluated": true,
+  "p_delta": 0.16458852867830423,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 684,
+  "evaluated": true,
+  "p_delta": 0.08229426433915212,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 685,
+  "evaluated": true,
+  "p_delta": 0.03740648379052369,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 686,
+  "evaluated": true,
+  "p_delta": 0.02493765586034913,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 687,
+  "evaluated": true,
+  "p_delta": 0.9501246882793017,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 688,
+  "evaluated": true,
+  "p_delta": 0.8154613466334164,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 689,
+  "evaluated": true,
+  "p_delta": 0.830423940149626,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 690,
+  "evaluated": true,
+  "p_delta": 0.9476309226932669,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 691,
+  "evaluated": true,
+  "p_delta": 0.8802992518703242,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 692,
+  "evaluated": true,
+  "p_delta": 0.3765586034912718,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 693,
+  "evaluated": true,
+  "p_delta": 0.8428927680798005,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 694,
+  "evaluated": true,
+  "p_delta": 0.1970074812967581,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 695,
+  "evaluated": true,
+  "p_delta": 0.7605985037406484,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 696,
+  "evaluated": true,
+  "p_delta": 0.5336658354114713,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 697,
+  "evaluated": true,
+  "p_delta": 0.9501246882793017,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 698,
+  "evaluated": true,
+  "p_delta": 0.655860349127182,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ },
+ {
+  "i": 699,
+  "evaluated": true,
+  "p_delta": 0.7082294264339152,
+  "reset_R72_Q": false,
+  "reset_C_Q": false,
+  "reset_R72_N": false,
+  "reset_C_N": false
+ }
+]
