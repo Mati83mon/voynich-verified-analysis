@@ -1,0 +1,2 @@
+[10:20:57] === stage rr
+[10:21:00] rr: CZĘŚCIOWO ZWALIDOWANE

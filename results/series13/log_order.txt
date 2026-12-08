@@ -1,0 +1,2 @@
+[10:19:36] === stage order
+[10:20:56] order: M|S1: z=2.157 p_max=0.9321 power=0.060 NIEROZSTRZYGNIĘTE (moc < 0,5); M|S2: z=2.226 p_max=0.8821 power=0.052 ; T|S1: z=3.280 p_max=0.6294 power=0.081 NIEROZSTRZYGNIĘTE (moc < 0,5); T|S2: z=3.074 p_max=0.7273 power=0.057 
