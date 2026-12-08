@@ -1,0 +1,213 @@
+[10:21:01] === stage calibrate
+[11:24:29] calibrate: S13-BNS done
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:165: RuntimeWarning: Mean of empty slice
+  "train_random_mean": float(np.nanmean(rand_train)),
+/home/claude/work/voynich-verified-analysis/analysis/h11_section_lexicon.py:167: RuntimeWarning: Mean of empty slice
+  "test_random_mean": float(np.nanmean(rand_test)), "test_random_q99": float(np.nanquantile(rand_test, 0.99)),
+/usr/local/lib/python3.13/site-packages/numpy/lib/_nanfunctions_impl.py:1573: RuntimeWarning: All-NaN slice encountered
+  return _nanquantile_unchecked(
+[12:51:56] calibrate: S13-BBAN done
