@@ -1,0 +1,5 @@
+[00:59:09] === stage calibrate
+[00:59:09] calibrate: production NULL-SHUF done
+[00:59:10] calibrate: production BANANA done
+[01:33:15] calibrate: LAT-DIPL production P4b done
+[02:17:13] calibrate: D calibration done

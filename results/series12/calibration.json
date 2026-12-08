@@ -1,0 +1,1264 @@
+{
+ "n_seeds": 1000,
+ "production_VMS": {
+  "NULL-SHUF": {
+   "H1a": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 55,
+      "n": 1000,
+      "rate": 0.055,
+      "cp_lo": 0.041698795079536,
+      "cp_hi": 0.07099151554205749,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 12,
+      "n": 1000,
+      "rate": 0.012,
+      "cp_lo": 0.0062155255595952455,
+      "cp_hi": 0.02086767959103641,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "NIEROZSTRZYGNIĘTA",
+      "strength": "NIEROZSTRZYGNIĘTA"
+     }
+    }
+   },
+   "H1b": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 54,
+      "n": 1000,
+      "rate": 0.054,
+      "cp_lo": 0.0408233511256307,
+      "cp_hi": 0.06987400557706733,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 11,
+      "n": 1000,
+      "rate": 0.011,
+      "cp_lo": 0.0055035941923135875,
+      "cp_hi": 0.019596628222016514,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "H1c": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 37,
+      "n": 1000,
+      "rate": 0.037,
+      "cp_lo": 0.026182708843737343,
+      "cp_hi": 0.05064112305992485,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 6,
+      "n": 1000,
+      "rate": 0.006,
+      "cp_lo": 0.0022049824851513773,
+      "cp_hi": 0.013013423270974496,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P1-sel": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 45,
+      "n": 1000,
+      "rate": 0.045,
+      "cp_lo": 0.03300962543114875,
+      "cp_hi": 0.059752832693407795,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 5,
+      "n": 1000,
+      "rate": 0.005,
+      "cp_lo": 0.0016254195175627604,
+      "cp_hi": 0.011629470559812147,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P2-sel": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 43,
+      "n": 1000,
+      "rate": 0.043,
+      "cp_lo": 0.031291170456092594,
+      "cp_hi": 0.057486257961972334,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 9,
+      "n": 1000,
+      "rate": 0.009,
+      "cp_lo": 0.004123395660342473,
+      "cp_hi": 0.017015783069894586,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P3-first": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 49,
+      "n": 1000,
+      "rate": 0.049,
+      "cp_lo": 0.03646705917204782,
+      "cp_hi": 0.06426605314016964,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 9,
+      "n": 1000,
+      "rate": 0.009,
+      "cp_lo": 0.004123395660342473,
+      "cp_hi": 0.017015783069894586,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P3-last": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 60,
+      "n": 1000,
+      "rate": 0.06,
+      "cp_lo": 0.04609503542248433,
+      "cp_hi": 0.07656049040393477,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 9,
+      "n": 1000,
+      "rate": 0.009,
+      "cp_lo": 0.004123395660342473,
+      "cp_hi": 0.017015783069894586,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P5a-N": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 91,
+      "n": 1000,
+      "rate": 0.091,
+      "cp_lo": 0.0738991299424797,
+      "cp_hi": 0.11055149410186922,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "NIEROZSTRZYGNIĘTA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     },
+     "0.01": {
+      "k": 33,
+      "n": 1000,
+      "rate": 0.033,
+      "cp_lo": 0.02282238334945957,
+      "cp_hi": 0.046033981817023194,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     }
+    }
+   },
+   "P5b-N": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 5,
+      "n": 1000,
+      "rate": 0.005,
+      "cp_lo": 0.0016254195175627604,
+      "cp_hi": 0.011629470559812147,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 1,
+      "n": 1000,
+      "rate": 0.001,
+      "cp_lo": 2.5317487491294065e-05,
+      "cp_hi": 0.005558924279826672,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P5a-CV": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 88,
+      "n": 1000,
+      "rate": 0.088,
+      "cp_lo": 0.07117513428528653,
+      "cp_hi": 0.10729476503500858,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "NIEROZSTRZYGNIĘTA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     },
+     "0.01": {
+      "k": 31,
+      "n": 1000,
+      "rate": 0.031,
+      "cp_lo": 0.021158171970208632,
+      "cp_hi": 0.043715085006238906,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     }
+    }
+   },
+   "P5b-CV": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 3,
+      "n": 1000,
+      "rate": 0.003,
+      "cp_lo": 0.0006190999316495715,
+      "cp_hi": 0.008742023238478303,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 0,
+      "n": 1000,
+      "rate": 0.0,
+      "cp_lo": 0.0,
+      "cp_hi": 0.003682083896865671,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "H8b": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 55,
+      "n": 1000,
+      "rate": 0.055,
+      "cp_lo": 0.041698795079536,
+      "cp_hi": 0.07099151554205749,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 13,
+      "n": 1000,
+      "rate": 0.013,
+      "cp_lo": 0.006939617502851476,
+      "cp_hi": 0.022127803636778486,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "NIEROZSTRZYGNIĘTA",
+      "strength": "NIEROZSTRZYGNIĘTA"
+     }
+    }
+   },
+   "P4b_p_delta": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 52,
+      "n": 1000,
+      "rate": 0.052,
+      "cp_lo": 0.0390765349439805,
+      "cp_hi": 0.06763501405050731,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 14,
+      "n": 1000,
+      "rate": 0.014,
+      "cp_lo": 0.007674501565020782,
+      "cp_hi": 0.023378156010314503,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "NIEROZSTRZYGNIĘTA",
+      "strength": "NIEROZSTRZYGNIĘTA"
+     }
+    }
+   },
+   "P4b_reset_R72_Q": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "P4b_reset_C_Q": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "P4b_reset_R72_N": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "P4b_reset_C_N": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   }
+  },
+  "BANANA": {
+   "H1a": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 51,
+      "n": 1000,
+      "rate": 0.051,
+      "cp_lo": 0.03820523677468616,
+      "cp_hi": 0.06651346159493482,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 8,
+      "n": 1000,
+      "rate": 0.008,
+      "cp_lo": 0.0034599761653293115,
+      "cp_hi": 0.015702049176074682,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "H1b": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 52,
+      "n": 1000,
+      "rate": 0.052,
+      "cp_lo": 0.0390765349439805,
+      "cp_hi": 0.06763501405050731,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 6,
+      "n": 1000,
+      "rate": 0.006,
+      "cp_lo": 0.0022049824851513773,
+      "cp_hi": 0.013013423270974496,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "H1c": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 58,
+      "n": 1000,
+      "rate": 0.058,
+      "cp_lo": 0.0443328602528207,
+      "cp_hi": 0.07433649538235161,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 8,
+      "n": 1000,
+      "rate": 0.008,
+      "cp_lo": 0.0034599761653293115,
+      "cp_hi": 0.015702049176074682,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P1-sel": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 43,
+      "n": 1000,
+      "rate": 0.043,
+      "cp_lo": 0.031291170456092594,
+      "cp_hi": 0.057486257961972334,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 9,
+      "n": 1000,
+      "rate": 0.009,
+      "cp_lo": 0.004123395660342473,
+      "cp_hi": 0.017015783069894586,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P2-sel": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 37,
+      "n": 1000,
+      "rate": 0.037,
+      "cp_lo": 0.026182708843737343,
+      "cp_hi": 0.05064112305992485,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 8,
+      "n": 1000,
+      "rate": 0.008,
+      "cp_lo": 0.0034599761653293115,
+      "cp_hi": 0.015702049176074682,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P3-first": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 52,
+      "n": 1000,
+      "rate": 0.052,
+      "cp_lo": 0.0390765349439805,
+      "cp_hi": 0.06763501405050731,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 11,
+      "n": 1000,
+      "rate": 0.011,
+      "cp_lo": 0.0055035941923135875,
+      "cp_hi": 0.019596628222016514,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P3-last": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 51,
+      "n": 1000,
+      "rate": 0.051,
+      "cp_lo": 0.03820523677468616,
+      "cp_hi": 0.06651346159493482,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 5,
+      "n": 1000,
+      "rate": 0.005,
+      "cp_lo": 0.0016254195175627604,
+      "cp_hi": 0.011629470559812147,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P5a-N": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 1,
+      "n": 1000,
+      "rate": 0.001,
+      "cp_lo": 2.5317487491294065e-05,
+      "cp_hi": 0.005558924279826672,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 0,
+      "n": 1000,
+      "rate": 0.0,
+      "cp_lo": 0.0,
+      "cp_hi": 0.003682083896865671,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P5b-N": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 1,
+      "n": 1000,
+      "rate": 0.001,
+      "cp_lo": 2.5317487491294065e-05,
+      "cp_hi": 0.005558924279826672,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 0,
+      "n": 1000,
+      "rate": 0.0,
+      "cp_lo": 0.0,
+      "cp_hi": 0.003682083896865671,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P5a-CV": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 1,
+      "n": 1000,
+      "rate": 0.001,
+      "cp_lo": 2.5317487491294065e-05,
+      "cp_hi": 0.005558924279826672,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 0,
+      "n": 1000,
+      "rate": 0.0,
+      "cp_lo": 0.0,
+      "cp_hi": 0.003682083896865671,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P5b-CV": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 1,
+      "n": 1000,
+      "rate": 0.001,
+      "cp_lo": 2.5317487491294065e-05,
+      "cp_hi": 0.005558924279826672,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 0,
+      "n": 1000,
+      "rate": 0.0,
+      "cp_lo": 0.0,
+      "cp_hi": 0.003682083896865671,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "H8b": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 3,
+      "n": 1000,
+      "rate": 0.003,
+      "cp_lo": 0.0006190999316495715,
+      "cp_hi": 0.008742023238478303,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 0,
+      "n": 1000,
+      "rate": 0.0,
+      "cp_lo": 0.0,
+      "cp_hi": 0.003682083896865671,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P4b_p_delta": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 55,
+      "n": 1000,
+      "rate": 0.055,
+      "cp_lo": 0.041698795079536,
+      "cp_hi": 0.07099151554205749,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 9,
+      "n": 1000,
+      "rate": 0.009,
+      "cp_lo": 0.004123395660342473,
+      "cp_hi": 0.017015783069894586,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "P4b_reset_R72_Q": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "P4b_reset_C_Q": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "P4b_reset_R72_N": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "P4b_reset_C_N": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   }
+  },
+  "strength_0.01": {
+   "H1a": "NIEROZSTRZYGNIĘTA",
+   "H1b": "ZWALIDOWANA",
+   "H1c": "ZWALIDOWANA",
+   "P1-sel": "ZWALIDOWANA",
+   "P2-sel": "ZWALIDOWANA",
+   "P3-first": "ZWALIDOWANA",
+   "P3-last": "ZWALIDOWANA",
+   "P5a-N": "NIEWYSTARCZAJĄCA",
+   "P5b-N": "ZWALIDOWANA",
+   "P5a-CV": "NIEWYSTARCZAJĄCA",
+   "P5b-CV": "ZWALIDOWANA",
+   "H8b": "NIEROZSTRZYGNIĘTA",
+   "P4b_p_delta": "NIEROZSTRZYGNIĘTA",
+   "P4b_reset_R72_Q": "ZWALIDOWANA",
+   "P4b_reset_C_Q": "ZWALIDOWANA",
+   "P4b_reset_R72_N": "ZWALIDOWANA",
+   "P4b_reset_C_N": "ZWALIDOWANA"
+  }
+ },
+ "production_LAT_P4b": {
+  "cal": {
+   "p_delta": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 56,
+      "n": 1000,
+      "rate": 0.056,
+      "cp_lo": 0.04257554968661718,
+      "cp_hi": 0.07210774628325273,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 11,
+      "n": 1000,
+      "rate": 0.011,
+      "cp_lo": 0.0055035941923135875,
+      "cp_hi": 0.019596628222016514,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "reset_R72_Q": {
+    "k": 1,
+    "n": 1000,
+    "rate": 0.001,
+    "cp_lo": 2.5317487491294065e-05,
+    "cp_hi": 0.005558924279826672,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "reset_R72_N": {
+    "k": 0,
+    "n": 1000,
+    "rate": 0.0,
+    "cp_lo": 0.0,
+    "cp_hi": 0.003682083896865671,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "reset_C_Q": {
+    "k": 1,
+    "n": 1000,
+    "rate": 0.001,
+    "cp_lo": 2.5317487491294065e-05,
+    "cp_hi": 0.005558924279826672,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "reset_C_N": {
+    "k": 1,
+    "n": 1000,
+    "rate": 0.001,
+    "cp_lo": 2.5317487491294065e-05,
+    "cp_hi": 0.005558924279826672,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   }
+  },
+  "banana": {
+   "p_delta": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 212,
+      "n": 1000,
+      "rate": 0.212,
+      "cp_lo": 0.1870452895504133,
+      "cp_hi": 0.23866253286918546,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     },
+     "0.01": {
+      "k": 68,
+      "n": 1000,
+      "rate": 0.068,
+      "cp_lo": 0.05318809976040197,
+      "cp_hi": 0.08541305019143097,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     }
+    }
+   },
+   "reset_R72_Q": {
+    "k": 6,
+    "n": 1000,
+    "rate": 0.006,
+    "cp_lo": 0.0022049824851513773,
+    "cp_hi": 0.013013423270974496,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "reset_R72_N": {
+    "k": 1,
+    "n": 1000,
+    "rate": 0.001,
+    "cp_lo": 2.5317487491294065e-05,
+    "cp_hi": 0.005558924279826672,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "reset_C_Q": {
+    "k": 6,
+    "n": 1000,
+    "rate": 0.006,
+    "cp_lo": 0.0022049824851513773,
+    "cp_hi": 0.013013423270974496,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   },
+   "reset_C_N": {
+    "k": 2,
+    "n": 1000,
+    "rate": 0.002,
+    "cp_lo": 0.00024230111687723198,
+    "cp_hi": 0.007205838911457497,
+    "alpha": 0.01,
+    "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+    "tolerance_axis": "SPEŁNIONA",
+    "strength": "ZWALIDOWANA"
+   }
+  }
+ },
+ "D_calibration": {
+  "HEB|F": {
+   "p_boot": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 227,
+      "n": 1000,
+      "rate": 0.227,
+      "cp_lo": 0.20137189948541714,
+      "cp_hi": 0.2542459950218285,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     },
+     "0.01": {
+      "k": 107,
+      "n": 1000,
+      "rate": 0.107,
+      "cp_lo": 0.08852043664251635,
+      "cp_hi": 0.12782864411706796,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     }
+    }
+   },
+   "p_rand": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 211,
+      "n": 1000,
+      "rate": 0.211,
+      "cp_lo": 0.1860919540107737,
+      "cp_hi": 0.23762187223559636,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     },
+     "0.01": {
+      "k": 98,
+      "n": 1000,
+      "rate": 0.098,
+      "cp_lo": 0.08027750545100507,
+      "cp_hi": 0.11812845443123607,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     }
+    }
+   }
+  },
+  "HEB|L": {
+   "p_boot": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 81,
+      "n": 1000,
+      "rate": 0.081,
+      "cp_lo": 0.06484353970849499,
+      "cp_hi": 0.09967169896848727,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "OGRANICZONA"
+     },
+     "0.01": {
+      "k": 34,
+      "n": 1000,
+      "rate": 0.034,
+      "cp_lo": 0.02365864810759675,
+      "cp_hi": 0.04718943861570743,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "PRZEKROCZONA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     }
+    }
+   },
+   "p_rand": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 78,
+      "n": 1000,
+      "rate": 0.078,
+      "cp_lo": 0.062141213132714056,
+      "cp_hi": 0.09639363340258299,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "OGRANICZONA"
+     },
+     "0.01": {
+      "k": 26,
+      "n": 1000,
+      "rate": 0.026,
+      "cp_lo": 0.017052786345629428,
+      "cp_hi": 0.037865122478921445,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+      "tolerance_axis": "NIEROZSTRZYGNIĘTA",
+      "strength": "NIEWYSTARCZAJĄCA"
+     }
+    }
+   }
+  },
+  "ARA|F": {
+   "p_boot": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 28,
+      "n": 1000,
+      "rate": 0.028,
+      "cp_lo": 0.018684686195537568,
+      "cp_hi": 0.04021488737384331,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 4,
+      "n": 1000,
+      "rate": 0.004,
+      "cp_lo": 0.0010909079877259717,
+      "cp_hi": 0.010209664683929871,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "p_rand": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 26,
+      "n": 1000,
+      "rate": 0.026,
+      "cp_lo": 0.017052786345629428,
+      "cp_hi": 0.037865122478921445,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 5,
+      "n": 1000,
+      "rate": 0.005,
+      "cp_lo": 0.0016254195175627604,
+      "cp_hi": 0.011629470559812147,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   }
+  },
+  "ARA|L": {
+   "p_boot": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 23,
+      "n": 1000,
+      "rate": 0.023,
+      "cp_lo": 0.01463458232517676,
+      "cp_hi": 0.03431233761285437,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 6,
+      "n": 1000,
+      "rate": 0.006,
+      "cp_lo": 0.0022049824851513773,
+      "cp_hi": 0.013013423270974496,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   },
+   "p_rand": {
+    "n_requested": 1000,
+    "n_with_p": 1000,
+    "n_undefined": 0,
+    "levels": {
+     "0.05": {
+      "k": 21,
+      "n": 1000,
+      "rate": 0.021,
+      "cp_lo": 0.013045192290387685,
+      "cp_hi": 0.0319223351804155,
+      "alpha": 0.05,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     },
+     "0.01": {
+      "k": 5,
+      "n": 1000,
+      "rate": 0.005,
+      "cp_lo": 0.0016254195175627604,
+      "cp_hi": 0.011629470559812147,
+      "alpha": 0.01,
+      "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+      "tolerance_axis": "SPEŁNIONA",
+      "strength": "ZWALIDOWANA"
+     }
+    }
+   }
+  }
+ }
+}
