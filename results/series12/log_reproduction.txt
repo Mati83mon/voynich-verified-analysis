@@ -1,0 +1,22 @@
+OK: 27 files match their SHA-256
+[02:23:34] === stage regress
+[02:23:34] regress: passes=True
+[02:23:34] === stage tune
+[02:23:35] tune: HOM|R45 lambda_a=0.6328 rho=0.442, HOM|R50 lambda_a=0.6797 rho=0.496, HOM|R55 lambda_a=0.7090 rho=0.549, HOM|R65 lambda_a=0.7793 rho=0.653, HOM|R80 lambda_a=0.8672 rho=0.803, HET|R50 lambda_a=0.8438 rho=0.500, HET|R80 lambda_a=1.1016 rho=0.812
+[02:23:35] === stage validate
+[02:23:35] validate: truth done
+[02:23:37] validate: HOM: CZĘŚCIOWO ZWALIDOWANE; HET: NIEZWALIDOWANE; MASK: NIEZWALIDOWANE; criterion C calibrated: False
+[02:23:37] === stage exclusion
+[02:23:37] exclusion: {'RR': 'ZWALIDOWANE W BADANEJ RODZINIE', 'LL': 'CZĘŚCIOWO ZWALIDOWANE'}
+[02:23:37] === stage calibrate
+[02:23:37] calibrate: production NULL-SHUF done
+[02:23:37] calibrate: production BANANA done
+[02:23:37] calibrate: LAT-DIPL production P4b done
+[02:23:37] calibrate: D calibration done
+[02:23:37] === stage apply
+[02:23:40] apply: reset criterion C done
+[02:23:40] apply: series 5 done
+[02:23:40] apply: H12-CV done
+[02:23:40] apply: done
+[02:23:40] === stage report
+EXIT 0

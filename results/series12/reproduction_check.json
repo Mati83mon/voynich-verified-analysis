@@ -1,0 +1,22 @@
+{
+ "command": "bash tools/reproduce_series12.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-08T02:25:41+00:00",
+ "head": "be1fc1258fe49f0874401aa5c1d76e2118b5d6c3",
+ "byte_identical_to_committed": {
+  "regression.json": true,
+  "tune.json": true,
+  "validate.json": true,
+  "exclusion.json": true,
+  "calibration.json": true,
+  "apply.json": true,
+  "STATUS_TABLE_S12.json": true,
+  "STATUS_TABLE_S12.md": true,
+  "decisions.json": true
+ },
+ "changed": [
+  "results/series12/manifest.json (stage times)",
+  "results/series12/SUMMARY_S12.md (stage times in the header only)"
+ ],
+ "note": "all stages served from results/series12/cache; regress recomputed from series-11 cache"
+}
