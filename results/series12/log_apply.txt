@@ -1,0 +1,5 @@
+[02:17:51] === stage apply
+[02:17:55] apply: reset criterion C done
+[02:18:54] apply: series 5 done
+[02:20:02] apply: H12-CV done
+[02:20:02] apply: done
