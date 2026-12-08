@@ -90,3 +90,17 @@ def test_gate_registration_precedes_code():
     from analysis import run_series13 as R13
     g = R13.check_gate()
     assert g["registration_commit"] != g["code_commit"]
+
+
+def test_place_respects_gaps_and_is_uniform_over_orders():
+    rng = np.random.default_rng(5)
+    seen = set()
+    for _ in range(300):
+        st = O.place([10, 20, 30], 100, 15, rng)
+        iv = sorted((s, s + z) for s, z in zip(st, [10, 20, 30]))
+        assert iv[0][0] >= 0 and iv[-1][1] <= 100
+        assert all(iv[i + 1][0] - iv[i][1] >= 15 for i in range(2))
+        seen.add(tuple(np.argsort(st)))
+    assert len(seen) == 6
+    with pytest.raises(ValueError):
+        O.place([50, 50], 100, 1, rng)

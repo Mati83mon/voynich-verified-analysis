@@ -227,13 +227,27 @@ class Stream:
         return out
 
     def disjoint(self, rng) -> list[list[list[str]]]:
-        k, gap = len(self.lengths), max(self.block_sizes)
-        for _ in range(10_000):
-            starts = [int(rng.integers(0, len(self.words) - self.block_sizes[j] + 1)) for j in range(k)]
-            iv = sorted((s, s + self.block_sizes[j]) for j, s in enumerate(starts))
-            if all(iv[m + 1][0] - iv[m][1] >= gap for m in range(k - 1)):
-                return [self.block(j, s) for j, s in enumerate(starts)]
-        raise RuntimeError(f"{self.code}: no disjoint placement found in 10 000 draws")
+        starts = place(self.block_sizes, len(self.words), max(self.block_sizes), rng)
+        return [self.block(j, st) for j, st in enumerate(starts)]
+
+
+def place(sizes: list[int], total: int, gap: int, rng) -> list[int]:
+    """Uniform random placement of labelled blocks of the given sizes in [0, total) with at least `gap` units between
+    consecutive blocks (stars and bars over the free space, random order of the blocks). Same distribution as drawing
+    every start uniformly and rejecting overlapping or too-close placements."""
+    k = len(sizes)
+    slack = total - sum(sizes) - (k - 1) * gap
+    if slack < 0:
+        raise ValueError("blocks do not fit with the required gaps")
+    bars = sorted(int(x) for x in rng.choice(slack + k, size=k, replace=False))
+    parts = [bars[0]] + [bars[i] - bars[i - 1] - 1 for i in range(1, k)] + [slack + k - 1 - bars[-1]]
+    order = [int(x) for x in rng.permutation(k)]
+    starts = [0] * k
+    pos = parts[0]
+    for idx, j in enumerate(order):
+        starts[j] = pos
+        pos += sizes[j] + parts[idx + 1] + (gap if idx < k - 1 else 0)
+    return starts
 
 
 class Manuscript:
@@ -270,13 +284,8 @@ def deu_continuous(m: Manuscript, k: int, rng) -> list[list[list[str]]]:
 
 
 def deu_disjoint(m: Manuscript, k: int, rng) -> list[list[list[str]]]:
-    n = len(m.pages)
-    for _ in range(10_000):
-        starts = sorted(int(rng.integers(0, n - 4 + 1)) for _ in range(k))
-        if all(starts[j + 1] - starts[j] >= 8 for j in range(k - 1)):
-            order = rng.permutation(k)
-            return [m.block(starts[j]) for j in order]
-    raise RuntimeError(f"{m.ms}: no disjoint placement found")
+    starts = place([4] * k, len(m.pages), 4, rng)
+    return [m.block(st) for st in starts]
 
 
 def deu_different(mss: list[Manuscript], k: int, rng) -> list[list[list[str]]]:
