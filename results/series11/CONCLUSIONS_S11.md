@@ -1,5 +1,12 @@
 # Seria 11 (rejestracja R15, `R15_SERIES11.md`) — wnioski
 
+> **Dopisek po serii 12 (2026-12-08):** część stwierdzeń tego dokumentu zmieniła status. Przedział N nie przeszedł
+> niezależnej walidacji przy heterogeniczności folio, a kryterium resetu C jest nieskalibrowane, więc **reset VMS ma teraz
+> etykietę NIESKALIBROWANY**. H1a i H8b mają siłę „nierozstrzygnięta”, a „POTWIERDZONA” zastąpiono siłą wnioskowania na
+> dwóch osiach. Obowiązuje [`results/series12/STATUS_TABLE_S12.md`](../../results/series12/STATUS_TABLE_S12.md) i
+> [`results/series12/CONCLUSIONS_S12.md`](../../results/series12/CONCLUSIONS_S12.md). Sformułowanie „zależność zeruje
+> się” jest wycofane; H12 serii 11 to „krzyżowo dopasowany backoff do wyboru b′ (LOO tokenowe w części pamięciowej)”.
+
 Seria 11 to korekta metodologiczna po zewnętrznym przeglądzie (Perplexity, 2026-12-07; tekst:
 [`docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md`](../../docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md); odpowiedź punkt po
 punkcie: [`docs/s11_review/REVIEW_RESPONSE.md`](../../docs/s11_review/REVIEW_RESPONSE.md)). Nie zawiera próby odczytu.

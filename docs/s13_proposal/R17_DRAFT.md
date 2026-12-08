@@ -7,8 +7,9 @@ zapisaniu mapy kart, bifoliów i kolejności singulionowej jako pliku danych. Ko
 ## 0. Co wiem przed rejestracją (ujawnienie)
 
 - Zamrożony podział TRAIN/TEST (`data/split/folio_split.json`, ziarno 1912) ma jednostkę „strona folio” (f67v1+f67v2 →
-  f67v), losowaną w warstwach (sekcja, język Currier). Policzone 2026-12-07 w trakcie serii 12 (jedno zapytanie, bez
-  testów): **46 z 99 kart** ma recto w jednej części, a verso w drugiej. Liczba kart rozdzielonych między części przy
+  f67v), losowaną w warstwach (sekcja, język Currier). Policzone w trakcie serii 12 (zapytanie 7 XII; utrwalone po
+  raporcie: `tools/leaf_split_leakage.py` → `results/series12/exploratory/leaf_split_leakage.json`): **46 z 99 kart** ma
+  recto w jednej części, a verso w drugiej (29 kart tylko w TRAIN, 24 tylko w TEST). Liczba kart rozdzielonych między części przy
   podziale po bifoliach nie jest znana (brak mapy składek w repo).
 - Wyniki serii 1–12 na TEST są znane. Seria 13 nie jest więc ślepa wobec VMS. Może co najwyżej sprawdzić, czy wnioski
   przetrwają zmianę jednostki podziału.
