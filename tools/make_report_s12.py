@@ -158,7 +158,7 @@ def summary(reg, tune, val, exc, cal, ap, rows, stats, concl, rows11) -> str:
     s.append("# SUMMARY_S12 — seria 12: domknięcie warstwy wnioskowania po drugim przeglądzie (generowane przez "
              "`tools/make_report_s12.py`)\n")
     s.append(f"Rejestracja `R16_SERIES12.md` (commit {man['registration_commit'][:7]}) → kod (commit "
-             f"{man['code_commit'][:7]}). Etapy: " + ", ".join(f"{k} {v['finished_utc']}" for k, v in man["stages"].items())
+             f"{man['code_commit'][:7]}). Etapy: " + ", ".join(f"{k} {v['finished_utc']}" for k, v in man["stages"].items() if k != "report")
              + ".\n")
     s.append(f"**Wniosek końcowy projektu po serii 12 (R16 §12): {concl}** — " +
              ("co najmniej jeden efekt strukturalny VMS ma etykietę WYKRYTY z siłą ZWALIDOWANA W BADANYCH KONTROLACH: "
