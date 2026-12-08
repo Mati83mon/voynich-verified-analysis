@@ -6,5 +6,7 @@
 | `NEGATIVE_RESULTS_S8.md` | wyniki negatywne serii 8: dekoder szyfru rozwlekłego bez dopasowania na VMS, VMS poza obszarem kalibracji, DEU i HEB niezaliczone, H-K1 odrzucona, H-K2 0/20, prognozy chybione |
 | `IMPLEMENTATION_ERRORS_S8.md` | zdarzenia i błędy serii 8 (I1: przerwanie przez limit sesji i wznowienie z cache; I2: wolne przeszukiwanie H-K2 → D9; I3–I6) |
 | `IMPLEMENTATION_ERRORS_S7.md` | błędy implementacji serii 7 (E1: normalizacja Unicode tytułów Wellcome; E2: HEAD w manifeście) — kiedy wykryte i czy wpłynęły na liczby |
+| `NEGATIVE_RESULTS_S12.md` | wyniki negatywne serii 12 (NS12-1…9): N niezwalidowane w HET/MASK, kryterium C nieskalibrowane, reset VMS nieskalibrowany i nieunikatowy, H1a/H8b nierozstrzygnięte przy budżecie produkcyjnym, P5a i kontrast D (HEB) nieskalibrowane, przewidywania 4/7 chybione |
+| `IMPLEMENTATION_ERRORS_S12.md` | błędy serii 12: I1 scenariusz RR = 2,0 niewykonalny (D2), I2 restarty kontenera, I3 błędy generatora raportu przed commitem, I4 podział TRAIN/TEST rozdziela strony 46 z 99 kart |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.

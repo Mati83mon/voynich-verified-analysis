@@ -1,5 +1,12 @@
 # Odpowiedź na przegląd metodologii (Perplexity, 2026-12-07) — co sprawdzono, co poprawiono
 
+> **Dopisek po serii 12 (2026-12-08):** część stwierdzeń tego dokumentu zmieniła status. Przedział N nie przeszedł
+> niezależnej walidacji przy heterogeniczności folio, a kryterium resetu C jest nieskalibrowane, więc **reset VMS ma teraz
+> etykietę NIESKALIBROWANY**. H1a i H8b mają siłę „nierozstrzygnięta”, a „POTWIERDZONA” zastąpiono siłą wnioskowania na
+> dwóch osiach. Obowiązuje [`results/series12/STATUS_TABLE_S12.md`](../../results/series12/STATUS_TABLE_S12.md) i
+> [`results/series12/CONCLUSIONS_S12.md`](../../results/series12/CONCLUSIONS_S12.md). Sformułowanie „zależność zeruje
+> się” jest wycofane; H12 serii 11 to „krzyżowo dopasowany backoff do wyboru b′ (LOO tokenowe w części pamięciowej)”.
+
 Przegląd: [`PERPLEXITY_REVIEW_2026-12-07.md`](PERPLEXITY_REVIEW_2026-12-07.md) (repozytorium na `24e020a`).
 Poprawki wykonano jako **seria 11** z rejestracją [`R15_SERIES11.md`](../../R15_SERIES11.md) zacommitowaną przed kodem
 (bramka w git, jak w seriach 8–10). Pierwotne decyzje serii 1–10 zostały w zapisie; obok dopisano reklasyfikację „wg R15”.

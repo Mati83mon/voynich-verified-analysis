@@ -7,7 +7,26 @@ zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Nastę
 **Wszystkie kroki badania po kolei (audyt → seria 11):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-07, po serii 11)
+## Status (2026-12-08, po serii 12)
+
+**Seria 12 — domknięcie warstwy wnioskowania po drugim przeglądzie** (rejestracja `R16_SERIES12.md` przed kodem; przegląd
+[`docs/s12_review/PERPLEXITY_REVIEW2_2026-12-07.md`](docs/s12_review/PERPLEXITY_REVIEW2_2026-12-07.md), odpowiedź
+[`docs/s12_review/REVIEW_RESPONSE.md`](docs/s12_review/REVIEW_RESPONSE.md)). **Aktualny status każdego wyniku:**
+[`results/series12/STATUS_TABLE_S12.md`](results/series12/STATUS_TABLE_S12.md) (zastępuje tabelę serii 11); wnioski
+[`results/series12/CONCLUSIONS_S12.md`](results/series12/CONCLUSIONS_S12.md). Najważniejsze zmiany:
+
+- metoda przedziału N dla P4b **nie przeszła niezależnej walidacji** przy heterogeniczności folio. Kryterium resetu C też
+  nie jest skalibrowane. Dlatego **„reset” na granicy wiersza w VMS ma teraz etykietę NIESKALIBROWANY**;
+- przy budżecie produkcyjnym H1a i H8b mają siłę „nierozstrzygnięta”. H1c, H3/P3 i P2-sel mają siłę „zwalidowana w
+  badanych kontrolach”;
+- kontrast D serii 6 jest nieskalibrowany dla hebrajskiego.
+
+Wniosek końcowy nadal brzmi **2** („metoda wykrywa strukturę/statystykę, ale nie daje odczytu”). Opiera się wyłącznie na
+**7 różnych analizach efektów krawędzi i pozycji w wierszu** (H1b, H1c, P1-sel, P2-sel, P3-first, P3-last, P5b = H12b).
+Nowe ograniczenie: podział TRAIN/TEST rozdziela recto i verso 46 z 99 kart (`negative_results/IMPLEMENTATION_ERRORS_S12.md`,
+I4). Projekt sprawdzenia: [`docs/s13_proposal/R17_DRAFT.md`](docs/s13_proposal/R17_DRAFT.md).
+
+### Status po serii 11 (2026-12-07; zapis historyczny — obowiązuje tabela serii 12)
 
 **Seria 11 — korekta metodologiczna po zewnętrznym przeglądzie** (rejestracja `R15_SERIES11.md` przed kodem): przegląd
 [`docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md`](docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md), odpowiedź punkt po
@@ -311,6 +330,29 @@ Rejestracja `1fa7740` (z tekstem przeglądu) przed kodem `5818d09` (bramka w git
 Otwarte: kalibracja pełnych potoków solverów i generatorów (serie 7–10, z wyborem konfiguracji), test równoważności dla
 mechanizmów serii 4–5, walidacja H0 przez człowieka.
 
+## Seria 12 (2026-12-07/08): domknięcie warstwy wnioskowania po drugim przeglądzie (rejestracja R16, plik `R16_SERIES12.md`)
+
+Rejestracja `5275bd2` (z tekstem przeglądu) przed kodem `bce4f4e`; odstępstwa D1 (przed wynikami walidacji) i D2 (przed
+wynikami `exclusion`). Liczby: [`results/series12/SUMMARY_S12.md`](results/series12/SUMMARY_S12.md); status:
+[`results/series12/STATUS_TABLE_S12.md`](results/series12/STATUS_TABLE_S12.md); wnioski:
+[`results/series12/CONCLUSIONS_S12.md`](results/series12/CONCLUSIONS_S12.md); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S12.md`](negative_results/NEGATIVE_RESULTS_S12.md). Nie zawiera próby odczytu.
+
+| część | co zrobiono | wynik |
+|---|---|---|
+| A — etykiety | dwie osie kalibracji (nadwyżka nad α; tolerancja 2α) → siła wnioskowania; kolumny „kryterium” i „siła”; liczba różnych analiz | 19 wierszy WYKRYTY (z dopiskami) = 16 analiz; z siłą ZWALIDOWANA 10 = **7 analiz** |
+| B — walidacja N | N zamrożone; nowe ziarna; 42 komórki × 1000; generatory HOM, HET (efekt folio), MASK (zwroty) | HOM częściowo; **HET i MASK niezwalidowane** (pokrycie górnej granicy C 0,85–0,91) |
+| C — kryterium C | C = adj_a − 0,5·adj_w, górna granica < 0; scenariusze graniczne ρ 0,45–0,80 | HOM w normie; **HET: 10,9–14,2% fałszywych resetów przy ρ ≈ 0,49** → nieskalibrowane; reset VMS → **NIESKALIBROWANY** |
+| D — budżet produkcyjny | 1000 NULL-SHUF + 1000 BANANA z n jak w wyniku VMS | H1c, H3/P3, P2-sel → zwalidowana; **H1a, H8b → nierozstrzygnięta**; P5a nadal nieskalibrowany |
+| E — pokrycie górnych granic | RR (H5–H7) i ΔLL (seria 6) na znanych efektach | RR **zwalidowane** (fałszywe wykluczenie 3,0% i 3,6%); ΔLL częściowo; RR = 2,0 niewykonalne (D2) |
+| F — seria 5 | kontrola NC-M dopasowana do długości, pozycji, glifu | swoistość 3/3, ale duży niedobór par; wiersze „osłabia” → nieskalibrowane |
+| G — H12 | pełne blokowe CV wszystkich komponentów | b, b′, ΔLL VMS bez zmian; P5a nieskalibrowany, P5b zwalidowany |
+| H — seria 6 | p randomizacyjne kontrastu D + kalibracja 1000 ziaren | ARA zwalidowany (niewykryty), **HEB nieskalibrowany** |
+
+Przewidywania R16 §10: trafione 3 z 7. Otwarte: kalibracja solverów 7–9, reguła 13/16 z selekcją, łączny profil miar,
+walidacja H0 przez ludzi, testy równoważności, metoda przedziału P4b odporna na heterogeniczność folio, podział po kartach
+(seria 13 — projekt).
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -324,6 +366,10 @@ mechanizmów serii 4–5, walidacja H0 przez człowieka.
   nie niezależne potwierdzenia (kolumny niezależności w `results/series11/STATUS_TABLE.md`).
 - Odczyt skanów (H0) wykonał model językowy znający hipotezę; wycinki są w `results/scan_check/` do weryfikacji.
 - Jeden losowy podział foliów (ziarno 1912); H11 miesza sekcję z ręką pisarską tam, gdzie się pokrywają.
+- Jednostką podziału jest strona, nie karta: recto i verso 46 z 99 kart leżą w różnych częściach (seria 12, I4), więc
+  „TRAIN → TEST” dla modeli i wyborów uczonych na TRAIN nie jest niezależne na poziomie karty, ręki ani tematu.
+- Przedział N dla P4b nie przeszedł walidacji przy heterogeniczności folio (seria 12, NS12-1); wszystkie decyzje „reset”
+  są nieskalibrowane.
 - Seria 7: TEST VMS był wcześniej używany do ewaluacji (nie do dopasowania); progi ARI a priori; K HMM na górnej granicy
   siatki; generatory D6 i D7 obciążone wadami implementacji; najważniejsze zielniki referencyjne niedostępne z tej sesji
   (pełna lista: `results/negative_findings.md`, N38; szczegóły: `negative_results/NEGATIVE_RESULTS_S7.md`).
@@ -397,6 +443,10 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `1fa7740` 04:54 UTC 7.12 | **seria 11:** rejestracja R15 + tekst przeglądu zewnętrznego — przed kodem i obliczeniami |
 | `5818d09` → `8e3789c` → `2ab9f25` | kod + D1 → regresja (po I1) → symulacja pokrycia (M* = N) |
 | `87cb791` → następne | kalibracja 1000 ziaren (I2, I3) → zastosowanie (I4) → raport → odtworzenie → dokumentacja |
+| `5275bd2` 14:43 UTC 7.12 | **seria 12:** rejestracja R16 + tekst drugiego przeglądu — przed kodem i obliczeniami |
+| `bce4f4e` → `fedbbbb` → `ed9b971` → `eaddf70` | kod → D1 (przed walidacją) → regresja + strojenie → walidacja N (42 × 1000) |
+| `e7d4283` → `08ba67f` → `a1d45fa` → `7f98ed1` → `3b83bde` | D2 (RR = 2,0 niewykonalne; I1) → poprawka → pokrycie RR/ΔLL → kalibracja produkcyjna → zastosowanie |
+| `083480c` → następne | kod raportu → raport → odtworzenie (bajtowo identyczne) → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -529,6 +579,8 @@ bash tools/reproduce_series9.sh              # audit (z cache: sekundy; od zera 
 bash tools/reproduce_series10.sh             # calibrate (od zera ok. 50 min na 2 rdzeniach; z cache sekundy) → vms → report
 # seria 11 — jedno polecenie (bramka: R15_SERIES11.md przed kodem w git; etap apply wymaga zacommitowanych coverage i calibration)
 bash tools/reproduce_series11.sh             # regress → coverage → calibrate → apply → report (z cache ok. 1 min; od zera ok. 8 h)
+# seria 12 — jedno polecenie (bramka: R16_SERIES12.md przed kodem w git; validate wymaga zacommitowanego tune, apply — tune, validate, exclusion, calibration)
+bash tools/reproduce_series12.sh             # regress → tune → validate → exclusion → calibrate → apply → report (z cache minuty; od zera ok. 12 h)
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

@@ -1,5 +1,12 @@
 # Seria 11 — wyniki negatywne (NS11-1…NS11-8)
 
+> **Dopisek po serii 12 (2026-12-08):** część stwierdzeń tego dokumentu zmieniła status. Przedział N nie przeszedł
+> niezależnej walidacji przy heterogeniczności folio, a kryterium resetu C jest nieskalibrowane, więc **reset VMS ma teraz
+> etykietę NIESKALIBROWANY**. H1a i H8b mają siłę „nierozstrzygnięta”, a „POTWIERDZONA” zastąpiono siłą wnioskowania na
+> dwóch osiach. Obowiązuje [`results/series12/STATUS_TABLE_S12.md`](../results/series12/STATUS_TABLE_S12.md) i
+> [`results/series12/CONCLUSIONS_S12.md`](../results/series12/CONCLUSIONS_S12.md). Sformułowanie „zależność zeruje
+> się” jest wycofane; H12 serii 11 to „krzyżowo dopasowany backoff do wyboru b′ (LOO tokenowe w części pamięciowej)”.
+
 Liczby z `results/series11/*.json`; omówienie: `results/series11/CONCLUSIONS_S11.md`.
 
 - **NS11-1 — przedział P4b z serii 3–5 (metoda Q) nie ma deklarowanego pokrycia.** Najmniejsze jednostronne pokrycie

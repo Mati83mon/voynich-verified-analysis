@@ -163,17 +163,39 @@ progu. Etykiety serii 4–6 rozdzielone (NIE DOTYCZY / NIE POTWIERDZONO / NIESKA
 **Pliki:** `results/series11/` (`CONCLUSIONS_S11.md`, `SUMMARY_S11.md`, `STATUS_TABLE.md`, `TERMINOLOGY_ERRATA.md`),
 `docs/s11_review/REVIEW_RESPONSE.md`, `negative_results/IMPLEMENTATION_ERRORS_S11.md`.
 
-## Co wiadomo po 11 krokach
+## Krok 12 — seria 12 (7–8 XII): domknięcie warstwy wnioskowania po drugim przeglądzie (R16, `R16_SERIES12.md`)
 
-- **Realne, z kalibracją potwierdzoną na 1000 ziarnach przy α = 0,01 (seria 11):** `y` na początku wiersza (H1a),
-  końcowe `m` na końcu wiersza (H1b), zmiana glifu na końcu wiersza (H12b/P5b), znacznik końca wiersza `g` (P1-sel),
-  przewaga modelu z pozycją (H8b), zerowanie na granicy wiersza nadwyżki zależności glifów nad tasowaniem (P4b).
-- **Realne, kalibracja przy α = 0,01 nierozstrzygnięta (odsetek alarmów 1,2–1,5%):** galgant na początku akapitu (H1c),
-  zależność glifu od pozycji (H3/P3), znacznik początku akapitu (P2-sel). Diagnostycznie: słownictwo zależne od sekcji
-  (H11, nie znaczenie), klasy słów i wpływ ręki (HMM).
-- **Nieskalibrowane (kontrola liberalna):** H4/P4 (miara R) i H12a/P5a.
-- **Nieunikalne:** reset na granicy wiersza wg kryterium P4b (3 z 96 rękopisów; kryterium oznacza „poniżej połowy
-  zależności w wierszu”); względem marginesów brak zależności przez granicę mają VMS i Algorismus, nie rejestry.
+**Pytanie:** czy wyniki serii 11 wytrzymują niezależną walidację metody przedziału, kryterium resetu bez ilorazu,
+kalibrację z budżetem produkcyjnym i sprawdzenie pokrycia przedziałów używanych do „wykluczeń”?
+**Kolejność w git:** R16 + tekst drugiego przeglądu `5275bd2` → kod `bce4f4e` → D1 `fedbbbb` (przed walidacją) →
+regresja + strojenie `ed9b971` → walidacja N (42 komórki × 1000; `eaddf70`) → D2 `e7d4283` (RR = 2,0 niewykonalne; I1) →
+pokrycie RR/ΔLL `a1d45fa` → kalibracja produkcyjna `7f98ed1` → zastosowanie `3b83bde` → raport → pełne odtworzenie
+(bajtowo identyczne) → 246 testów (245 zaliczonych, 1 pominięty bez `transformers`).
+**Wynik:** zamrożona metoda N jest tylko częściowo zwalidowana w tekście jednorodnym, a **niezwalidowana** przy
+heterogeniczności folio (HET, MASK). Kryterium C jest nieskalibrowane (10,9–14,2% fałszywych resetów przy ρ ≈ 0,49).
+Dlatego **reset VMS ma etykietę NIESKALIBROWANY**. Kryterium C spełniają też F002 i F281. Przy budżecie produkcyjnym H1a i
+H8b mają siłę „nierozstrzygnięta”, a H1c, H3/P3 i P2-sel — „zwalidowana”. P5a nadal nieskalibrowany po pełnym blokowym
+CV. Pokrycie górnych granic RR jest zwalidowane, ΔLL częściowo. Kontrast D: arabski skalibrowany (niewykryty), hebrajski
+nieskalibrowany. Przewidywania: 3 z 7 trafione. Po etapie `report`, eksploracyjnie: podział TRAIN/TEST rozdziela recto i
+verso 46 z 99 kart (I4).
+**Wniosek (R16 §12):** 2 — oparty na 7 różnych analizach efektów krawędzi i pozycji w wierszu; reset z niego wypada.
+**Pliki:** `results/series12/` (`CONCLUSIONS_S12.md`, `SUMMARY_S12.md`, `STATUS_TABLE_S12.md`),
+`docs/s12_review/REVIEW_RESPONSE.md`, `negative_results/NEGATIVE_RESULTS_S12.md`,
+`negative_results/IMPLEMENTATION_ERRORS_S12.md`, projekt serii 13: `docs/s13_proposal/R17_DRAFT.md`.
+
+## Co wiadomo po 12 krokach
+
+- **Realne, kalibracja zwalidowana w badanych kontrolach (budżet produkcyjny, 1000 + 1000 ziaren, α = 0,01; seria 12)
+  — 7 różnych analiz:** końcowe `m` na końcu wiersza (H1b), galgant na początku akapitu (H1c), znacznik końca wiersza
+  `g` (P1-sel), znacznik początku akapitu (P2-sel), zależność glifu od pozycji na początku i na końcu wiersza (H3/P3),
+  zmiana glifu na końcu wiersza (H12b/P5b).
+- **Kryterium spełnione, kalibracja nierozstrzygnięta:** `y` na początku wiersza (H1a), przewaga modelu z pozycją (H8b).
+  Diagnostycznie: słownictwo zależne od sekcji (H11, nie znaczenie), klasy słów i wpływ ręki (HMM).
+- **Nieskalibrowane:** reset na granicy wiersza (P4b, kryterium C; metoda przedziału niezwalidowana przy
+  heterogeniczności folio), H4/P4, H12a/P5a, kontrast D dla hebrajskiego, wiersze „osłabia” serii 5.
+- **Nieunikalne:** kryterium C spełniają też deu-ref-F002 i deu-ref-F281 (2 z 96).
+- **Ograniczenie podziału:** recto i verso 46 z 99 kart w różnych częściach TRAIN/TEST — wyniki z modelem lub wyborem na
+  TRAIN nie są niezależne na poziomie karty.
 - **Nie znaleziono:** dopasowania do szyfru podstawieniowego (mono-, homo-, pozycyjnego) w 5 językach; do szyfru
   rozwlekłego rodziny Naibbe (z łaciną klasyczną i średniowieczną); do szyfru dyplomatycznego XV w. w badanej siatce;
   okresowości polialfabetu (test nieskalibrowany — brak odpowiedzi); cribów w etykietach zodiaku.
@@ -205,8 +227,9 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 9 | `bash tools/reproduce_series9.sh` | od zera ok. 2 h; z cache ok. 10 min |
 | 10 | `bash tools/reproduce_series10.sh` | od zera ok. 1 h; z cache ok. 1 min |
 | 11 | `bash tools/reproduce_series11.sh` | od zera ok. 8 h (pokrycie 1 h, kalibracja ok. 6 h); z cache ok. 1 min |
-| testy | `python -m pytest -q` | 236 testów (+1 pominięty bez `transformers`), ok. 3–7 min |
+| 12 | `bash tools/reproduce_series12.sh` | od zera ok. 12 h (walidacja ok. 6 h, kalibracja ok. 5,5 h); z cache minuty |
+| testy | `python -m pytest -q` | 245 testów (+1 pominięty bez `transformers`), ok. 5–10 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 
 Szczegóły każdej serii: `README.md`, `CHANGELOG.md`, rejestracje (`PRE_REGISTRATIONS.md`, `R10_AI_DECIPHERMENT.md`,
-`R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`, `R15_SERIES11.md`), wyniki negatywne (`negative_results/`).
+`R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`, `R15_SERIES11.md`, `R16_SERIES12.md`), wyniki negatywne (`negative_results/`).

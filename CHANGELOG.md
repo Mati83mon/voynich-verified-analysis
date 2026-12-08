@@ -223,3 +223,22 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Dokumentacja: `results/series11/CONCLUSIONS_S11.md`, `docs/s11_review/REVIEW_RESPONSE.md`,
   `negative_results/NEGATIVE_RESULTS_S11.md`, `negative_results/IMPLEMENTATION_ERRORS_S11.md` (I1–I4),
   `results/series11/reproduction_check.json`; dopiski w README, RESEARCH_LOG i CONCLUSIONS_S7–S10.
+
+## [8.0.0] — 2026-12-08 — seria 12: domknięcie warstwy wnioskowania po drugim przeglądzie (`5275bd2` → następne)
+- Rejestracja R16 (`R16_SERIES12.md`) z tekstem drugiego przeglądu (`docs/s12_review/PERPLEXITY_REVIEW2_2026-12-07.md`)
+  przed kodem. Odstępstwa: D1 (bramkowanie etykiet resetu statusem walidacji N i kalibracji C; przed walidacją), D2
+  (scenariusz RR = 2,0 niewykonalny; przed wynikami `exclusion`).
+- Kod: `analysis/s12_core.py` (dwie osie kalibracji, siła wnioskowania, kryterium C), `analysis/s12_generators.py` (HET,
+  MASK), `analysis/s12_validate.py` (strojenie scenariuszy granicznych, walidacja N na nowych ziarnach, błąd MC,
+  wrażliwość na prawdę), `analysis/s12_exclusion.py` (pokrycie RR i ΔLL), `analysis/s12_cv_h12.py` (pełne blokowe CV),
+  `analysis/s12_calibration.py` (budżet produkcyjny, kalibracja kontrastu D, p randomizacyjne), `analysis/s12_status.py`,
+  `analysis/run_series12.py`, `tools/make_report_s12.py`, `tools/reproduce_series12.sh`; 9 testów (razem 246).
+- Wyniki: N — HOM częściowo zwalidowane, HET i MASK niezwalidowane; kryterium C nieskalibrowane; reset VMS →
+  NIESKALIBROWANY; „0 z N” z C: 2 z 96; budżet produkcyjny: H1a, H8b → nierozstrzygnięta, H1c, H3/P3, P2-sel →
+  zwalidowana; P5a nieskalibrowany po pełnym CV; RR zwalidowane, ΔLL częściowo; kontrast D: HEB nieskalibrowany, ARA
+  niewykryty; seria 4 → „NIE SPEŁNIONO WARUNKU WSTĘPNEGO”; tabela statusów S12 (67 wierszy, kolumny „kryterium” i
+  „siła”, 7 różnych analiz z siłą zwalidowaną). Wniosek R16: 2.
+- Eksploracyjnie po raporcie: `tools/leaf_split_leakage.py` — recto i verso 46 z 99 kart w różnych częściach podziału.
+- Dokumentacja: `results/series12/CONCLUSIONS_S12.md`, `docs/s12_review/REVIEW_RESPONSE.md`,
+  `negative_results/NEGATIVE_RESULTS_S12.md`, `negative_results/IMPLEMENTATION_ERRORS_S12.md` (I1–I4), projekt serii 13
+  `docs/s13_proposal/R17_DRAFT.md` (nie jest rejestracją).
