@@ -1,0 +1,19 @@
+{
+ "stages": {
+  "regress": {
+   "finished_utc": "2026-12-08T10:08:33+00:00",
+   "runtime_s": 44.4,
+   "head_at_start": "7860c2b54128615adf27740eecaecbe6a105ceda"
+  },
+  "splits": {
+   "finished_utc": "2026-12-08T10:08:34+00:00",
+   "runtime_s": 0.2,
+   "head_at_start": "7860c2b54128615adf27740eecaecbe6a105ceda"
+  }
+ },
+ "registration_commit": "7ac59d6cb1eafccf6593f56ac505df78184ee3be",
+ "code_commit": "7860c2b54128615adf27740eecaecbe6a105ceda",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "platform": "Linux-6.18.44-fc-v1362-x86_64-with-glibc2.39"
+}
