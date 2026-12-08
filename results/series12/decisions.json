@@ -1,0 +1,82 @@
+{
+ "conclusion_number": 2,
+ "conclusion": "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
+ "rule": "R16 §12",
+ "N_families": {
+  "HOM": "CZĘŚCIOWO ZWALIDOWANE",
+  "HET": "NIEZWALIDOWANE",
+  "MASK": "NIEZWALIDOWANE"
+ },
+ "N_families_D1": {
+  "HOM|line": "CZĘŚCIOWO ZWALIDOWANE",
+  "HET|line": "NIEZWALIDOWANE",
+  "MASK": "NIEZWALIDOWANE"
+ },
+ "criterion_C_calibrated": false,
+ "exclusion_families": {
+  "RR": "ZWALIDOWANE W BADANEJ RODZINIE",
+  "LL": "CZĘŚCIOWO ZWALIDOWANE"
+ },
+ "labels": {
+  "WYKRYTY (bez kontroli kalibracyjnej)": 4,
+  "KRYTERIUM SPEŁNIONE, KALIBRACJA NIEROZSTRZYGNIĘTA": 2,
+  "WYKRYTY": 10,
+  "NIEWYKRYTY": 14,
+  "NIESKALIBROWANY": 9,
+  "NIEWYKRYTY + GÓRNA GRANICA PONIŻEJ PROGU (pokrycie zwalidowane w badanej rodzinie symulacji)": 6,
+  "WYKRYTY (diagnostycznie)": 5,
+  "NIE SPEŁNIONO WARUNKU WSTĘPNEGO (Φ_init < 0,2)": 4,
+  "opis": 1,
+  "ZA MAŁO DANYCH": 3,
+  "NIESKALIBROWANY + GÓRNA GRANICA PONIŻEJ PROGU (pokrycie niezwalidowane (CZĘŚCIOWO ZWALIDOWANE))": 2,
+  "NIEWYKRYTY + GÓRNA GRANICA PONIŻEJ PROGU (pokrycie niezwalidowane (CZĘŚCIOWO ZWALIDOWANE))": 2,
+  "POZA ZAKRESEM METODY": 5
+ },
+ "distinct_analyses": {
+  "rows_detected": 19,
+  "distinct_detected": 16,
+  "detected_rows": [
+   "S1-H0",
+   "S1-H1b",
+   "S1-H1c",
+   "S1-H3-first",
+   "S1-H3-last",
+   "S1-H5b-s",
+   "S1-H9",
+   "S1-H10",
+   "S1-H11",
+   "S1-H12b",
+   "S2-P1-sel",
+   "S2-P2-sel",
+   "S2-P3-first",
+   "S2-P3-last",
+   "S2-P5b",
+   "S7-B-class",
+   "S7-B-pos",
+   "S7-B-hand",
+   "S9-plan5"
+  ],
+  "rows_detected_validated": 10,
+  "distinct_detected_validated": 7,
+  "same_statistic_pairs": {
+   "S1-H3-first": "P3-first",
+   "S2-P3-first": "P3-first",
+   "S1-H3-last": "P3-last",
+   "S2-P3-last": "P3-last",
+   "S1-H12b": "P5b",
+   "S2-P5b": "P5b"
+  }
+ },
+ "rows_detected_validated": [
+  "S1-H1b",
+  "S1-H1c",
+  "S1-H3-first",
+  "S1-H3-last",
+  "S1-H12b",
+  "S2-P1-sel",
+  "S2-P2-sel",
+  "S2-P3-first",
+  "S2-P3-last",
+  "S2-P5b"
+ ]
+}
