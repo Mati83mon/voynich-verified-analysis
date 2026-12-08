@@ -1,0 +1,425 @@
+{
+ "split_unit": "folio side (IVTFF page stem, f67v1+f67v2 -> f67v)",
+ "n_pages": 191,
+ "n_leaves": 99,
+ "n_leaves_split_across_train_test": 46,
+ "n_leaves_only_train": 29,
+ "n_leaves_only_test": 24,
+ "split_leaves": [
+  {
+   "leaf": "f2",
+   "train": [
+    "f2r"
+   ],
+   "test": [
+    "f2v"
+   ]
+  },
+  {
+   "leaf": "f3",
+   "train": [
+    "f3v"
+   ],
+   "test": [
+    "f3r"
+   ]
+  },
+  {
+   "leaf": "f4",
+   "train": [
+    "f4r"
+   ],
+   "test": [
+    "f4v"
+   ]
+  },
+  {
+   "leaf": "f6",
+   "train": [
+    "f6r"
+   ],
+   "test": [
+    "f6v"
+   ]
+  },
+  {
+   "leaf": "f7",
+   "train": [
+    "f7v"
+   ],
+   "test": [
+    "f7r"
+   ]
+  },
+  {
+   "leaf": "f11",
+   "train": [
+    "f11v"
+   ],
+   "test": [
+    "f11r"
+   ]
+  },
+  {
+   "leaf": "f13",
+   "train": [
+    "f13v"
+   ],
+   "test": [
+    "f13r"
+   ]
+  },
+  {
+   "leaf": "f15",
+   "train": [
+    "f15v"
+   ],
+   "test": [
+    "f15r"
+   ]
+  },
+  {
+   "leaf": "f18",
+   "train": [
+    "f18v"
+   ],
+   "test": [
+    "f18r"
+   ]
+  },
+  {
+   "leaf": "f20",
+   "train": [
+    "f20v"
+   ],
+   "test": [
+    "f20r"
+   ]
+  },
+  {
+   "leaf": "f22",
+   "train": [
+    "f22v"
+   ],
+   "test": [
+    "f22r"
+   ]
+  },
+  {
+   "leaf": "f23",
+   "train": [
+    "f23r"
+   ],
+   "test": [
+    "f23v"
+   ]
+  },
+  {
+   "leaf": "f24",
+   "train": [
+    "f24v"
+   ],
+   "test": [
+    "f24r"
+   ]
+  },
+  {
+   "leaf": "f26",
+   "train": [
+    "f26v"
+   ],
+   "test": [
+    "f26r"
+   ]
+  },
+  {
+   "leaf": "f29",
+   "train": [
+    "f29v"
+   ],
+   "test": [
+    "f29r"
+   ]
+  },
+  {
+   "leaf": "f30",
+   "train": [
+    "f30r"
+   ],
+   "test": [
+    "f30v"
+   ]
+  },
+  {
+   "leaf": "f31",
+   "train": [
+    "f31r"
+   ],
+   "test": [
+    "f31v"
+   ]
+  },
+  {
+   "leaf": "f33",
+   "train": [
+    "f33r"
+   ],
+   "test": [
+    "f33v"
+   ]
+  },
+  {
+   "leaf": "f34",
+   "train": [
+    "f34r"
+   ],
+   "test": [
+    "f34v"
+   ]
+  },
+  {
+   "leaf": "f41",
+   "train": [
+    "f41v"
+   ],
+   "test": [
+    "f41r"
+   ]
+  },
+  {
+   "leaf": "f43",
+   "train": [
+    "f43r"
+   ],
+   "test": [
+    "f43v"
+   ]
+  },
+  {
+   "leaf": "f45",
+   "train": [
+    "f45v"
+   ],
+   "test": [
+    "f45r"
+   ]
+  },
+  {
+   "leaf": "f46",
+   "train": [
+    "f46v"
+   ],
+   "test": [
+    "f46r"
+   ]
+  },
+  {
+   "leaf": "f49",
+   "train": [
+    "f49r"
+   ],
+   "test": [
+    "f49v"
+   ]
+  },
+  {
+   "leaf": "f50",
+   "train": [
+    "f50v"
+   ],
+   "test": [
+    "f50r"
+   ]
+  },
+  {
+   "leaf": "f52",
+   "train": [
+    "f52r"
+   ],
+   "test": [
+    "f52v"
+   ]
+  },
+  {
+   "leaf": "f53",
+   "train": [
+    "f53v"
+   ],
+   "test": [
+    "f53r"
+   ]
+  },
+  {
+   "leaf": "f54",
+   "train": [
+    "f54r"
+   ],
+   "test": [
+    "f54v"
+   ]
+  },
+  {
+   "leaf": "f55",
+   "train": [
+    "f55v"
+   ],
+   "test": [
+    "f55r"
+   ]
+  },
+  {
+   "leaf": "f56",
+   "train": [
+    "f56r"
+   ],
+   "test": [
+    "f56v"
+   ]
+  },
+  {
+   "leaf": "f58",
+   "train": [
+    "f58r"
+   ],
+   "test": [
+    "f58v"
+   ]
+  },
+  {
+   "leaf": "f66",
+   "train": [
+    "f66v"
+   ],
+   "test": [
+    "f66r"
+   ]
+  },
+  {
+   "leaf": "f68",
+   "train": [
+    "f68v"
+   ],
+   "test": [
+    "f68r"
+   ]
+  },
+  {
+   "leaf": "f75",
+   "train": [
+    "f75v"
+   ],
+   "test": [
+    "f75r"
+   ]
+  },
+  {
+   "leaf": "f79",
+   "train": [
+    "f79r"
+   ],
+   "test": [
+    "f79v"
+   ]
+  },
+  {
+   "leaf": "f82",
+   "train": [
+    "f82v"
+   ],
+   "test": [
+    "f82r"
+   ]
+  },
+  {
+   "leaf": "f88",
+   "train": [
+    "f88v"
+   ],
+   "test": [
+    "f88r"
+   ]
+  },
+  {
+   "leaf": "f90",
+   "train": [
+    "f90v"
+   ],
+   "test": [
+    "f90r"
+   ]
+  },
+  {
+   "leaf": "f93",
+   "train": [
+    "f93v"
+   ],
+   "test": [
+    "f93r"
+   ]
+  },
+  {
+   "leaf": "f96",
+   "train": [
+    "f96v"
+   ],
+   "test": [
+    "f96r"
+   ]
+  },
+  {
+   "leaf": "f102",
+   "train": [
+    "f102r"
+   ],
+   "test": [
+    "f102v"
+   ]
+  },
+  {
+   "leaf": "f103",
+   "train": [
+    "f103r"
+   ],
+   "test": [
+    "f103v"
+   ]
+  },
+  {
+   "leaf": "f107",
+   "train": [
+    "f107r"
+   ],
+   "test": [
+    "f107v"
+   ]
+  },
+  {
+   "leaf": "f111",
+   "train": [
+    "f111v"
+   ],
+   "test": [
+    "f111r"
+   ]
+  },
+  {
+   "leaf": "f114",
+   "train": [
+    "f114v"
+   ],
+   "test": [
+    "f114r"
+   ]
+  },
+  {
+   "leaf": "f115",
+   "train": [
+    "f115r"
+   ],
+   "test": [
+    "f115v"
+   ]
+  }
+ ],
+ "note": "bifolium (conjugate-leaf) level not computed: the repository has no quire map"
+}
