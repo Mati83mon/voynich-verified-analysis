@@ -1,0 +1,2 @@
+[10:10:09] === stage leakage
+[10:14:37] leakage: P1-sel: przeciek zaniża; P2-sel: przeciek zaniża; H8b: przeciek zaniża; H11: przeciek zawyża; P5a: przeciek zawyża; P5b: przeciek zawyża

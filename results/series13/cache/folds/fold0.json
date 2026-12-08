@@ -1,0 +1,99 @@
+{
+ "H1a": {
+  "effect": 3.7323467230443974,
+  "p": 9.999000099990002e-05,
+  "criterion": true,
+  "p_holm": 0.0010998900109989002,
+  "criterion_and_holm": true
+ },
+ "H1b": {
+  "effect": 10.189193522526857,
+  "p": 9.999000099990002e-05,
+  "criterion": true,
+  "p_holm": 0.0010998900109989002,
+  "criterion_and_holm": true
+ },
+ "H1c": {
+  "effect": 11.218487394957984,
+  "p": 9.999000099990002e-05,
+  "criterion": true,
+  "p_holm": 0.0010998900109989002,
+  "criterion_and_holm": true
+ },
+ "P1-sel": {
+  "effect": 27.281565656565657,
+  "p": 9.999000099990002e-05,
+  "marker": "g",
+  "criterion": true,
+  "p_holm": 0.0010998900109989002,
+  "criterion_and_holm": true
+ },
+ "P2-sel": {
+  "effect": 20.420168067226893,
+  "p": 9.999000099990002e-05,
+  "marker": "p",
+  "criterion": true,
+  "p_holm": 0.0010998900109989002,
+  "criterion_and_holm": true
+ },
+ "P3-first": {
+  "effect": 0.058831230983447114,
+  "p": 0.0004997501249375312,
+  "criterion": true,
+  "p_holm": 0.002498750624687656,
+  "criterion_and_holm": true
+ },
+ "P3-last": {
+  "effect": 0.039733356292709965,
+  "p": 0.0004997501249375312,
+  "criterion": true,
+  "p_holm": 0.002498750624687656,
+  "criterion_and_holm": true
+ },
+ "H8b": {
+  "effect": 0.04866396857492026,
+  "effect_ci": [
+   0.02872121910771992,
+   0.06524591616225091
+  ],
+  "p": 9.999000099990002e-05,
+  "criterion": false,
+  "p_holm": 0.0010998900109989002,
+  "criterion_and_holm": false
+ },
+ "H11": {
+  "effect": 0.220522217631134,
+  "accuracy": 0.7857142857142857,
+  "random_mean": 0.5651920680831517,
+  "p": 0.000999000999000999,
+  "criterion": true,
+  "p_holm": 0.002997002997002997,
+  "criterion_and_holm": true
+ },
+ "P5a": {
+  "effect": 0.5207936751315433,
+  "effect_ci": [
+   0.3335752349625404,
+   0.7295001447618046
+  ],
+  "p": 0.000999000999000999,
+  "criterion": true,
+  "b_voc_cv": 2048.0,
+  "b_both_cv": 2048.0,
+  "p_holm": 0.002997002997002997,
+  "criterion_and_holm": true
+ },
+ "P5b": {
+  "effect": 0.305281952740241,
+  "effect_ci": [
+   0.18038730434028188,
+   0.44668786021897827
+  ],
+  "p": 0.000999000999000999,
+  "criterion": true,
+  "b_voc_cv": 8192.0,
+  "b_both_cv": 8192.0,
+  "p_holm": 0.002997002997002997,
+  "criterion_and_holm": true
+ }
+}

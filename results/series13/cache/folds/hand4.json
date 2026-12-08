@@ -1,0 +1,97 @@
+{
+ "H1a": {
+  "effect": 3.585185185185185,
+  "p": 0.0010998900109989002,
+  "criterion": true,
+  "p_holm": 0.004995004995004995,
+  "criterion_and_holm": true
+ },
+ "H1b": {
+  "effect": 11.733333333333334,
+  "p": 9.999000099990002e-05,
+  "criterion": true,
+  "p_holm": 0.000999900009999,
+  "criterion_and_holm": true
+ },
+ "H1c": {
+  "effect": 11.174603174603174,
+  "p": 9.999000099990002e-05,
+  "criterion": true,
+  "p_holm": 0.000999900009999,
+  "criterion_and_holm": true
+ },
+ "P1-sel": {
+  "effect": 8.8,
+  "p": 0.031996800319968,
+  "marker": "g",
+  "criterion": true,
+  "p_holm": 0.063993600639936,
+  "criterion_and_holm": false
+ },
+ "P2-sel": {
+  "effect": 0.0,
+  "p": 1.0,
+  "marker": "p",
+  "criterion": false,
+  "p_holm": 1.0,
+  "criterion_and_holm": false
+ },
+ "P3-first": {
+  "effect": 0.04558317663076031,
+  "p": 0.0004997501249375312,
+  "criterion": true,
+  "p_holm": 0.0034982508745627187,
+  "criterion_and_holm": true
+ },
+ "P3-last": {
+  "effect": 0.054806481971739825,
+  "p": 0.0004997501249375312,
+  "criterion": true,
+  "p_holm": 0.0034982508745627187,
+  "criterion_and_holm": true
+ },
+ "H8b": {
+  "effect": 0.07800934936197494,
+  "effect_ci": [
+   0.0382323148871268,
+   0.11836139469341671
+  ],
+  "p": 9.999000099990002e-05,
+  "criterion": true,
+  "p_holm": 0.000999900009999,
+  "criterion_and_holm": true
+ },
+ "H11": {
+  "undefined": "fewer than two sections available for hand=None",
+  "criterion": null,
+  "p": null,
+  "p_holm": null,
+  "criterion_and_holm": null
+ },
+ "P5a": {
+  "effect": 0.5832802399640665,
+  "effect_ci": [
+   0.3037296594083662,
+   0.9075630954852163
+  ],
+  "p": 0.000999000999000999,
+  "criterion": true,
+  "b_voc_cv": 4096.0,
+  "b_both_cv": 4096.0,
+  "p_holm": 0.004995004995004995,
+  "criterion_and_holm": true
+ },
+ "P5b": {
+  "effect": 0.3186494043414184,
+  "effect_ci": [
+   0.2179305329930885,
+   0.4922216268393105
+  ],
+  "p": 0.000999000999000999,
+  "criterion": true,
+  "b_voc_cv": 8192.0,
+  "b_both_cv": 8192.0,
+  "p_holm": 0.004995004995004995,
+  "criterion_and_holm": true
+ }
+}

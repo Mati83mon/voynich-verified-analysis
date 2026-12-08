@@ -9,6 +9,21 @@
    "finished_utc": "2026-12-08T10:08:34+00:00",
    "runtime_s": 0.2,
    "head_at_start": "7860c2b54128615adf27740eecaecbe6a105ceda"
+  },
+  "test": {
+   "finished_utc": "2026-12-08T10:09:45+00:00",
+   "runtime_s": 14.9,
+   "head_at_start": "dd8f96702804578049edb1a2c860223eba3bdcdf"
+  },
+  "folds": {
+   "finished_utc": "2026-12-08T10:10:08+00:00",
+   "runtime_s": 21.0,
+   "head_at_start": "dd8f96702804578049edb1a2c860223eba3bdcdf"
+  },
+  "leakage": {
+   "finished_utc": "2026-12-08T10:14:37+00:00",
+   "runtime_s": 268.2,
+   "head_at_start": "dd8f96702804578049edb1a2c860223eba3bdcdf"
   }
  },
  "registration_commit": "7ac59d6cb1eafccf6593f56ac505df78184ee3be",

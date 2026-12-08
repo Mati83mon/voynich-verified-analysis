@@ -1,0 +1,39 @@
+[10:14:38] === stage order
+multiprocessing.pool.RemoteTraceback: 
+"""
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 125, in worker
+    result = (True, func(*args, **kwds))
+                    ~~~~^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series13.py", line 353, in _order_job
+    return (q, measure), cached("order", f"{q}|{measure}", run)
+                         ~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series13.py", line 82, in cached
+    res = fn()
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series13.py", line 326, in run
+    n2.append(O.z_gap(O.transition_matrix(s.space, s.disjoint(rng_for(f"S13-N2|{q}|{measure}|{code}|{i}")),
+                                                   ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/s13_order.py", line 236, in disjoint
+    raise RuntimeError(f"{self.code}: no disjoint placement found in 10 000 draws")
+RuntimeError: GESTA: no disjoint placement found in 10 000 draws
+"""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series13.py", line 598, in <module>
+    main()
+    ~~~~^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series13.py", line 588, in main
+    fns[st](a.workers)
+    ~~~~~~~^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series13.py", line 358, in stage_order
+    raw = dict(_pool_map(_order_job, [(q, m) for q in O.QUIRES for m in ("S1", "S2")], workers))
+               ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/work/voynich-verified-analysis/analysis/run_series13.py", line 91, in _pool_map
+    return list(pool.imap(fn, jobs, chunksize=1))
+  File "/usr/local/lib/python3.13/multiprocessing/pool.py", line 873, in next
+    raise value
+RuntimeError: GESTA: no disjoint placement found in 10 000 draws

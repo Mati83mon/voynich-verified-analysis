@@ -1,0 +1,79 @@
+{
+ "n_splits": 200,
+ "leaves_across_page_mean": 47.875,
+ "leaves_across_bifolium_mean": 0.0,
+ "tests": {
+  "P1-sel": {
+   "mean_page": 24.02309501046355,
+   "mean_bifolium": 26.148443340842018,
+   "diff": -2.1253483303784684,
+   "ci": [
+    -3.8256786140220442,
+    -0.548195160750543
+   ],
+   "n_page": 200,
+   "n_bifolium": 200,
+   "verdict": "przeciek zaniża"
+  },
+  "P2-sel": {
+   "mean_page": 25.328657068888514,
+   "mean_bifolium": 27.158721825011067,
+   "diff": -1.8300647561225531,
+   "ci": [
+    -2.5049462115763195,
+    -1.1480629483158935
+   ],
+   "n_page": 200,
+   "n_bifolium": 200,
+   "verdict": "przeciek zaniża"
+  },
+  "H8b": {
+   "mean_page": 0.04837044422542895,
+   "mean_bifolium": 0.04965986672836216,
+   "diff": -0.0012894225029332074,
+   "ci": [
+    -0.0019107837579551174,
+    -0.000646967519452582
+   ],
+   "n_page": 200,
+   "n_bifolium": 200,
+   "verdict": "przeciek zaniża"
+  },
+  "H11": {
+   "mean_page": 0.29835984943262983,
+   "mean_bifolium": 0.25902933530201,
+   "diff": 0.03933051413061983,
+   "ci": [
+    0.03015038221808589,
+    0.04835276125314676
+   ],
+   "n_page": 200,
+   "n_bifolium": 200,
+   "verdict": "przeciek zawyża"
+  },
+  "P5a": {
+   "mean_page": 0.386389507223805,
+   "mean_bifolium": 0.35719347496374027,
+   "diff": 0.02919603226006473,
+   "ci": [
+    0.02061290175524354,
+    0.038125242903848756
+   ],
+   "n_page": 200,
+   "n_bifolium": 200,
+   "verdict": "przeciek zawyża"
+  },
+  "P5b": {
+   "mean_page": 0.2823805711700105,
+   "mean_bifolium": 0.2644597702970084,
+   "diff": 0.017920800873002074,
+   "ci": [
+    0.011000725042635846,
+    0.025137294770469627
+   ],
+   "n_page": 200,
+   "n_bifolium": 200,
+   "verdict": "przeciek zawyża"
+  }
+ }
+}
