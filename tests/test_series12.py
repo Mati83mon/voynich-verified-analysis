@@ -94,3 +94,32 @@ def test_gate_registration_precedes_code():
     from analysis import run_series12 as R12
     g = R12.check_gate()
     assert g["registration_commit"] != g["code_commit"]
+
+
+def test_status_labels_and_distinct_analyses():
+    from analysis import s12_status as ST
+    assert ST.label(True, "ZWALIDOWANA") == ST.L_DET
+    assert ST.label(True, "OGRANICZONA") == ST.L_CRIT and ST.label(True, "NIEROZSTRZYGNIĘTA") == ST.L_CRIT
+    assert ST.label(True, "NIEWYSTARCZAJĄCA") == ST.L_NC and ST.label(False, "NIEWYSTARCZAJĄCA") == ST.L_NC
+    assert ST.label(False, "ZWALIDOWANA") == ST.L_NOT and ST.label(None, "ZWALIDOWANA") == "ZA MAŁO DANYCH"
+    rows = [{"id": "S1-H12b", "label": ST.L_DET}, {"id": "S2-P5b", "label": ST.L_DET},
+            {"id": "S1-H11", "label": ST.L_DET + " (diagnostycznie)"}, {"id": "S1-H4", "label": ST.L_NC}]
+    d = ST._distinct(rows)
+    assert d["rows_detected"] == 3 and d["distinct_detected"] == 2
+    assert d["rows_detected_validated"] == 2 and d["distinct_detected_validated"] == 1
+    assert ST.conclusion_number([{"label": ST.L_DET, "strength": "OGRANICZONA"}]) == 1
+    assert ST.conclusion_number([{"label": ST.L_DET, "strength": "ZWALIDOWANA"}]) == 2
+
+
+def test_d1_family_subset_uses_line_cells_only():
+    from analysis import s12_status as ST
+    def cell(cov):
+        st = {"tolerance": "SPEŁNIONA" if cov else "PRZEKROCZONA", "nominal_undercoverage": not cov}
+        b = {"rate": 0.97, "cp_lo": 0.96, "cp_hi": 0.98}
+        return {"methods": {"N": {"status": {"adj_w_lower": st}, "one_sided": {"adj_w_lower": b},
+                                  "truth_sensitivity": {}}}}
+    val = {"cells": {"HOM|line|NONE|LARGE": cell(True), "HOM|strat|NONE|LARGE": cell(False),
+                     "HET|line|NONE|LARGE": cell(True), "MASK|strat|NONE|LARGE": cell(True)}}
+    fam = ST.d1_families(val)
+    assert fam["HOM|line"]["status"] == "ZWALIDOWANE W BADANEJ RODZINIE"
+    assert fam["HET|line"]["status"] == "ZWALIDOWANE W BADANEJ RODZINIE" and fam["MASK"]["n_bounds"] == 1
