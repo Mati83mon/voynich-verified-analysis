@@ -80,6 +80,7 @@ def build() -> tuple[list[dict], dict]:
         out.append(r)
     st = cal["strength_0.01"]
     bif = te["bifolium"]
+    reg = load("results/series13/regression.json")["tests"]
     for t in T.TESTS:
         x = bif[t]
         strength = st[t]
@@ -90,7 +91,7 @@ def build() -> tuple[list[dict], dict]:
             lv = cal[fam][t]["levels"]
             details.append(f"{short} {kn(lv['0.01'])}" if lv else f"{short} —")
         est = f"{f3(x.get('effect'), 4)}" + (f" {ci_txt(x['effect_ci'])}" if x.get("effect_ci") else "") + \
-            f"; p {f3(x.get('p'), 4)}, p_Holm {f3(x.get('p_holm'), 4)}; podział po stronach (1912): wynik serii 1–12"
+            f"; p {f3(x.get('p'), 4)}, p_Holm {f3(x.get('p_holm'), 4)}; na podziale 1912: {f3(reg[t]['effect'], 4)}"
         out.append({"id": f"S13-A-{t}", "series": "13", "test": TEST_NAMES[t] + " — podział po bifoliach (ziarno 2027)",
                     "estimate": est, "decision_original": "—", "reclassifications": "R17 A",
                     "criterion_met": crit, "strength": strength, "calibration": strength,
@@ -105,7 +106,12 @@ def build() -> tuple[list[dict], dict]:
                                            + ST.strength_text(strength) + ".",
                                    L_NC: "Nierozstrzygnięte na podziale bez przecieku — " + ST.strength_text(strength) + ".",
                                    L_NOT: "Kryterium niespełnione na podziale bez przecieku (brak testu równoważności).",
-                                   "ZA MAŁO DANYCH": "Brak danych do testu na tym podziale."}[lab],
+                                   "ZA MAŁO DANYCH": "Brak danych do testu na tym podziale."}[lab]
+                    + (" Uwaga (błąd projektu I3, `negative_results/IMPLEMENTATION_ERRORS_S13.md`): tasowanie w wierszu "
+                       "nie przenosi słów między sekcjami, więc kontrola NULL-SHUF zachowuje badany związek i z definicji "
+                       "daje „istotny” wynik; ta etykieta nie mówi nic o kalibracji H11. BANANA: siła "
+                       + (cal["S13-BBAN"]["H11"]["levels"]["0.01"]["strength"] if cal["S13-BBAN"]["H11"]["levels"] else "—")
+                       + "." if t == "H11" else ""),
                     "sources": ["results/series13/test.json", "results/series13/calibration.json"]})
     for q in ("M", "T"):
         x = order["quires"][f"{q}|S1"]
