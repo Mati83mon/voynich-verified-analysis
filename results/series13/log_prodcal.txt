@@ -1,0 +1,4 @@
+[00:43:22] === stage prodcal
+[00:43:23] prodcal: NULL-SHUF done
+[01:27:01] prodcal: BANANA done
+[02:39:20] prodcal: H4 done

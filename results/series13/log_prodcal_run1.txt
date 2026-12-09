@@ -1,0 +1,4 @@
+[17:59:21] === stage prodcal
+[20:45:32] prodcal: NULL-SHUF done
+[00:16:23] === stage prodcal
+[00:16:23] prodcal: NULL-SHUF done
