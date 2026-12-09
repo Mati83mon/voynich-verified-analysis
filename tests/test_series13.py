@@ -104,3 +104,12 @@ def test_place_respects_gaps_and_is_uniform_over_orders():
     assert len(seen) == 6
     with pytest.raises(ValueError):
         O.place([50, 50], 100, 1, rng)
+
+
+def test_status13_conclusion_rule():
+    from analysis import s13_status as ST
+    rows = [{"id": "S1-H1b", "label": ST.L_DET, "strength": "ZWALIDOWANA"},
+            {"id": "S13-A-H1b", "label": ST.L_CRIT, "strength": "NIEROZSTRZYGNIĘTA"}]
+    assert ST.conclusion_number(rows) == 1
+    rows.append({"id": "S13-A-P3-last", "label": ST.L_DET, "strength": "ZWALIDOWANA"})
+    assert ST.conclusion_number(rows) == 2
