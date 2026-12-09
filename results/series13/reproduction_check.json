@@ -1,0 +1,26 @@
+{
+ "command": "bash tools/reproduce_series13.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-09T02:44:17+00:00",
+ "head": "91430fcdccc78508689e79ceb764c7f20bc9128f",
+ "byte_identical_to_committed": {
+  "regression.json": true,
+  "splits.json": true,
+  "test.json": true,
+  "calibration.json": true,
+  "folds.json": true,
+  "leakage.json": true,
+  "order.json": true,
+  "het.json": true,
+  "prodcal.json": true,
+  "rr.json": true,
+  "STATUS_TABLE_S13.json": true,
+  "STATUS_TABLE_S13.md": true,
+  "decisions.json": true
+ },
+ "changed": [
+  "results/series13/manifest.json (stage times)",
+  "results/series13/SUMMARY_S13.md (stage times in the header only)"
+ ],
+ "note": "all stages served from results/series13/cache; regress recomputed the 1912 tests from cache and three production seeds from scratch"
+}
