@@ -49,11 +49,30 @@
    "finished_utc": "2026-12-09T02:39:20+00:00",
    "runtime_s": 6957.6,
    "head_at_start": "cb65dc180e35e60d3debd7d1687cb234b8c00239"
+  },
+  "report": {
+   "finished_utc": "2026-12-09T02:40:40+00:00",
+   "runtime_s": 0.9,
+   "head_at_start": "e94a616534609cf4b1e87784a0cc08f5f3251a51"
   }
  },
  "registration_commit": "7ac59d6cb1eafccf6593f56ac505df78184ee3be",
  "code_commit": "7860c2b54128615adf27740eecaecbe6a105ceda",
  "python": "3.13.18",
  "numpy": "2.5.3",
- "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39"
+ "platform": "Linux-6.18.44-fc-v1401-x86_64-with-glibc2.39",
+ "history": [
+  {
+   "stage": "report",
+   "finished_utc": "2026-12-09T02:40:18+00:00",
+   "runtime_s": 1.7,
+   "head_at_start": "7918270dd4f17ac1b2a1596374b2328f15307bb0"
+  },
+  {
+   "stage": "report",
+   "finished_utc": "2026-12-09T02:40:38+00:00",
+   "runtime_s": 0.9,
+   "head_at_start": "e94a616534609cf4b1e87784a0cc08f5f3251a51"
+  }
+ ]
 }

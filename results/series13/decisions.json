@@ -1,0 +1,94 @@
+{
+ "conclusion_number": 2,
+ "conclusion": "Metoda wykrywa strukturę/statystykę, ale nie daje odczytu",
+ "rule": "R17 §6",
+ "labels": {
+  "WYKRYTY (bez kontroli kalibracyjnej)": 4,
+  "WYKRYTY": 19,
+  "NIEWYKRYTY": 14,
+  "NIESKALIBROWANY": 11,
+  "NIEWYKRYTY + GÓRNA GRANICA PONIŻEJ PROGU (pokrycie niezwalidowane (CZĘŚCIOWO ZWALIDOWANE))": 8,
+  "WYKRYTY (diagnostycznie)": 5,
+  "NIE SPEŁNIONO WARUNKU WSTĘPNEGO (Φ_init < 0,2)": 4,
+  "opis": 1,
+  "ZA MAŁO DANYCH": 3,
+  "NIESKALIBROWANY + GÓRNA GRANICA PONIŻEJ PROGU (pokrycie niezwalidowane (CZĘŚCIOWO ZWALIDOWANE))": 2,
+  "POZA ZAKRESEM METODY": 5,
+  "KRYTERIUM SPEŁNIONE, KALIBRACJA NIEROZSTRZYGNIĘTA": 2,
+  "NIEROZSTRZYGNIĘTE (moc < 0,5)": 2
+ },
+ "distinct_analyses_1912": {
+  "rows_detected": 21,
+  "distinct_detected": 18,
+  "detected_rows": [
+   "S1-H0",
+   "S1-H1a",
+   "S1-H1b",
+   "S1-H1c",
+   "S1-H3-first",
+   "S1-H3-last",
+   "S1-H5b-s",
+   "S1-H9",
+   "S1-H10",
+   "S1-H11",
+   "S1-H12b",
+   "S2-P1-sel",
+   "S2-P2-sel",
+   "S2-P3-first",
+   "S2-P3-last",
+   "S2-P5b",
+   "S2-H8b",
+   "S7-B-class",
+   "S7-B-pos",
+   "S7-B-hand",
+   "S9-plan5"
+  ],
+  "rows_detected_validated": 12,
+  "distinct_detected_validated": 9,
+  "same_statistic_pairs": {
+   "S1-H3-first": "P3-first",
+   "S2-P3-first": "P3-first",
+   "S1-H3-last": "P3-last",
+   "S2-P3-last": "P3-last",
+   "S1-H12b": "P5b",
+   "S2-P5b": "P5b"
+  }
+ },
+ "bifolium_detected_validated": [
+  "H1b",
+  "H1c",
+  "P1-sel",
+  "P2-sel",
+  "P3-last",
+  "H8b",
+  "P5b"
+ ],
+ "phenomena_bifolium": {
+  "E1": [
+   "H1b",
+   "H1c",
+   "P1-sel",
+   "P2-sel"
+  ],
+  "E2": [
+   "P3-last"
+  ],
+  "E3": [
+   "P5b"
+  ],
+  "E4": [
+   "H8b"
+  ],
+  "E5": []
+ },
+ "order": {
+  "M|S1": "NIEROZSTRZYGNIĘTE (moc < 0,5)",
+  "T|S1": "NIEROZSTRZYGNIĘTE (moc < 0,5)"
+ },
+ "het_families": {
+  "HETF": "NIEZWALIDOWANE",
+  "HETL": "CZĘŚCIOWO ZWALIDOWANE",
+  "HETP": "NIEZWALIDOWANE"
+ },
+ "RR_family": "CZĘŚCIOWO ZWALIDOWANE"
+}
