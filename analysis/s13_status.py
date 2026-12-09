@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 
 from analysis import s11_status as ST11
-from analysis import s12_core as C12
 from analysis import s12_status as ST
 from analysis import s13_tests as T
 from analysis.paths import ROOT
