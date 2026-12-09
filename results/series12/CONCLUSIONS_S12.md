@@ -1,5 +1,11 @@
 # Wnioski — seria 12 (R16): domknięcie warstwy wnioskowania po drugim przeglądzie
 
+> **Dopisek po serii 13 (2026-12-09):** obowiązuje [`results/series13/STATUS_TABLE_S13.md`](../../results/series13/STATUS_TABLE_S13.md)
+> i [`results/series13/CONCLUSIONS_S13.md`](../../results/series13/CONCLUSIONS_S13.md). Przy 5000 ziarnach H1a i H8b mają
+> siłę „zwalidowana”. Efekty krawędzi wiersza przetrwały podział po bifoliach. Przyczyną niepowodzenia metody N są
+> rozkłady pozycyjne (obciążenie C) i efekt folio (wariancja w małych tekstach); rodzina pokrycia RR jest tylko
+> częściowo zwalidowana.
+
 Liczby pochodzą z `results/series12/*.json`; tabele generowane: [`SUMMARY_S12.md`](SUMMARY_S12.md),
 [`STATUS_TABLE_S12.md`](STATUS_TABLE_S12.md). Rejestracja: [`R16_SERIES12.md`](../../R16_SERIES12.md) (commit 5275bd2;
 odstępstwa D1, D2 dopisane przed wynikami, których dotyczą). Seria 12 nie zawiera próby odczytu.

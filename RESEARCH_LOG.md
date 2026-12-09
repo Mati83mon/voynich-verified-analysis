@@ -183,25 +183,45 @@ verso 46 z 99 kart (I4).
 `docs/s12_review/REVIEW_RESPONSE.md`, `negative_results/NEGATIVE_RESULTS_S12.md`,
 `negative_results/IMPLEMENTATION_ERRORS_S12.md`, projekt serii 13: `docs/s13_proposal/R17_DRAFT.md`.
 
-## Co wiadomo po 12 krokach
+## Krok 13 — seria 13 (8–9 XII): podział bez przecieku, kolejność bifoliów, domknięcie serii 12 (R17, `R17_SERIES13.md`)
 
-- **Realne, kalibracja zwalidowana w badanych kontrolach (budżet produkcyjny, 1000 + 1000 ziaren, α = 0,01; seria 12)
-  — 7 różnych analiz:** końcowe `m` na końcu wiersza (H1b), galgant na początku akapitu (H1c), znacznik końca wiersza
-  `g` (P1-sel), znacznik początku akapitu (P2-sel), zależność glifu od pozycji na początku i na końcu wiersza (H3/P3),
-  zmiana glifu na końcu wiersza (H12b/P5b).
-- **Kryterium spełnione, kalibracja nierozstrzygnięta:** `y` na początku wiersza (H1a), przewaga modelu z pozycją (H8b).
-  Diagnostycznie: słownictwo zależne od sekcji (H11, nie znaczenie), klasy słów i wpływ ręki (HMM).
-- **Nieskalibrowane:** reset na granicy wiersza (P4b, kryterium C; metoda przedziału niezwalidowana przy
-  heterogeniczności folio), H4/P4, H12a/P5a, kontrast D dla hebrajskiego, wiersze „osłabia” serii 5.
-- **Nieunikalne:** kryterium C spełniają też deu-ref-F002 i deu-ref-F281 (2 z 96).
-- **Ograniczenie podziału:** recto i verso 46 z 99 kart w różnych częściach TRAIN/TEST — wyniki z modelem lub wyborem na
-  TRAIN nie są niezależne na poziomie karty.
+**Pytania:** (A) czy wyniki strukturalne przetrwają podział TRAIN/TEST, w którym żadna karta ani bifolium nie leży po
+obu stronach? (B) czy podobieństwo stron potwierdza kolejność bifoliów zaproponowaną przez Layfielda i Davis (2026) dla
+składek M i T? (C) co dokładnie psuje metodę przedziału P4b i czy testy graniczne są skalibrowane przy 5000 ziaren?
+**Kolejność w git:** R17 + trzeci przegląd `7ac59d6` → kod `7860c2b` → regresja i podziały `dd8f967` → poprawka
+próbnika (I1) `9ca2a01` → testy, fałdy, przeciek → kolejność, RR `c07c5a2` (pierwszy push) → kalibracja `3af3cc9` →
+rozbicie HET `b3e3e76` (I2) → 5000 ziaren `7918270` → raport → odtworzenie (bajtowo identyczne) → 256 testów (255
+zaliczonych, 1 pominięty bez `transformers`).
+**Wynik:** (A) na podziale bifoliów 11/11 testów spełnia kryterium; 7 (H1b, H1c, P1/P2-sel, P3-last, H8b, P5b) ma siłę
+ZWALIDOWANA, co daje 4 z 5 zjawisk. Przeciek nie tworzy efektów krawędzi (dla P1/P2/H8b je zaniża), a H11 i P5 lekko
+zawyża. (B) test kolejności ma moc 6–8% → NIEROZSTRZYGNIĘTE; w składce T najlepsza kolejność = kolejność L-D, ale
+bez odróżnienia od zer bez ciągłości. (C) rozkłady pozycyjne obciążają C w dół, efekt folio zaniża wariancję w małych
+tekstach. Przy 5000 ziaren wszystkie testy krawędzi i pozycji mają siłę ZWALIDOWANA; H4 i P5a nieskalibrowane; pokrycie RR
+częściowe. Przewidywania: 5 z 8 trafione.
+**Wniosek (R17 §6):** 2.
+**Pliki:** `results/series13/` (`CONCLUSIONS_S13.md`, `SUMMARY_S13.md`, `STATUS_TABLE_S13.md`),
+`docs/s13_review/REVIEW_RESPONSE.md`, `negative_results/NEGATIVE_RESULTS_S13.md`,
+`negative_results/IMPLEMENTATION_ERRORS_S13.md`.
+
+## Co wiadomo po 13 krokach
+
+- **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
+  na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),
+  informacja glif–pozycja na końcu wiersza (P3-last), model z pozycją (H8b), przekształcenie końca wiersza (P5b = H12b).
+  Na podziale 1912 przy 5000 ziarnach również `y` na początku wiersza (H1a) i P3-first.
+- **Kryterium spełnione, kalibracja nierozstrzygnięta na podziale bifoliów:** H1a, P3-first (BANANA 14 i 13/1000).
+- **Nieskalibrowane:** reset na granicy wiersza (P4b, kryterium C — linia bazowa obciążona przez efekty pozycyjne),
+  H4/P4, H12a/P5a, kontrast D dla hebrajskiego. H11: brak właściwej kontroli na podziale bifoliów (I3); diagnostycznie
+  słownictwo zależy od sekcji.
+- **Nierozstrzygnięte:** kolejność bifoliów składek M i T (moc testu 6–8%).
+- **Nieunikalne:** kryterium resetu spełniają też deu-ref-F002 i deu-ref-F281.
 - **Nie znaleziono:** dopasowania do szyfru podstawieniowego (mono-, homo-, pozycyjnego) w 5 językach; do szyfru
-  rozwlekłego rodziny Naibbe (z łaciną klasyczną i średniowieczną); do szyfru dyplomatycznego XV w. w badanej siatce;
-  okresowości polialfabetu (test nieskalibrowany — brak odpowiedzi); cribów w etykietach zodiaku.
+  rozwlekłego rodziny Naibbe; do szyfru dyplomatycznego XV w. w badanej siatce; okresowości polialfabetu (test
+  nieskalibrowany); cribów w etykietach zodiaku.
 - **Ślepe plamki:** łacina medyczno-scholastyczna z nierozwiniętymi skrótami; VMS ma 2,3–2,5 raza więcej morfów MDL niż
   zasięg mocy dekodera; Alberti z nieregularną zmianą klucza; warianty spoza zarejestrowanych siatek.
 - **Brakujące warunki odczytu** (mapa „Astra”): znany mechanizm, crib w znanym miejscu, niezależny weryfikator, znany język.
+  Kolejność kart (seria 13) tego nie dostarcza.
 
 ## Stan literatury (sprawdzenie arXiv 12 XI 2026 — tylko tytuły i streszczenia, prace nieprzeczytane w całości)
 
@@ -228,8 +248,9 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 10 | `bash tools/reproduce_series10.sh` | od zera ok. 1 h; z cache ok. 1 min |
 | 11 | `bash tools/reproduce_series11.sh` | od zera ok. 8 h (pokrycie 1 h, kalibracja ok. 6 h); z cache ok. 1 min |
 | 12 | `bash tools/reproduce_series12.sh` | od zera ok. 12 h (walidacja ok. 6 h, kalibracja ok. 5,5 h); z cache minuty |
-| testy | `python -m pytest -q` | 245 testów (+1 pominięty bez `transformers`), ok. 5–10 min |
+| 13 | `bash tools/reproduce_series13.sh` | od zera ok. 11–12 h (kalibracja A 2 h, HET 2 h, 5000 ziaren 6 h); z cache minuty |
+| testy | `python -m pytest -q` | 255 testów (+1 pominięty bez `transformers`), ok. 10–15 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 
 Szczegóły każdej serii: `README.md`, `CHANGELOG.md`, rejestracje (`PRE_REGISTRATIONS.md`, `R10_AI_DECIPHERMENT.md`,
-`R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`, `R15_SERIES11.md`, `R16_SERIES12.md`), wyniki negatywne (`negative_results/`).
+`R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`, `R15_SERIES11.md`, `R16_SERIES12.md`, `R17_SERIES13.md`), wyniki negatywne (`negative_results/`).

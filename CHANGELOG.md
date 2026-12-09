@@ -242,3 +242,18 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Dokumentacja: `results/series12/CONCLUSIONS_S12.md`, `docs/s12_review/REVIEW_RESPONSE.md`,
   `negative_results/NEGATIVE_RESULTS_S12.md`, `negative_results/IMPLEMENTATION_ERRORS_S12.md` (I1–I4), projekt serii 13
   `docs/s13_proposal/R17_DRAFT.md` (nie jest rejestracją).
+
+## [9.0.0] — 2026-12-09 — seria 13: podział bez przecieku, kolejność bifoliów, domknięcie serii 12 (`7ac59d6` → następne)
+- Rejestracja R17 (`R17_SERIES13.md`) z trzecim przeglądem (`docs/s13_review/PERPLEXITY_REVIEW3_2026-12-08.md`) i
+  kolejnościami Layfielda i Davis jako danymi z hashem (`data/codicology/layfield_davis_2026.json`) przed kodem.
+- Kod: `analysis/s13_codicology.py` (karty, bifolia, ręce z ZL3b; podziały warstwowe, fałdy, ręka wyłączona),
+  `analysis/s13_tests.py` (11 testów z budżetami produkcyjnymi, kalibracja na podziale, badanie przecieku, 5000 ziaren,
+  H4), `analysis/s13_order.py` (Z_gap z pełną optymalizacją w każdej replice, zera N1–N3, kolacja syntetyczna),
+  `analysis/s13_het.py` (warianty HET-F/L/P), `analysis/s13_status.py`, `analysis/run_series13.py`,
+  `tools/make_report_s13.py`, `tools/reproduce_series13.sh`; podziały `data/split/bifolium_split.json`,
+  `data/split/leaf_split.json`; 10 testów (razem 256).
+- Wyniki: podział bifoliów — 11/11 testów z kryterium, 7 ZWALIDOWANA (4/5 zjawisk); kolejność bifoliów M i T —
+  NIEROZSTRZYGNIĘTE (moc 0,06/0,08); HET-P i HET-F psują N, HET-L nie; 5000 ziaren — wszystkie testy krawędzi i pozycji
+  ZWALIDOWANA, H4 i P5a NIEWYSTARCZAJĄCA; rodzina RR częściowo zwalidowana. Wniosek R17: 2.
+- Dokumentacja: `results/series13/CONCLUSIONS_S13.md`, `docs/s13_review/REVIEW_RESPONSE.md`,
+  `negative_results/NEGATIVE_RESULTS_S13.md`, `negative_results/IMPLEMENTATION_ERRORS_S13.md` (I1–I6).

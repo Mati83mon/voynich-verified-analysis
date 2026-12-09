@@ -1,5 +1,11 @@
 # Seria 12 — wyniki negatywne (NS12-1…NS12-9)
 
+> **Dopisek po serii 13 (2026-12-09):** obowiązuje [`results/series13/STATUS_TABLE_S13.md`](../results/series13/STATUS_TABLE_S13.md)
+> i [`results/series13/CONCLUSIONS_S13.md`](../results/series13/CONCLUSIONS_S13.md). Przy 5000 ziarnach H1a i H8b mają
+> siłę „zwalidowana”. Efekty krawędzi wiersza przetrwały podział po bifoliach. Przyczyną niepowodzenia metody N są
+> rozkłady pozycyjne (obciążenie C) i efekt folio (wariancja w małych tekstach); rodzina pokrycia RR jest tylko
+> częściowo zwalidowana.
+
 Liczby z `results/series12/*.json`; omówienie: `results/series12/CONCLUSIONS_S12.md`; tabele: `results/series12/SUMMARY_S12.md`.
 
 - **NS12-1 — metoda przedziału N (P4b) nie przechodzi niezależnej walidacji przy heterogeniczności folio.** Rodzina HET:

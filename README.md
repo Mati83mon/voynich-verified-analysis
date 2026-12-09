@@ -7,7 +7,28 @@ zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Nastę
 **Wszystkie kroki badania po kolei (audyt → seria 11):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-08, po serii 12)
+## Status (2026-12-09, po serii 13)
+
+**Seria 13 — podział bez przecieku między kartami, kolejność bifoliów, domknięcie serii 12** (rejestracja
+`R17_SERIES13.md` przed kodem; trzeci przegląd [`docs/s13_review/PERPLEXITY_REVIEW3_2026-12-08.md`](docs/s13_review/PERPLEXITY_REVIEW3_2026-12-08.md),
+odpowiedź [`docs/s13_review/REVIEW_RESPONSE.md`](docs/s13_review/REVIEW_RESPONSE.md)). **Aktualny status każdego wyniku:**
+[`results/series13/STATUS_TABLE_S13.md`](results/series13/STATUS_TABLE_S13.md) (zastępuje tabelę serii 12); wnioski
+[`results/series13/CONCLUSIONS_S13.md`](results/series13/CONCLUSIONS_S13.md). Najważniejsze:
+
+- na podziale TRAIN/TEST **po bifoliach** (żadna karta ani bifolium po obu stronach) wszystkie 11 testów strukturalnych
+  spełnia kryterium. 7 z nich (H1b, H1c, P1-sel, P2-sel, P3-last, H8b, P5b) ma siłę zwalidowaną w badanych kontrolach,
+  co daje **4 z 5 zjawisk**. Struktura krawędzi wiersza nie jest artefaktem przecieku;
+- przy 5000 ziarnach wszystkie testy krawędzi i pozycji (w tym H1a, H8b) mają siłę „zwalidowana”; H4 i P5a pozostają
+  nieskalibrowane;
+- przyczyna niepowodzenia metody przedziału P4b: rozkłady pozycyjne obciążają kryterium C, a efekt folio zaniża
+  wariancję. „Reset” pozostaje **NIESKALIBROWANY**;
+- test hipotezy singulionów (Layfield–Davis) dla składek M i T: **NIEROZSTRZYGNIĘTE**, bo metoda podobieństwa stron ma moc
+  6–8% na tekstach o znanej ciągłości. W składce T najlepsza kolejność niezależnej miary jest identyczna z kolejnością L-D,
+  ale nie odróżnia się od zer bez ciągłości.
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po serii 12 (2026-12-08; zapis historyczny — obowiązuje tabela serii 13)
 
 **Seria 12 — domknięcie warstwy wnioskowania po drugim przeglądzie** (rejestracja `R16_SERIES12.md` przed kodem; przegląd
 [`docs/s12_review/PERPLEXITY_REVIEW2_2026-12-07.md`](docs/s12_review/PERPLEXITY_REVIEW2_2026-12-07.md), odpowiedź
@@ -26,7 +47,7 @@ Wniosek końcowy nadal brzmi **2** („metoda wykrywa strukturę/statystykę, al
 Nowe ograniczenie: podział TRAIN/TEST rozdziela recto i verso 46 z 99 kart (`negative_results/IMPLEMENTATION_ERRORS_S12.md`,
 I4). Projekt sprawdzenia: [`docs/s13_proposal/R17_DRAFT.md`](docs/s13_proposal/R17_DRAFT.md).
 
-### Status po serii 11 (2026-12-07; zapis historyczny — obowiązuje tabela serii 12)
+### Status po serii 11 (2026-12-07; zapis historyczny — obowiązuje tabela serii 13)
 
 **Seria 11 — korekta metodologiczna po zewnętrznym przeglądzie** (rejestracja `R15_SERIES11.md` przed kodem): przegląd
 [`docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md`](docs/s11_review/PERPLEXITY_REVIEW_2026-12-07.md), odpowiedź punkt po
@@ -353,6 +374,26 @@ Przewidywania R16 §10: trafione 3 z 7. Otwarte: kalibracja solverów 7–9, reg
 walidacja H0 przez ludzi, testy równoważności, metoda przedziału P4b odporna na heterogeniczność folio, podział po kartach
 (seria 13 — projekt).
 
+## Seria 13 (2026-12-08/09): podział bez przecieku, kolejność bifoliów, domknięcie serii 12 (rejestracja R17, plik `R17_SERIES13.md`)
+
+Rejestracja `7ac59d6` (z tekstem trzeciego przeglądu i kolejnościami Layfielda i Davis jako danymi z hashem) przed kodem
+`7860c2b`. Pierwszy push rejestracji na GitHub: `c07c5a2` (ok. 13:45 UTC 8 XII), po części obliczeń (I4). Liczby:
+[`results/series13/SUMMARY_S13.md`](results/series13/SUMMARY_S13.md); status:
+[`results/series13/STATUS_TABLE_S13.md`](results/series13/STATUS_TABLE_S13.md); wnioski:
+[`results/series13/CONCLUSIONS_S13.md`](results/series13/CONCLUSIONS_S13.md); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S13.md`](negative_results/NEGATIVE_RESULTS_S13.md). Nie zawiera próby odczytu.
+
+| część | co zrobiono | wynik |
+|---|---|---|
+| A — przeciek | podział po bifoliach i po kartach (ZL3b `$Q`/`$B`), kalibracja 1000 + 1000 ziaren, 5 fałd, ręka wyłączona, 200 + 200 losowych podziałów | 11/11 testów z kryterium; 7 ZWALIDOWANA (4/5 zjawisk); przeciek zaniża P1/P2/H8b, lekko zawyża H11 i P5 |
+| B — singuliony | Z_gap po wszystkich 120/720 kolejnościach w każdej replice; zera N1–N3; kolacja syntetyczna z ciągłością | moc 0,06/0,08 → **NIEROZSTRZYGNIĘTE**; T: najlepsza kolejność = L-D, ale p 0,11–0,63 |
+| C1 — rozbicie HET | efekt folio / modele A/B / rozkłady pozycyjne osobno | pozycyjne psują C (obciążenie −0,012…−0,048), folio zaniża wariancję w małych tekstach |
+| C2 — 5000 ziaren | testy krawędzi i pozycji; H4 z budżetem produkcyjnym | wszystkie ZWALIDOWANA (H1a, H8b też); H4 NIEWYSTARCZAJĄCA |
+| C3 — RR | scenariusze 1,25 i 1,45 | rodzina RR CZĘŚCIOWO ZWALIDOWANE |
+
+Przewidywania R17 §5: trafione 5 z 8. Błędy i zdarzenia: I1–I6
+(`negative_results/IMPLEMENTATION_ERRORS_S13.md`), w tym nieodpowiednia kontrola NULL-SHUF dla H11 (I3).
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -370,6 +411,10 @@ walidacja H0 przez ludzi, testy równoważności, metoda przedziału P4b odporna
   „TRAIN → TEST” dla modeli i wyborów uczonych na TRAIN nie jest niezależne na poziomie karty, ręki ani tematu.
 - Przedział N dla P4b nie przeszedł walidacji przy heterogeniczności folio (seria 12, NS12-1); wszystkie decyzje „reset”
   są nieskalibrowane.
+- Seria 13 sprawdziła podział po bifoliach na jednym ziarnie (plus 5 fałd i opisy). Kalibracja na tym podziale ma 1000
+  ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
+- Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
+  kolacji fizycznej.
 - Seria 7: TEST VMS był wcześniej używany do ewaluacji (nie do dopasowania); progi ARI a priori; K HMM na górnej granicy
   siatki; generatory D6 i D7 obciążone wadami implementacji; najważniejsze zielniki referencyjne niedostępne z tej sesji
   (pełna lista: `results/negative_findings.md`, N38; szczegóły: `negative_results/NEGATIVE_RESULTS_S7.md`).
@@ -447,6 +492,9 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `bce4f4e` → `fedbbbb` → `ed9b971` → `eaddf70` | kod → D1 (przed walidacją) → regresja + strojenie → walidacja N (42 × 1000) |
 | `e7d4283` → `08ba67f` → `a1d45fa` → `7f98ed1` → `3b83bde` | D2 (RR = 2,0 niewykonalne; I1) → poprawka → pokrycie RR/ΔLL → kalibracja produkcyjna → zastosowanie |
 | `083480c` → następne | kod raportu → raport → odtworzenie (bajtowo identyczne) → dokumentacja |
+| `7ac59d6` 10:01 UTC 8.12 | **seria 13:** rejestracja R17 + trzeci przegląd + kolejności L-D (dane z hashem) — przed kodem |
+| `7860c2b` → `dd8f967` → `9ca2a01` → `ab1aa19` → `c07c5a2` | kod → regresja + podziały → poprawka próbnika (I1) → testy, fałdy, przeciek → kolejność, RR (**pierwszy push**) |
+| `3af3cc9` → `b3e3e76` → `7918270` → następne | kalibracja A → rozbicie HET (I2) → 5000 ziaren → raport → odtworzenie → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -581,6 +629,8 @@ bash tools/reproduce_series10.sh             # calibrate (od zera ok. 50 min na 
 bash tools/reproduce_series11.sh             # regress → coverage → calibrate → apply → report (z cache ok. 1 min; od zera ok. 8 h)
 # seria 12 — jedno polecenie (bramka: R16_SERIES12.md przed kodem w git; validate wymaga zacommitowanego tune, apply — tune, validate, exclusion, calibration)
 bash tools/reproduce_series12.sh             # regress → tune → validate → exclusion → calibrate → apply → report (z cache minuty; od zera ok. 12 h)
+# seria 13 — jedno polecenie (bramka: R17_SERIES13.md przed kodem w git; pliki podziałów zacommitowane przed etapem test)
+bash tools/reproduce_series13.sh             # regress → splits → test → calibrate → folds → leakage → order → het → prodcal → rr → report (z cache minuty; od zera ok. 11–12 h)
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

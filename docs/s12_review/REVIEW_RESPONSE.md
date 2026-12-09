@@ -1,5 +1,11 @@
 # Odpowiedź na drugi przegląd (Perplexity, 2026-12-07) — co sprawdzono, co poprawiono
 
+> **Dopisek po serii 13 (2026-12-09):** obowiązuje [`results/series13/STATUS_TABLE_S13.md`](../../results/series13/STATUS_TABLE_S13.md)
+> i [`results/series13/CONCLUSIONS_S13.md`](../../results/series13/CONCLUSIONS_S13.md). Przy 5000 ziarnach H1a i H8b mają
+> siłę „zwalidowana”. Efekty krawędzi wiersza przetrwały podział po bifoliach. Przyczyną niepowodzenia metody N są
+> rozkłady pozycyjne (obciążenie C) i efekt folio (wariancja w małych tekstach); rodzina pokrycia RR jest tylko
+> częściowo zwalidowana.
+
 Przegląd: [`PERPLEXITY_REVIEW2_2026-12-07.md`](PERPLEXITY_REVIEW2_2026-12-07.md) (repozytorium na `a51ddd9`).
 Poprawki wykonano jako **seria 12**. Rejestracja [`R16_SERIES12.md`](../../R16_SERIES12.md) została zacommitowana przed kodem
 (`5275bd2` → kod `bce4f4e`). Odstępstwa D1 i D2 dopisano przed wynikami, których dotyczą. Liczby pochodzą z
