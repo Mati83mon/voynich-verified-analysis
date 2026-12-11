@@ -25,7 +25,7 @@ def kn(x: dict) -> str:
     return f"{x['k']}/{x['n']} {ci_txt((x['cp_lo'], x['cp_hi']))} — {x['strength']}"
 
 
-def predictions(cal: dict, vms: dict) -> list[list]:
+def predictions(cal: dict, vms: dict, k2x: dict) -> list[list]:
     k1 = cal["K1"]
     k2 = cal["K2"]
     k3 = cal["K3"]
@@ -33,7 +33,8 @@ def predictions(cal: dict, vms: dict) -> list[list]:
     aux = vms["auxiliary"]
     out = [["1", "K1: siła ZWALIDOWANA dla S-A i S-B", f"S-A {k1['S_A']['strength']}, S-B {k1['S_B']['strength']}",
             "trafione" if k1["S_A"]["strength"] == k1["S_B"]["strength"] == "ZWALIDOWANA" else "chybione"],
-           ["2", "K2: siła ZWALIDOWANA", f"S-A {k2['S_A']['strength']}, S-B {k2['S_B']['strength']}",
+           ["2", "K2: siła ZWALIDOWANA", f"S-A {k2['S_A']['strength']}, S-B {k2['S_B']['strength']} (200 ziaren; poza rejestracją, wg D1 na 1000 "
+            f"ziarnach: S-A {k2x['S_A']['strength']}, S-B {k2x['S_B']['strength']})",
             "trafione" if k2["S_A"]["strength"] == k2["S_B"]["strength"] == "ZWALIDOWANA" else "chybione"],
            ["3", "K3: moc ≥ 0,8 dla (k=20, m=2); dla m=1 < 0,8",
             f"(20,2) {f3(k3['k20|m2']['power_both'])}; (20,1) {f3(k3['k20|m1']['power_both'])}",
@@ -74,7 +75,7 @@ def main() -> None:
         [[key.split("|")[0][1:], key.split("|")[1][1:], f3(v["power_A"]), f3(v["power_B"]), f3(v["power_both"])]
          for key, v in cal["K3"].items()]))
     m = vms["T1_crop"]
-    s.append(f"\n\nUwaga: K3 wstawia „nazwy” do prawdziwego tekstu VMS, więc moc jest liczona na tle ewentualnego "
+    s.append("\n\nUwaga: K3 wstawia „nazwy” do prawdziwego tekstu VMS, więc moc jest liczona na tle ewentualnego "
              "istniejącego związku (zapisane w rejestracji; ograniczenie omówione w CONCLUSIONS_S14).\n")
     s.append("## 3. Wynik na VMS (R18 §3)\n\n" + md_table(
         ["reprezentacja", "S-A", "p", "p_Holm", "S-B", "p", "p_Holm", "zero S-A (mediana; q95; q99)",
@@ -92,8 +93,10 @@ def main() -> None:
             ["strony", "podob. obrazu", "podob. T1", "wspólne typy (do 30)"],
             [[" / ".join(c["pages"]), f3(c["image_sim"], 3), f3(c["text_sim"], 3), " ".join(c["common_types"])]
              for c in vms["candidate_pairs"]]))
+    else:
+        s.append("\n## 4. Pary kandydackie\n\nNie wypisano (R18 §5: lista tylko przy decyzji WYKRYTY).\n")
     s.append("\n## 5. Przewidywania R18 §6\n\n" + md_table(["nr", "przewidywanie", "wynik", "ocena"],
-                                                          predictions(cal, vms)))
+                                                          predictions(cal, vms, k2x)))
     (OUT / "SUMMARY_S14.md").write_text("\n".join(s) + "\n", encoding="utf-8")
     dec = {"decision": vms["decision"], "decision_supplementary_D1": vms["decision_supplementary_D1"], "rule": "R18 §5", "S_A": m["S_A"], "p_holm_A": m["p_holm_A"], "S_B": m["S_B"],
            "p_holm_B": m["p_holm_B"], "K1_passes": cal["K1_passes"], "K2_passes": cal["K2_passes"], "K2_D1_passes": k2x["passes"],
