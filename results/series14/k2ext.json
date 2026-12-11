@@ -1,0 +1,26 @@
+{
+ "n": 1000,
+ "S_A": {
+  "k": 3,
+  "n": 1000,
+  "rate": 0.003,
+  "cp_lo": 0.0006190999316495715,
+  "cp_hi": 0.008742023238478303,
+  "alpha": 0.01,
+  "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+  "tolerance_axis": "SPEŁNIONA",
+  "strength": "ZWALIDOWANA"
+ },
+ "S_B": {
+  "k": 5,
+  "n": 1000,
+  "rate": 0.005,
+  "cp_lo": 0.0016254195175627604,
+  "cp_hi": 0.011629470559812147,
+  "alpha": 0.01,
+  "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+  "tolerance_axis": "SPEŁNIONA",
+  "strength": "ZWALIDOWANA"
+ },
+ "passes": true
+}

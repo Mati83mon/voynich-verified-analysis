@@ -9,6 +9,11 @@
    "finished_utc": "2026-12-11T03:49:14+00:00",
    "runtime_s": 4112.1,
    "head_at_start": "78becef33c07765453d75f85af6d652ad085cbeb"
+  },
+  "k2ext": {
+   "finished_utc": "2026-12-11T04:17:12+00:00",
+   "runtime_s": 196.8,
+   "head_at_start": "e06506a632fc54de6a5aeba5566f56f5675170c8"
   }
  },
  "registration_commit": "0e55995136064702a0e49961798caa8c8f574cce",

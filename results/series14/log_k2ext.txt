@@ -1,0 +1,3 @@
+[04:03:46] === stage k2ext
+[04:13:55] === stage k2ext
+[04:17:12] k2ext: S_A 3/1000 ZWALIDOWANA; S_B 5/1000 ZWALIDOWANA; passes True
