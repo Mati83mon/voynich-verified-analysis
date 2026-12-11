@@ -1,0 +1,14 @@
+OK: 28 files match their SHA-256
+[04:20:37] === stage check
+[04:20:37] check: {'n_pages': 119, 'strata': {'A/1': 91, 'B/2': 20, 'B/5': 6, '?/3': 1, 'B/3': 1}, 'quires': {'A': 15, 'B': 14, 'C': 16, 'D': 16, 'E': 16, 'F': 16, 'G': 16, 'H': 3, 'O': 2, 'Q': 5}, 'n_allowed_pairs': 3866, 'n_rows_B': 118, 'passes': True}
+[04:20:37] === stage calibrate
+[04:21:06] calibrate: K1 done
+[04:21:57] calibrate: K2 done
+[04:21:57] calibrate: K3 done
+[04:21:57] calibrate: K1 True K2 False power(k20,m2) 1.0
+[04:21:57] === stage k2ext
+[04:22:47] k2ext: S_A 3/1000 ZWALIDOWANA; S_B 5/1000 ZWALIDOWANA; passes True
+[04:22:47] === stage vms
+[04:23:29] vms: S_A=0.0758 p=0.0435; S_B=0.5802 p=0.0051; NIEROZSTRZYGNIĘTE; D1: NIEWYKRYTY
+[04:23:29] === stage report
+EXIT 0

@@ -1,0 +1,28 @@
+{
+ "command": "bash tools/reproduce_series14.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-11T04:23:30+00:00",
+ "head": "dc8cee0350ccae286ebef204ce09896c4ef3e224",
+ "clone": "fresh git clone of the repository at head",
+ "byte_identical_to_committed": {
+  "check.json": true,
+  "calibration.json": true,
+  "k2ext.json": true,
+  "vms.json": true,
+  "decisions.json": true
+ },
+ "recomputed_from_scratch_cache_chunks": {
+  "cache/k1/0.json": true,
+  "cache/k1/975.json": true,
+  "cache/k2/0.json": true,
+  "cache/k2/175.json": true,
+  "cache/k2/600.json": true,
+  "cache/k3/10_1_0.json": true,
+  "cache/k3/20_2_500.json": true
+ },
+ "changed": [
+  "results/series14/manifest.json (stage times)",
+  "results/series14/SUMMARY_S14.md (stage times in the header only)"
+ ],
+ "note": "seven cache chunks were deleted in the clone before the run and recomputed (k1, k2 during the full run; the two k3 chunks in a separate calibrate run at 04:24 UTC); all are byte-identical to the committed chunks. The vms stage (10 000 permutations per representation) is not cached and was recomputed in full."
+}
