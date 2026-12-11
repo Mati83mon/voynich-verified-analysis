@@ -4,6 +4,31 @@ Rejestracja `R18_SERIES14.md` (commit 0e55995) przed kodem (commit 78becef); ods
 przed etapem `vms`. Liczby z `results/series14/{check,calibration,k2ext,vms,decisions}.json`; tabele:
 `SUMMARY_S14.md` (generowany). Seria 14 nie zawiera próby odczytu i nie przypisuje znaczenia żadnemu słowu.
 
+## 0. Errata po przeglądzie (2026-12-11) — obowiązuje przed resztą dokumentu
+
+Po przeglądzie Perplexity (`docs/s14_review/PERPLEXITY_REVIEW_2026-12-11.md`, odpowiedź `docs/s14_review/REVIEW_RESPONSE.md`)
+sprawdziłem opisowo, co obejmuje „wycinek rośliny” z serii 7 (`results/series14/crop_check.json`, ES14-1). W 118 ze 119
+stron prostokąt wycinka pokrywa ≥ 90% strony (mediana 100%), a wektor `dino_crop` jest identyczny z `dino_full`
+(kosinus ≥ 0,9999). Wynika z tego:
+
+- seria 14 porównała **obraz całej strony** (z blokiem pisma, układem akapitów, pergaminem) z tekstem strony, a nie
+  rysunek rośliny z tekstem. Wszędzie, gdzie niżej stoi „rysunek rośliny” albo „wycinek”, należy czytać „obraz strony”;
+- słaby dodatni trend (S-A 0,0758, S-B p 0,0051; T3 S-B p 0,0048) może wynikać z tego, że pismo widoczne na obrazie
+  przewiduje cechy tego samego pisma. Nie wolno go opisywać jako możliwego śladu treści botanicznej;
+- §1 zawierał przewidywania, których wynik nie rozstrzyga („tekst opisujący roślinę powinien…”, „tekst niezależny od
+  rysunku nie powinien…”). Znaczący tekst może opisywać zastosowania słabo związane z wyglądem rośliny, a tekst bez treści
+  może korelować z obrazem przez wspólne czynniki produkcji;
+- §5.1 jest nieprawdziwy w obecnym brzmieniu. Poprawne brzmienie: **nie wykryto związku tą reprezentacją obrazu (cała
+  strona) i tą procedurą; w symulacji procedura wykrywała z mocą ≥ 0,95 konkretny model jednego wspólnego tokenu wstawionego
+  raz na stronę w grupie podobnych obrazów stron**. To czułość techniczna na jeden model sygnału, nie wykluczenie nazw
+  roślin;
+- zero (permutacja w warstwach język × ręka) nie zachowuje struktury składek ani kolejności, a pary z różnych składek nie
+  usuwają sąsiedztwa, sesji pisania ani samokopiowania — wykluczają tylko pary w obrębie składki;
+- decyzje (główna NIEROZSTRZYGNIĘTE, uzupełniająca wg D1 NIEWYKRYTY) i wszystkie liczby zostają bez zmian.
+
+Poprawiony test rysunek–tekst (maska pisma, plansza kontrolna wycinków przed wynikiem, zero zachowujące strukturę
+rękopisu, kontrola wspólnych zakłóceń, warianty K3) wymaga nowej serii.
+
 ## 1. Pytanie
 
 Czy strony zielnika z podobnymi rysunkami roślin mają podobne słownictwo, przy wykluczeniu stron z tej samej składki i

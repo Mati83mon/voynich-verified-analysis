@@ -1,0 +1,25 @@
+{
+ "what": "ES14-1: share of the page covered by the series-7 plant-crop box, and cosine between the crop and full-page DINOv2 vectors of the same page (119 herbal pages of series 14)",
+ "input_sha256": {
+  "features.npz": "d8504e3573b455c446d67e6e5be1e42fbb9c6da8ac95b37141a831becd8f6e77",
+  "features_meta.json": "99c6cea2b399bb029d2b16b147c48b44b8a85fe86e44698ab36276711e923fa2"
+ },
+ "n_pages": 119,
+ "n_not_cropped": 0,
+ "box_share_quantiles": {
+  "0": 0.5360698084677419,
+  "0.25": 1.0,
+  "0.5": 1.0,
+  "0.75": 1.0,
+  "1": 1.0
+ },
+ "n_box_share_ge_0.9": 118,
+ "pages_box_share_lt_0.9": [
+  "f94r"
+ ],
+ "cos_crop_full": {
+  "min": 0.8747702836990356,
+  "median": 1.0,
+  "n_ge_0.9999": 118
+ }
+}

@@ -45,3 +45,19 @@ Publikowane w całości, jak w seriach 8–13. Każdy wpis podaje, co się stał
 - **Co:** pierwsza wersja `tools/make_report_s14.py` nie pokazywała K2 na 1000 ziarnach ani decyzji wg D1, pomijała
   numer sekcji 4 przy braku par kandydackich i miała f-string bez pól (pyflakes). Poprawione w dwóch commitach przed
   zacommitowaniem `SUMMARY_S14.md`; liczby pochodzą z tych samych JSON-ów.
+
+## I6 — „wycinek rośliny” był całą stroną (błąd danych wejściowych, wykryty po serii, po przeglądzie)
+
+- **Co:** rejestracja R18 i cała seria 14 traktowały `dino_crop` z serii 7 jako wektor wycinka rośliny. Wycinek serii 7
+  (`illustration_analysis/images.py`: piksele o nasyceniu > 0,25 i jasności > 0,15, domknięcie, największy składnik,
+  prostokąt) obejmuje w 118 ze 119 stron zielnika ≥ 90% strony (mediana 100%; wyjątek f94r, 54%). Wektory `dino_crop` i
+  `dino_full` są identyczne (kosinus ≥ 0,9999) w 118 stronach. Prawdopodobnie pergamin ma nasycenie powyżej progu.
+- **Kiedy wykryty:** 2026-12-11, po wypchnięciu serii 14, po uwadze przeglądu Perplexity, że wycinek może zawierać pismo.
+  Sprawdzenie opisowe ES14-1 (`tools/s14_crop_check.py` → `results/series14/crop_check.json`), bez liczenia żadnej
+  statystyki związku.
+- **Dlaczego przeoczyłem:** opisałem pole na podstawie nazwy (`crop`) i rejestracji serii 7, bez sprawdzenia prostokątów.
+  Seria 7 zanotowała, że sąsiedztwo VMS w przestrzeni DINOv2 odzwierciedla układ strony, ale nie połączyłem tego z serią 14.
+- **Skutek:** liczby i decyzje bez zmian, ale dotyczą obrazu całej strony z pismem. Wynik nie mówi nic o związku rysunku
+  rośliny z tekstem; słaby trend może być artefaktem pisma na obrazie. Erraty: `results/series14/CONCLUSIONS_S14.md` §0,
+  `NEGATIVE_RESULTS_S14.md`, README. Odpowiedź na przegląd: `docs/s14_review/REVIEW_RESPONSE.md`.
+

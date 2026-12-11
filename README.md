@@ -9,6 +9,11 @@ zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Nastę
 
 ## Status (2026-12-11, po serii 14)
 
+**Errata do serii 14 (2026-12-11, po przeglądzie Perplexity):** „wycinek rośliny” z serii 7 to w 118 ze 119 stron cała
+strona (`results/series14/crop_check.json`; I6). Seria 14 porównała **obraz całej strony z pismem** z tekstem strony, nie
+rysunek rośliny. Słaby trend może być artefaktem pisma widocznego na obrazie. Odpowiedź na przegląd:
+[`docs/s14_review/REVIEW_RESPONSE.md`](docs/s14_review/REVIEW_RESPONSE.md).
+
 **Seria 14 — rysunek rośliny a tekst strony** (rejestracja `R18_SERIES14.md` przed kodem; projekt
 [`docs/s14_proposal/R18_DRAFT.md`](docs/s14_proposal/R18_DRAFT.md)). Czy strony zielnika z podobnymi rysunkami roślin
 (wektory DINOv2 z serii 7, 119 stron) mają podobne słownictwo, przy wykluczeniu par z tej samej składki i permutacji w
@@ -18,9 +23,9 @@ warstwach język Currier × ręka? Wnioski: [`results/series14/CONCLUSIONS_S14.m
   projektu, I1); decyzja uzupełniająca z K2 na 1000 ziarnach (odstępstwo D1, zapisane przed wynikiem VMS): **NIEWYKRYTY**;
 - S-A (Spearman) 0,0758, p_Holm 0,0435; S-B 0,5802, p_Holm 0,0102 — próg 0,01 nieosiągnięty. Słaby dodatni trend,
   ani potwierdzony, ani wykluczony;
-- powtarzana „nazwa” wspólna dla podobnych rysunków zostałaby wykryta z mocą ≥ 0,95 już przy jednym wystąpieniu na
-  stronę (K3; oszacowanie optymistyczne, bo grupy pochodzą z tych samych wektorów obrazu). Pierwsze słowa akapitów nie
-  łączą się z rysunkiem (S-A 0,0003).
+- w symulacji procedura wykrywała z mocą ≥ 0,95 konkretny model jednego wspólnego tokenu wstawionego raz na stronę w
+  grupie podobnych obrazów stron (K3). To czułość techniczna, nie wykluczenie nazw roślin (errata). Pierwsze słowa akapitów
+  nie łączą się z obrazem strony (S-A 0,0003).
 
 Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
 
