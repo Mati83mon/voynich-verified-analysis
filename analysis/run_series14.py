@@ -38,10 +38,11 @@ from analysis.stats import rng_for  # noqa: E402
 PREREG = ROOT / "R18_SERIES14.md"
 OUT = RESULTS / "series14"
 CACHE = OUT / "cache"
-STAGES = ("check", "calibrate", "vms", "report")
+STAGES = ("check", "calibrate", "k2ext", "vms", "report")
 N_PERM_VMS = 10_000
 N_PERM_CAL = 1000
 N_K1, N_K2, N_K3 = 1000, 200, 1000
+N_K2_EXT = 1000                 # R18 D1
 K3_VARIANTS = [(k, m) for k in (10, 20) for m in (1, 2, 3)]
 CHUNK = 25
 
@@ -126,15 +127,13 @@ _TAB = None
 
 
 def _k2_job(start):
-    global _TAB
-
     def run():
         global _TAB
         d = _data()
         if _TAB is None:
             _TAB = X.edit_table(d["corpus"])
         res = []
-        for i in range(start, min(N_K2, start + CHUNK)):
+        for i in range(start, min(N_K2_EXT, start + CHUNK)):
             g = X.k2_corpus(d["corpus"], _TAB, rng_for(f"S14-K2|{i}"), f"VMS-K2-{i}")
             r = d["tester"].test(X.text_sim(X.page_tokens(g), d["h"]["docs"]), N_PERM_CAL, f"S14-K2-PERM|{i}")
             res.append({"i": i, "p_A": r["p_A"], "p_B": r["p_B"], "p_holm_A": r["p_holm_A"], "p_holm_B": r["p_holm_B"]})
@@ -188,11 +187,27 @@ def stage_calibrate(workers: int) -> dict:
     return out
 
 
+def stage_k2ext(workers: int) -> dict:
+    """R18 D1: K2 extended to 1000 seeds (seeds 0-199 are the registered K2, reused from the cache)."""
+    require_check()
+    require_committed("results/series14/calibration.json", "calibration results")
+    rows = [r for ch in _pool_map(_k2_job, list(range(0, N_K2_EXT, CHUNK)), workers) for r in ch]
+    ok = {"OGRANICZONA", "ZWALIDOWANA"}
+    out = {"n": len(rows), "S_A": _axes(rows, "p_A"), "S_B": _axes(rows, "p_B")}
+    out["passes"] = out["S_A"]["strength"] in ok and out["S_B"]["strength"] in ok
+    R8.dump(OUT / "k2ext.json", out)
+    log(f"k2ext: S_A {out['S_A']['k']}/{out['n']} {out['S_A']['strength']}; S_B {out['S_B']['k']}/{out['n']} "
+        f"{out['S_B']['strength']}; passes {out['passes']}")
+    return out
+
+
 # ==================================================================================================================
 def stage_vms(workers: int) -> dict:
     require_check()
     require_committed("results/series14/calibration.json", "calibration results")
+    require_committed("results/series14/k2ext.json", "extended K2 results (D1)")
     cal = R8.load(OUT / "calibration.json")
+    k2x = R8.load(OUT / "k2ext.json")
     d = _data()
     h, c = d["h"], d["corpus"]
     docs = h["docs"]
@@ -212,8 +227,15 @@ def stage_vms(workers: int) -> dict:
         decision = "NIEWYKRYTY"
     else:
         decision = "NIEROZSTRZYGNIĘTE"
+    calib_d1 = cal["K1_passes"] and k2x["passes"]
+    if det and calib_d1:
+        decision_d1 = "ZWIĄZEK OBRAZ–TEKST WYKRYTY"
+    elif not det and calib_d1 and cal["power_k20_m2"] >= 0.8:
+        decision_d1 = "NIEWYKRYTY"
+    else:
+        decision_d1 = "NIEROZSTRZYGNIĘTE"
     top = []
-    if decision == "ZWIĄZEK OBRAZ–TEKST WYKRYTY":
+    if det:
         from scipy.stats import rankdata
         tst = d["tester"]
         iu, sel = tst.iu, tst.pairs
@@ -226,14 +248,16 @@ def stage_vms(workers: int) -> dict:
             top.append({"pages": [a, b], "image_sim": float(tst.I[ii[k], jj[k]]), "text_sim": float(T1[ii[k], jj[k]]),
                         "common_types": common[:30]})
     out = {"T1_crop": main, "auxiliary": aux, "sensitivity": sens, "decision": decision, "calibration_ok": calib_ok,
+           "decision_supplementary_D1": decision_d1, "calibration_ok_D1": calib_d1,
            "power_k20_m2": cal["power_k20_m2"], "candidate_pairs": top}
     R8.dump(OUT / "vms.json", out)
-    log(f"vms: S_A={main['S_A']:.4f} p={main['p_A']:.4f}; S_B={main['S_B']:.4f} p={main['p_B']:.4f}; {decision}")
+    log(f"vms: S_A={main['S_A']:.4f} p={main['p_A']:.4f}; S_B={main['S_B']:.4f} p={main['p_B']:.4f}; {decision}; "
+        f"D1: {decision_d1}")
     return out
 
 
 def stage_report(workers: int) -> dict:
-    for f in ("check", "calibration", "vms"):
+    for f in ("check", "calibration", "k2ext", "vms"):
         require_committed(f"results/series14/{f}.json", f"{f} results")
     subprocess.run([sys.executable, "-m", "tools.make_report_s14"], cwd=ROOT, check=True)
     return {}
@@ -256,7 +280,8 @@ def main() -> None:
     man_path = OUT / "manifest.json"
     man = R8.load(man_path) if man_path.exists() else {"stages": {}}
     man.update({**gate, "python": sys.version.split()[0], "numpy": np.__version__, "platform": platform.platform()})
-    fns = {"check": stage_check, "calibrate": stage_calibrate, "vms": stage_vms, "report": stage_report}
+    fns = {"check": stage_check, "calibrate": stage_calibrate, "k2ext": stage_k2ext, "vms": stage_vms,
+           "report": stage_report}
     for st in (list(STAGES) if a.all else [a.stage]):
         t0 = time.time()
         head = git("rev-parse", "HEAD")
