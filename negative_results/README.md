@@ -10,5 +10,7 @@
 | `IMPLEMENTATION_ERRORS_S12.md` | błędy serii 12: I1 scenariusz RR = 2,0 niewykonalny (D2), I2 restarty kontenera, I3 błędy generatora raportu przed commitem, I4 podział TRAIN/TEST rozdziela strony 46 z 99 kart |
 | `NEGATIVE_RESULTS_S13.md` | wyniki negatywne serii 13 (NS13-1…8): test kolejności bifoliów bez mocy, przyczyna niepowodzenia N (efekty pozycyjne, folio), H4 i P5a nieskalibrowane, pokrycie RR częściowe, H11 bez właściwej kontroli, przewidywania 3/8 chybione |
 | `IMPLEMENTATION_ERRORS_S13.md` | zdarzenia i błędy serii 13: I1 próbnik bloków, I2 brak pamięci w puli, I3 kontrola NULL-SHUF nieodpowiednia dla H11, I4 kolejność pushu rejestracji, I5 restarty, I6 poprawka sformułowań raportu |
+| `NEGATIVE_RESULTS_S14.md` | wyniki negatywne serii 14 (NS14-1…6): związek rysunku rośliny z tekstem niewykryty (decyzja główna nierozstrzygnięta przez K2), brak powtarzanej „nazwy”, pierwsze słowa akapitów bez związku, K2 na 200 ziarnach bez siły, słaby trend otwarty, przewidywania 4/5 chybione |
+| `IMPLEMENTATION_ERRORS_S14.md` | zdarzenia i błędy serii 14: I1 rozdzielczość K2 (D1), I2 przerwanie k2ext limitem czasu, I3 próbne przebiegi przed commitem kodu, I4 ograniczenie konstrukcji K3, I5 poprawki generatora raportu |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.

@@ -4,10 +4,27 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 11):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 14):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-09, po serii 13)
+## Status (2026-12-11, po serii 14)
+
+**Seria 14 — rysunek rośliny a tekst strony** (rejestracja `R18_SERIES14.md` przed kodem; projekt
+[`docs/s14_proposal/R18_DRAFT.md`](docs/s14_proposal/R18_DRAFT.md)). Czy strony zielnika z podobnymi rysunkami roślin
+(wektory DINOv2 z serii 7, 119 stron) mają podobne słownictwo, przy wykluczeniu par z tej samej składki i permutacji w
+warstwach język Currier × ręka? Wnioski: [`results/series14/CONCLUSIONS_S14.md`](results/series14/CONCLUSIONS_S14.md).
+
+- decyzja główna (R18 §5): **NIEROZSTRZYGNIĘTE** — kontrola K2 na 200 ziarnach nie mogła osiągnąć wymaganej siły (błąd
+  projektu, I1); decyzja uzupełniająca z K2 na 1000 ziarnach (odstępstwo D1, zapisane przed wynikiem VMS): **NIEWYKRYTY**;
+- S-A (Spearman) 0,0758, p_Holm 0,0435; S-B 0,5802, p_Holm 0,0102 — próg 0,01 nieosiągnięty. Słaby dodatni trend,
+  ani potwierdzony, ani wykluczony;
+- powtarzana „nazwa” wspólna dla podobnych rysunków zostałaby wykryta z mocą ≥ 0,95 już przy jednym wystąpieniu na
+  stronę (K3; oszacowanie optymistyczne, bo grupy pochodzą z tych samych wektorów obrazu). Pierwsze słowa akapitów nie
+  łączą się z rysunkiem (S-A 0,0003).
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po serii 13 (2026-12-09; tabela statusu serii 13 nadal obowiązuje dla wyników strukturalnych)
 
 **Seria 13 — podział bez przecieku między kartami, kolejność bifoliów, domknięcie serii 12** (rejestracja
 `R17_SERIES13.md` przed kodem; trzeci przegląd [`docs/s13_review/PERPLEXITY_REVIEW3_2026-12-08.md`](docs/s13_review/PERPLEXITY_REVIEW3_2026-12-08.md),
@@ -394,6 +411,25 @@ Rejestracja `7ac59d6` (z tekstem trzeciego przeglądu i kolejnościami Layfielda
 Przewidywania R17 §5: trafione 5 z 8. Błędy i zdarzenia: I1–I6
 (`negative_results/IMPLEMENTATION_ERRORS_S13.md`), w tym nieodpowiednia kontrola NULL-SHUF dla H11 (I3).
 
+## Seria 14 (2026-12-10/11): rysunek rośliny a tekst strony (rejestracja R18, plik `R18_SERIES14.md`)
+
+Rejestracja `0e55995` przed kodem `78becef`; odstępstwo D1 `d9ace41` po kalibracji, przed etapem `vms`. Liczby:
+[`results/series14/SUMMARY_S14.md`](results/series14/SUMMARY_S14.md); wnioski:
+[`results/series14/CONCLUSIONS_S14.md`](results/series14/CONCLUSIONS_S14.md); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S14.md`](negative_results/NEGATIVE_RESULTS_S14.md). Nie zawiera próby odczytu.
+
+| element | co zrobiono | wynik |
+|---|---|---|
+| dane | 119 stron zielnika z wektorem `dino_crop` (seria 7); 3866 par dozwolonych (różne składki, ten sam język) | — |
+| K1 | tokeny przetasowane między stronami w warstwach, 1000 ziaren | S-A 0/1000, S-B 5/1000 — ZWALIDOWANA |
+| K2 | tekst z reguł samokopiowania, 200 ziaren (rejestracja) / 1000 (D1) | 200: S-B 2/200 NIEROZSTRZYGNIĘTA; 1000: 3/1000 i 5/1000 ZWALIDOWANA |
+| K3 | wstawiona „nazwa” grupy wizualnej, k ∈ {10, 20}, m ∈ {1, 2, 3}, 1000 ziaren na wariant | moc 0,948–1,000 |
+| VMS T1 × wycinek | S-A, S-B, 10 000 permutacji w warstwach, Holm, α = 0,01 | S-A 0,0758 (p_Holm 0,0435); S-B 0,5802 (p_Holm 0,0102) |
+| decyzja | R18 §5 / wg D1 | **NIEROZSTRZYGNIĘTE** / **NIEWYKRYTY** |
+
+Przewidywania R18 §6: trafione 1 z 5. Błędy i zdarzenia: I1–I5
+(`negative_results/IMPLEMENTATION_ERRORS_S14.md`), w tym błąd rozdzielczości K2 (I1).
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -415,6 +451,9 @@ Przewidywania R17 §5: trafione 5 z 8. Błędy i zdarzenia: I1–I6
   ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
 - Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
   kolacji fizycznej.
+- Seria 14 mierzy podobieństwo rysunków wektorami DINOv2, nie identyczność gatunku; moc K3 jest optymistyczna (grupy z
+  tych samych wektorów, wstawienia do prawdziwego tekstu VMS). K2 to uproszczony generator samokopiowania, nie
+  implementacja Timma i Schinnera. Decyzja główna serii 14 jest NIEROZSTRZYGNIĘTE z powodu błędu projektu K2 (I1).
 - Seria 7: TEST VMS był wcześniej używany do ewaluacji (nie do dopasowania); progi ARI a priori; K HMM na górnej granicy
   siatki; generatory D6 i D7 obciążone wadami implementacji; najważniejsze zielniki referencyjne niedostępne z tej sesji
   (pełna lista: `results/negative_findings.md`, N38; szczegóły: `negative_results/NEGATIVE_RESULTS_S7.md`).
@@ -495,6 +534,9 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `7ac59d6` 10:01 UTC 8.12 | **seria 13:** rejestracja R17 + trzeci przegląd + kolejności L-D (dane z hashem) — przed kodem |
 | `7860c2b` → `dd8f967` → `9ca2a01` → `ab1aa19` → `c07c5a2` | kod → regresja + podziały → poprawka próbnika (I1) → testy, fałdy, przeciek → kolejność, RR (**pierwszy push**) |
 | `3af3cc9` → `b3e3e76` → `7918270` → następne | kalibracja A → rozbicie HET (I2) → 5000 ziaren → raport → odtworzenie → dokumentacja |
+| `0e55995` 10.12 | **seria 14:** rejestracja R18 (rysunek a tekst) — przed kodem |
+| `78becef` → `e0fcad8` → `d9ace41` | kod → check + kalibracja (K2 nie zalicza; I1) → odstępstwo D1 (przed VMS) |
+| `e06506a` → `4a936a6` → `39cfb4f` → `dc8cee0` → następne | etap k2ext → K2 na 1000 ziarnach → wynik VMS → raport → odtworzenie → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -631,6 +673,8 @@ bash tools/reproduce_series11.sh             # regress → coverage → calibrat
 bash tools/reproduce_series12.sh             # regress → tune → validate → exclusion → calibrate → apply → report (z cache minuty; od zera ok. 12 h)
 # seria 13 — jedno polecenie (bramka: R17_SERIES13.md przed kodem w git; pliki podziałów zacommitowane przed etapem test)
 bash tools/reproduce_series13.sh             # regress → splits → test → calibrate → folds → leakage → order → het → prodcal → rr → report (z cache minuty; od zera ok. 11–12 h)
+# seria 14 — jedno polecenie (bramka: R18_SERIES14.md przed kodem w git; vms wymaga zacommitowanych calibration i k2ext)
+bash tools/reproduce_series14.sh             # check → calibrate → k2ext → vms → report (z cache ok. 3 min; od zera ok. 1,5–2 h)
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

@@ -257,3 +257,17 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   ZWALIDOWANA, H4 i P5a NIEWYSTARCZAJĄCA; rodzina RR częściowo zwalidowana. Wniosek R17: 2.
 - Dokumentacja: `results/series13/CONCLUSIONS_S13.md`, `docs/s13_review/REVIEW_RESPONSE.md`,
   `negative_results/NEGATIVE_RESULTS_S13.md`, `negative_results/IMPLEMENTATION_ERRORS_S13.md` (I1–I6).
+
+## [10.0.0] — 2026-12-11 — seria 14: rysunek rośliny a tekst strony (`0e55995` → następne)
+- Projekt `docs/s14_proposal/R18_DRAFT.md` i rejestracja R18 (`R18_SERIES14.md`) z hashami wektorów obrazu serii 7
+  przed kodem.
+- Kod: `analysis/s14_imagetext.py` (strony zielnika, pary dozwolone, T1/T2/T3, S-A/S-B, permutacja w warstwach, Holm,
+  korelacja częściowa, kontrole K1/K2/K3), `analysis/run_series14.py` (etapy check, calibrate, k2ext, vms, report),
+  `tools/make_report_s14.py`, `tools/reproduce_series14.sh`, `tests/test_series14.py` (7 testów; razem 263).
+- Odstępstwo D1 (po kalibracji, przed VMS): K2 na 200 ziarnach nie rozdziela tolerancji 2α; decyzja uzupełniająca z K2 na
+  1000 ziarnach.
+- Wyniki: K1 ZWALIDOWANA; K2 200 ziaren NIEROZSTRZYGNIĘTA, 1000 ziaren ZWALIDOWANA; K3 moc 0,948–1,000. VMS: S-A 0,0758
+  (p_Holm 0,0435), S-B 0,5802 (p_Holm 0,0102). Decyzja główna NIEROZSTRZYGNIĘTE, uzupełniająca wg D1 NIEWYKRYTY.
+  Wniosek: 2.
+- Dokumentacja: `results/series14/CONCLUSIONS_S14.md`, `negative_results/NEGATIVE_RESULTS_S14.md`,
+  `negative_results/IMPLEMENTATION_ERRORS_S14.md` (I1–I5); odtworzenie `results/series14/reproduction_check.json`.
