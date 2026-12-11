@@ -1,0 +1,5 @@
+[02:40:42] === stage calibrate
+[02:49:59] calibrate: K1 done
+[02:53:10] calibrate: K2 done
+[03:49:14] calibrate: K3 done
+[03:49:14] calibrate: K1 True K2 False power(k20,m2) 1.0

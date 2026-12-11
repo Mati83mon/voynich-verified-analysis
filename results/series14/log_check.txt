@@ -1,0 +1,2 @@
+[02:40:40] === stage check
+[02:40:41] check: {'n_pages': 119, 'strata': {'A/1': 91, 'B/2': 20, 'B/5': 6, '?/3': 1, 'B/3': 1}, 'quires': {'A': 15, 'B': 14, 'C': 16, 'D': 16, 'E': 16, 'F': 16, 'G': 16, 'H': 3, 'O': 2, 'Q': 5}, 'n_allowed_pairs': 3866, 'n_rows_B': 118, 'passes': True}
