@@ -93,3 +93,12 @@ Bez zmiany reguły z R17 §6 (wniosek 2). Seria 14 dodaje ustalenie o związku o
 ## Odstępstwa
 
 (dopisywane poniżej)
+
+**D1 (2026-12-11 ok. 04:05 UTC; po etapie `calibrate`, przed etapem `vms` — wyniku S-A/S-B na VMS nie znam).**
+K2 z 200 ziarnami ma za małą rozdzielczość dla osi tolerancji 2α: już 1/200 alarmów daje CP górną 0,0275 > 0,02, a 0/200
+tylko 0,0183. Rejestracja tego nie przeliczyła (błąd projektu, `negative_results/IMPLEMENTATION_ERRORS_S14.md`). Wynik
+K2: S-A 0/200 (ZWALIDOWANA), S-B 2/200 (NIEROZSTRZYGNIĘTA) — K2 niezaliczona.
+Zmiana: (1) **decyzja główna zostaje według §5 bez zmian** (K2 z 200 ziaren; przy niezaliczonej K2 wynik może być tylko
+NIEROZSTRZYGNIĘTE); (2) dodatkowo — **decyzja uzupełniająca**: K2 rozszerzona do 1000 ziaren (te same rodziny ziaren
+`S14-K2|i`, i = 200…999, ten sam generator); jeśli K2 na 1000 ziarnach ma siłę co najmniej OGRANICZONA dla S-A i S-B,
+decyzja uzupełniająca stosuje §5 z tą K2. Raport podaje obie decyzje i nazywa uzupełniającą wprost „wg D1”.
