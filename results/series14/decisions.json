@@ -1,0 +1,14 @@
+{
+ "decision": "NIEROZSTRZYGNIĘTE",
+ "decision_supplementary_D1": "NIEWYKRYTY",
+ "rule": "R18 §5",
+ "S_A": 0.07583770430136694,
+ "p_holm_A": 0.043495650434956505,
+ "S_B": 0.5801501801952353,
+ "p_holm_B": 0.010198980101989802,
+ "K1_passes": true,
+ "K2_passes": false,
+ "K2_D1_passes": true,
+ "power_k20_m2": 1.0,
+ "project_conclusion": 2
+}
