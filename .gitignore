@@ -4,3 +4,4 @@ __pycache__/
 data/scans/
 *.egg-info/
 data/illustrations_cache/
+results/series15/sheets/
