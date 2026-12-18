@@ -1,0 +1,247 @@
+{
+ "n": 40,
+ "triplets": [
+  {
+   "i": 1,
+   "anchor": "f44r",
+   "A": "f29v",
+   "B": "f22r"
+  },
+  {
+   "i": 2,
+   "anchor": "f33r",
+   "A": "f26r",
+   "B": "f55v"
+  },
+  {
+   "i": 3,
+   "anchor": "f3v",
+   "A": "f16v",
+   "B": "f54v"
+  },
+  {
+   "i": 4,
+   "anchor": "f38v",
+   "A": "f45r",
+   "B": "f52r"
+  },
+  {
+   "i": 5,
+   "anchor": "f35v",
+   "A": "f54v",
+   "B": "f93v"
+  },
+  {
+   "i": 6,
+   "anchor": "f30r",
+   "A": "f8v",
+   "B": "f87r"
+  },
+  {
+   "i": 7,
+   "anchor": "f45r",
+   "A": "f54v",
+   "B": "f24r"
+  },
+  {
+   "i": 8,
+   "anchor": "f23v",
+   "A": "f37v",
+   "B": "f93v"
+  },
+  {
+   "i": 9,
+   "anchor": "f40v",
+   "A": "f50v",
+   "B": "f26v"
+  },
+  {
+   "i": 10,
+   "anchor": "f56r",
+   "A": "f28v",
+   "B": "f18r"
+  },
+  {
+   "i": 11,
+   "anchor": "f50r",
+   "A": "f34v",
+   "B": "f40v"
+  },
+  {
+   "i": 12,
+   "anchor": "f10r",
+   "A": "f96r",
+   "B": "f37r"
+  },
+  {
+   "i": 13,
+   "anchor": "f19v",
+   "A": "f53v",
+   "B": "f93v"
+  },
+  {
+   "i": 14,
+   "anchor": "f27r",
+   "A": "f42r",
+   "B": "f1v"
+  },
+  {
+   "i": 15,
+   "anchor": "f13r",
+   "A": "f25v",
+   "B": "f18r"
+  },
+  {
+   "i": 16,
+   "anchor": "f37v",
+   "A": "f52v",
+   "B": "f54v"
+  },
+  {
+   "i": 17,
+   "anchor": "f39v",
+   "A": "f94r",
+   "B": "f31r"
+  },
+  {
+   "i": 18,
+   "anchor": "f17v",
+   "A": "f8v",
+   "B": "f11v"
+  },
+  {
+   "i": 19,
+   "anchor": "f96r",
+   "A": "f36v",
+   "B": "f11v"
+  },
+  {
+   "i": 20,
+   "anchor": "f21v",
+   "A": "f56r",
+   "B": "f54r"
+  },
+  {
+   "i": 21,
+   "anchor": "f41v",
+   "A": "f26v",
+   "B": "f33r"
+  },
+  {
+   "i": 22,
+   "anchor": "f31v",
+   "A": "f57r",
+   "B": "f46r"
+  },
+  {
+   "i": 23,
+   "anchor": "f21r",
+   "A": "f93r",
+   "B": "f4r"
+  },
+  {
+   "i": 24,
+   "anchor": "f23r",
+   "A": "f49r",
+   "B": "f36r"
+  },
+  {
+   "i": 25,
+   "anchor": "f14r",
+   "A": "f2r",
+   "B": "f24r"
+  },
+  {
+   "i": 26,
+   "anchor": "f16r",
+   "A": "f23r",
+   "B": "f25v"
+  },
+  {
+   "i": 27,
+   "anchor": "f51v",
+   "A": "f10v",
+   "B": "f36v"
+  },
+  {
+   "i": 28,
+   "anchor": "f46r",
+   "A": "f26v",
+   "B": "f31r"
+  },
+  {
+   "i": 29,
+   "anchor": "f54r",
+   "A": "f24r",
+   "B": "f27v"
+  },
+  {
+   "i": 30,
+   "anchor": "f3r",
+   "A": "f93r",
+   "B": "f49v"
+  },
+  {
+   "i": 31,
+   "anchor": "f48r",
+   "A": "f39v",
+   "B": "f40r"
+  },
+  {
+   "i": 32,
+   "anchor": "f32r",
+   "A": "f22r",
+   "B": "f8v"
+  },
+  {
+   "i": 33,
+   "anchor": "f54v",
+   "A": "f21r",
+   "B": "f96v"
+  },
+  {
+   "i": 34,
+   "anchor": "f46v",
+   "A": "f26r",
+   "B": "f40r"
+  },
+  {
+   "i": 35,
+   "anchor": "f20v",
+   "A": "f2v",
+   "B": "f9v"
+  },
+  {
+   "i": 36,
+   "anchor": "f2r",
+   "A": "f23v",
+   "B": "f15r"
+  },
+  {
+   "i": 37,
+   "anchor": "f5r",
+   "A": "f52v",
+   "B": "f29r"
+  },
+  {
+   "i": 38,
+   "anchor": "f31r",
+   "A": "f66v",
+   "B": "f46r"
+  },
+  {
+   "i": 39,
+   "anchor": "f20r",
+   "A": "f56r",
+   "B": "f4r"
+  },
+  {
+   "i": 40,
+   "anchor": "f39r",
+   "A": "f48v",
+   "B": "f55r"
+  }
+ ],
+ "key_sha256": "42790808a87a03e349b16f4eb28264f973c4b04186c4c272258e8422d83507f3",
+ "instruction": "Wybierz kandydata (A albo B) botanicznie bardziej podobnego do kotwicy: kształt liści, korzeń, kwiaty, pokrój. Nie otwieraj pliku klucza przed commitem ocen."
+}

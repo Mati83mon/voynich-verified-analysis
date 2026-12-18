@@ -1,0 +1,1 @@
+[02:42:25] vcheck: 40 triplets; key sha256 42790808a87a03e349b16f4eb28264f973c4b04186c4c272258e8422d83507f3 (key file not printed)
