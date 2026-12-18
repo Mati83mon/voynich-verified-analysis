@@ -1,0 +1,45 @@
+{
+ "n_pages": 116,
+ "input_adequate": true,
+ "blocks": {
+  "n_blocks": 17,
+  "sizes": {
+   "A/A/1": 15,
+   "B/A/1": 14,
+   "C/A/1": 16,
+   "D/A/1": 12,
+   "D/B/2": 4,
+   "E/A/1": 7,
+   "E/B/2": 8,
+   "F/A/1": 7,
+   "F/B/2": 4,
+   "F/B/5": 4,
+   "G/A/1": 12,
+   "G/B/2": 4,
+   "H/?/3": 1,
+   "H/B/5": 2,
+   "O/A/1": 1,
+   "Q/A/1": 4,
+   "Q/B/3": 1
+  },
+  "n_fixed_pages": 3,
+  "n_cs_arrangements": 3182055370260480,
+  "log10_cs_arrangements": 15.502707732441099
+ },
+ "strata": {
+  "A/1": 88,
+  "B/2": 20,
+  "B/5": 6,
+  "?/3": 1,
+  "B/3": 1
+ },
+ "n_allowed_pairs": 3614,
+ "n_rows_B": 115,
+ "kss": {
+  "phi": -0.01996640264070589,
+  "explained_variance_20pc": 0.6402366337328572,
+  "n_quires": 10
+ },
+ "k3_cross_quire_groups_example": 16,
+ "passes": true
+}
