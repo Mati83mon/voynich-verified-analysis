@@ -1,0 +1,122 @@
+{
+ "K1": {
+  "n": 1000,
+  "S_A": {
+   "k": 4,
+   "n": 1000,
+   "rate": 0.004,
+   "cp_lo": 0.0010909079877259717,
+   "cp_hi": 0.010209664683929871,
+   "alpha": 0.01,
+   "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+   "tolerance_axis": "SPEŁNIONA",
+   "strength": "ZWALIDOWANA"
+  },
+  "S_B": {
+   "k": 7,
+   "n": 1000,
+   "rate": 0.007,
+   "cp_lo": 0.0028188587596205245,
+   "cp_hi": 0.014369194978918632,
+   "alpha": 0.01,
+   "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+   "tolerance_axis": "SPEŁNIONA",
+   "strength": "ZWALIDOWANA"
+  },
+  "rule_alarms": 0,
+  "passes": true
+ },
+ "K-SS": {
+  "n": 1000,
+  "S_A": {
+   "k": 11,
+   "n": 1000,
+   "rate": 0.011,
+   "cp_lo": 0.0055035941923135875,
+   "cp_hi": 0.019596628222016514,
+   "alpha": 0.01,
+   "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+   "tolerance_axis": "SPEŁNIONA",
+   "strength": "ZWALIDOWANA"
+  },
+  "S_B": {
+   "k": 3,
+   "n": 1000,
+   "rate": 0.003,
+   "cp_lo": 0.0006190999316495715,
+   "cp_hi": 0.008742023238478303,
+   "alpha": 0.01,
+   "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+   "tolerance_axis": "SPEŁNIONA",
+   "strength": "ZWALIDOWANA"
+  },
+  "rule_alarms": 0,
+  "passes": true
+ },
+ "K2": {
+  "n": 1000,
+  "S_A": {
+   "k": 20,
+   "n": 1000,
+   "rate": 0.02,
+   "cp_lo": 0.01225826797240633,
+   "cp_hi": 0.03072003268260911,
+   "alpha": 0.01,
+   "nominal_axis": "NADWYŻKA NAD α WYKRYTA",
+   "tolerance_axis": "NIEROZSTRZYGNIĘTA",
+   "strength": "NIEWYSTARCZAJĄCA"
+  },
+  "S_B": {
+   "k": 5,
+   "n": 1000,
+   "rate": 0.005,
+   "cp_lo": 0.0016254195175627604,
+   "cp_hi": 0.011629470559812147,
+   "alpha": 0.01,
+   "nominal_axis": "NADWYŻKA NIEWYKRYTA",
+   "tolerance_axis": "SPEŁNIONA",
+   "strength": "ZWALIDOWANA"
+  },
+  "rule_alarms": 0,
+  "passes": false
+ },
+ "K3": {
+  "EXACT1": {
+   "n": 1000,
+   "power_rule": 0.0,
+   "power_A": 0.0,
+   "power_B": 0.574,
+   "cross_quire_groups_median": 18.0
+  },
+  "EXACT2": {
+   "n": 1000,
+   "power_rule": 0.951,
+   "power_A": 0.951,
+   "power_B": 1.0,
+   "cross_quire_groups_median": 17.0
+  },
+  "NOISY2": {
+   "n": 1000,
+   "power_rule": 0.0,
+   "power_A": 0.0,
+   "power_B": 0.307,
+   "cross_quire_groups_median": 18.0
+  },
+  "PARTIAL2": {
+   "n": 1000,
+   "power_rule": 0.0,
+   "power_A": 0.0,
+   "power_B": 0.04,
+   "cross_quire_groups_median": 17.0
+  },
+  "MISMATCH2": {
+   "n": 1000,
+   "power_rule": 0.003,
+   "power_A": 0.003,
+   "power_B": 0.485,
+   "cross_quire_groups_median": 17.0
+  }
+ },
+ "controls_pass": false,
+ "power_exact2": 0.951
+}
