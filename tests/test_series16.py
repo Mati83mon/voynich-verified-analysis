@@ -62,7 +62,7 @@ def test_samples_have_the_vms_size(ctx):
         c = M.sample(B[lab], ctx, "test", "rep", np.random.default_rng(1), lab)
         assert c.n_tokens() == ctx.n["test"]
         assert {ln.section for ln in c.lines} <= set(ctx.shares["test"]["section"])
-    a, b = M.pseudo_pair(B["M6|-|R=36,T=VMS,ng=1|CW=-|L=0"], ctx, np.random.default_rng(2), "t")
+    a, b = M.pseudo_pair(B["M6|-|R=36,T=VMS,ng=1|CW=-|L=0"], ctx, np.random.default_rng(2), "t", "held")
     assert a.n_tokens() == ctx.n["train"] and b.n_tokens() == ctx.n["test"]
 
 

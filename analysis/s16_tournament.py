@@ -28,12 +28,15 @@ def _mat(rows: list[dict], keys) -> np.ndarray:
 
 
 class Reps:
+    PROFILE_KEYS = PROFILES          # series 17 overrides these two class attributes
+    MIN_ADEQ_MAP = MIN_ADEQ
+
     def __init__(self, reps: dict[str, dict], configs: dict, profile: str):
         """reps[label] = {'train': [feature dicts], 'test': [feature dicts]}; configs[label] = methods.s16 Config."""
-        if profile not in PROFILES:
+        if profile not in self.PROFILE_KEYS:
             raise ValueError(profile)
         self.profile = profile
-        self.keys = PROFILES[profile]
+        self.keys = self.PROFILE_KEYS[profile]
         self.configs = configs
         self.labels = sorted(reps)
         missing = [lb for lb in configs if lb not in reps]
@@ -94,7 +97,7 @@ class Reps:
         order = sorted(self.families, key=lambda f: (-fam[f]["loglik"], f))
         best, second = order[0], order[1]
         margin = fam[best]["loglik"] - fam[second]["loglik"]
-        adequate = fam[best]["adequacy"] >= MIN_ADEQ[self.profile]
+        adequate = fam[best]["adequacy"] >= self.MIN_ADEQ_MAP[self.profile]
         winner = best if (margin >= MARGIN and adequate) else None
         return {"profile": self.profile, "families": fam, "ranking": order, "best": best, "margin": margin,
                 "best_adequate": adequate, "winner": winner,

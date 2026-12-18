@@ -329,10 +329,16 @@ def source_words(lang: str, source: str) -> tuple[str, ...]:
             from methods import lm_audit as A
             return tuple(A.model_words("LAT-D"))
         return tuple(L.lm_corpus(lang))
+    if source in ("s17rep", "s17tgt"):                     # series 17 (R21): multi-document pools
+        from methods import s17_plaintext as P17
+        return P17.pool_words(lang, source)
     raise ValueError(source)
 
 
 def block(lang: str, source: str, n_words: int, rng) -> list[str]:
+    if source in ("s17rep", "s17tgt"):
+        from methods import s17_plaintext as P17
+        return P17.block(lang, source, n_words, rng)
     w = source_words(lang, source)
     if len(w) < n_words:
         raise ValueError(f"plaintext {lang}/{source}: {len(w)} < {n_words} words")
@@ -733,7 +739,7 @@ def sample(cfg: Config, ctx: Ctx16, part: str, source: str, rng, name: str) -> C
     return ctx.line_layer(c, rng) if cfg.L else c
 
 
-def pseudo_pair(cfg: Config, ctx: Ctx16, rng, name: str) -> tuple[Corpus, Corpus]:
+def pseudo_pair(cfg: Config, ctx: Ctx16, rng, name: str, source: str) -> tuple[Corpus, Corpus]:
     """C1 target: one key, one held-out plaintext block, n_train + n_test tokens split into pseudo-TRAIN / pseudo-TEST."""
     n1, n2 = ctx.n["train"], ctx.n["test"]
     if cfg.family in ("M6", "M7"):
@@ -758,7 +764,7 @@ def pseudo_pair(cfg: Config, ctx: Ctx16, rng, name: str) -> tuple[Corpus, Corpus
         c1 = ctx.finish_lines(first, name + ":train", "train")
         c2 = ctx.finish_lines([p for p in second if p], name + ":test", "test")
     else:
-        toks = stream(cfg, ctx, n1 + n2, "held", rng)
+        toks = stream(cfg, ctx, n1 + n2, source, rng)
         c1 = ctx.finish(toks[:n1], rng, name + ":train", "train")
         c2 = ctx.finish(toks[n1:n1 + n2], rng, name + ":test", "test")
     if cfg.L:
@@ -774,7 +780,7 @@ VIG_PERIOD = 7
 TRANS_WIDTH = 7
 
 
-def c2_stream(kind: str, ctx: Ctx16, n: int, rng) -> list[str]:
+def c2_stream(kind: str, ctx: Ctx16, n: int, rng, source: str) -> list[str]:
     if kind == "BABBLE":
         out = []
         while len(out) < n:
@@ -790,7 +796,7 @@ def c2_stream(kind: str, ctx: Ctx16, n: int, rng) -> list[str]:
         return out
     if kind in ("VIG", "TRANS"):
         alpha = L.alphabet("LAT")
-        words = block("LAT", "held", n, rng)[:n]
+        words = block("LAT", source, n, rng)[:n]
         key = ctx.letter_key(alpha, rng)
         if kind == "VIG":
             shifts = rng.integers(0, len(alpha), size=VIG_PERIOD)
@@ -831,9 +837,9 @@ def c2_stream(kind: str, ctx: Ctx16, n: int, rng) -> list[str]:
     raise ValueError(kind)
 
 
-def c2_pair(kind: str, ctx: Ctx16, rng, name: str) -> tuple[Corpus, Corpus]:
+def c2_pair(kind: str, ctx: Ctx16, rng, name: str, source: str) -> tuple[Corpus, Corpus]:
     n1, n2 = ctx.n["train"], ctx.n["test"]
-    toks = c2_stream(kind, ctx, n1 + n2, rng)
+    toks = c2_stream(kind, ctx, n1 + n2, rng, source)
     return (ctx.finish(toks[:n1], rng, name + ":train", "train"),
             ctx.finish(toks[n1:n1 + n2], rng, name + ":test", "test"))
 

@@ -184,9 +184,9 @@ def _target_job(spec) -> str:
     name = f"R20|{kind}|{fam}|{i}"
     rng = rng_for(name)
     if kind == "C1":
-        a, b = M.pseudo_pair(M.by_label()[label], ctx(), rng, name)
+        a, b = M.pseudo_pair(M.by_label()[label], ctx(), rng, name, "held")
     else:
-        a, b = M.c2_pair(fam, ctx(), rng, name)
+        a, b = M.c2_pair(fam, ctx(), rng, name, "held")
     R8.dump(p, {"kind": kind, "family": fam, "i": i, "config": label,
                 "train": features(a, name + ":train"), "test": features(b, name + ":test")})
     return tag
