@@ -1,0 +1,15 @@
+{
+ "decision": "NIEROZSTRZYGNIĘTE",
+ "rule": "R19 §8",
+ "S_A": -0.015261940420355894,
+ "p_holm_A": 1.0,
+ "S_B": 0.4846312696799532,
+ "p_holm_B": 1.0,
+ "controls_pass": false,
+ "power_exact2": 0.951,
+ "input_adequate": true,
+ "n_pages": 116,
+ "n_excluded": 3,
+ "vcheck_share": 0.8,
+ "project_conclusion": 2
+}
