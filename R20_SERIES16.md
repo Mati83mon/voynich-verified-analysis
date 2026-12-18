@@ -188,3 +188,16 @@ Wynik każdego etapu jest commitowany przed następnym.
 - **D1 (2026-12-18, przed commitem kodu i przed jakimkolwiek etapem):** test jednostkowy sylabizacji wykazał, że
   dosłowna reguła §4 M1 („u po q = spółgłoska”, „przy ≥ 2 spółgłoskach do następnej sylaby idzie ostatnia”) dzieli
   *quoque* na *quoq|ue*. Poprawka: dwuznak *qu* jest jedną spółgłoską, więc *quo|que*. Pozostałe reguły bez zmian.
+- **D2 (2026-12-18, w trakcie etapu `reps`, przed etapami `targets`, `calibrate` i `vms`; żadna cecha VMS nie była
+  policzona):** generator M7 (reguły samokopiowania z serii 7, D6) bez ograniczenia długości daje tokeny rosnące
+  wykładniczo. Reguła IV dokleja do tokenu cały inny token, a wydłużone tokeny są dalej kopiowane. Skutki:
+  - w 7 ukończonych konfiguracjach średnia długość tokenu wynosiła 55–136 znaków, maksimum 3013;
+  - w próbie diagnostycznej jeden token miał 29 088 znaków;
+  - obliczenie cech (F15, F16 — odległości Levenshteina) dla takich próbek przestało się kończyć: dwie konfiguracje
+    liczyły się ponad 40 minut bez wyniku.
+
+  Etap przerwałem. Poprawka: wynik modyfikacji M7 dłuższy niż najdłuższy token VMS TRAIN (13 jednostek) jest
+  odrzucany i kopiowany jest token źródłowy bez zmian. Przedrostek wiersza (galowy / LINE_PREFIX) jest dodawany tylko
+  wtedy, gdy nie przekracza tej długości. Repliki M7 liczę od nowa (7 gotowych plików usunięte). Pozostałe 268
+  konfiguracji bez zmian. M7 nie jest już dokładnie generatorem D6 serii 7. Ta sama wada dotyczyła D6 w serii 7, gdzie
+  dopasowanie wybrało p0 = 0,2; opisuję to w `negative_results/IMPLEMENTATION_ERRORS_S16.md`.
