@@ -14,6 +14,11 @@
    "finished_utc": "2026-12-18T02:42:25+00:00",
    "runtime_s": 11.3,
    "head_at_start": "88f06938eb62bd30a9a1134be8915d6746385ae4"
+  },
+  "vreveal": {
+   "finished_utc": "2026-12-18T02:43:46+00:00",
+   "runtime_s": 0.1,
+   "head_at_start": "b68379c601669144f8e477d090aa973804035583"
   }
  },
  "registration_commit": "83cffd35d2264426e60d1b773207234410ec5090",
