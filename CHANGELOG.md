@@ -271,3 +271,17 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   Wniosek: 2.
 - Dokumentacja: `results/series14/CONCLUSIONS_S14.md`, `negative_results/NEGATIVE_RESULTS_S14.md`,
   `negative_results/IMPLEMENTATION_ERRORS_S14.md` (I1–I5); odtworzenie `results/series14/reproduction_check.json`.
+
+## [11.0.0] — 2026-12-18 — seria 15: rysunek rośliny bez pisma a tekst strony (`ae01bbf` → następne)
+- Odpowiedź na przegląd Perplexity projektu R18 i erraty serii 14 (`docs/s14_review/`, `tools/s14_crop_check.py`,
+  ES14-1: „wycinek rośliny” = cała strona w 118/119 stron; I6, NS14-7).
+- Rejestracja R19 (`R19_SERIES15.md`) przed kodem; projekt turnieju mechanizmów przeniesiony do `docs/s16_proposal/`.
+- Kod: `illustration_analysis/s15_mask.py` (maska rośliny, IMG-P, IMG-B), `analysis/s15_imagetext.py` (bloki, zera
+  N-CS/N-Q/N-S14, T2p, K1 w blokach, K-SS, warianty K3), `analysis/run_series15.py` (etapy images, qc, vcheck, vreveal,
+  check, calibrate, vms, report), `tools/make_report_s15.py`, `tools/reproduce_series15.sh`, `tests/test_series15.py`
+  (9 testów; razem 272), `tools/s15_es1.py` (ES15-1, post hoc).
+- Dane z ocen: `data/s15_qc/qc_labels.json`, `data/s15_vcheck/ratings.json`, `data/s15_vcheck/key.json`.
+- Wyniki: 3 strony wyłączone; V-CHECK 32/40; K1 i K-SS ZWALIDOWANA, K2 S-A NIEWYSTARCZAJĄCA (20/1000); moc K3 EXACT2
+  0,951, pozostałe ≤ 0,003; VMS S-A −0,0153 (p 0,638), S-B 0,4846 (p 0,634). Decyzja NIEROZSTRZYGNIĘTE. Wniosek: 2.
+- Dokumentacja: `results/series15/CONCLUSIONS_S15.md`, `negative_results/NEGATIVE_RESULTS_S15.md`,
+  `negative_results/IMPLEMENTATION_ERRORS_S15.md` (I1–I6).

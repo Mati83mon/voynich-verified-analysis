@@ -1,0 +1,149 @@
+OK: 28 files match their SHA-256
+[04:44:34] === stage images
+[04:44:35] images: f1v ok plant 0.198 text 0.052
+[04:44:36] images: f2r ok plant 0.176 text 0.051
+[04:44:37] images: f2v ok plant 0.186 text 0.064
+[04:44:38] images: f3r ok plant 0.180 text 0.057
+[04:44:39] images: f3v ok plant 0.218 text 0.038
+[04:44:39] images: f4r ok plant 0.079 text 0.052
+[04:44:40] images: f4v ok plant 0.134 text 0.043
+[04:44:41] images: f5r ok plant 0.144 text 0.047
+[04:44:42] images: f5v ok plant 0.213 text 0.043
+[04:44:43] images: f6r ok plant 0.207 text 0.040
+[04:44:43] images: f6v ok plant 0.132 text 0.047
+[04:44:44] images: f7r ok plant 0.154 text 0.028
+[04:44:45] images: f7v ok plant 0.101 text 0.029
+[04:44:46] images: f8r ok plant 0.133 text 0.045
+[04:44:46] images: f8v ok plant 0.207 text 0.032
+[04:44:47] images: f9r ok plant 0.307 text 0.025
+[04:44:48] images: f9v ok plant 0.273 text 0.030
+[04:44:49] images: f10r ok plant 0.256 text 0.034
+[04:44:50] images: f10v ok plant 0.229 text 0.029
+[04:44:50] images: f11r ok plant 0.200 text 0.039
+[04:44:51] images: f11v ok plant 0.184 text 0.033
+[04:44:52] images: f13r ok plant 0.282 text 0.026
+[04:44:53] images: f13v ok plant 0.243 text 0.040
+[04:44:53] images: f14r ok plant 0.249 text 0.052
+[04:44:54] images: f14v ok plant 0.298 text 0.031
+[04:44:55] images: f15r ok plant 0.168 text 0.040
+[04:44:56] images: f15v ok plant 0.137 text 0.032
+[04:44:56] images: f16r ok plant 0.229 text 0.026
+[04:44:57] images: f16v ok plant 0.210 text 0.031
+[04:44:58] images: f17r ok plant 0.133 text 0.040
+[04:44:59] images: f17v ok plant 0.225 text 0.043
+[04:44:59] images: f18r ok plant 0.181 text 0.030
+[04:45:00] images: f18v ok plant 0.200 text 0.029
+[04:45:01] images: f19r ok plant 0.163 text 0.040
+[04:45:02] images: f19v ok plant 0.145 text 0.028
+[04:45:03] images: f20r ok plant 0.137 text 0.040
+[04:45:03] images: f20v ok plant 0.190 text 0.028
+[04:45:04] images: f21r ok plant 0.108 text 0.050
+[04:45:05] images: f21v ok plant 0.214 text 0.031
+[04:45:06] images: f22r ok plant 0.149 text 0.040
+[04:45:07] images: f22v ok plant 0.282 text 0.026
+[04:45:07] images: f23r ok plant 0.260 text 0.031
+[04:45:08] images: f23v ok plant 0.284 text 0.031
+[04:45:09] images: f24r ok plant 0.164 text 0.039
+[04:45:10] images: f24v ok plant 0.234 text 0.029
+[04:45:11] images: f25r ok plant 0.142 text 0.020
+[04:45:12] images: f25v ok plant 0.198 text 0.021
+[04:45:12] images: f26r ok plant 0.168 text 0.041
+[04:45:13] images: f26v ok plant 0.282 text 0.040
+[04:45:14] images: f27r ok plant 0.194 text 0.039
+[04:45:15] images: f27v ok plant 0.171 text 0.024
+[04:45:15] images: f28r ok plant 0.133 text 0.043
+[04:45:16] images: f28v ok plant 0.103 text 0.038
+[04:45:17] images: f29r ok plant 0.137 text 0.042
+[04:45:18] images: f29v ok plant 0.109 text 0.047
+[04:45:19] images: f30r ok plant 0.198 text 0.041
+[04:45:19] images: f30v ok plant 0.264 text 0.036
+[04:45:20] images: f31r ok plant 0.284 text 0.032
+[04:45:21] images: f31v ok plant 0.234 text 0.043
+[04:45:22] images: f32r ok plant 0.208 text 0.039
+[04:45:22] images: f32v ok plant 0.215 text 0.034
+[04:45:23] images: f33r ok plant 0.238 text 0.036
+[04:45:24] images: f33v ok plant 0.381 text 0.027
+[04:45:25] images: f34r ok plant 0.287 text 0.040
+[04:45:25] images: f34v ok plant 0.305 text 0.039
+[04:45:26] images: f35r ok plant 0.290 text 0.029
+[04:45:27] images: f35v ok plant 0.297 text 0.030
+[04:45:28] images: f36r ok plant 0.255 text 0.023
+[04:45:29] images: f36v ok plant 0.267 text 0.034
+[04:45:29] images: f37r ok plant 0.114 text 0.041
+[04:45:30] images: f37v ok plant 0.273 text 0.032
+[04:45:31] images: f38r ok plant 0.189 text 0.034
+[04:45:32] images: f38v ok plant 0.300 text 0.022
+[04:45:33] images: f39r ok plant 0.279 text 0.038
+[04:45:34] images: f39v ok plant 0.328 text 0.038
+[04:45:35] images: f40r ok plant 0.286 text 0.032
+[04:45:36] images: f40v ok plant 0.332 text 0.029
+[04:45:36] images: f41r ok plant 0.169 text 0.023
+[04:45:37] images: f41v ok plant 0.306 text 0.024
+[04:45:38] images: f42r ok plant 0.163 text 0.055
+[04:45:39] images: f42v ok plant 0.219 text 0.042
+[04:45:40] images: f43r ok plant 0.319 text 0.041
+[04:45:41] images: f43v ok plant 0.209 text 0.056
+[04:45:42] images: f44r ok plant 0.191 text 0.037
+[04:45:42] images: f44v ok plant 0.216 text 0.041
+[04:45:43] images: f45r ok plant 0.251 text 0.034
+[04:45:44] images: f45v ok plant 0.240 text 0.039
+[04:45:45] images: f46r ok plant 0.231 text 0.047
+[04:45:46] images: f46v ok plant 0.304 text 0.031
+[04:45:46] images: f47r ok plant 0.284 text 0.028
+[04:45:47] images: f47v ok plant 0.340 text 0.033
+[04:45:48] images: f48r ok plant 0.076 text 0.042
+[04:45:49] images: f48v ok plant 0.260 text 0.030
+[04:45:49] images: f49r ok plant 0.244 text 0.041
+[04:45:50] images: f49v ok plant 0.206 text 0.054
+[04:45:51] images: f50r ok plant 0.231 text 0.031
+[04:45:52] images: f50v ok plant 0.293 text 0.035
+[04:45:52] images: f51r ok plant 0.197 text 0.050
+[04:45:53] images: f51v ok plant 0.293 text 0.025
+[04:45:54] images: f52r ok plant 0.290 text 0.029
+[04:45:55] images: f52v ok plant 0.291 text 0.028
+[04:45:56] images: f53r ok plant 0.205 text 0.042
+[04:45:57] images: f53v ok plant 0.226 text 0.030
+[04:45:57] images: f54r ok plant 0.206 text 0.033
+[04:45:58] images: f54v ok plant 0.280 text 0.026
+[04:45:59] images: f55r ok plant 0.192 text 0.040
+[04:46:00] images: f55v ok plant 0.365 text 0.027
+[04:46:01] images: f56r ok plant 0.171 text 0.046
+[04:46:02] images: f56v ok plant 0.279 text 0.024
+[04:46:03] images: f57r ok plant 0.219 text 0.028
+[04:46:03] images: f65v ok plant 0.308 text 0.026
+[04:46:04] images: f66v ok plant 0.230 text 0.055
+[04:46:05] images: f87r ok plant 0.204 text 0.040
+[04:46:06] images: f87v ok plant 0.289 text 0.034
+[04:46:06] images: f93r ok plant 0.312 text 0.036
+[04:46:07] images: f93v ok plant 0.246 text 0.027
+[04:46:08] images: f94r ok plant 0.250 text 0.025
+[04:46:09] images: f96r ok plant 0.327 text 0.028
+[04:46:10] images: f96v ok plant 0.300 text 0.027
+
+[04:46:28] images: 119 pages, 0 empty masks, 30 QC sheets
+[04:46:29] === stage qc
+[04:46:29] qc: excluded 3 (['f35r', 'f44v', 'f87v']); adequate True
+[04:46:30] === stage vcheck
+[04:46:41] vcheck: 40 triplets; key sha256 42790808a87a03e349b16f4eb28264f973c4b04186c4c272258e8422d83507f3 (key file not printed)
+[04:46:42] === stage vreveal
+[04:46:42] vreveal: NN chosen 32/40
+[04:46:43] === stage check
+[04:46:44] check: {'n_pages': 116, 'input_adequate': True, 'blocks': {'n_blocks': 17, 'sizes': {'A/A/1': 15, 'B/A/1': 14, 'C/A/1': 16, 'D/A/1': 12, 'D/B/2': 4, 'E/A/1': 7, 'E/B/2': 8, 'F/A/1': 7, 'F/B/2': 4, 'F/B/5': 4, 'G/A/1': 12, 'G/B/2': 4, 'H/?/3': 1, 'H/B/5': 2, 'O/A/1': 1, 'Q/A/1': 4, 'Q/B/3': 1}, 'n_fixed_pages': 3, 'n_cs_arrangements': 3182055370260480, 'log10_cs_arrangements': 15.502707732441099}, 'strata': {'A/1': 88, 'B/2': 20, 'B/5': 6, '?/3': 1, 'B/3': 1}, 'n_allowed_pairs': 3614, 'n_rows_B': 115, 'kss': {'phi': -0.01996640264070589, 'explained_variance_20pc': 0.6402366337328572, 'n_quires': 10}, 'k3_cross_quire_groups_example': 16, 'passes': True}
+[04:46:45] === stage calibrate
+[04:47:24] calibrate: K1 done
+[04:48:01] calibrate: K-SS done
+[04:49:08] calibrate: K2 done
+[04:49:49] calibrate: K3 done
+[04:49:49] calibrate: K1 True K-SS True K2 False power EXACT2 0.951
+[04:49:50] === stage vms
+[04:50:24] vms aux T1|B|CS: S_A 0.0480 p 0.0699; S_B 0.4547 p 0.9699
+[04:50:40] vms aux T1|F|CS: S_A 0.0752 p 0.2125; S_B 0.5893 p 0.0200
+[04:50:55] vms aux T1|P|Q: S_A -0.0153 p 0.6392; S_B 0.4846 p 0.6312
+[04:51:09] vms aux T1|P|S14: S_A -0.0153 p 0.6668; S_B 0.4846 p 0.7055
+[04:51:25] vms aux T2|P|CS: S_A -0.0055 p 0.6525; S_B 0.5040 p 0.1633
+[04:51:41] vms aux T2p|P|CS: S_A 0.0078 p 0.6450; S_B 0.4814 p 0.8291
+[04:51:57] vms aux T3|P|CS: S_A 0.0660 p 0.4385; S_B 0.5492 p 0.1633
+[04:52:12] vms aux T3|B|CS: S_A 0.0708 p 0.0479; S_B 0.5456 p 0.0915
+[04:52:27] vms: S_A=-0.0153 p=0.6375; S_B=0.4846 p=0.6339; NIEROZSTRZYGNIĘTE
+[04:52:28] === stage report
+EXIT 0

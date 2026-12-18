@@ -4,10 +4,29 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 14):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 15):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-11, po serii 14)
+## Status (2026-12-18, po serii 15)
+
+**Seria 15 — rysunek rośliny bez pisma a tekst strony** (poprawiony test serii 14 po przeglądzie; rejestracja
+`R19_SERIES15.md` przed kodem). Maska oddziela roślinę od pisma (119/119 stron, 3 wyłączone za pismo w obrazie). Zero
+N-CS zachowuje strukturę składek, języka, ręki i kolejności. Kontrole: K1, K-SS (wspólna struktura bez związku), K2,
+5 wariantów K3. Wnioski: [`results/series15/CONCLUSIONS_S15.md`](results/series15/CONCLUSIONS_S15.md).
+
+- decyzja (R19 §8): **NIEROZSTRZYGNIĘTE** — kontrola K2 (tekst z reguł samokopiowania) daje dla S-A 20/1000 fałszywych
+  alarmów przy α = 0,01 (NIEWYSTARCZAJĄCA); K1 i K-SS ZWALIDOWANA;
+- VMS: S-A −0,0153 (p 0,638), S-B 0,4846 (p 0,634) — obie przy medianie zera. Po usunięciu pisma nie ma śladu zgodności
+  rysunku rośliny ze słownictwem strony; trend serii 14 niosły cechy całej strony (pismo, układ, położenie w kodeksie);
+- moc pełnej reguły jest wysoka tylko dla najczystszego sygnału (ta sama „nazwa” 2 razy na stronę: 0,951); dla jednej
+  „nazwy” na stronę, z odmianami, częściowej lub z niedokładnym dopasowaniem: 0,000–0,003. Brak wyniku nie wyklucza
+  tekstu opisującego rośliny;
+- V-CHECK: najbliższy sąsiad w wektorach rośliny był botanicznie bardziej podobny w 32 z 40 ślepych porównań (ocena
+  autora analizy, nie niezależna).
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po serii 14 (2026-12-11; zapis historyczny — test poprawiony w serii 15)
 
 **Errata do serii 14 (2026-12-11, po przeglądzie Perplexity):** „wycinek rośliny” z serii 7 to w 118 ze 119 stron cała
 strona (`results/series14/crop_check.json`; I6). Seria 14 porównała **obraz całej strony z pismem** z tekstem strony, nie
@@ -435,6 +454,28 @@ Rejestracja `0e55995` przed kodem `78becef`; odstępstwo D1 `d9ace41` po kalibra
 Przewidywania R18 §6: trafione 1 z 5. Błędy i zdarzenia: I1–I5
 (`negative_results/IMPLEMENTATION_ERRORS_S14.md`), w tym błąd rozdzielczości K2 (I1).
 
+## Seria 15 (2026-12-11/18): rysunek rośliny bez pisma a tekst strony (rejestracja R19, plik `R19_SERIES15.md`)
+
+Przegląd projektu R18 i odpowiedź: [`docs/s14_review/`](docs/s14_review/). Rejestracja `83cffd3` przed kodem `c3db195`.
+Liczby: [`results/series15/SUMMARY_S15.md`](results/series15/SUMMARY_S15.md); wnioski:
+[`results/series15/CONCLUSIONS_S15.md`](results/series15/CONCLUSIONS_S15.md); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S15.md`](negative_results/NEGATIVE_RESULTS_S15.md). Nie zawiera próby odczytu.
+
+| element | co zrobiono | wynik |
+|---|---|---|
+| obrazy | 119 stron IIIF 1024 px; maska rośliny (farba + kreski stykające się z rośliną), IMG-P bez pisma, IMG-B sama warstwa pisma; DINOv2 jak w serii 7 | 0 pustych masek |
+| kontrola jakości | 30 plansz ocenionych przed statystyką związku | wyłączone 3 (f35r, f44v, f87v); 19 stron z utratą dużej części rośliny (analiza czułości) |
+| V-CHECK | 40 ślepych porównań NN / losowy partner, klucz zahashowany przed oceną | NN w 32/40 (CP [0,64; 0,91]) |
+| zero N-CS | przesunięcie cykliczne (± odbicie) w 17 blokach składka × język × ręka | 10^15,5 przypisań, 3 strony nieruchome |
+| K1 / K-SS / K2 | 1000 ziaren każda | ZWALIDOWANA / ZWALIDOWANA / **S-A 20/1000 — NIEWYSTARCZAJĄCA** |
+| K3 | 5 wariantów „nazwy”, 1000 ziaren każdy | moc reguły: EXACT2 0,951; EXACT1, NOISY, PARTIAL 0,000; MISMATCH 0,003 |
+| VMS T1 × IMG-P | S-A, S-B, 10 000 losowań N-CS, Holm, α = 0,01 | S-A −0,0153 (p 0,638); S-B 0,4846 (p 0,634) |
+| decyzja | R19 §8 | **NIEROZSTRZYGNIĘTE** (K2) |
+
+Pomocniczo: obraz całej strony pod N-CS S-A 0,0752 (p 0,213), sama warstwa pisma S-A 0,0480 (p 0,070). ES15-1 (post hoc):
+podobieństwo obrazu całej strony i tekstu maleje z odległością folio, podobieństwo rośliny bez pisma nie. Przewidywania
+R19 §9: trafione 3 z 6. Zdarzenia i ograniczenia: I1–I6 (`negative_results/IMPLEMENTATION_ERRORS_S15.md`).
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -456,6 +497,9 @@ Przewidywania R18 §6: trafione 1 z 5. Błędy i zdarzenia: I1–I5
   ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
 - Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
   kolacji fizycznej.
+- Seria 15: oceny jakości obrazów i V-CHECK wykonał autor analizy (model językowy), nie niezależni ludzie; zero N-CS nie
+  usuwa fałszywych alarmów S-A dla tekstu generowanego regułami w kolejności folio (K2, przyczyna nieustalona); moc
+  procedury jest niska poza najczystszym modelem sygnału.
 - Seria 14 mierzy podobieństwo rysunków wektorami DINOv2, nie identyczność gatunku; moc K3 jest optymistyczna (grupy z
   tych samych wektorów, wstawienia do prawdziwego tekstu VMS). K2 to uproszczony generator samokopiowania, nie
   implementacja Timma i Schinnera. Decyzja główna serii 14 jest NIEROZSTRZYGNIĘTE z powodu błędu projektu K2 (I1).
@@ -542,6 +586,11 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `0e55995` 10.12 | **seria 14:** rejestracja R18 (rysunek a tekst) — przed kodem |
 | `78becef` → `e0fcad8` → `d9ace41` | kod → check + kalibracja (K2 nie zalicza; I1) → odstępstwo D1 (przed VMS) |
 | `e06506a` → `4a936a6` → `39cfb4f` → `dc8cee0` → następne | etap k2ext → K2 na 1000 ziarnach → wynik VMS → raport → odtworzenie → dokumentacja |
+| `ae01bbf` 11.12 | odpowiedź na przegląd serii 14, ES14-1 („wycinek” = cała strona), erraty |
+| `83cffd3` 11.12 | **seria 15:** rejestracja R19 (rysunek bez pisma a tekst) — przed kodem; turniej przesunięty do serii 16 |
+| `c3db195` → `f5b0f9f` → `258896c` → `2e8181a` | kod (18.12, I1) → obrazy i maski → oceny jakości → etap qc |
+| `6534aea` → `b68379c` → `43b062a` → `8b40f08` | V-CHECK (skrót klucza) → oceny → odsłonięcie klucza → check |
+| `b67657c` → `34f3d39` → `2a3c6a4` → `cc39a10` → `8535484` → następne | kalibracja (K2 nie zalicza) → VMS → raport → ES15-1 (post hoc) → odtworzenie → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -680,6 +729,8 @@ bash tools/reproduce_series12.sh             # regress → tune → validate →
 bash tools/reproduce_series13.sh             # regress → splits → test → calibrate → folds → leakage → order → het → prodcal → rr → report (z cache minuty; od zera ok. 11–12 h)
 # seria 14 — jedno polecenie (bramka: R18_SERIES14.md przed kodem w git; vms wymaga zacommitowanych calibration i k2ext)
 bash tools/reproduce_series14.sh             # check → calibrate → k2ext → vms → report (z cache ok. 3 min; od zera ok. 1,5–2 h)
+# seria 15 — jedno polecenie (bramka: R19_SERIES15.md przed kodem w git; sieć do IIIF Beinecke; oceny QC i V-CHECK zacommitowane)
+bash tools/reproduce_series15.sh             # images → qc → vcheck → vreveal → check → calibrate → vms → report (z cache ok. 10 min; od zera ok. 2,5 h)
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

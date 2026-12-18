@@ -220,7 +220,25 @@ Przewidywania: 1 z 5 trafione.
 **Pliki:** `results/series14/` (`CONCLUSIONS_S14.md`, `SUMMARY_S14.md`), `negative_results/NEGATIVE_RESULTS_S14.md`,
 `negative_results/IMPLEMENTATION_ERRORS_S14.md`.
 
-## Co wiadomo po 14 krokach
+## Krok 15 — seria 15 (11–18 XII): rysunek rośliny bez pisma a tekst strony (R19, `R19_SERIES15.md`)
+
+**Wejście:** przegląd Perplexity projektu R18 (`docs/s14_review/`). ES14-1: „wycinek rośliny” serii 7 to w 118/119 stron
+cała strona, więc seria 14 porównała obraz strony z pismem z tekstem (erraty I6, NS14-7).
+**Pytanie:** czy podobieństwo rysunków roślin po usunięciu pisma współzmienia się z podobieństwem tekstu ponad zero
+zachowujące strukturę składek, języka, ręki i kolejności?
+**Kolejność w git:** odpowiedź i erraty `ae01bbf` → R19 `83cffd3` (11 XII) → kod `c3db195` (18 XII; przerwa sesji, I1) →
+obrazy `f5b0f9f` → oceny jakości `258896c` → qc `2e8181a` → V-CHECK `6534aea` → oceny `b68379c` → klucz `43b062a` →
+check `8b40f08` → kalibracja `b67657c` → VMS `34f3d39` → raport `2a3c6a4` → ES15-1 `cc39a10`/`8535484` → odtworzenie
+(bajtowo identyczne, obrazy pobrane od nowa, 4 paczki cache policzone od zera) → 272 testy zaliczone.
+**Wynik:** maska działa na 119/119 stronach, 3 wyłączone; V-CHECK 32/40. K1 i K-SS ZWALIDOWANA, K2 S-A 20/1000 —
+NIEWYSTARCZAJĄCA. Moc reguły: EXACT2 0,951, pozostałe warianty K3 ≤ 0,003. VMS T1 × IMG-P: S-A −0,0153 (p 0,638),
+S-B 0,4846 (p 0,634). Obraz całej strony pod N-CS: S-A p 0,213. Trend serii 14 dotyczył cech całej strony, nie rośliny.
+Przewidywania: 3 z 6 trafione.
+**Decyzja (R19 §8):** NIEROZSTRZYGNIĘTE (K2). **Wniosek:** 2.
+**Pliki:** `results/series15/` (`CONCLUSIONS_S15.md`, `SUMMARY_S15.md`, `es15_1.json`), `negative_results/NEGATIVE_RESULTS_S15.md`,
+`negative_results/IMPLEMENTATION_ERRORS_S15.md`, `data/s15_qc/`, `data/s15_vcheck/`.
+
+## Co wiadomo po 15 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
   na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),
@@ -230,13 +248,13 @@ Przewidywania: 1 z 5 trafione.
 - **Nieskalibrowane:** reset na granicy wiersza (P4b, kryterium C — linia bazowa obciążona przez efekty pozycyjne),
   H4/P4, H12a/P5a, kontrast D dla hebrajskiego. H11: brak właściwej kontroli na podziale bifoliów (I3); diagnostycznie
   słownictwo zależy od sekcji.
-- **Nierozstrzygnięte:** kolejność bifoliów składek M i T (moc testu 6–8%); słaby związek rysunku rośliny z
-  słownictwem strony (ρ ≈ 0,07, seria 14).
+- **Nierozstrzygnięte:** kolejność bifoliów składek M i T (moc testu 6–8%); związek rysunku rośliny ze słownictwem
+  strony (seria 15: po usunięciu pisma S-A −0,015, przy medianie zera, ale decyzja NIEROZSTRZYGNIĘTE przez K2, a moc
+  procedury poza najczystszym sygnałem ≈ 0). Słaby trend serii 14 (ρ ≈ 0,07) dotyczył obrazu całej strony z pismem.
 - **Nieunikalne:** kryterium resetu spełniają też deu-ref-F002 i deu-ref-F281.
 - **Nie znaleziono:** dopasowania do szyfru podstawieniowego (mono-, homo-, pozycyjnego) w 5 językach; do szyfru
   rozwlekłego rodziny Naibbe; do szyfru dyplomatycznego XV w. w badanej siatce; okresowości polialfabetu (test
-  nieskalibrowany); cribów w etykietach zodiaku; słowa powtarzanego na stronach zielnika z podobnymi rysunkami
-  (seria 14, moc K3 ≥ 0,95, oszacowanie optymistyczne).
+  nieskalibrowany); cribów w etykietach zodiaku.
 - **Ślepe plamki:** łacina medyczno-scholastyczna z nierozwiniętymi skrótami; VMS ma 2,3–2,5 raza więcej morfów MDL niż
   zasięg mocy dekodera; Alberti z nieregularną zmianą klucza; warianty spoza zarejestrowanych siatek.
 - **Brakujące warunki odczytu** (mapa „Astra”): znany mechanizm, crib w znanym miejscu, niezależny weryfikator, znany język.
@@ -269,9 +287,10 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 12 | `bash tools/reproduce_series12.sh` | od zera ok. 12 h (walidacja ok. 6 h, kalibracja ok. 5,5 h); z cache minuty |
 | 13 | `bash tools/reproduce_series13.sh` | od zera ok. 11–12 h (kalibracja A 2 h, HET 2 h, 5000 ziaren 6 h); z cache minuty |
 | 14 | `bash tools/reproduce_series14.sh` | od zera ok. 1,5–2 h (kalibracja ok. 1 h, k2ext ok. 15 min); z cache ok. 3 min |
-| testy | `python -m pytest -q` | 262 testy (+1 pominięty bez `transformers`), ok. 10–15 min |
+| 15 | `bash tools/reproduce_series15.sh` | od zera ok. 2,5 h (kalibracja ok. 2 h; sieć do IIIF); z cache ok. 10 min |
+| testy | `python -m pytest -q` | 272 testy (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 
 Szczegóły każdej serii: `README.md`, `CHANGELOG.md`, rejestracje (`PRE_REGISTRATIONS.md`, `R10_AI_DECIPHERMENT.md`,
 `R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`, `R15_SERIES11.md`, `R16_SERIES12.md`, `R17_SERIES13.md`,
-`R18_SERIES14.md`), wyniki negatywne (`negative_results/`).
+`R18_SERIES14.md`, `R19_SERIES15.md`), wyniki negatywne (`negative_results/`).
