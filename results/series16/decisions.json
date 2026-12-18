@@ -1,0 +1,24 @@
+{
+ "decision_H": {
+  "decision": "NIEROZSTRZYGNIĘTE",
+  "winner": null,
+  "best": "R1",
+  "margin": 83.18715604486886,
+  "best_adequacy": 6,
+  "calibration_passes": false
+ },
+ "decision_W": {
+  "decision": "NIEROZSTRZYGNIĘTE",
+  "winner": null,
+  "best": "R1",
+  "margin": 69.43919063832877,
+  "best_adequacy": 3,
+  "calibration_passes": false
+ },
+ "rule": "R20 §7",
+ "calibration_passes": {
+  "H": false,
+  "W": false
+ },
+ "project_conclusion": 2
+}
