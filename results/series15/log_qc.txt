@@ -1,0 +1,2 @@
+[02:42:12] === stage qc
+[02:42:12] qc: excluded 3 (['f35r', 'f44v', 'f87v']); adequate True
