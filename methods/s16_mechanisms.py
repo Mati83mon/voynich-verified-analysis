@@ -203,6 +203,7 @@ class Ctx16:
                 tri.setdefault((a, b), Counter())[c] += 1
         self.trigram = {k: (list(v), np.array(list(v.values()), dtype=float) / sum(v.values())) for k, v in tri.items()}
         self.seed_lines = G.seed_lines(self.train)
+        self.max_units = max(len(units(t)) for t in self.clean_tokens)      # R20 D2: M7 length cap
         self._naibbe = None
 
     def naibbe(self):
@@ -700,11 +701,16 @@ def lines(cfg: Config, ctx: Ctx16, n: int, rng) -> list[list[list[str]]]:
                             pieces = [p for p in new if p] or pieces
                     else:
                         pieces = [tok]
+                    if any(len(units(p)) > ctx.max_units for p in pieces):      # R20 D2
+                        pieces = [tok]
                     if j == 0:
+                        pre = None
                         if li == 0 and rng.random() < G.P_GALLOWS:
-                            pieces[0] = G._choice(rng, G.GALLOWS) + pieces[0]
+                            pre = G._choice(rng, G.GALLOWS)
                         elif li > 0 and rng.random() < g_line:
-                            pieces[0] = G.LINE_PREFIX[int(rng.integers(len(G.LINE_PREFIX)))] + pieces[0]
+                            pre = G.LINE_PREFIX[int(rng.integers(len(G.LINE_PREFIX)))]
+                        if pre is not None and len(units(pre + pieces[0])) <= ctx.max_units:
+                            pieces[0] = pre + pieces[0]
                     line.extend(pieces[: m - len(line)])
                 history.append(line)
                 para.append(line)

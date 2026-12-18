@@ -95,3 +95,9 @@ def test_gate_registration_before_code():
     from analysis import run_series16 as R
     g = R.check_gate()
     assert g["registration_commit"] != g["code_commit"]
+
+
+def test_m7_tokens_respect_the_length_cap(ctx):
+    cfg = M.by_label()["M7|-|p0=0.05,g=0.2|CW=-|L=0"]
+    c = M.sample(cfg, ctx, "test", "rep", np.random.default_rng(7), "cap")
+    assert max(len(M.units(t)) for t in c.tokens()) <= ctx.max_units
