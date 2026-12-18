@@ -182,3 +182,9 @@ Razem 326 konfiguracji.
 6. `report`.
 
 Wynik każdego etapu jest commitowany przed następnym.
+
+## Odstępstwa
+
+- **D1 (2026-12-18, przed commitem kodu i przed jakimkolwiek etapem):** test jednostkowy sylabizacji wykazał, że
+  dosłowna reguła §4 M1 („u po q = spółgłoska”, „przy ≥ 2 spółgłoskach do następnej sylaby idzie ostatnia”) dzieli
+  *quoque* na *quoq|ue*. Poprawka: dwuznak *qu* jest jedną spółgłoską, więc *quo|que*. Pozostałe reguły bez zmian.
