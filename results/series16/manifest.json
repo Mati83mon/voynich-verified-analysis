@@ -6,9 +6,9 @@
    "head_at_start": "9aaca0d83bc06de2e3d9b36b7d6f9b0cf0fb1c15"
   },
   "reps": {
-   "finished_utc": "2026-12-18T19:06:24+00:00",
-   "runtime_s": 2026.3,
-   "head_at_start": "f817fe61aac3b03cd93add3a9df11fe2d99219b3"
+   "finished_utc": "2026-12-18T19:23:41+00:00",
+   "runtime_s": 0.6,
+   "head_at_start": "60b6103c179708b3822117b7b94390cc1e5f7e76"
   },
   "targets": {
    "finished_utc": "2026-12-18T19:14:54+00:00",
@@ -35,5 +35,13 @@
  "code_commit": "9aaca0d83bc06de2e3d9b36b7d6f9b0cf0fb1c15",
  "python": "3.13.18",
  "numpy": "2.5.3",
- "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39"
+ "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39",
+ "history": [
+  {
+   "stage": "reps",
+   "finished_utc": "2026-12-18T19:06:24+00:00",
+   "runtime_s": 2026.3,
+   "head_at_start": "f817fe61aac3b03cd93add3a9df11fe2d99219b3"
+  }
+ ]
 }
