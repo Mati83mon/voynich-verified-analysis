@@ -139,10 +139,9 @@ def stage_reps(workers: int) -> dict:
         if done % 20 == 0:
             log(f"reps: {done}/{len(labels)} ({lb})")
     rt = [R8.load(cpath("reps", lb))["runtime_s"] for lb in labels]
-    out = {"n_configs": len(labels), "n_samples": len(labels) * (T.N_TRAIN_REPS + T.N_TEST_REPS),
-           "runtime_s_total": float(sum(rt)), "runtime_s_max": float(max(rt))}
-    R8.dump(OUT / "reps.json", out)
-    log(f"reps: {out}")
+    out = {"n_configs": len(labels), "n_samples": len(labels) * (T.N_TRAIN_REPS + T.N_TEST_REPS)}
+    R8.dump(OUT / "reps.json", out)                     # deterministic; run times only in the log (I6)
+    log(f"reps: {out}; runtime of the cached configurations {sum(rt):.0f} s total, max {max(rt):.0f} s")
     return out
 
 
