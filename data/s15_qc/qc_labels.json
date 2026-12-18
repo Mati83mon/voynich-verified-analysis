@@ -1,0 +1,727 @@
+{
+ "registration": "R19 §3",
+ "rater": "autor analizy (model językowy Claude), ocena z plansz results/series15/sheets/qc/qc_01..30.png (kafle 360 px: oryginał, IMG-P, IMG-B), przed jakąkolwiek statystyką związku; nie jest to ocena niezależna ani ślepa wobec hipotezy",
+ "instruction": "text 0 = brak glifów w IMG-P, 1 = pojedyncze glify lub mniej niż jeden wiersz, 2 = co najmniej jeden pełny wiersz albo blok pisma; plant 0 = główne części rośliny obecne, 1 = brak dużej części (około 1/3 lub więcej), 2 = roślina w zasadzie nieobecna albo inny obiekt; edge 0/1 = widoczny pasek krawędzi karty; multi = liczba osobnych roślin (1 / 2+)",
+ "notes": {
+  "text_borderline_rated_1": "f24r, f51r, f93r, f96v, f54v: kolumna kilku krótkich fragmentów słów przy liściach (końce wierszy dotykające rośliny), żaden pełny wiersz; f30r: fragment wiersza (ok. 5 słów) i początek następnego; f19v, f47v: 2–3 krótkie linie po 1–3 słowa",
+  "text_rated_2": "f35r, f87v: blok kilku linii pisma wewnątrz bladej plamy przebitej z drugiej strony (plama liczona jako farba); f44v: blok ok. 5 krótkich linii przy liściach",
+  "plant_rated_1_reason": "łodyga lub korzeń rysowane samym atramentem przez blok pisma i odcięte maską, albo duży kwiat/owoc atramentowy w warstwie pisma",
+  "bleed": "blade rośliny przebite z drugiej strony karty bywają w IMG-P (farba); nie są tu oceniane jako osobne rośliny"
+ },
+ "labels": {
+  "f1v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f2r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f2v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f3r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f3v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f4r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f4v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f5r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f5v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f6r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f6v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f7r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f7v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f8r": {
+   "text": 1,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f8v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f9r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f9v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f10r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f10v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f11r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f11v": {
+   "text": 0,
+   "plant": 1,
+   "edge": 0,
+   "multi": 1
+  },
+  "f13r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f13v": {
+   "text": 1,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f14r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f14v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f15r": {
+   "text": 1,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f15v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f16r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f16v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f17r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f17v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f18r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f18v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f19r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f19v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f20r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f20v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f21r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f21v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f22r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f22v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f23r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f23v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f24r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f24v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f25r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f25v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f26r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f26v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f27r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f27v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f28r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f28v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f29r": {
+   "text": 1,
+   "plant": 1,
+   "edge": 0,
+   "multi": 1
+  },
+  "f29v": {
+   "text": 1,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f30r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f30v": {
+   "text": 0,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f31r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f31v": {
+   "text": 0,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f32r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f32v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f33r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f33v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f34r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f34v": {
+   "text": 0,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f35r": {
+   "text": 2,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f35v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f36r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f36v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f37r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f37v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f38r": {
+   "text": 1,
+   "plant": 1,
+   "edge": 0,
+   "multi": 1
+  },
+  "f38v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f39r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f39v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f40r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f40v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f41r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f41v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f42r": {
+   "text": 0,
+   "plant": 1,
+   "edge": 0,
+   "multi": 1
+  },
+  "f42v": {
+   "text": 0,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f43r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f43v": {
+   "text": 0,
+   "plant": 1,
+   "edge": 1,
+   "multi": 2
+  },
+  "f44r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f44v": {
+   "text": 2,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f45r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f45v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f46r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f46v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f47r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f47v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f48r": {
+   "text": 0,
+   "plant": 1,
+   "edge": 0,
+   "multi": 1
+  },
+  "f48v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f49r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f49v": {
+   "text": 0,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f50r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f50v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f51r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f51v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f52r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 2
+  },
+  "f52v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f53r": {
+   "text": 0,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f53v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f54r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f54v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f55r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f55v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f56r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f56v": {
+   "text": 1,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f57r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f65v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f66v": {
+   "text": 0,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  },
+  "f87r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f87v": {
+   "text": 2,
+   "plant": 0,
+   "edge": 1,
+   "multi": 2
+  },
+  "f93r": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f93v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f94r": {
+   "text": 0,
+   "plant": 0,
+   "edge": 0,
+   "multi": 1
+  },
+  "f96r": {
+   "text": 1,
+   "plant": 1,
+   "edge": 1,
+   "multi": 1
+  },
+  "f96v": {
+   "text": 1,
+   "plant": 0,
+   "edge": 1,
+   "multi": 1
+  }
+ }
+}
