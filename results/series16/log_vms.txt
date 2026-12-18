@@ -1,0 +1,2 @@
+[19:16:29] === stage vms
+[19:16:35] vms: {'H': {'decision': 'NIEROZSTRZYGNIĘTE', 'winner': None, 'best': 'R1', 'margin': 83.18715604486886, 'best_adequacy': 6, 'calibration_passes': False}, 'W': {'decision': 'NIEROZSTRZYGNIĘTE', 'winner': None, 'best': 'R1', 'margin': 69.43919063832877, 'best_adequacy': 3, 'calibration_passes': False}}
