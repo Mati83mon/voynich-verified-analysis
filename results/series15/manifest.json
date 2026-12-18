@@ -1,0 +1,14 @@
+{
+ "stages": {
+  "images": {
+   "finished_utc": "2026-12-18T02:38:19+00:00",
+   "runtime_s": 123.4,
+   "head_at_start": "c3db195aafcaeeb4c6433d838e0ba0e42bf6f299"
+  }
+ },
+ "registration_commit": "83cffd35d2264426e60d1b773207234410ec5090",
+ "code_commit": "c3db195aafcaeeb4c6433d838e0ba0e42bf6f299",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "platform": "Linux-6.18.44-fc-v2836-x86_64-with-glibc2.39"
+}
