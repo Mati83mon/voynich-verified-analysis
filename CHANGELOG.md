@@ -285,3 +285,15 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   0,951, pozostałe ≤ 0,003; VMS S-A −0,0153 (p 0,638), S-B 0,4846 (p 0,634). Decyzja NIEROZSTRZYGNIĘTE. Wniosek: 2.
 - Dokumentacja: `results/series15/CONCLUSIONS_S15.md`, `negative_results/NEGATIVE_RESULTS_S15.md`,
   `negative_results/IMPLEMENTATION_ERRORS_S15.md` (I1–I6).
+
+## [12.0.0] — 2026-12-18 — seria 16: turniej historycznych mechanizmów zapisu (`dcf5954` → następne)
+- Przegląd własny projektu przed rejestracją (`docs/s16_proposal/SELF_REVIEW.md`, P1–P13) i rejestracja R20
+  (`R20_SERIES16.md`); odstępstwa D1 (sylabizacja *qu*, przed kodem) i D2 (limit długości tokenu w M7, w trakcie replik).
+- Kod: `methods/s16_mechanisms.py` (11 rodzin, 326 konfiguracji, fabryka kodów, warstwa wiersza, pary C1, mechanizmy C2),
+  `analysis/s16_tournament.py` (wybór na TRAIN, gęstość Ledoita–Wolfa, adekwatność, reguła zwycięzcy),
+  `analysis/run_series16.py`, `tools/make_report_s16.py`, `tools/reproduce_series16.sh`, `tools/s16_es1.py` (ES16-1,
+  post hoc), `tests/test_series16.py` (8 testów; razem 280).
+- Wyniki: kalibracja niezaliczona (H: C1 56/110, C2 7/100; W: 42/110, 2/100); VMS: najwyższa gęstość R1 (adekwatność
+  6/14), najlepsza adekwatność 9/14. Decyzja NIEROZSTRZYGNIĘTE. Wniosek: 2.
+- Dokumentacja: `results/series16/CONCLUSIONS_S16.md`, `negative_results/NEGATIVE_RESULTS_S16.md`,
+  `negative_results/IMPLEMENTATION_ERRORS_S16.md` (I1–I6).

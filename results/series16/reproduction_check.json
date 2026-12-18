@@ -1,0 +1,28 @@
+{
+ "command": "bash tools/reproduce_series16.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-18T19:26:47+00:00",
+ "head": "714be66",
+ "clone": "fresh git clone of the repository at head",
+ "byte_identical_to_committed": {
+  "check.json": true,
+  "reps.json": true,
+  "targets.json": true,
+  "calibration.json": true,
+  "vms.json": true,
+  "decisions.json": true
+ },
+ "recomputed_from_scratch_identical_features": {
+  "cache/reps/M7_-_p0_0.2_g_0.1_CW_-_L_0.json (50 samples, M7 after D2)": true,
+  "cache/reps/R1_DEU_-_CW_-_L_1.json (50 samples)": true,
+  "cache/reps/M3_DEU_a_0_h_3_CW_SLOT_L_0.json (50 samples)": true,
+  "cache/targets/C1_M4_3.json": true,
+  "cache/targets/C2_VIG_7.json": true
+ },
+ "changed": [
+  "the three recomputed replicate files differ only in the runtime_s field",
+  "results/series16/manifest.json (stage times)",
+  "results/series16/SUMMARY_S16.md (stage times in the header only)"
+ ],
+ "note": "the first reproduction attempt (19:17 UTC) stopped at the calibrate gate because reps.json contained run times; fixed in commit 60b6103 (I6)"
+}

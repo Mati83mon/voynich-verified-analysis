@@ -14,5 +14,7 @@
 | `IMPLEMENTATION_ERRORS_S14.md` | zdarzenia i błędy serii 14: I1 rozdzielczość K2 (D1), I2 przerwanie k2ext limitem czasu, I3 próbne przebiegi przed commitem kodu, I4 ograniczenie konstrukcji K3, I5 poprawki generatora raportu, I6 „wycinek rośliny” był całą stroną (po przeglądzie) |
 | `NEGATIVE_RESULTS_S15.md` | wyniki negatywne serii 15 (NS15-1…7): brak zgodności rysunku rośliny bez pisma z tekstem (decyzja nierozstrzygnięta przez K2), trend serii 14 nie dotyczy rośliny, K2 niezaliczona przy 1000 ziaren, niska moc poza czystym sygnałem, pierwsze słowa bez związku, K-SS bez autokorelacji, przewidywania 3/6 chybione |
 | `IMPLEMENTATION_ERRORS_S15.md` | zdarzenia i ograniczenia serii 15: I1 przerwa sesji między rejestracją a kodem, I2 poprawiony opis commitu, I3 oceny QC i V-CHECK wykonane przez autora analizy, I4 K2 niezaliczona, I5 K-SS bez autokorelacji kolejności, I6 obrazy poza repozytorium |
+| `NEGATIVE_RESULTS_S16.md` | wyniki negatywne serii 16 (NS16-1…6): kalibracja turnieju niezaliczona, adekwatność nie odróżnia mechanizmu od tekstu jawnego, żadna z 11 rodzin nie odtwarza profilu VMS, Vigenère mylony z homofonią, cechy VMS poza zakresem replik, przewidywania 5/6 chybione |
+| `IMPLEMENTATION_ERRORS_S16.md` | błędy i zdarzenia serii 16: I1 sylabizacja qu (D1), I2 wzrost tokenów w M7 (D2), I3 za wąski prototyp, I4 nieskalibrowany próg adekwatności, I5 manifest, I6 niedeterministyczny reps.json |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.

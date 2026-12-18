@@ -4,10 +4,39 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 15):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 16):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-18, po serii 15)
+## Status (2026-12-18, po serii 16)
+
+**Seria 16 — turniej historycznych mechanizmów zapisu** (rejestracja `R20_SERIES16.md` z przeglądem własnym
+[`docs/s16_proposal/SELF_REVIEW.md`](docs/s16_proposal/SELF_REVIEW.md) przed kodem). Turniej obejmował 11 rodzin i 326
+konfiguracji:
+- kod sylabiczny;
+- skróty łacińskie;
+- kod tachygraficzny;
+- zapis liczbowy (gematria/abdżad);
+- szyfr słowny z tablic;
+- tabela z kratką;
+- samokopiowanie;
+- podstawienie mono-, homofoniczne i pozycyjne;
+- Naibbe.
+
+Repliki dopasowano na VMS TRAIN, a ranking i adekwatność oceniano na VMS TEST. Wnioski:
+[`results/series16/CONCLUSIONS_S16.md`](results/series16/CONCLUSIONS_S16.md).
+
+- decyzja (R20 §7): **NIEROZSTRZYGNIĘTE** dla obu profili, bo kalibracja nie przeszła. Prawdziwa rodzina wygrywa
+  ranking w 95/110 celów, ale na innym tekście jawnym spada poniżej progu adekwatności w 48/110. Test nie odróżnia złego
+  mechanizmu od złego tekstu jawnego;
+- VMS: żadna rodzina nie jest adekwatna (najlepsza 9/14). Najtrudniejsze dla wszystkich generatorów są lokalne
+  podobieństwo sąsiednich słów (F16), powtórzenia sąsiednie (F8) i efekty wiersza (F9, F11, F12);
+- odstępstwa:
+  - D1 (sylabizacja) — złapane testem przed kodem;
+  - D2 (wzrost tokenów w samokopiowaniu) — w trakcie replik, przed jakąkolwiek cechą VMS.
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po serii 15 (2026-12-18; zapis historyczny)
 
 **Seria 15 — rysunek rośliny bez pisma a tekst strony** (poprawiony test serii 14 po przeglądzie; rejestracja
 `R19_SERIES15.md` przed kodem). Maska oddziela roślinę od pisma (119/119 stron, 3 wyłączone za pismo w obrazie). Zero
@@ -476,6 +505,27 @@ Pomocniczo: obraz całej strony pod N-CS S-A 0,0752 (p 0,213), sama warstwa pism
 podobieństwo obrazu całej strony i tekstu maleje z odległością folio, podobieństwo rośliny bez pisma nie. Przewidywania
 R19 §9: trafione 3 z 6. Zdarzenia i ograniczenia: I1–I6 (`negative_results/IMPLEMENTATION_ERRORS_S15.md`).
 
+## Seria 16 (2026-12-18): turniej historycznych mechanizmów zapisu (rejestracja R20, plik `R20_SERIES16.md`)
+
+Projekt [`docs/s16_proposal/TOURNAMENT_DRAFT.md`](docs/s16_proposal/TOURNAMENT_DRAFT.md); przegląd własny przed
+rejestracją (P1–P13) [`docs/s16_proposal/SELF_REVIEW.md`](docs/s16_proposal/SELF_REVIEW.md). Rejestracja `dcf5954` →
+D1 `2f39513` → kod `9aaca0d`; D2 `004b0f8` w trakcie replik. Liczby:
+[`results/series16/SUMMARY_S16.md`](results/series16/SUMMARY_S16.md); wnioski:
+[`results/series16/CONCLUSIONS_S16.md`](results/series16/CONCLUSIONS_S16.md); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S16.md`](negative_results/NEGATIVE_RESULTS_S16.md). Nie zawiera próby odczytu.
+
+| element | co zrobiono | wynik |
+|---|---|---|
+| generatory | 11 rodzin, 326 konfiguracji, ciągi jednostek VMS TRAIN, warstwa wiersza z VMS TRAIN | 16 300 replik |
+| dopasowanie i ranking | wybór konfiguracji na TRAIN; gęstość Gaussa (Ledoit–Wolf) i adekwatność na TEST | — |
+| C1 | 110 celów o znanej rodzinie, teksty jawne odłożone | H: 56/110 (ranking: 95/110); W: 42/110 |
+| C2 | 100 celów spoza turnieju (BABBLE, VIG, TRANS, BANANA) | H: 7/100 fałszywych (VIG → R2); W: 2/100 |
+| VMS | profil H i W | najwyższa gęstość R1 (adekwatność 6/14); najlepsza adekwatność 9/14 (M5) |
+| decyzja | R20 §7 | **NIEROZSTRZYGNIĘTE** (kalibracja) |
+
+Przewidywania R20 §8: trafione 1 z 6. Zdarzenia: I1–I6 (`negative_results/IMPLEMENTATION_ERRORS_S16.md`), w tym dwa
+błędy, które przegląd własny mógł złapać (I2, I4).
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -497,6 +547,8 @@ R19 §9: trafione 3 z 6. Zdarzenia i ograniczenia: I1–I6 (`negative_results/IM
   ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
 - Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
   kolacji fizycznej.
+- Seria 16: repliki mają jeden tekst jawny na język, więc test adekwatności nie odróżnia złego mechanizmu od złego tekstu
+  jawnego (I4); generator samokopiowania z limitem długości (D2) nie jest już generatorem D6 serii 7.
 - Seria 15: oceny jakości obrazów i V-CHECK wykonał autor analizy (model językowy), nie niezależni ludzie; zero N-CS nie
   usuwa fałszywych alarmów S-A dla tekstu generowanego regułami w kolejności folio (K2, przyczyna nieustalona); moc
   procedury jest niska poza najczystszym modelem sygnału.
@@ -591,6 +643,9 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `c3db195` → `f5b0f9f` → `258896c` → `2e8181a` | kod (18.12, I1) → obrazy i maski → oceny jakości → etap qc |
 | `6534aea` → `b68379c` → `43b062a` → `8b40f08` | V-CHECK (skrót klucza) → oceny → odsłonięcie klucza → check |
 | `b67657c` → `34f3d39` → `2a3c6a4` → `cc39a10` → `8535484` → następne | kalibracja (K2 nie zalicza) → VMS → raport → ES15-1 (post hoc) → odtworzenie → dokumentacja |
+| `dcf5954` 18.12 | **seria 16:** rejestracja R20 + przegląd własny P1–P13 — przed kodem |
+| `2f39513` → `9aaca0d` → `dae9da5` → `004b0f8` → `f817fe6` | D1 → kod → check → D2 (M7) → poprawka kodu M7 |
+| `cafdf35` → `4c0c7b8` → `b1c5f5d` → `1cbd2e1` → `27df42b` → `3254ca6` → następne | repliki → cele → kalibracja (niezaliczona) → VMS → raport → ES16-1 → odtworzenie → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -731,6 +786,8 @@ bash tools/reproduce_series13.sh             # regress → splits → test → c
 bash tools/reproduce_series14.sh             # check → calibrate → k2ext → vms → report (z cache ok. 3 min; od zera ok. 1,5–2 h)
 # seria 15 — jedno polecenie (bramka: R19_SERIES15.md przed kodem w git; sieć do IIIF Beinecke; oceny QC i V-CHECK zacommitowane)
 bash tools/reproduce_series15.sh             # images → qc → vcheck → vreveal → check → calibrate → vms → report (z cache ok. 10 min; od zera ok. 2,5 h)
+# seria 16 — jedno polecenie (bramka: R20_SERIES16.md przed kodem w git)
+bash tools/reproduce_series16.sh             # check → reps → targets → calibrate → vms → report (z cache minuty; od zera ok. 3–4 h)
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

@@ -1,0 +1,30 @@
+OK: 28 files match their SHA-256
+[19:23:52] === stage check
+[19:23:56] check: 326 configurations, 22 units, 314 strings; passes True
+[19:23:58] === stage reps
+[19:23:58] reps: 20/326 (M1|ITA|B=WORD,h=1|CW=SLOT|L=1)
+[19:23:58] reps: 40/326 (M1|DEU|B=WORD,h=3|CW=SLOT|L=1)
+[19:23:58] reps: 60/326 (M2|LAT|k=3,pa=0.5|CW=SLOT|L=1)
+[19:23:58] reps: 80/326 (M3|LAT|a=1,h=3|CW=SLOT|L=1)
+[19:23:58] reps: 100/326 (M3|DEU|a=0,h=1|CW=SLOT|L=1)
+[19:23:58] reps: 120/326 (M4|LAT|N=CIPH,W=WORD|CW=-|L=0)
+[19:23:58] reps: 140/326 (M4|DEU|N=ADD,W=SUM|CW=-|L=0)
+[19:23:58] reps: 160/326 (M4|ARA|N=ADD,W=LETTER|CW=-|L=0)
+[19:23:58] reps: 180/326 (M5|LAT|P=24,h=1|CW=RAND|L=0)
+[19:23:58] reps: 200/326 (M5|ITA|P=24,h=4|CW=RAND|L=0)
+[19:23:58] reps: 220/326 (M5|HEB|P=1,h=1|CW=RAND|L=0)
+[19:23:58] reps: 240/326 (M5|ARA|P=1,h=4|CW=RAND|L=0)
+[19:23:59] reps: 260/326 (M6|-|R=120,T=VMS,ng=1|CW=-|L=0)
+[19:25:37] reps: 280/326 (M7|-|p0=0.2,g=0.1|CW=-|L=0)
+[19:25:50] reps: 300/326 (R1|ARA|-|CW=-|L=0)
+[19:25:50] reps: 320/326 (R3|ARA|-|CW=-|L=0)
+[19:26:29] reps: {'n_configs': 326, 'n_samples': 16300}; runtime of the cached configurations 20292 s total, max 134 s
+[19:26:31] === stage targets
+[19:26:34] targets: C1 110, C2 100
+[19:26:35] === stage calibrate
+[19:26:37] calibrate H: C1 56/110 wrong 2; C2 false 7/100; passes False
+[19:26:38] calibrate W: C1 42/110 wrong 0; C2 false 2/100; passes False
+[19:26:39] === stage vms
+[19:26:45] vms: {'H': {'decision': 'NIEROZSTRZYGNIĘTE', 'winner': None, 'best': 'R1', 'margin': 83.18715604486886, 'best_adequacy': 6, 'calibration_passes': False}, 'W': {'decision': 'NIEROZSTRZYGNIĘTE', 'winner': None, 'best': 'R1', 'margin': 69.43919063832877, 'best_adequacy': 3, 'calibration_passes': False}}
+[19:26:46] === stage report
+EXIT 0
