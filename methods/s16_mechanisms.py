@@ -540,12 +540,16 @@ def stream(cfg: Config, ctx: Ctx16, n: int, source: str, rng) -> list[str]:
         raise ValueError("M6/M7 produce lines, use lines()")
     if f == "R4":
         n_plain = int(math.ceil(n / 2.5))
-        words = block(lang, source, n_plain, rng)[:n_plain]
+        words_all = block(lang, source, n_plain, rng)
         from calibration import ciphers as KC
-        toks = KC.encipher_k4(words, ctx.naibbe(), int(rng.integers(2 ** 31)))
-        if len(toks) < n:
-            raise ValueError(f"{name}: Naibbe gave {len(toks)} < {n} tokens")
-        return toks
+        seed = int(rng.integers(2 ** 31))
+        while True:                                     # R21 D1: grow the word budget x1.25 when tokens run short
+            toks = KC.encipher_k4(words_all[:n_plain], ctx.naibbe(), seed)
+            if len(toks) >= n:
+                return toks
+            if n_plain >= len(words_all):
+                raise ValueError(f"{name}: Naibbe gave {len(toks)} < {n} tokens from the whole plaintext")
+            n_plain = min(len(words_all), int(math.ceil(n_plain * 1.25)))
     words = block(lang, source, n, rng)
     alpha = L.alphabet(lang)
     if f == "R1":
