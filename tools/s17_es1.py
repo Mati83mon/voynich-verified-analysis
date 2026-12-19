@@ -1,6 +1,7 @@
 """ES17-1 (post hoc, descriptive, after the series-17 VMS stage): how unusual is the VMS adequacy compared with the
 adequacy of the true family on C1 targets (TGT pools), per profile, and how often each feature lies outside the
-replicate range of the selected configurations on VMS. Output: results/series17/es17_1.json. No decision changes."""
+replicate range of the selected configurations on VMS; kappa(p) of the VMS TEST glyph-unit stream (what drives F17).
+Output: results/series17/es17_1.json. No decision changes."""
 from __future__ import annotations
 
 import json
@@ -27,6 +28,20 @@ def main() -> None:
                      "n_true_adequacy_le_vms_best": sum(a <= vb for a in ad),
                      "share_true_adequacy_le_vms_best": sum(a <= vb for a in ad) / len(c1),
                      "outside_count_per_feature": {k: cnt.get(k, 0) for k in T.PROFILES[prof]}}
+    import numpy as np
+    from analysis import s13_codicology as K
+    from analysis.controls import vms as load_vms
+    from analysis.corpus import UNK
+    from methods import s17_features as F
+    from methods.s16_mechanisms import SPLIT, units
+    sp = json.loads(SPLIT.read_text(encoding="utf-8"))
+    c = K.subcorpus(load_vms("all", "ZL3b-n.txt"), sp["test"], "VMS:test")
+    seq = [u for ln in c.lines for t in ln.tokens if t != UNK for u in units(t)]
+    ix = {u: i for i, u in enumerate(sorted(set(seq)))}
+    a = np.array([ix[u] for u in seq])
+    kap = {str(p): float(np.mean(a[:-p] == a[p:])) for p in F.LAGS}
+    res["VMS_test_kappa"] = {"kappa": kap, "argmax_lag": int(max(kap, key=kap.get)),
+                             "mean_units_per_token": float(np.mean([len(units(t)) for t in c.tokens() if t != UNK]))}
     (OUT / "es17_1.json").write_text(json.dumps(res, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False, indent=1))
 
