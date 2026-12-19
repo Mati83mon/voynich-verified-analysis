@@ -107,3 +107,13 @@ Jak w R20 §6–§7.
 
 `check` (pule, kontrola wspólnych 8-gramów, alfabety; bez cech VMS) → `reps` → `targets` → `calibrate` → `vms` → `report`.
 Wynik każdego etapu commitowany przed następnym. W żadnym pliku wynikowym nie ma czasów; czasy tylko w logach i cache.
+
+## Odstępstwa
+
+- **D1 (2026-12-19, w etapie `reps` po 321 z 326 konfiguracji, przed etapami `targets`, `calibrate` i `vms`; żadna cecha
+  VMS nie była policzona):** R4 (Naibbe) bierze ⌈n / 2,5⌉ słów tekstu jawnego. Na łacińskiej puli REP (rękopisy z
+  krótkimi, skróconymi słowami) dało to 18 538 tokenów zamiast 18 916 i etap się zatrzymał. Poprawka: gdy tokenów jest
+  za mało, liczba słów rośnie ×1,25 (ten sam blok tekstu i ten sam klucz Naibbe), aż tokenów wystarczy albo skończy się
+  pula (wtedy błąd). Gdy tokenów od razu wystarcza, zużycie losowości jest identyczne jak wcześniej, więc serie 16 i
+  gotowe repliki serii 17 się nie zmieniają. Przegląd własny (S6) sprawdzał tylko 5 konfiguracji; przed wznowieniem
+  sprawdzam generację wszystkich 326 konfiguracji na obu pulach (bez cech).
