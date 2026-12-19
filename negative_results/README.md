@@ -16,5 +16,7 @@
 | `IMPLEMENTATION_ERRORS_S15.md` | zdarzenia i ograniczenia serii 15: I1 przerwa sesji między rejestracją a kodem, I2 poprawiony opis commitu, I3 oceny QC i V-CHECK wykonane przez autora analizy, I4 K2 niezaliczona, I5 K-SS bez autokorelacji kolejności, I6 obrazy poza repozytorium |
 | `NEGATIVE_RESULTS_S16.md` | wyniki negatywne serii 16 (NS16-1…6): kalibracja turnieju niezaliczona, adekwatność nie odróżnia mechanizmu od tekstu jawnego, żadna z 11 rodzin nie odtwarza profilu VMS, Vigenère mylony z homofonią, cechy VMS poza zakresem replik, przewidywania 5/6 chybione |
 | `IMPLEMENTATION_ERRORS_S16.md` | błędy i zdarzenia serii 16: I1 sylabizacja qu (D1), I2 wzrost tokenów w M7 (D2), I3 za wąski prototyp, I4 nieskalibrowany próg adekwatności, I5 manifest, I6 niedeterministyczny reps.json |
+| `NEGATIVE_RESULTS_S17.md` | wyniki negatywne serii 17 (NS17-1…6): profil słowny VMS poza wszystkimi 11 rodzinami (W17, kalibracja zaliczona), H17 nierozstrzygnięty (C2 6/100), cechy VMS poza zakresem, F17 VMS wysokie bez szyfru okresowego, samokopiowanie za silne lokalnie, przewidywania 2/6 chybione |
+| `IMPLEMENTATION_ERRORS_S17.md` | błędy i zdarzenia serii 17: I1 przeciek tekstu HEB (złapany przed rejestracją), I2 budżet słów Naibbe (D1), I3 przestawienie → homofonia, I4 poprawiona interpretacja F17, I5 zmiany w kodzie serii 16 |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.

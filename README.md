@@ -4,10 +4,34 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 16):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 17):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-18, po serii 16)
+## Status (2026-12-19, po serii 17)
+
+**Seria 17 — turniej mechanizmów zapisu z pulami tekstów jawnych** (rejestracja `R21_SERIES17.md`; przegląd własny i
+pilot bez VMS: [`docs/s17_proposal/`](docs/s17_proposal/)). Ten sam turniej co w serii 16 (11 rodzin, 326
+konfiguracji), ale:
+- repliki i cele kalibracji pochodzą z pul wielu dokumentów (2–94 dokumentów na język, bez wspólnego tekstu między
+  pulami);
+- doszła cecha okresowości F17;
+- progi adekwatności ustalono pilotem.
+
+Wnioski: [`results/series17/CONCLUSIONS_S17.md`](results/series17/CONCLUSIONS_S17.md).
+
+- **profil słowny W17 (kalibracja zaliczona: C1 86/110, C2 3/100): ŻADNA Z BADANYCH RODZIN.** Żaden z 326 generatorów
+  nie odtwarza profilu słownego VMS (najlepsza adekwatność 6/11). Post hoc: tylko 3,6% celów prawdziwej rodziny ma
+  adekwatność tak niską;
+- profil główny H17 (z efektami wiersza): **NIEROZSTRZYGNIĘTE**; kalibracja nie przeszła o jednego fałszywego zwycięzcę
+  (C2 6/100: przestawienie kolumnowe → homofonia). C1 89/110;
+- cechy VMS poza zakresem prawie wszystkich generatorów:
+  - lokalne podobieństwo sąsiednich słów (F16, 11/11);
+  - rozrzut długości słów (F2), entropia warunkowa glifów (F4), powtórzenia sąsiednie (F8) — po 10/11;
+  - efekty wiersza.
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po serii 16 (2026-12-18; zapis historyczny)
 
 **Seria 16 — turniej historycznych mechanizmów zapisu** (rejestracja `R20_SERIES16.md` z przeglądem własnym
 [`docs/s16_proposal/SELF_REVIEW.md`](docs/s16_proposal/SELF_REVIEW.md) przed kodem). Turniej obejmował 11 rodzin i 326
@@ -526,6 +550,25 @@ D1 `2f39513` → kod `9aaca0d`; D2 `004b0f8` w trakcie replik. Liczby:
 Przewidywania R20 §8: trafione 1 z 6. Zdarzenia: I1–I6 (`negative_results/IMPLEMENTATION_ERRORS_S16.md`), w tym dwa
 błędy, które przegląd własny mógł złapać (I2, I4).
 
+## Seria 17 (2026-12-18/19): turniej z pulami tekstów jawnych (rejestracja R21, plik `R21_SERIES17.md`)
+
+Przegląd własny (S1–S10) i pilot bez VMS: [`docs/s17_proposal/`](docs/s17_proposal/). Rejestracja `bc67d84` → kod
+`ad00cc3`; D1 (budżet słów Naibbe) `ac94f81` w trakcie replik. Liczby:
+[`results/series17/SUMMARY_S17.md`](results/series17/SUMMARY_S17.md); wnioski:
+[`results/series17/CONCLUSIONS_S17.md`](results/series17/CONCLUSIONS_S17.md); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S17.md`](negative_results/NEGATIVE_RESULTS_S17.md). Nie zawiera próby odczytu.
+
+| element | co zrobiono | wynik |
+|---|---|---|
+| pule | dokumenty na język podzielone na pulę replik i pulę celów; kopie tego samego tekstu razem | wspólne 8-gramy: 0 (LAT, ITA, DEU), 16 (HEB), 2 (ARA) |
+| pilot | 7 konfiguracji, bez VMS | adekwatność prawdziwej konfiguracji ≥ 12/15: 93% (seria 16: 45%) |
+| C1 / C2, profil H17 | 110 / 100 celów | 89/110, 0 fałszywych / **6/100** (TRANS → R2) — niezaliczona |
+| C1 / C2, profil W17 | jw. | 86/110, 4 fałszywych / 3/100 — **zaliczona** |
+| VMS | H17 i W17 | H17: najlepsza adekwatność 10/15; W17: 6/11, brak zwycięzcy |
+| decyzja | R21 §5 | H17 **NIEROZSTRZYGNIĘTE**; W17 **ŻADNA Z BADANYCH RODZIN** |
+
+Przewidywania R21 §6: trafione 4 z 6. Zdarzenia: I1–I5 (`negative_results/IMPLEMENTATION_ERRORS_S17.md`).
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -547,6 +590,9 @@ błędy, które przegląd własny mógł złapać (I2, I4).
   ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
 - Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
   kolacji fizycznej.
+- Seria 17: wynik „żadna z badanych rodzin” (W17) dotyczy tylko 326 zarejestrowanych konfiguracji, 5 języków i badanych
+  dokumentów; nie obejmuje mechanizmów złożonych ani spoza turnieju. H17 nie przeszedł kalibracji (przestawienie →
+  homofonia).
 - Seria 16: repliki mają jeden tekst jawny na język, więc test adekwatności nie odróżnia złego mechanizmu od złego tekstu
   jawnego (I4); generator samokopiowania z limitem długości (D2) nie jest już generatorem D6 serii 7.
 - Seria 15: oceny jakości obrazów i V-CHECK wykonał autor analizy (model językowy), nie niezależni ludzie; zero N-CS nie
@@ -646,6 +692,9 @@ na homofonię (0–12/20 wykryć); odczyty nazw
 | `dcf5954` 18.12 | **seria 16:** rejestracja R20 + przegląd własny P1–P13 — przed kodem |
 | `2f39513` → `9aaca0d` → `dae9da5` → `004b0f8` → `f817fe6` | D1 → kod → check → D2 (M7) → poprawka kodu M7 |
 | `cafdf35` → `4c0c7b8` → `b1c5f5d` → `1cbd2e1` → `27df42b` → `3254ca6` → następne | repliki → cele → kalibracja (niezaliczona) → VMS → raport → ES16-1 → odtworzenie → dokumentacja |
+| `bc67d84` 18.12 | **seria 17:** rejestracja R21 + przegląd własny S1–S10 + pilot (bez VMS) — przed kodem |
+| `ad00cc3` → `245e6f3` → `ac94f81` → `43ecd0d` | kod → check → D1 (Naibbe) → poprawka kodu |
+| `471f280` → `91dac5f` → `805de7c` → `3146113` → `fb12741` → `a41f8cb` → następne | repliki → cele → kalibracja (W17 zaliczona) → VMS → raport → ES17-1 → odtworzenie → dokumentacja |
 
 Etap TEST odmawia uruchomienia, jeśli wyniki TRAIN nie są zacommitowane albo zmienił się tekst rejestracji zapisany
 przy TRAIN. `PRE_REGISTRATIONS.md` jest dopisywany: kolejne serie dodają sekcje na końcu, a tekst zarejestrowany wcześniej
@@ -788,6 +837,8 @@ bash tools/reproduce_series14.sh             # check → calibrate → k2ext →
 bash tools/reproduce_series15.sh             # images → qc → vcheck → vreveal → check → calibrate → vms → report (z cache ok. 10 min; od zera ok. 2,5 h)
 # seria 16 — jedno polecenie (bramka: R20_SERIES16.md przed kodem w git)
 bash tools/reproduce_series16.sh             # check → reps → targets → calibrate → vms → report (z cache minuty; od zera ok. 3–4 h)
+# seria 17 — jedno polecenie (bramka: R21_SERIES17.md przed kodem w git)
+bash tools/reproduce_series17.sh             # check → reps → targets → calibrate → vms → report (z cache minuty; od zera ok. 2,5–3 h)
 ```
 
 Brak pliku wejściowego, niezgodny skrót lub brak zacommitowanego etapu TRAIN przerywa działanie wyjątkiem;

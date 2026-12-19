@@ -256,7 +256,29 @@ Przewidywania: 1 z 6.
 **Pliki:** `results/series16/` (`CONCLUSIONS_S16.md`, `SUMMARY_S16.md`, `es16_1.json`), `negative_results/NEGATIVE_RESULTS_S16.md`,
 `negative_results/IMPLEMENTATION_ERRORS_S16.md`.
 
-## Co wiadomo po 16 krokach
+## Krok 17 — seria 17 (18–19 XII): turniej z pulami tekstów jawnych (R21, `R21_SERIES17.md`)
+
+**Pytanie:** jak w serii 16, ale z poprawioną przyczyną jej porażki. Repliki i cele pochodzą z pul wielu dokumentów, a
+progi adekwatności ustalono pilotem. Doszła cecha okresowości F17.
+**Przegląd własny przed rejestracją** (`docs/s17_proposal/SELF_REVIEW.md`, S1–S10) złapał przeciek tekstu w HEB (1688
+wspólnych 8-gramów; poprawka: grupowanie kopii). Nie złapał za małego budżetu słów Naibbe (D1) ani pomyłki
+przestawienie → homofonia.
+**Kolejność w git:** R21 `bc67d84` → kod `ad00cc3` → check `245e6f3` → D1 `ac94f81` + `43ecd0d` → repliki `471f280` →
+cele `91dac5f` → kalibracja `805de7c` → VMS `3146113` → raport `fb12741` → ES17-1 `a41f8cb` → odtworzenie
+(bajtowo identyczne) → 290 testów zaliczonych.
+**Wynik:**
+- H17: kalibracja niezaliczona (C2 6/100), decyzja NIEROZSTRZYGNIĘTE.
+- W17: kalibracja zaliczona (C1 86/110, C2 3/100), decyzja **ŻADNA Z BADANYCH RODZIN**; najlepsza adekwatność 6/11,
+  co post hoc ma tylko 3,6% celów prawdziwej rodziny.
+- Cechy VMS poza zakresem: F16, F2, F4, F8, efekty wiersza.
+- F17 VMS jest wysokie (0,276) przez regularną budowę słów (maksimum κ przy przesunięciu 6), nie przez szyfr okresowy.
+- Przewidywania: 4 z 6.
+
+**Wniosek:** 2.
+**Pliki:** `results/series17/` (`CONCLUSIONS_S17.md`, `SUMMARY_S17.md`, `es17_1.json`), `negative_results/NEGATIVE_RESULTS_S17.md`,
+`negative_results/IMPLEMENTATION_ERRORS_S17.md`, `docs/s17_proposal/`.
+
+## Co wiadomo po 17 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
   na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),
@@ -273,6 +295,9 @@ Przewidywania: 1 z 6.
 - **Nie znaleziono:** dopasowania do szyfru podstawieniowego (mono-, homo-, pozycyjnego) w 5 językach; do szyfru
   rozwlekłego rodziny Naibbe; do szyfru dyplomatycznego XV w. w badanej siatce; okresowości polialfabetu (test
   nieskalibrowany); cribów w etykietach zodiaku.
+- **Żadna z badanych rodzin mechanizmów (seria 17, profil słowny, kalibracja zaliczona):** podstawienia, Naibbe, kod
+  sylabiczny i jednoczęściowy, skróty łacińskie, zapis liczbowy, tablice słowne, kratka, samokopiowanie — 326
+  konfiguracji, 5 języków, pule wielu dokumentów.
 - **Nie odtworzone przez żaden z 326 generatorów serii 16** (opis, kalibracja niezaliczona): lokalne podobieństwo
   sąsiednich słów (F16), powtórzenia sąsiednie (F8), efekty wiersza (F9, F11, F12).
 - **Ślepe plamki:** łacina medyczno-scholastyczna z nierozwiniętymi skrótami; VMS ma 2,3–2,5 raza więcej morfów MDL niż
@@ -309,9 +334,10 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 14 | `bash tools/reproduce_series14.sh` | od zera ok. 1,5–2 h (kalibracja ok. 1 h, k2ext ok. 15 min); z cache ok. 3 min |
 | 15 | `bash tools/reproduce_series15.sh` | od zera ok. 2,5 h (kalibracja ok. 2 h; sieć do IIIF); z cache ok. 10 min |
 | 16 | `bash tools/reproduce_series16.sh` | od zera ok. 3–4 h (repliki 16 300 próbek); z cache minuty |
-| testy | `python -m pytest -q` | 280 testów (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min |
+| 17 | `bash tools/reproduce_series17.sh` | od zera ok. 2,5–3 h; z cache minuty |
+| testy | `python -m pytest -q` | 290 testów (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 
 Szczegóły każdej serii: `README.md`, `CHANGELOG.md`, rejestracje (`PRE_REGISTRATIONS.md`, `R10_AI_DECIPHERMENT.md`,
 `R12_VERBOSE_CRIB.md`, `R13_SERIES9.md`, `R14_SERIES10.md`, `R15_SERIES11.md`, `R16_SERIES12.md`, `R17_SERIES13.md`,
-`R18_SERIES14.md`, `R19_SERIES15.md`, `R20_SERIES16.md`), wyniki negatywne (`negative_results/`).
+`R18_SERIES14.md`, `R19_SERIES15.md`, `R20_SERIES16.md`, `R21_SERIES17.md`), wyniki negatywne (`negative_results/`).

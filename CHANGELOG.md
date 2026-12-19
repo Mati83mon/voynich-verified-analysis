@@ -297,3 +297,15 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   6/14), najlepsza adekwatność 9/14. Decyzja NIEROZSTRZYGNIĘTE. Wniosek: 2.
 - Dokumentacja: `results/series16/CONCLUSIONS_S16.md`, `negative_results/NEGATIVE_RESULTS_S16.md`,
   `negative_results/IMPLEMENTATION_ERRORS_S16.md` (I1–I6).
+
+## [13.0.0] — 2026-12-19 — seria 17: turniej z pulami tekstów jawnych (`bc67d84` → następne)
+- Przegląd własny (S1–S10) i pilot bez VMS (`docs/s17_proposal/`); rejestracja R21 (`R21_SERIES17.md`); odstępstwo D1
+  (budżet słów Naibbe, w trakcie replik).
+- Kod: `methods/s17_plaintext.py` (pule dokumentów, grupy kopii, podział REP/TGT), `methods/s17_features.py` (F17),
+  `analysis/s17_tournament.py`, `analysis/run_series17.py`, `tools/make_report_s17.py`, `tools/reproduce_series17.sh`,
+  `tools/s17_es1.py` (ES17-1, post hoc), `tests/test_series17.py` (10 testów; razem 290); w modułach serii 16 jawne źródła tekstu i profile
+  jako atrybuty klasy (wyniki serii 16 bez zmian).
+- Wyniki: H17 — C1 89/110, C2 6/100, NIEROZSTRZYGNIĘTE; W17 — C1 86/110, C2 3/100, **ŻADNA Z BADANYCH RODZIN**
+  (najlepsza adekwatność VMS 6/11). Wniosek: 2.
+- Dokumentacja: `results/series17/CONCLUSIONS_S17.md`, `negative_results/NEGATIVE_RESULTS_S17.md`,
+  `negative_results/IMPLEMENTATION_ERRORS_S17.md` (I1–I5).

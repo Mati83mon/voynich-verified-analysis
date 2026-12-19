@@ -1,0 +1,27 @@
+{
+ "command": "bash tools/reproduce_series17.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-19T02:07:43+00:00",
+ "head": "a41f8cb",
+ "clone": "fresh git clone of the repository at head",
+ "byte_identical_to_committed": {
+  "check.json": true,
+  "reps.json": true,
+  "targets.json": true,
+  "calibration.json": true,
+  "vms.json": true,
+  "decisions.json": true
+ },
+ "recomputed_from_scratch_identical_features": {
+  "cache/reps/R4_LAT_-_CW_-_L_0.json (Naibbe after D1)": true,
+  "cache/reps/M4_DEU_N_CIPH_W_LETTER_CW_-_L_1.json (highest density on VMS, H17)": true,
+  "cache/reps/M7_-_p0_0.3_g_0.1_CW_-_L_1.json": true,
+  "cache/targets/C2_TRANS_3.json": true,
+  "cache/targets/C1_R4_2.json": true
+ },
+ "changed": [
+  "the three recomputed replicate files differ only in the runtime_s field",
+  "results/series17/manifest.json (stage times)",
+  "results/series17/SUMMARY_S17.md (stage times in the header only)"
+ ]
+}
