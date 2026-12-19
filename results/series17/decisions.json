@@ -1,0 +1,24 @@
+{
+ "decision_H17": {
+  "decision": "NIEROZSTRZYGNIĘTE",
+  "winner": null,
+  "best": "M4",
+  "margin": 30.684841741195896,
+  "best_adequacy": 5,
+  "calibration_passes": false
+ },
+ "decision_W17": {
+  "decision": "ŻADNA Z BADANYCH RODZIN",
+  "winner": null,
+  "best": "M4",
+  "margin": 44.19067837984608,
+  "best_adequacy": 4,
+  "calibration_passes": true
+ },
+ "rule": "R21 §5",
+ "calibration_passes": {
+  "H17": false,
+  "W17": true
+ },
+ "project_conclusion": 2
+}
