@@ -1,0 +1,1 @@
+[02:05:25] vms: {'H17': {'decision': 'NIEROZSTRZYGNIĘTE', 'winner': None, 'best': 'M4', 'margin': 30.684841741195896, 'best_adequacy': 5, 'calibration_passes': False}, 'W17': {'decision': 'ŻADNA Z BADANYCH RODZIN', 'winner': None, 'best': 'M4', 'margin': 44.19067837984608, 'best_adequacy': 4, 'calibration_passes': True}}
