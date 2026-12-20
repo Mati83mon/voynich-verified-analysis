@@ -1,0 +1,28 @@
+{
+ "command": "PYTHONHASHSEED=0 bash tools/reproduce_series18.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-20T00:09:42+00:00",
+ "head": "765335f",
+ "clone": "fresh git clone of the repository at head",
+ "byte_identical_to_committed": {
+  "check.json": true,
+  "reps.json": true,
+  "targets.json": true,
+  "calibration.json": true,
+  "vms.json": true,
+  "decisions.json": true
+ },
+ "recomputed_from_scratch_identical_features": {
+  "cache/reps/S1_DEU_a_0_h_6_lam_1.0_CW_SLOT_L_1.json (slowest configuration)": true,
+  "cache/reps/S3_ITA_a_1_q_0.3_CW_SLOT_L_1.json (S3 selected on VMS, H18)": true,
+  "cache/reps/M2_LAT_k_2_pa_1.0_CW_RAND_L_1.json (highest density on VMS, H18)": true,
+  "cache/targets/C2_VIG_1.json (VIG won by X1)": true,
+  "cache/targets/C2_TRANSH_0.json": true,
+  "cache/targets/C1_S2_3.json": true
+ },
+ "changed": [
+  "the three recomputed replicate files differ only in the runtime_s field; the three target files are byte-identical",
+  "results/series18/manifest.json (stage times)",
+  "results/series18/SUMMARY_S18.md (stage times in the header only)"
+ ]
+}

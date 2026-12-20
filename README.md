@@ -4,10 +4,36 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 17):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 18):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-19, po serii 17)
+## Status (2026-12-20, po serii 18)
+
+**Seria 18 — turniej z rodzinami złożonymi i rodzinami lokalnego podobieństwa** (rejestracja `R22_SERIES18.md`;
+przegląd własny i pilot bez VMS: [`docs/s18_proposal/`](docs/s18_proposal/)). Do 11 rodzin serii 17 doszło 5 nowych
+(486 konfiguracji):
+- X1: skróty łacińskie + homofonia;
+- X2: nomenklator;
+- S1: kod z wariantami wybieranymi przez podobieństwo do poprzedniego słowa;
+- S2: homofonia z wyborem homofonu podobnego do poprzedniego słowa;
+- S3: kod z pustymi słowami z przeróbek sąsiednich słów.
+
+Doszła też cecha F18 (zależność glifów odległych o 2), która ma odróżniać przestawienie od homofonii. Wnioski:
+[`results/series18/CONCLUSIONS_S18.md`](results/series18/CONCLUSIONS_S18.md).
+
+- decyzja (R22 §5): **NIEROZSTRZYGNIĘTE** w obu profilach.
+  - H18: C1 119/160 (0,744), C2 11/150, w tym Vigenère → X1 7/25.
+  - W18: 10/160 błędnych zwycięzców.
+- F18 zadziałała: przestawienie kolumnowe 0/25 (w serii 17 6/25).
+- Kalibrację zepsuło dołożenie nowych rodzin. Post hoc (ES18-2, nie decyzja): turniej 11 starych rodzin z F18
+  przeszedłby kalibrację (H18: C1 93/110, C2 0/150).
+- VMS (opis): żadna rodzina nie jest adekwatna (H18: najlepsza 11/16; nowe rodziny najwyżej 6/16). Lokalne podobieństwo
+  F16 leży poza zakresem replik wszystkich 16 rodzin. F18 VMS = 0,631 bita, więcej niż w szyfrach podstawieniowych.
+- przewidywania R22 §6: 0 z 6.
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po serii 17 (2026-12-19; zapis historyczny)
 
 **Seria 17 — turniej mechanizmów zapisu z pulami tekstów jawnych** (rejestracja `R21_SERIES17.md`; przegląd własny i
 pilot bez VMS: [`docs/s17_proposal/`](docs/s17_proposal/)). Ten sam turniej co w serii 16 (11 rodzin, 326
@@ -569,6 +595,26 @@ Przegląd własny (S1–S10) i pilot bez VMS: [`docs/s17_proposal/`](docs/s17_pr
 
 Przewidywania R21 §6: trafione 4 z 6. Zdarzenia: I1–I5 (`negative_results/IMPLEMENTATION_ERRORS_S17.md`).
 
+## Seria 18 (2026-12-19/20): rodziny złożone i lokalnego podobieństwa (rejestracja R22, plik `R22_SERIES18.md`)
+
+Przegląd własny (S1–S13) i pilot bez VMS (dwa przebiegi): [`docs/s18_proposal/`](docs/s18_proposal/). Rejestracja
+`9fec0f1` → kod `dd6376c`; bez odstępstw. Liczby: [`results/series18/SUMMARY_S18.md`](results/series18/SUMMARY_S18.md);
+wnioski: [`results/series18/CONCLUSIONS_S18.md`](results/series18/CONCLUSIONS_S18.md) (twierdzenia liczbowe sprawdzane
+przez `tools/s18_check_conclusions.py`); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S18.md`](negative_results/NEGATIVE_RESULTS_S18.md). Nie zawiera próby odczytu.
+
+| element | co zrobiono | wynik |
+|---|---|---|
+| F18 | 3 kandydatów w pilocie; dwa pierwsze zależne od klucza | lag2: przestawienie 0,000–0,022, homofonia 0,025–0,177 |
+| turniej | 16 rodzin, 486 konfiguracji, 24 300 próbek replik | — |
+| C1 / C2, profil H18 | 160 / 150 celów (6 typów C2, w tym AUTO i TRANSH niewidziane w pilocie) | 119/160, 7 błędnych / **11/150** (VIG → X1 7/25) — niezaliczona |
+| C1 / C2, profil W18 | jw. | 107/160, **10 błędnych** / 6/150 — niezaliczona |
+| VMS | H18 i W18 (opis) | H18: najwyższe ℓ M2 (8/16), najlepsza adekwatność 11/16; W18: M2 7/12 |
+| decyzja | R22 §5 | **NIEROZSTRZYGNIĘTE** (obie kalibracje) |
+
+Przewidywania R22 §6: trafione 0 z 6. Zdarzenia: I1–I6 (`negative_results/IMPLEMENTATION_ERRORS_S18.md`); najważniejszy
+I5 — przegląd własny nazwał ryzyko nowych rodzin, ale pilot go nie zmierzył.
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -590,6 +636,8 @@ Przewidywania R21 §6: trafione 4 z 6. Zdarzenia: I1–I5 (`negative_results/IMP
   ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
 - Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
   kolacji fizycznej.
+- Seria 18: obie kalibracje niezaliczone, więc wynik na VMS jest tylko opisem. Kontrfakt „turniej bez nowych rodzin”
+  (ES18-2) jest post hoc i wymaga zarejestrowanej powtórki. Nowe rodziny projektowałem, znając cechy VMS z serii 17.
 - Seria 17: wynik „żadna z badanych rodzin” (W17) dotyczy tylko 326 zarejestrowanych konfiguracji, 5 języków i badanych
   dokumentów; nie obejmuje mechanizmów złożonych ani spoza turnieju. H17 nie przeszedł kalibracji (przestawienie →
   homofonia).

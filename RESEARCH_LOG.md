@@ -278,7 +278,33 @@ cele `91dac5f` → kalibracja `805de7c` → VMS `3146113` → raport `fb12741` �
 **Pliki:** `results/series17/` (`CONCLUSIONS_S17.md`, `SUMMARY_S17.md`, `es17_1.json`), `negative_results/NEGATIVE_RESULTS_S17.md`,
 `negative_results/IMPLEMENTATION_ERRORS_S17.md`, `docs/s17_proposal/`.
 
-## Co wiadomo po 17 krokach
+## Krok 18 — seria 18 (19–20 XII): rodziny złożone i lokalnego podobieństwa (R22, `R22_SERIES18.md`)
+
+**Pytanie:** turniej serii 17 rozszerzony o trzy kierunki z `CONCLUSIONS_S17.md` §7: cecha F18 (przestawienie vs
+homofonia), rodziny złożone (X1, X2) i rodziny lokalnego podobieństwa (S1–S3). Razem 16 rodzin, 486 konfiguracji.
+**Przegląd własny przed rejestracją** (`docs/s18_proposal/SELF_REVIEW.md`, S1–S13) i pilot (dwa przebiegi):
+- dwie pierwsze kandydatki na F18 okazały się bezużyteczne, trzecia (lag2) rozdziela przestawienie od homofonii;
+- przegląd generacji 160 nowych konfiguracji: 0 błędów;
+- ujawnienie: nowe rodziny projektowane ze znajomością cech VMS.
+
+Przegląd nazwał ryzyko pomyłek nowych rodzin (S11), ale go nie zmierzył.
+**Kolejność w git:** R22 `9fec0f1` → kod `dd6376c` → check `207a3a1` → narzędzia `2f65d71` → repliki `3e29ee6` → cele
+`66533ff` → kalibracja `2f303e0` → VMS `952a823` → raport i ES18-1 `382fd46` → ES18-2 `db123fe` + `765335f` →
+odtworzenie (bajtowo identyczne) → 302 testy zaliczone.
+**Wynik:**
+- H18 i W18: kalibracja niezaliczona, decyzja NIEROZSTRZYGNIĘTE (H18: C1 119/160, C2 11/150 — Vigenère → X1 7/25;
+  W18: 10/160 błędnych zwycięzców).
+- F18 usunęła pomyłkę przestawienie → homofonia (0/25).
+- Post hoc: bez nowych rodzin kalibracja by przeszła (H18: C1 93/110, C2 0/150).
+- VMS (opis): żadna rodzina adekwatna; nowe najwyżej 6/16, stare 11/16. F16 VMS poza zakresem wszystkich 16 rodzin:
+  S3 za podobne, S1 i S2 za mało. F18 VMS 0,631.
+- Przewidywania: 0 z 6.
+
+**Wniosek:** 2.
+**Pliki:** `results/series18/` (`CONCLUSIONS_S18.md`, `SUMMARY_S18.md`, `es18_1.json`, `es18_2.json`),
+`negative_results/NEGATIVE_RESULTS_S18.md`, `negative_results/IMPLEMENTATION_ERRORS_S18.md`, `docs/s18_proposal/`.
+
+## Co wiadomo po 18 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
   na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),
@@ -298,6 +324,9 @@ cele `91dac5f` → kalibracja `805de7c` → VMS `3146113` → raport `fb12741` �
 - **Żadna z badanych rodzin mechanizmów (seria 17, profil słowny, kalibracja zaliczona):** podstawienia, Naibbe, kod
   sylabiczny i jednoczęściowy, skróty łacińskie, zapis liczbowy, tablice słowne, kratka, samokopiowanie — 326
   konfiguracji, 5 języków, pule wielu dokumentów.
+- **Rodziny złożone i lokalnego podobieństwa (seria 18, opis, kalibracja niezaliczona):** żadna nie jest adekwatna na
+  VMS; lokalne podobieństwo F16 VMS leży między regułami wyboru podobnego wariantu (za słabe) a pustymi słowami z
+  przeróbek (za silne).
 - **Nie odtworzone przez żaden z 326 generatorów serii 16** (opis, kalibracja niezaliczona): lokalne podobieństwo
   sąsiednich słów (F16), powtórzenia sąsiednie (F8), efekty wiersza (F9, F11, F12).
 - **Ślepe plamki:** łacina medyczno-scholastyczna z nierozwiniętymi skrótami; VMS ma 2,3–2,5 raza więcej morfów MDL niż
@@ -335,6 +364,7 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 15 | `bash tools/reproduce_series15.sh` | od zera ok. 2,5 h (kalibracja ok. 2 h; sieć do IIIF); z cache ok. 10 min |
 | 16 | `bash tools/reproduce_series16.sh` | od zera ok. 3–4 h (repliki 16 300 próbek); z cache minuty |
 | 17 | `bash tools/reproduce_series17.sh` | od zera ok. 2,5–3 h; z cache minuty |
+| 18 | `bash tools/reproduce_series18.sh` | od zera ok. 4,5 h (24 300 próbek replik); z cache ok. 6 min |
 | testy | `python -m pytest -q` | 290 testów (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 

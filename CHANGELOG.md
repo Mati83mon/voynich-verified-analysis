@@ -309,3 +309,15 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   (najlepsza adekwatność VMS 6/11). Wniosek: 2.
 - Dokumentacja: `results/series17/CONCLUSIONS_S17.md`, `negative_results/NEGATIVE_RESULTS_S17.md`,
   `negative_results/IMPLEMENTATION_ERRORS_S17.md` (I1–I5).
+
+## [14.0.0] — 2026-12-20 — seria 18: rodziny złożone i lokalnego podobieństwa (`9fec0f1` → następne)
+- Przegląd własny (S1–S13) i pilot bez VMS w dwóch przebiegach (`docs/s18_proposal/`); rejestracja R22
+  (`R22_SERIES18.md`); bez odstępstw.
+- Kod: `methods/s18_mechanisms.py` (X1, X2, S1, S2, S3; C2 AUTO i TRANSH; stare rodziny delegowane bez zmian),
+  `methods/s18_features.py` (F18 = lag2), `analysis/s18_tournament.py`, `analysis/run_series18.py`,
+  `tools/make_report_s18.py`, `tools/reproduce_series18.sh`, `tools/s18_es1.py`, `tools/s18_es2.py` (post hoc),
+  `tools/s18_check_conclusions.py` (sprawdzenie twierdzeń wniosków), `tests/test_series18.py` (12 testów; razem 302).
+- Wyniki: H18 — C1 119/160, C2 11/150; W18 — C1 107/160, 10 błędnych, C2 6/150; obie NIEROZSTRZYGNIĘTE. Na VMS żadna
+  rodzina adekwatna. Wniosek: 2.
+- Dokumentacja: `results/series18/CONCLUSIONS_S18.md`, `negative_results/NEGATIVE_RESULTS_S18.md`,
+  `negative_results/IMPLEMENTATION_ERRORS_S18.md` (I1–I6).

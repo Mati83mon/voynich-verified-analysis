@@ -1,0 +1,38 @@
+OK: 28 files match their SHA-256
+[00:03:58] === stage check
+[00:04:02] check: 486 configurations, 22 units, 314 strings; passes True
+[00:04:03] === stage reps
+[00:04:04] reps: 20/486 (M1|ITA|B=WORD,h=1|CW=SLOT|L=1)
+[00:04:04] reps: 40/486 (M1|DEU|B=WORD,h=3|CW=SLOT|L=1)
+[00:04:04] reps: 60/486 (M2|LAT|k=3,pa=1.0|CW=RAND|L=0)
+[00:04:04] reps: 80/486 (M3|ITA|a=0,h=1|CW=RAND|L=0)
+[00:04:04] reps: 100/486 (M3|DEU|a=0,h=3|CW=RAND|L=0)
+[00:04:04] reps: 120/486 (M4|LAT|N=CIPH,W=WORD|CW=-|L=0)
+[00:04:04] reps: 140/486 (M4|DEU|N=ADD,W=SUM|CW=-|L=0)
+[00:04:04] reps: 160/486 (M4|ARA|N=ADD,W=LETTER|CW=-|L=0)
+[00:04:04] reps: 180/486 (M5|LAT|P=24,h=1|CW=RAND|L=0)
+[00:04:04] reps: 200/486 (M5|ITA|P=24,h=4|CW=RAND|L=0)
+[00:04:04] reps: 220/486 (M5|HEB|P=1,h=1|CW=RAND|L=0)
+[00:04:04] reps: 240/486 (M5|ARA|P=1,h=4|CW=RAND|L=0)
+[00:04:04] reps: 260/486 (M6|-|R=120,T=VMS,ng=1|CW=-|L=0)
+[00:04:04] reps: 280/486 (M7|-|p0=0.2,g=0.1|CW=-|L=0)
+[00:04:04] reps: 300/486 (R1|ARA|-|CW=-|L=0)
+[00:04:04] reps: 320/486 (R3|ARA|-|CW=-|L=0)
+[00:04:04] reps: 340/486 (X1|LAT|k=3,pa=1.0|CW=SLOT|L=0)
+[00:04:04] reps: 360/486 (X2|ITA|K=50,C=MONO|CW=SLOT|L=0)
+[00:04:04] reps: 380/486 (S1|LAT|a=0,h=6,lam=1.0|CW=SLOT|L=0)
+[00:04:04] reps: 400/486 (S1|ITA|a=1,h=3,lam=1.0|CW=SLOT|L=0)
+[00:04:52] reps: 420/486 (S1|DEU|a=1,h=6,lam=1.0|CW=SLOT|L=0)
+[00:04:52] reps: 440/486 (S2|DEU|m=1.5,lam=1.0|CW=-|L=0)
+[00:04:52] reps: 460/486 (S2|ARA|m=3.0,lam=1.0|CW=-|L=0)
+[00:05:57] reps: 480/486 (S3|DEU|a=0,q=0.6|CW=SLOT|L=0)
+[00:09:22] reps: {'n_configs': 486, 'n_samples': 24300}; runtime of the cached configurations 31417 s total, max 357 s
+[00:09:24] === stage targets
+[00:09:30] targets: C1 160, C2 150
+[00:09:32] === stage calibrate
+[00:09:33] calibrate H18: C1 119/160 wrong 7; C2 false 11/150; passes False
+[00:09:35] calibrate W18: C1 107/160 wrong 10; C2 false 6/150; passes False
+[00:09:36] === stage vms
+[00:09:40] vms: {'H18': {'decision': 'NIEROZSTRZYGNIĘTE', 'winner': None, 'best': 'M2', 'margin': 23.836340380296534, 'best_adequacy': 8, 'calibration_passes': False}, 'W18': {'decision': 'NIEROZSTRZYGNIĘTE', 'winner': None, 'best': 'M2', 'margin': 21.79003981313981, 'best_adequacy': 7, 'calibration_passes': False}}
+[00:09:41] === stage report
+EXIT 0
