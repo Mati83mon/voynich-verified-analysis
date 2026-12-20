@@ -1,0 +1,24 @@
+{
+ "decision_H18": {
+  "decision": "NIEROZSTRZYGNIĘTE",
+  "winner": null,
+  "best": "M2",
+  "margin": 23.836340380296534,
+  "best_adequacy": 8,
+  "calibration_passes": false
+ },
+ "decision_W18": {
+  "decision": "NIEROZSTRZYGNIĘTE",
+  "winner": null,
+  "best": "M2",
+  "margin": 21.79003981313981,
+  "best_adequacy": 7,
+  "calibration_passes": false
+ },
+ "rule": "R22 §5",
+ "calibration_passes": {
+  "H18": false,
+  "W18": false
+ },
+ "project_conclusion": 2
+}
