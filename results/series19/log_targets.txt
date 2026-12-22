@@ -1,0 +1,3 @@
+[10:55:49] === stage targets
+[11:00:08] targets: C1 110, C2 150
+EXIT 0
