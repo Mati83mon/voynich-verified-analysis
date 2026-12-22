@@ -30,6 +30,8 @@ def _mat(rows: list[dict], keys) -> np.ndarray:
 class Reps:
     PROFILE_KEYS = PROFILES          # series 17 overrides these two class attributes
     MIN_ADEQ_MAP = MIN_ADEQ
+    N_TRAIN = N_TRAIN_REPS           # series 20 overrides the number of TRAIN replicates
+    N_TEST = N_TEST_REPS
 
     def __init__(self, reps: dict[str, dict], configs: dict, profile: str):
         """reps[label] = {'train': [feature dicts], 'test': [feature dicts]}; configs[label] = methods.s16 Config."""
@@ -45,7 +47,7 @@ class Reps:
         self.train_med, self.train_s, self.test = {}, {}, {}
         for lb in self.labels:
             tr, te = reps[lb]["train"], reps[lb]["test"]
-            if len(tr) != N_TRAIN_REPS or len(te) != N_TEST_REPS:
+            if len(tr) != self.N_TRAIN or len(te) != self.N_TEST:
                 raise RuntimeError(f"{lb}: {len(tr)} TRAIN / {len(te)} TEST replicates")
             m = _mat(tr, self.keys)
             med = np.median(m, axis=0)
