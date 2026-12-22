@@ -1,0 +1,62 @@
+OK: 28 files match their SHA-256
+[11:02:06] === stage check
+[11:02:09] check: 326 configurations, 22 units, 314 strings; passes True
+[11:02:10] === stage reps
+[11:02:10] reps: 20/326 (M1|ITA|B=WORD,h=1|CW=SLOT|L=1)
+[11:02:10] reps: 40/326 (M1|DEU|B=WORD,h=3|CW=SLOT|L=1)
+[11:02:10] reps: 60/326 (M2|LAT|k=3,pa=1.0|CW=RAND|L=0)
+[11:02:10] reps: 80/326 (M3|ITA|a=0,h=1|CW=RAND|L=0)
+[11:02:10] reps: 100/326 (M3|DEU|a=0,h=3|CW=RAND|L=0)
+[11:02:10] reps: 120/326 (M4|LAT|N=CIPH,W=WORD|CW=-|L=0)
+[11:02:10] reps: 140/326 (M4|DEU|N=ADD,W=SUM|CW=-|L=0)
+[11:02:10] reps: 160/326 (M4|ARA|N=ADD,W=LETTER|CW=-|L=0)
+[11:02:10] reps: 180/326 (M5|LAT|P=24,h=1|CW=RAND|L=0)
+[11:02:10] reps: 200/326 (M5|ITA|P=24,h=4|CW=RAND|L=0)
+[11:02:51] reps: 220/326 (M5|HEB|P=1,h=1|CW=RAND|L=0)
+[11:02:51] reps: 240/326 (M5|ARA|P=1,h=4|CW=RAND|L=0)
+[11:02:51] reps: 260/326 (M6|-|R=120,T=VMS,ng=1|CW=-|L=0)
+[11:02:51] reps: 280/326 (M7|-|p0=0.2,g=0.1|CW=-|L=0)
+[11:02:54] reps: 300/326 (R1|ARA|-|CW=-|L=0)
+[11:02:54] reps: 320/326 (R3|ARA|-|CW=-|L=0)
+[11:03:31] reps: {'n_configs': 326, 'n_samples': 16300}; runtime of the cached configurations 15593 s total, max 141 s
+[11:03:33] === stage targets
+[11:03:38] targets: C1 110, C2 150
+[11:03:39] === stage calibrate
+[11:03:40] calibrate H18: C1 82/110 wrong 6; C2 false 0/150; passes False
+[11:03:41] calibrate W18: C1 84/110 wrong 5; C2 false 6/150; passes True
+[11:03:42] === stage vms
+[11:03:46] vms: {'H18': {'decision': 'NIEROZSTRZYGNIĘTE', 'winner': None, 'best': 'M2', 'margin': 22.41639897348442, 'best_adequacy': 7, 'calibration_passes': False}, 'W18': {'decision': 'ŻADNA Z BADANYCH RODZIN', 'winner': None, 'best': 'M2', 'margin': 26.41189460956516, 'best_adequacy': 6, 'calibration_passes': True}}
+[11:03:47] === stage report
+{
+ "H18": {
+  "same_config": 6,
+  "adequacy_within_1": 9,
+  "top3_s18": [
+   "M2",
+   "M6",
+   "M5"
+  ],
+  "top3_s19": [
+   "M2",
+   "M4",
+   "M5"
+  ],
+  "same_top3": false
+ },
+ "W18": {
+  "same_config": 3,
+  "adequacy_within_1": 11,
+  "top3_s18": [
+   "M2",
+   "M4",
+   "R1"
+  ],
+  "top3_s19": [
+   "M2",
+   "M4",
+   "M5"
+  ],
+  "same_top3": false
+ }
+}
+EXIT 0

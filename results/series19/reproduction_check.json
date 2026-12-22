@@ -1,0 +1,29 @@
+{
+ "command": "PYTHONHASHSEED=0 bash tools/reproduce_series19.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-22T11:03:49+00:00",
+ "head": "d7d181b",
+ "clone": "fresh git clone of the repository at head",
+ "byte_identical_to_committed": {
+  "check.json": true,
+  "reps.json": true,
+  "targets.json": true,
+  "calibration.json": true,
+  "vms.json": true,
+  "decisions.json": true,
+  "es19_1.json": true
+ },
+ "recomputed_from_scratch_identical_features": {
+  "cache/reps/M2_LAT_k_2_pa_1.0_CW_RAND_L_1.json (highest density on VMS)": true,
+  "cache/reps/R1_LAT_-_CW_-_L_0.json (R1, 0/10 in H18)": true,
+  "cache/reps/M5_DEU_P_1_h_1_CW_RAND_L_1.json (best VMS adequacy)": true,
+  "cache/targets/C1_R1_0.json": true,
+  "cache/targets/C2_TRANS_0.json": true,
+  "cache/targets/C2_AUTO_3.json": true
+ },
+ "changed": [
+  "the three recomputed replicate files differ only in the runtime_s field; the three target files are byte-identical",
+  "results/series19/manifest.json (stage times)",
+  "results/series19/SUMMARY_S19.md (stage times in the header only)"
+ ]
+}

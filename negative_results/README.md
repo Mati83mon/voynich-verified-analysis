@@ -20,5 +20,7 @@
 | `IMPLEMENTATION_ERRORS_S17.md` | błędy i zdarzenia serii 17: I1 przeciek tekstu HEB (złapany przed rejestracją), I2 budżet słów Naibbe (D1), I3 przestawienie → homofonia, I4 poprawiona interpretacja F17, I5 zmiany w kodzie serii 16 |
 | `NEGATIVE_RESULTS_S18.md` | wyniki negatywne serii 18 (NS18-1…7): obie kalibracje niezaliczone, nowe rodziny zepsuły kalibrację (VIG → X1), żadna rodzina adekwatna na VMS, nowe rodziny gorsze od starych, F16 poza zakresem wszystkich 16 rodzin, dwie pierwsze kandydatki na F18 bezużyteczne, przewidywania 6/6 chybione |
 | `IMPLEMENTATION_ERRORS_S18.md` | błędy i zdarzenia serii 18: I1 kandydat lag3 nieokreślony, I2 kandydaci zależni od klucza, I3 opis S3 w rejestracji, I4 błędy testów, I5 nowe rodziny bez mini-kalibracji w pilocie, I6 kierunek F18 we wnioskach (złapany przez S13); restart procesu sesji |
+| `NEGATIVE_RESULTS_S19.md` | wyniki negatywne serii 19 (NS19-1…5): profil słowny VMS poza 11 rodzinami (W18, kalibracja zaliczona), kontrfakt ES18-2 niepotwierdzony dla H18, R1 nierozpoznane, wybór konfiguracji zależny od ziaren, przewidywania 3/6 chybione |
+| `IMPLEMENTATION_ERRORS_S19.md` | błędy i zdarzenia serii 19: I1 założenie identycznych cech VMS (D1), I2 zbyt optymistyczna szansa zaliczenia, I3 nieużywane importy; restart procesu sesji |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.

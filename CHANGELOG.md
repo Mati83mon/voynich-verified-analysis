@@ -321,3 +321,13 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   rodzina adekwatna. Wniosek: 2.
 - Dokumentacja: `results/series18/CONCLUSIONS_S18.md`, `negative_results/NEGATIVE_RESULTS_S18.md`,
   `negative_results/IMPLEMENTATION_ERRORS_S18.md` (I1–I6).
+
+## [15.0.0] — 2026-12-22 — seria 19: powtórka turnieju 11 rodzin z F18 (`1f030c4` → następne)
+- Przegląd własny (S1–S9, `docs/s19_proposal/`); rejestracja R23 (`R23_SERIES19.md`); odstępstwo D1 (ES19-1 zapisuje
+  różnice cech VMS między seriami zamiast przerywać).
+- Kod: `analysis/run_series19.py`, `tools/make_report_s19.py`, `tools/reproduce_series19.sh`, `tools/s19_es1.py`
+  (zarejestrowany opis), `tools/s19_check_conclusions.py`, `tests/test_series19.py` (4 testy; razem 306).
+- Wyniki: W18 — C1 84/110, 5 błędnych, C2 6/150, **ŻADNA Z BADANYCH RODZIN**; H18 — C1 82/110, 6 błędnych, C2 0/150,
+  NIEROZSTRZYGNIĘTE. Wniosek: 2.
+- Dokumentacja: `results/series19/CONCLUSIONS_S19.md`, `negative_results/NEGATIVE_RESULTS_S19.md`,
+  `negative_results/IMPLEMENTATION_ERRORS_S19.md` (I1–I3).

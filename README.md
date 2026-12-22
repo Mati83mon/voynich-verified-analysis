@@ -4,10 +4,26 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 18):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 19):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-20, po serii 18)
+## Status (2026-12-22, po serii 19)
+
+**Seria 19 — zarejestrowana powtórka turnieju 11 rodzin z F18 na nowych ziarnach** (rejestracja `R23_SERIES19.md`;
+przegląd własny: [`docs/s19_proposal/`](docs/s19_proposal/)). Sprawdza kontrfakt post hoc z serii 18: turniej bez
+nowych rodzin miał przejść kalibrację. Repliki i cele policzone od nowa. Wnioski:
+[`results/series19/CONCLUSIONS_S19.md`](results/series19/CONCLUSIONS_S19.md).
+
+- **profil słowny W18 (kalibracja zaliczona: C1 84/110, 5 błędnych, C2 6/150): ŻADNA Z BADANYCH RODZIN.** Najlepsza
+  adekwatność VMS 7/12 (próg 8). To drugi skalibrowany wynik „żadna” dla profilu słownego, po W17 z serii 17;
+- profil główny H18: **NIEROZSTRZYGNIĘTE** — C1 82/110 (0,745) i 6/110 błędnych zwycięzców; podstawienie
+  jednoalfabetowe (R1) nierozpoznane (0/10). C2 0/150;
+- wybór konfiguracji zależy od ziaren replik (ta sama w 6/11 rodzin), adekwatność VMS jest stabilna (±1 w 9/11);
+- przewidywania R23 §7: 3 z 6.
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po serii 18 (2026-12-20; zapis historyczny)
 
 **Seria 18 — turniej z rodzinami złożonymi i rodzinami lokalnego podobieństwa** (rejestracja `R22_SERIES18.md`;
 przegląd własny i pilot bez VMS: [`docs/s18_proposal/`](docs/s18_proposal/)). Do 11 rodzin serii 17 doszło 5 nowych
@@ -615,6 +631,25 @@ przez `tools/s18_check_conclusions.py`); wyniki negatywne:
 Przewidywania R22 §6: trafione 0 z 6. Zdarzenia: I1–I6 (`negative_results/IMPLEMENTATION_ERRORS_S18.md`); najważniejszy
 I5 — przegląd własny nazwał ryzyko nowych rodzin, ale pilot go nie zmierzył.
 
+## Seria 19 (2026-12-22): powtórka turnieju 11 rodzin z F18 (rejestracja R23, plik `R23_SERIES19.md`)
+
+Przegląd własny (S1–S9): [`docs/s19_proposal/`](docs/s19_proposal/). Rejestracja `1f030c4` → kod; D1 (różnice cech VMS
+między seriami, w etapie `report`, decyzje bez zmian). Liczby:
+[`results/series19/SUMMARY_S19.md`](results/series19/SUMMARY_S19.md); wnioski:
+[`results/series19/CONCLUSIONS_S19.md`](results/series19/CONCLUSIONS_S19.md) (sprawdzane przez
+`tools/s19_check_conclusions.py`); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S19.md`](negative_results/NEGATIVE_RESULTS_S19.md). Nie zawiera próby odczytu.
+
+| element | co zrobiono | wynik |
+|---|---|---|
+| turniej | 11 rodzin, 326 konfiguracji, profile H18/W18, ziarna R23 | 16 300 próbek replik |
+| C1 / C2, profil H18 | 110 / 150 celów | 82/110, **6 błędnych** / 0/150 — niezaliczona |
+| C1 / C2, profil W18 | jw. | 84/110, 5 błędnych / 6/150 — **zaliczona** |
+| VMS | H18 i W18 | W18: najlepsza adekwatność 7/12, brak zwycięzcy; H18: 11/16 |
+| decyzja | R23 §5 | H18 **NIEROZSTRZYGNIĘTE**; W18 **ŻADNA Z BADANYCH RODZIN** |
+
+Przewidywania R23 §7: trafione 3 z 6. Zdarzenia: I1–I3 (`negative_results/IMPLEMENTATION_ERRORS_S19.md`).
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -636,6 +671,9 @@ I5 — przegląd własny nazwał ryzyko nowych rodzin, ale pilot go nie zmierzy�
   ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
 - Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
   kolacji fizycznej.
+- Seria 19: W18 przeszedł kalibrację na granicy (5/110 błędnych przy dozwolonych 5); wybór konfiguracji na VMS zależy
+  od ziaren replik (ES19-1). Cechy z tasowaniami (F11, F12, F16, F18) różnią się między seriami w 3.–4. miejscu po
+  przecinku (ziarno z etykiety).
 - Seria 18: obie kalibracje niezaliczone, więc wynik na VMS jest tylko opisem. Kontrfakt „turniej bez nowych rodzin”
   (ES18-2) jest post hoc i wymaga zarejestrowanej powtórki. Nowe rodziny projektowałem, znając cechy VMS z serii 17.
 - Seria 17: wynik „żadna z badanych rodzin” (W17) dotyczy tylko 326 zarejestrowanych konfiguracji, 5 języków i badanych

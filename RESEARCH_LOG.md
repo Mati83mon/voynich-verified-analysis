@@ -304,7 +304,26 @@ odtworzenie (bajtowo identyczne) → 302 testy zaliczone.
 **Pliki:** `results/series18/` (`CONCLUSIONS_S18.md`, `SUMMARY_S18.md`, `es18_1.json`, `es18_2.json`),
 `negative_results/NEGATIVE_RESULTS_S18.md`, `negative_results/IMPLEMENTATION_ERRORS_S18.md`, `docs/s18_proposal/`.
 
-## Co wiadomo po 18 krokach
+## Krok 19 — seria 19 (22 XII): powtórka turnieju 11 rodzin z F18 (R23, `R23_SERIES19.md`)
+
+**Pytanie:** czy kontrfakt post hoc ES18-2 (turniej 11 starych rodzin z F18 przechodzi kalibrację) potwierdza się
+zarejestrowanym testem na nowych ziarnach replik i celów?
+**Przegląd własny** (`docs/s19_proposal/SELF_REVIEW.md`, S1–S9): repliki liczone od nowa, żeby strona VMS nie była z
+góry znana; szanse zaliczenia oszacowane (H18 > 0,95, W18 ≈ 0,55 — pierwsze okazało się zbyt optymistyczne, I2).
+**Kolejność w git:** R23 `1f030c4` → kod → check → repliki → cele → kalibracja → VMS → D1 → raport i ES19-1 `d7d181b` →
+odtworzenie (bajtowo identyczne).
+**Wynik:**
+- W18: kalibracja zaliczona (C1 84/110, 5 błędnych, C2 6/150), decyzja **ŻADNA Z BADANYCH RODZIN** (najlepsza
+  adekwatność 7/12).
+- H18: kalibracja niezaliczona (C1 82/110, 6 błędnych; R1 0/10), decyzja NIEROZSTRZYGNIĘTE. C2 0/150.
+- ES19-1: konfiguracja zależy od ziaren (6/11), adekwatność stabilna (±1 w 9/11).
+- Przewidywania: 3 z 6.
+
+**Wniosek:** 2.
+**Pliki:** `results/series19/` (`CONCLUSIONS_S19.md`, `SUMMARY_S19.md`, `es19_1.json`),
+`negative_results/NEGATIVE_RESULTS_S19.md`, `negative_results/IMPLEMENTATION_ERRORS_S19.md`, `docs/s19_proposal/`.
+
+## Co wiadomo po 19 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
   na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),
@@ -321,7 +340,8 @@ odtworzenie (bajtowo identyczne) → 302 testy zaliczone.
 - **Nie znaleziono:** dopasowania do szyfru podstawieniowego (mono-, homo-, pozycyjnego) w 5 językach; do szyfru
   rozwlekłego rodziny Naibbe; do szyfru dyplomatycznego XV w. w badanej siatce; okresowości polialfabetu (test
   nieskalibrowany); cribów w etykietach zodiaku.
-- **Żadna z badanych rodzin mechanizmów (seria 17, profil słowny, kalibracja zaliczona):** podstawienia, Naibbe, kod
+- **Żadna z badanych rodzin mechanizmów (serie 17 i 19, profil słowny, dwie zaliczone kalibracje na różnych ziarnach,
+  seria 19 z cechą F18):** podstawienia, Naibbe, kod
   sylabiczny i jednoczęściowy, skróty łacińskie, zapis liczbowy, tablice słowne, kratka, samokopiowanie — 326
   konfiguracji, 5 języków, pule wielu dokumentów.
 - **Rodziny złożone i lokalnego podobieństwa (seria 18, opis, kalibracja niezaliczona):** żadna nie jest adekwatna na
@@ -365,6 +385,7 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 16 | `bash tools/reproduce_series16.sh` | od zera ok. 3–4 h (repliki 16 300 próbek); z cache minuty |
 | 17 | `bash tools/reproduce_series17.sh` | od zera ok. 2,5–3 h; z cache minuty |
 | 18 | `bash tools/reproduce_series18.sh` | od zera ok. 4,5 h (24 300 próbek replik); z cache ok. 6 min |
+| 19 | `bash tools/reproduce_series19.sh` | od zera ok. 2,5 h (16 300 próbek replik); z cache ok. 3 min |
 | testy | `python -m pytest -q` | 290 testów (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 
