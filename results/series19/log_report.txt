@@ -1,0 +1,34 @@
+[11:01:02] === stage report
+{
+ "H18": {
+  "same_config": 6,
+  "adequacy_within_1": 9,
+  "top3_s18": [
+   "M2",
+   "M6",
+   "M5"
+  ],
+  "top3_s19": [
+   "M2",
+   "M4",
+   "M5"
+  ],
+  "same_top3": false
+ },
+ "W18": {
+  "same_config": 3,
+  "adequacy_within_1": 11,
+  "top3_s18": [
+   "M2",
+   "M4",
+   "R1"
+  ],
+  "top3_s19": [
+   "M2",
+   "M4",
+   "M5"
+  ],
+  "same_top3": false
+ }
+}
+EXIT 0

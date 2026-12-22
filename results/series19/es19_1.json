@@ -1,0 +1,249 @@
+{
+ "what": "ES19-1 (R23 §6, D1), registered description",
+ "vms_feature_differences": {
+  "train": {
+   "F11": 0.00012861278368930806,
+   "F12": 0.0005767170805186794,
+   "F16": 0.000768912800850563,
+   "F18": 0.00014556078763272584
+  },
+  "test": {
+   "F11": 0.00017605163664577428,
+   "F12": 0.0004875842379388484,
+   "F16": -0.0019165646841040607,
+   "F18": 0.0003054607861365799
+  }
+ },
+ "H18": {
+  "families": {
+   "M1": {
+    "config_s18": "M1|LAT|B=WORD,h=1|CW=RAND|L=1",
+    "config_s19": "M1|LAT|B=WORD,h=1|CW=RAND|L=0",
+    "same_config": false,
+    "adequacy_s18": 4,
+    "adequacy_s19": 4,
+    "loglik_s18": -2201.9887000898566,
+    "loglik_s19": -5804.754705841828
+   },
+   "M2": {
+    "config_s18": "M2|LAT|k=2,pa=1.0|CW=RAND|L=1",
+    "config_s19": "M2|LAT|k=2,pa=1.0|CW=RAND|L=1",
+    "same_config": true,
+    "adequacy_s18": 8,
+    "adequacy_s19": 7,
+    "loglik_s18": -87.782113205607,
+    "loglik_s19": -68.27188727137644
+   },
+   "M3": {
+    "config_s18": "M3|DEU|a=1,h=1|CW=RAND|L=1",
+    "config_s19": "M3|DEU|a=1,h=1|CW=RAND|L=1",
+    "same_config": true,
+    "adequacy_s18": 7,
+    "adequacy_s19": 6,
+    "loglik_s18": -326.56310012205165,
+    "loglik_s19": -246.73369177159546
+   },
+   "M4": {
+    "config_s18": "M4|ARA|N=CIPH,W=WORD|CW=-|L=1",
+    "config_s19": "M4|DEU|N=CIPH,W=WORD|CW=-|L=1",
+    "same_config": false,
+    "adequacy_s18": 3,
+    "adequacy_s19": 8,
+    "loglik_s18": -572.2104821925302,
+    "loglik_s19": -90.68828624486086
+   },
+   "M5": {
+    "config_s18": "M5|DEU|P=1,h=1|CW=RAND|L=1",
+    "config_s19": "M5|DEU|P=1,h=1|CW=RAND|L=1",
+    "same_config": true,
+    "adequacy_s18": 11,
+    "adequacy_s19": 11,
+    "loglik_s18": -170.06979660812496,
+    "loglik_s19": -113.3792863136664
+   },
+   "M6": {
+    "config_s18": "M6|-|R=36,T=VMS,ng=1|CW=-|L=1",
+    "config_s19": "M6|-|R=36,T=VMS,ng=1|CW=-|L=1",
+    "same_config": true,
+    "adequacy_s18": 6,
+    "adequacy_s19": 5,
+    "loglik_s18": -111.61845358590354,
+    "loglik_s19": -205.91799523106212
+   },
+   "M7": {
+    "config_s18": "M7|-|p0=0.3,g=0.3|CW=-|L=1",
+    "config_s19": "M7|-|p0=0.3,g=0.2|CW=-|L=1",
+    "same_config": false,
+    "adequacy_s18": 2,
+    "adequacy_s19": 3,
+    "loglik_s18": -954.1046044007032,
+    "loglik_s19": -614.4476379440017
+   },
+   "R1": {
+    "config_s18": "R1|DEU|-|CW=-|L=1",
+    "config_s19": "R1|DEU|-|CW=-|L=1",
+    "same_config": true,
+    "adequacy_s18": 6,
+    "adequacy_s19": 5,
+    "loglik_s18": -199.90439991353878,
+    "loglik_s19": -229.7053001172228
+   },
+   "R2": {
+    "config_s18": "R2|ITA|-|CW=-|L=1",
+    "config_s19": "R2|ITA|-|CW=-|L=1",
+    "same_config": true,
+    "adequacy_s18": 3,
+    "adequacy_s19": 3,
+    "loglik_s18": -2744.2523753801993,
+    "loglik_s19": -2391.3966484932876
+   },
+   "R3": {
+    "config_s18": "R3|DEU|-|CW=-|L=1",
+    "config_s19": "R3|LAT|-|CW=-|L=1",
+    "same_config": false,
+    "adequacy_s18": 5,
+    "adequacy_s19": 3,
+    "loglik_s18": -421.8179306776859,
+    "loglik_s19": -549.4384665538616
+   },
+   "R4": {
+    "config_s18": "R4|LAT|-|CW=-|L=0",
+    "config_s19": "R4|LAT|-|CW=-|L=1",
+    "same_config": false,
+    "adequacy_s18": 3,
+    "adequacy_s19": 2,
+    "loglik_s18": -26744.743874233412,
+    "loglik_s19": -2912.5438328280293
+   }
+  },
+  "same_config": 6,
+  "adequacy_within_1": 9,
+  "top3_s18": [
+   "M2",
+   "M6",
+   "M5"
+  ],
+  "top3_s19": [
+   "M2",
+   "M4",
+   "M5"
+  ],
+  "same_top3": false
+ },
+ "W18": {
+  "families": {
+   "M1": {
+    "config_s18": "M1|LAT|B=WORD,h=1|CW=RAND|L=0",
+    "config_s19": "M1|LAT|B=WORD,h=1|CW=RAND|L=0",
+    "same_config": true,
+    "adequacy_s18": 4,
+    "adequacy_s19": 4,
+    "loglik_s18": -1752.3866275113032,
+    "loglik_s19": -2009.5152787742318
+   },
+   "M2": {
+    "config_s18": "M2|LAT|k=2,pa=1.0|CW=RAND|L=1",
+    "config_s19": "M2|LAT|k=2,pa=1.0|CW=RAND|L=1",
+    "same_config": true,
+    "adequacy_s18": 7,
+    "adequacy_s19": 6,
+    "loglik_s18": -25.107493327820794,
+    "loglik_s19": -30.53253930400239
+   },
+   "M3": {
+    "config_s18": "M3|DEU|a=1,h=1|CW=RAND|L=1",
+    "config_s19": "M3|ITA|a=1,h=1|CW=SLOT|L=0",
+    "same_config": false,
+    "adequacy_s18": 6,
+    "adequacy_s19": 6,
+    "loglik_s18": -212.34614479287993,
+    "loglik_s19": -327.8817551931506
+   },
+   "M4": {
+    "config_s18": "M4|LAT|N=CIPH,W=WORD|CW=-|L=0",
+    "config_s19": "M4|LAT|N=CIPH,W=WORD|CW=-|L=0",
+    "same_config": true,
+    "adequacy_s18": 5,
+    "adequacy_s19": 5,
+    "loglik_s18": -46.897533140960604,
+    "loglik_s19": -56.94443391356755
+   },
+   "M5": {
+    "config_s18": "M5|ITA|P=1,h=1|CW=RAND|L=1",
+    "config_s19": "M5|DEU|P=1,h=1|CW=RAND|L=1",
+    "same_config": false,
+    "adequacy_s18": 6,
+    "adequacy_s19": 7,
+    "loglik_s18": -375.78007733170637,
+    "loglik_s19": -164.86819258532597
+   },
+   "M6": {
+    "config_s18": "M6|-|R=36,T=VMS,ng=3|CW=-|L=1",
+    "config_s19": "M6|-|R=120,T=VMS,ng=3|CW=-|L=1",
+    "same_config": false,
+    "adequacy_s18": 5,
+    "adequacy_s19": 5,
+    "loglik_s18": -457.3822985293418,
+    "loglik_s19": -744.4593774810269
+   },
+   "M7": {
+    "config_s18": "M7|-|p0=0.3,g=0.3|CW=-|L=1",
+    "config_s19": "M7|-|p0=0.3,g=0.2|CW=-|L=1",
+    "same_config": false,
+    "adequacy_s18": 2,
+    "adequacy_s19": 3,
+    "loglik_s18": -719.0835691835214,
+    "loglik_s19": -397.98840723530725
+   },
+   "R1": {
+    "config_s18": "R1|DEU|-|CW=-|L=0",
+    "config_s19": "R1|DEU|-|CW=-|L=1",
+    "same_config": false,
+    "adequacy_s18": 5,
+    "adequacy_s19": 4,
+    "loglik_s18": -205.12074078527704,
+    "loglik_s19": -249.50041532822001
+   },
+   "R2": {
+    "config_s18": "R2|DEU|-|CW=-|L=0",
+    "config_s19": "R2|LAT|-|CW=-|L=0",
+    "same_config": false,
+    "adequacy_s18": 1,
+    "adequacy_s19": 2,
+    "loglik_s18": -1179.6990706044985,
+    "loglik_s19": -2185.8431776978978
+   },
+   "R3": {
+    "config_s18": "R3|DEU|-|CW=-|L=1",
+    "config_s19": "R3|LAT|-|CW=-|L=0",
+    "same_config": false,
+    "adequacy_s18": 4,
+    "adequacy_s19": 4,
+    "loglik_s18": -441.20854817941944,
+    "loglik_s19": -795.9461342590979
+   },
+   "R4": {
+    "config_s18": "R4|LAT|-|CW=-|L=0",
+    "config_s19": "R4|LAT|-|CW=-|L=1",
+    "same_config": false,
+    "adequacy_s18": 3,
+    "adequacy_s19": 2,
+    "loglik_s18": -1817.8529929652286,
+    "loglik_s19": -1427.1922422479386
+   }
+  },
+  "same_config": 3,
+  "adequacy_within_1": 11,
+  "top3_s18": [
+   "M2",
+   "M4",
+   "R1"
+  ],
+  "top3_s19": [
+   "M2",
+   "M4",
+   "M5"
+  ],
+  "same_top3": false
+ }
+}

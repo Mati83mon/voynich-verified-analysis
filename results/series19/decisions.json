@@ -1,0 +1,24 @@
+{
+ "decision_H18": {
+  "decision": "NIEROZSTRZYGNIĘTE",
+  "winner": null,
+  "best": "M2",
+  "margin": 22.41639897348442,
+  "best_adequacy": 7,
+  "calibration_passes": false
+ },
+ "decision_W18": {
+  "decision": "ŻADNA Z BADANYCH RODZIN",
+  "winner": null,
+  "best": "M2",
+  "margin": 26.41189460956516,
+  "best_adequacy": 6,
+  "calibration_passes": true
+ },
+ "rule": "R23 §5",
+ "calibration_passes": {
+  "H18": false,
+  "W18": true
+ },
+ "project_conclusion": 2
+}
