@@ -87,3 +87,12 @@ Dla każdej z 11 rodzin i obu profili porównanie z serią 18 (te same cechy VMS
 
 `check` → `reps` → `targets` → `calibrate` → `vms` → `report`. Wynik każdego etapu commitowany przed następnym. W
 plikach wynikowych nie ma czasów.
+
+## Odstępstwa
+
+- **D1 (2026-12-22, w etapie `report`, po etapach `calibrate` i `vms`; decyzje bez zmian):** §6 i SELF_REVIEW S6
+  zakładały, że cechy VMS w seriach 18 i 19 są te same. Nie są: tasowania i permutacje w F11, F12, F16 i F18 są
+  ziarnowane etykietą próbki, a etykieta zawiera numer rejestracji (`R22|VMS|…` wobec `R23|VMS|…`). Różnice pojawiają
+  się w 3.–4. miejscu po przecinku (największa: F16 TEST, 0,0019). Kod ES19-1 przerwał się na tym założeniu. Poprawka:
+  ES19-1 nie przerywa, tylko zapisuje różnice cech VMS między seriami. Porównanie konfiguracji i adekwatności zostaje
+  bez zmian; obejmuje teraz zarówno inne repliki, jak i inną realizację tasowań w cechach VMS.
