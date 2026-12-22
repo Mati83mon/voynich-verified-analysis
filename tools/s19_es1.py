@@ -1,6 +1,7 @@
 """ES19-1 (registered in R23 §6, descriptive, no effect on the decision): seed robustness of the tournament on VMS.
-For each of the 11 families and both profiles, series 19 (replicates with seeds R23) against series 18 (seeds R22), the
-same VMS features: is the configuration selected on VMS TRAIN the same, the VMS adequacy in both series, and are the
+For each of the 11 families and both profiles, series 19 (replicates with seeds R23) against series 18 (seeds R22); the
+shuffle-based VMS features F11, F12, F16, F18 differ slightly between the series (seeded by label, R23 D1) and the
+differences are recorded: is the configuration selected on VMS TRAIN the same, the VMS adequacy in both series, and are the
 first three families by log density the same (series 18 ranking restricted to the 11 families).
 Output: results/series19/es19_1.json."""
 from __future__ import annotations
@@ -17,9 +18,12 @@ S19 = ROOT / "results" / "series19"
 def main() -> None:
     v18 = json.loads((S18 / "vms.json").read_text(encoding="utf-8"))
     v19 = json.loads((S19 / "vms.json").read_text(encoding="utf-8"))
-    if v18["features"]["ZL3b"] != v19["features"]["ZL3b"]:
-        raise RuntimeError("VMS features differ between series 18 and 19")
-    res = {"what": "ES19-1 (R23 §6), registered description"}
+    f18, f19 = v18["features"]["ZL3b"], v19["features"]["ZL3b"]
+    if set(f18["test"]) != set(f19["test"]):
+        raise RuntimeError("different VMS feature sets in series 18 and 19")
+    res = {"what": "ES19-1 (R23 §6, D1), registered description",
+           "vms_feature_differences": {part: {k: f19[part][k] - f18[part][k] for k in f18[part]
+                                              if f19[part][k] != f18[part][k]} for part in ("train", "test")}}
     for prof in ("H18", "W18"):
         a, b = v18["results"]["ZL3b"][prof], v19["results"]["ZL3b"][prof]
         fam = {}
