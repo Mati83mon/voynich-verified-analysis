@@ -1,0 +1,4 @@
+[05:49:00] === stage calibrate
+[05:49:02] calibrate H20: C1 92/110 wrong 1; C2 false 1/150; passes True
+[05:49:03] calibrate W20: C1 91/110 wrong 1; C2 false 0/150; passes True
+EXIT 0
