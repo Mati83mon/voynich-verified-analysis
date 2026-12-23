@@ -342,7 +342,17 @@ ES20-1 `e238833` → odtworzenie (bajtowo identyczne).
 **Pliki:** `results/series20/`, `negative_results/NEGATIVE_RESULTS_S20.md`, `negative_results/IMPLEMENTATION_ERRORS_S20.md`,
 `docs/s20_proposal/`.
 
-## Co wiadomo po 20 krokach
+## Krok 21 — seria 21 (23 XII): rodziny lokalnego podobieństwa o sile pośredniej — zamknięta w pilocie
+
+**Pytanie:** czy reguły lokalnego podobieństwa pośredniej siły (S4: rzadkie puste słowa z przeróbek; S5: wiele
+wariantów, zawsze najbliższy) dołożone do turnieju serii 20 przechodzą kalibrację i czy odtwarzają VMS?
+**Reguła pilotu** (lekcja I5 serii 18, zapisana przed uruchomieniem): nowa rodzina wchodzi do rejestracji tylko bez
+„kradzieży” celów C1/C2 i z ≥ 3/5 własnych trafień w obu profilach.
+**Wynik:** obie wypadły (`docs/s21_proposal/PILOT_OUTCOME.md`); seria zamknięta bez rejestracji. Eksploracja bez
+decyzji: F16 VMS mieści się w zakresie 14 z 44 konfiguracji, ale żadna nie odtwarza F2, F4, F8, efektów wiersza i F19.
+**Wniosek:** 2.
+
+## Co wiadomo po 21 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
   na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),

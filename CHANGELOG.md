@@ -340,3 +340,11 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   `tests/test_series20.py` (5 testów; razem 311).
 - Wyniki: H20 — C1 92/110, 1 błędny, C2 1/150, **ŻADNA Z BADANYCH RODZIN**; W20 — C1 91/110, 1 błędny, C2 0/150,
   **ŻADNA Z BADANYCH RODZIN**. Wniosek: 2.
+
+## [16.1.0] — 2026-12-23 — seria 21 zamknięta na etapie pilotu
+- `methods/s21_mechanisms.py` (S4 NULLCIT-L, S5 VARSIM-H), `docs/s21_proposal/pilot.py` (mini-kalibracja nowych rodzin,
+  reguła zapisana przed uruchomieniem), `pilot.json`, `PILOT_OUTCOME.md`; repliki 44 konfiguracji w
+  `results/series21/cache/`.
+- Obie rodziny nie przeszły reguły pilotu; bez rejestracji R25 i bez decyzji.
+- `tools/s21_explore.py` → `results/series21/explore_f16.json` (eksploracja, nie rejestrowana).
+- Dokumentacja: `negative_results/NEGATIVE_RESULTS_S21.md`, `negative_results/IMPLEMENTATION_ERRORS_S21.md`.

@@ -1,0 +1,268 @@
+{
+ "what": "series-21 pilot mini-calibration, no VMS features",
+ "n_targets": 125,
+ "profiles": {
+  "H20": {
+   "C1_hits": 54,
+   "C1_n": 65,
+   "C1_wrong": 2,
+   "C2_false": 0,
+   "C2_n": 60,
+   "per_family": {
+    "M1": {
+     "hits": 5,
+     "winners": {
+      "M1": 5
+     }
+    },
+    "M2": {
+     "hits": 3,
+     "winners": {
+      "M2": 3,
+      "None": 1,
+      "M3": 1
+     }
+    },
+    "M3": {
+     "hits": 1,
+     "winners": {
+      "M3": 1,
+      "None": 4
+     }
+    },
+    "M4": {
+     "hits": 5,
+     "winners": {
+      "M4": 5
+     }
+    },
+    "M5": {
+     "hits": 5,
+     "winners": {
+      "M5": 5
+     }
+    },
+    "M6": {
+     "hits": 5,
+     "winners": {
+      "M6": 5
+     }
+    },
+    "M7": {
+     "hits": 5,
+     "winners": {
+      "M7": 5
+     }
+    },
+    "R1": {
+     "hits": 4,
+     "winners": {
+      "R1": 4,
+      "None": 1
+     }
+    },
+    "R2": {
+     "hits": 5,
+     "winners": {
+      "R2": 5
+     }
+    },
+    "R3": {
+     "hits": 5,
+     "winners": {
+      "R3": 5
+     }
+    },
+    "R4": {
+     "hits": 5,
+     "winners": {
+      "R4": 5
+     }
+    },
+    "S4": {
+     "hits": 2,
+     "winners": {
+      "None": 2,
+      "S4": 2,
+      "S5": 1
+     }
+    },
+    "S5": {
+     "hits": 4,
+     "winners": {
+      "S5": 4,
+      "None": 1
+     }
+    }
+   },
+   "C2_winners": {
+    "BABBLE": {
+     "None": 10
+    },
+    "VIG": {
+     "None": 10
+    },
+    "TRANS": {
+     "None": 10
+    },
+    "BANANA": {
+     "None": 10
+    },
+    "AUTO": {
+     "None": 10
+    },
+    "TRANSH": {
+     "None": 10
+    }
+   },
+   "new_family_checks": {
+    "S4": {
+     "C2_won_as_family": 0,
+     "other_C1_won_as_family": 0,
+     "own_hits": 2,
+     "passes": false
+    },
+    "S5": {
+     "C2_won_as_family": 0,
+     "other_C1_won_as_family": 1,
+     "own_hits": 4,
+     "passes": false
+    }
+   }
+  },
+  "W20": {
+   "C1_hits": 53,
+   "C1_n": 65,
+   "C1_wrong": 2,
+   "C2_false": 0,
+   "C2_n": 60,
+   "per_family": {
+    "M1": {
+     "hits": 5,
+     "winners": {
+      "M1": 5
+     }
+    },
+    "M2": {
+     "hits": 5,
+     "winners": {
+      "M2": 5
+     }
+    },
+    "M3": {
+     "hits": 1,
+     "winners": {
+      "M3": 1,
+      "S4": 1,
+      "None": 3
+     }
+    },
+    "M4": {
+     "hits": 4,
+     "winners": {
+      "M4": 4,
+      "None": 1
+     }
+    },
+    "M5": {
+     "hits": 5,
+     "winners": {
+      "M5": 5
+     }
+    },
+    "M6": {
+     "hits": 5,
+     "winners": {
+      "M6": 5
+     }
+    },
+    "M7": {
+     "hits": 5,
+     "winners": {
+      "M7": 5
+     }
+    },
+    "R1": {
+     "hits": 4,
+     "winners": {
+      "R1": 4,
+      "None": 1
+     }
+    },
+    "R2": {
+     "hits": 4,
+     "winners": {
+      "R2": 4,
+      "None": 1
+     }
+    },
+    "R3": {
+     "hits": 3,
+     "winners": {
+      "R3": 3,
+      "None": 2
+     }
+    },
+    "R4": {
+     "hits": 5,
+     "winners": {
+      "R4": 5
+     }
+    },
+    "S4": {
+     "hits": 3,
+     "winners": {
+      "S4": 3,
+      "None": 1,
+      "S5": 1
+     }
+    },
+    "S5": {
+     "hits": 4,
+     "winners": {
+      "S5": 4,
+      "None": 1
+     }
+    }
+   },
+   "C2_winners": {
+    "BABBLE": {
+     "None": 10
+    },
+    "VIG": {
+     "None": 10
+    },
+    "TRANS": {
+     "None": 10
+    },
+    "BANANA": {
+     "None": 10
+    },
+    "AUTO": {
+     "None": 10
+    },
+    "TRANSH": {
+     "None": 10
+    }
+   },
+   "new_family_checks": {
+    "S4": {
+     "C2_won_as_family": 0,
+     "other_C1_won_as_family": 1,
+     "own_hits": 3,
+     "passes": false
+    },
+    "S5": {
+     "C2_won_as_family": 0,
+     "other_C1_won_as_family": 1,
+     "own_hits": 4,
+     "passes": false
+    }
+   }
+  }
+ },
+ "keep": {
+  "S4": false,
+  "S5": false
+ }
+}

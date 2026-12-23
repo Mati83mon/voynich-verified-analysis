@@ -4,10 +4,16 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 20):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 21):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-23, po serii 20)
+## Status (2026-12-23, po seriach 20 i 21)
+
+**Seria 21 zamknięta na etapie pilotu** ([`docs/s21_proposal/PILOT_OUTCOME.md`](docs/s21_proposal/PILOT_OUTCOME.md)).
+Dwie rodziny lokalnego podobieństwa o sile pośredniej (S4, S5) nie przeszły zapisanej z góry mini-kalibracji: mylą się
+ze sobą i z kodem M3. Turnieju nie rejestrowałem. Opis eksploracyjny (bez decyzji): lokalne podobieństwo VMS da się
+odtworzyć w 14 z 44 konfiguracji, ale żadna z nich nie odtwarza jednocześnie F2, F4, F8, efektów wiersza i F19.
+
 
 **Seria 20 — turniej 11 rodzin z cechą F19** (rejestracja `R24_SERIES20.md`; przegląd własny i pilot bez VMS:
 [`docs/s20_proposal/`](docs/s20_proposal/)). F19 rozróżnia jeden klucz podstawienia od kluczy pozycyjnych; 20 replik
@@ -685,6 +691,14 @@ bez odstępstw. Liczby: [`results/series20/SUMMARY_S20.md`](results/series20/SUM
 | decyzja | R24 §5 | H20 i W20 **ŻADNA Z BADANYCH RODZIN** |
 
 Przewidywania R24 §7: trafione 6 z 6. Zdarzenia: I1–I3 (`negative_results/IMPLEMENTATION_ERRORS_S20.md`).
+
+## Seria 21 (2026-12-23): rodziny lokalnego podobieństwa o sile pośredniej — zamknięta przed rejestracją
+
+Generator: `methods/s21_mechanisms.py`; pilot i reguła: [`docs/s21_proposal/`](docs/s21_proposal/); opis
+eksploracyjny: `results/series21/explore_f16.json`; wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S21.md`](negative_results/NEGATIVE_RESULTS_S21.md). Obie rodziny wypadły w
+mini-kalibracji pilotu (S5 wygrywa cele S4, S4 wygrywa cel M3, S4 2/5 własnych w H20), więc nie ma rejestracji R25 ani
+decyzji.
 
 ## Ograniczenia
 

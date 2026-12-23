@@ -24,5 +24,7 @@
 | `IMPLEMENTATION_ERRORS_S19.md` | błędy i zdarzenia serii 19: I1 założenie identycznych cech VMS (D1), I2 zbyt optymistyczna szansa zaliczenia, I3 nieużywane importy; restart procesu sesji |
 | `NEGATIVE_RESULTS_S20.md` | wyniki negatywne serii 20 (NS20-1…4): profil z efektami wiersza i profil słowny poza 11 rodzinami (obie kalibracje zaliczone), cechy VMS poza zakresem, specjalizacja brzegów słów silniejsza niż w szyfrze pozycyjnym |
 | `IMPLEMENTATION_ERRORS_S20.md` | błędy i zdarzenia serii 20: I1 przypadkowy etap check w tle, I2 spowolnienie i restarty środowiska, I3 błędny test syntetyczny F19 |
+| `NEGATIVE_RESULTS_S21.md` | wyniki negatywne serii 21 (NS21-1…2): rodziny S4/S5 nie przechodzą mini-kalibracji pilotu (seria zamknięta), lokalne podobieństwo nie jest wąskim gardłem (eksploracja) |
+| `IMPLEMENTATION_ERRORS_S21.md` | błędy serii 21: I1 rodziny S4/S5 źle odróżnialne (złapane regułą pilotu), I2 nieużywany kod serii nierejestrowanej |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.
