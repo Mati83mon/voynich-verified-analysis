@@ -1,0 +1,24 @@
+{
+ "decision_H20": {
+  "decision": "ŻADNA Z BADANYCH RODZIN",
+  "winner": null,
+  "best": "M2",
+  "margin": 5.475060420731154,
+  "best_adequacy": 8,
+  "calibration_passes": true
+ },
+ "decision_W20": {
+  "decision": "ŻADNA Z BADANYCH RODZIN",
+  "winner": null,
+  "best": "M4",
+  "margin": 12.796344724339946,
+  "best_adequacy": 5,
+  "calibration_passes": true
+ },
+ "rule": "R24 §5",
+ "calibration_passes": {
+  "H20": true,
+  "W20": true
+ },
+ "project_conclusion": 2
+}
