@@ -26,5 +26,7 @@
 | `IMPLEMENTATION_ERRORS_S20.md` | błędy i zdarzenia serii 20: I1 przypadkowy etap check w tle, I2 spowolnienie i restarty środowiska, I3 błędny test syntetyczny F19 |
 | `NEGATIVE_RESULTS_S21.md` | wyniki negatywne serii 21 (NS21-1…2): rodziny S4/S5 nie przechodzą mini-kalibracji pilotu (seria zamknięta), lokalne podobieństwo nie jest wąskim gardłem (eksploracja) |
 | `IMPLEMENTATION_ERRORS_S21.md` | błędy serii 21: I1 rodziny S4/S5 źle odróżnialne (złapane regułą pilotu), I2 nieużywany kod serii nierejestrowanej |
+| `NEGATIVE_RESULTS_S22.md` | wyniki negatywne serii 22 (NS22-1…2): pismo z formami pozycyjnymi nie przechodzi reguły pilotu (seria zamknięta), specjalizacja brzegów osiągalna tylko kosztem pozostałych cech (eksploracja) |
+| `IMPLEMENTATION_ERRORS_S22.md` | błędy serii 22: I1 fałszywe „running” przy starcie pilotu, I2 projekt P1 zmieniany przed pilotem ze znajomością F19 VMS (ujawnienie) |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.

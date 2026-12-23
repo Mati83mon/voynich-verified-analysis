@@ -348,3 +348,11 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Obie rodziny nie przeszły reguły pilotu; bez rejestracji R25 i bez decyzji.
 - `tools/s21_explore.py` → `results/series21/explore_f16.json` (eksploracja, nie rejestrowana).
 - Dokumentacja: `negative_results/NEGATIVE_RESULTS_S21.md`, `negative_results/IMPLEMENTATION_ERRORS_S21.md`.
+
+## [16.2.0] — 2026-12-23 — seria 22 zamknięta na etapie pilotu; podsumowanie serii 16–22
+- `methods/s22_mechanisms.py` (P1 POSFORM, 72 konfiguracje), `tests/test_series22.py` (5 testów; razem 316),
+  `docs/s22_proposal/pilot.py` (mini-kalibracja, reguła jak w serii 21), `pilot.json`, `PILOT_OUTCOME.md`; repliki P1 w
+  `results/series22/cache/`.
+- P1 nie przeszła reguły pilotu (W20: 2/5 własnych celów); bez rejestracji i bez decyzji.
+- `tools/s22_explore.py` → `results/series22/explore_p1.json` (eksploracja, nie rejestrowana).
+- `tools/make_summary_s16_s22.py` → `docs/SUMMARY_S16_S22.md` (podsumowanie serii 16–22, liczby z plików wynikowych).

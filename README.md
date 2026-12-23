@@ -4,10 +4,20 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 21):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 22):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-23, po seriach 20 i 21)
+## Status (2026-12-23, po seriach 20–22)
+
+**Podsumowanie serii 16–22 (turniej mechanizmów zapisu): [`docs/SUMMARY_S16_S22.md`](docs/SUMMARY_S16_S22.md)**
+(generowane z plików wynikowych przez `tools/make_summary_s16_s22.py`).
+
+**Seria 22 zamknięta na etapie pilotu** ([`docs/s22_proposal/PILOT_OUTCOME.md`](docs/s22_proposal/PILOT_OUTCOME.md)).
+Rodzina pisma z formami pozycyjnymi liter i ligaturami brzegowymi (P1, 72 konfiguracje) nie „kradnie” celów, ale w
+profilu słownym rozpoznaje tylko 2 z 5 własnych celów; zgodnie z regułą zapisaną przed pilotem — bez rejestracji.
+Eksploracja (bez decyzji): pismo z rozłącznymi glifami brzegowymi osiąga specjalizację brzegów VMS (F19), ale wtedy
+mieści najwyżej 6 z 17 cech VMS.
+
 
 **Seria 21 zamknięta na etapie pilotu** ([`docs/s21_proposal/PILOT_OUTCOME.md`](docs/s21_proposal/PILOT_OUTCOME.md)).
 Dwie rodziny lokalnego podobieństwa o sile pośredniej (S4, S5) nie przeszły zapisanej z góry mini-kalibracji: mylą się
@@ -699,6 +709,13 @@ eksploracyjny: `results/series21/explore_f16.json`; wyniki negatywne:
 [`negative_results/NEGATIVE_RESULTS_S21.md`](negative_results/NEGATIVE_RESULTS_S21.md). Obie rodziny wypadły w
 mini-kalibracji pilotu (S5 wygrywa cele S4, S4 wygrywa cel M3, S4 2/5 własnych w H20), więc nie ma rejestracji R25 ani
 decyzji.
+
+## Seria 22 (2026-12-23): pismo z formami pozycyjnymi — zamknięta przed rejestracją
+
+Generator: `methods/s22_mechanisms.py` (testy: `tests/test_series22.py`); pilot i reguła:
+[`docs/s22_proposal/`](docs/s22_proposal/); eksploracja: `results/series22/explore_p1.json`; wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S22.md`](negative_results/NEGATIVE_RESULTS_S22.md). P1 nie przeszła reguły pilotu
+(W20: 2/5 własnych celów), więc nie ma rejestracji ani decyzji.
 
 ## Ograniczenia
 

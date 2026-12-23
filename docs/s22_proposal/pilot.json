@@ -1,0 +1,243 @@
+{
+ "what": "series-22 pilot mini-calibration, no VMS features",
+ "n_targets": 120,
+ "profiles": {
+  "H20": {
+   "C1_hits": 51,
+   "C1_n": 60,
+   "C1_wrong": 1,
+   "C2_false": 0,
+   "C2_n": 60,
+   "per_family": {
+    "M1": {
+     "hits": 2,
+     "winners": {
+      "M1": 2,
+      "None": 3
+     }
+    },
+    "M2": {
+     "hits": 5,
+     "winners": {
+      "M2": 5
+     }
+    },
+    "M3": {
+     "hits": 4,
+     "winners": {
+      "M3": 4,
+      "None": 1
+     }
+    },
+    "M4": {
+     "hits": 5,
+     "winners": {
+      "M4": 5
+     }
+    },
+    "M5": {
+     "hits": 5,
+     "winners": {
+      "M5": 5
+     }
+    },
+    "M6": {
+     "hits": 5,
+     "winners": {
+      "M6": 5
+     }
+    },
+    "M7": {
+     "hits": 5,
+     "winners": {
+      "M7": 5
+     }
+    },
+    "R1": {
+     "hits": 4,
+     "winners": {
+      "R1": 4,
+      "None": 1
+     }
+    },
+    "R2": {
+     "hits": 4,
+     "winners": {
+      "R2": 4,
+      "None": 1
+     }
+    },
+    "R3": {
+     "hits": 3,
+     "winners": {
+      "None": 1,
+      "R3": 3,
+      "R1": 1
+     }
+    },
+    "R4": {
+     "hits": 5,
+     "winners": {
+      "R4": 5
+     }
+    },
+    "P1": {
+     "hits": 4,
+     "winners": {
+      "None": 1,
+      "P1": 4
+     }
+    }
+   },
+   "C2_winners": {
+    "BABBLE": {
+     "None": 10
+    },
+    "VIG": {
+     "None": 10
+    },
+    "TRANS": {
+     "None": 10
+    },
+    "BANANA": {
+     "None": 10
+    },
+    "AUTO": {
+     "None": 10
+    },
+    "TRANSH": {
+     "None": 10
+    }
+   },
+   "new_family_checks": {
+    "P1": {
+     "C2_won_as_family": 0,
+     "other_C1_won_as_family": 0,
+     "own_hits": 4,
+     "passes": true
+    }
+   }
+  },
+  "W20": {
+   "C1_hits": 49,
+   "C1_n": 60,
+   "C1_wrong": 0,
+   "C2_false": 0,
+   "C2_n": 60,
+   "per_family": {
+    "M1": {
+     "hits": 2,
+     "winners": {
+      "M1": 2,
+      "None": 3
+     }
+    },
+    "M2": {
+     "hits": 5,
+     "winners": {
+      "M2": 5
+     }
+    },
+    "M3": {
+     "hits": 2,
+     "winners": {
+      "M3": 2,
+      "None": 3
+     }
+    },
+    "M4": {
+     "hits": 5,
+     "winners": {
+      "M4": 5
+     }
+    },
+    "M5": {
+     "hits": 5,
+     "winners": {
+      "M5": 5
+     }
+    },
+    "M6": {
+     "hits": 5,
+     "winners": {
+      "M6": 5
+     }
+    },
+    "M7": {
+     "hits": 5,
+     "winners": {
+      "M7": 5
+     }
+    },
+    "R1": {
+     "hits": 4,
+     "winners": {
+      "R1": 4,
+      "None": 1
+     }
+    },
+    "R2": {
+     "hits": 5,
+     "winners": {
+      "R2": 5
+     }
+    },
+    "R3": {
+     "hits": 4,
+     "winners": {
+      "R3": 4,
+      "None": 1
+     }
+    },
+    "R4": {
+     "hits": 5,
+     "winners": {
+      "R4": 5
+     }
+    },
+    "P1": {
+     "hits": 2,
+     "winners": {
+      "None": 3,
+      "P1": 2
+     }
+    }
+   },
+   "C2_winners": {
+    "BABBLE": {
+     "None": 10
+    },
+    "VIG": {
+     "None": 10
+    },
+    "TRANS": {
+     "None": 10
+    },
+    "BANANA": {
+     "None": 10
+    },
+    "AUTO": {
+     "None": 10
+    },
+    "TRANSH": {
+     "None": 10
+    }
+   },
+   "new_family_checks": {
+    "P1": {
+     "C2_won_as_family": 0,
+     "other_C1_won_as_family": 0,
+     "own_hits": 2,
+     "passes": false
+    }
+   }
+  }
+ },
+ "generation_check_TGT": {
+  "n_configs": 72,
+  "errors": 0
+ },
+ "keep": {
+  "P1": false
+ }
+}

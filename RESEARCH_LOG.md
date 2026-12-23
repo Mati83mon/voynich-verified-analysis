@@ -352,7 +352,18 @@ wariantów, zawsze najbliższy) dołożone do turnieju serii 20 przechodzą kali
 decyzji: F16 VMS mieści się w zakresie 14 z 44 konfiguracji, ale żadna nie odtwarza F2, F4, F8, efektów wiersza i F19.
 **Wniosek:** 2.
 
-## Co wiadomo po 21 krokach
+## Krok 22 — seria 22 (23 XII): pismo z formami pozycyjnymi — zamknięta w pilocie; podsumowanie serii 16–22
+
+**Pytanie:** czy prawdziwy tekst zapisany pismem z formami pozycyjnymi liter i ligaturami brzegowymi (P1; 72
+konfiguracje: znaki końcówek, opcjonalnie znaki początków, pismo spółgłoskowe, trzy stopnie rozdzielenia glifów
+brzegowych i środkowych) odtwarza VMS, w szczególności specjalizację brzegów słów (F19)?
+**Reguła pilotu** jak w serii 21. **Wynik:** P1 nie „kradnie” celów, ale w W20 rozpoznaje 2/5 własnych — seria
+zamknięta bez rejestracji (`docs/s22_proposal/PILOT_OUTCOME.md`). Eksploracja bez decyzji: F19 VMS osiągalne (19/72
+konfiguracji), ale razem z najwyżej 6 z 17 cech.
+**Podsumowanie serii 16–22:** `docs/SUMMARY_S16_S22.md`.
+**Wniosek:** 2.
+
+## Co wiadomo po 22 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
   na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),
