@@ -1,0 +1,125 @@
+{
+ "what": "series-24 pilot, generation only, no VMS",
+ "pools": {
+  "CES": {
+   "tgt": {
+    "n_documents": 17,
+    "n_words": 42078
+   },
+   "rep": {
+    "n_documents": 28,
+    "n_words": 68106
+   },
+   "alphabet_size": 46,
+   "types_rep": 16707
+  },
+  "TUR": {
+   "tgt": {
+    "n_documents": 21,
+    "n_words": 41419
+   },
+   "rep": {
+    "n_documents": 28,
+    "n_words": 54642
+   },
+   "alphabet_size": 35,
+   "types_rep": 21875
+  },
+  "FIN": {
+   "tgt": {
+    "n_documents": 19,
+    "n_words": 40475
+   },
+   "rep": {
+    "n_documents": 57,
+    "n_words": 123998
+   },
+   "alphabet_size": 134,
+   "types_rep": 40726
+  },
+  "EUS": {
+   "tgt": {
+    "n_documents": 19,
+    "n_words": 41613
+   },
+   "rep": {
+    "n_documents": 26,
+    "n_words": 57644
+   },
+   "alphabet_size": 29,
+   "types_rep": 16248
+  },
+  "FRO": {
+   "tgt": {
+    "n_documents": 23,
+    "n_words": 40757
+   },
+   "rep": {
+    "n_documents": 79,
+    "n_words": 155046
+   },
+   "alphabet_size": 39,
+   "types_rep": 16248
+  },
+  "ORV": {
+   "tgt": {
+    "n_documents": 24,
+    "n_words": 41085
+   },
+   "rep": {
+    "n_documents": 109,
+    "n_words": 186428
+   },
+   "alphabet_size": 62,
+   "types_rep": 43027
+  },
+  "VIE": {
+   "tgt": {
+    "n_documents": 11,
+    "n_words": 40102
+   },
+   "rep": {
+    "n_documents": 7,
+    "n_words": 23667
+   },
+   "alphabet_size": 93,
+   "types_rep": 2395
+  },
+  "ZHO": {
+   "tgt": {
+    "n_documents": 7,
+    "n_words": 45256
+   },
+   "rep": {
+    "n_documents": 18,
+    "n_words": 117563
+   },
+   "alphabet_size": 30,
+   "types_rep": 1610
+  }
+ },
+ "n_configs": 80,
+ "errors": 0,
+ "slowest": [
+  [
+   "M3|FIN|a=0,h=1|CW=SLOT|L=0",
+   2.6
+  ],
+  [
+   "M3|FIN|a=0,h=1|CW=SLOT|L=1",
+   2.6
+  ],
+  [
+   "M3|ORV|a=0,h=1|CW=SLOT|L=0",
+   2.6
+  ],
+  [
+   "M3|ORV|a=0,h=1|CW=SLOT|L=1",
+   2.5
+  ],
+  [
+   "R2|CES|-|CW=-|L=0",
+   1.7
+  ]
+ ]
+}

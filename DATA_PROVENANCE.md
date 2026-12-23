@@ -215,3 +215,15 @@ obrazy nie są w repozytorium (prawa ONB). Pobranie strony i manifestu IIIF ONB 
 
 Teksty jawne generatora: korpus modelu LAT-D (seria 9, z `data/controls/diplomatic/lines.tsv`) i korpus ITA-V (Dante,
 `data/controls/sources/italian_dante_commedia.txt`) — bez nowych pobrań.
+
+## Seria 24 — teksty ośmiu języków z Universal Dependencies (`data/controls/ud24/`)
+
+- Źródło: repozytoria Universal Dependencies na GitHubie (licencje CC BY-SA 4.0 lub zgodne; szczegóły w README każdego
+  repozytorium). Commity i pliki: `data/controls/ud24/PROVENANCE.json`.
+  - CES: UD_Czech-PDT, `cs_pdtc-ud-train-ca.conllu` i `cs_pdtc-ud-train-ct.conllu`;
+  - TUR: UD_Turkish-BOUN; FIN: UD_Finnish-TDT; EUS: UD_Basque-BDT; FRO: UD_Old_French-PROFITEROLE;
+    ORV: UD_Old_East_Slavic-TOROT; VIE: UD_Vietnamese-VTB + UD_Vietnamese-TueCL; ZHO: UD_Chinese-GSD.
+- Przetwarzanie (`tools/build_ud24.py`): forma powierzchniowa tokenów (tokeny wielowyrazowe jako jedna forma), NFC,
+  małe litery, tylko ciągi alfabetyczne; wietnamski dzielony na sylaby (spacje w formie), mandaryński zamieniony na
+  pinyin z numerami tonów (pypinyin 0.56.0, styl TONE3), sylaby jako słowa; pseudo-dokumenty po 200 zdań.
+- Pobranie: 2026-12-23. Korpusy Leipzig (wortschatz) były niedostępne z tego środowiska; węgierski UD (Szeged) za mały.

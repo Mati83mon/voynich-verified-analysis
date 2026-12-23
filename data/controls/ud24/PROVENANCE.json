@@ -1,0 +1,139 @@
+{
+ "what": "UD plaintext for series 24",
+ "block_sentences": 200,
+ "languages": {
+  "CES": {
+   "repositories": {
+    "UD_Czech-PDT": {
+     "url": "https://github.com/UniversalDependencies/UD_Czech-PDT",
+     "commit": "01396c18257b3d1e383beb3a93752fcec13494f7"
+    }
+   },
+   "files": [
+    "UD_Czech-PDT/../cs_pdtc-ud-train-ca.conllu",
+    "UD_Czech-PDT/../cs_pdtc-ud-train-ct.conllu"
+   ],
+   "n_sentences": 8934,
+   "n_documents": 45,
+   "n_words": 110184
+  },
+  "TUR": {
+   "repositories": {
+    "UD_Turkish-BOUN": {
+     "url": "https://github.com/UniversalDependencies/UD_Turkish-BOUN",
+     "commit": "09521f40c90904df85524b8e0b43afba6e4c7823"
+    }
+   },
+   "files": [
+    "UD_Turkish-BOUN/tr_boun-ud-train.conllu",
+    "UD_Turkish-BOUN/tr_boun-ud-dev.conllu",
+    "UD_Turkish-BOUN/tr_boun-ud-test.conllu"
+   ],
+   "n_sentences": 9761,
+   "n_documents": 49,
+   "n_words": 96061
+  },
+  "FIN": {
+   "repositories": {
+    "UD_Finnish-TDT": {
+     "url": "https://github.com/UniversalDependencies/UD_Finnish-TDT",
+     "commit": "32b508c0600056003d998ac18b7b463005c79ff9"
+    }
+   },
+   "files": [
+    "UD_Finnish-TDT/fi_tdt-ud-train.conllu",
+    "UD_Finnish-TDT/fi_tdt-ud-dev.conllu",
+    "UD_Finnish-TDT/fi_tdt-ud-test.conllu"
+   ],
+   "n_sentences": 15136,
+   "n_documents": 76,
+   "n_words": 164473
+  },
+  "EUS": {
+   "repositories": {
+    "UD_Basque-BDT": {
+     "url": "https://github.com/UniversalDependencies/UD_Basque-BDT",
+     "commit": "f65fe816a4cc4acaf761430557ab5971c8230aae"
+    }
+   },
+   "files": [
+    "UD_Basque-BDT/eu_bdt-ud-train.conllu",
+    "UD_Basque-BDT/eu_bdt-ud-dev.conllu",
+    "UD_Basque-BDT/eu_bdt-ud-test.conllu"
+   ],
+   "n_sentences": 8993,
+   "n_documents": 45,
+   "n_words": 99257
+  },
+  "FRO": {
+   "repositories": {
+    "UD_Old_French-PROFITEROLE": {
+     "url": "https://github.com/UniversalDependencies/UD_Old_French-PROFITEROLE",
+     "commit": "c6f36275c8750634ba6e4dab7bcac0f421ab7fe0"
+    }
+   },
+   "files": [
+    "UD_Old_French-PROFITEROLE/fro_profiterole-ud-train.conllu",
+    "UD_Old_French-PROFITEROLE/fro_profiterole-ud-dev.conllu",
+    "UD_Old_French-PROFITEROLE/fro_profiterole-ud-test.conllu"
+   ],
+   "n_sentences": 20350,
+   "n_documents": 102,
+   "n_words": 195803
+  },
+  "ORV": {
+   "repositories": {
+    "UD_Old_East_Slavic-TOROT": {
+     "url": "https://github.com/UniversalDependencies/UD_Old_East_Slavic-TOROT",
+     "commit": "7756a897632e345f7bcee0dabc14bc9b706bc4d1"
+    }
+   },
+   "files": [
+    "UD_Old_East_Slavic-TOROT/orv_torot-ud-train.conllu",
+    "UD_Old_East_Slavic-TOROT/orv_torot-ud-dev.conllu",
+    "UD_Old_East_Slavic-TOROT/orv_torot-ud-test.conllu"
+   ],
+   "n_sentences": 26496,
+   "n_documents": 133,
+   "n_words": 227513
+  },
+  "VIE": {
+   "repositories": {
+    "UD_Vietnamese-VTB": {
+     "url": "https://github.com/UniversalDependencies/UD_Vietnamese-VTB",
+     "commit": "fa7130860b65db9db342542c51dc57badd30fa9e"
+    },
+    "UD_Vietnamese-TueCL": {
+     "url": "https://github.com/UniversalDependencies/UD_Vietnamese-TueCL",
+     "commit": "d49b83e4ce3b5d1086f936817a313843036eaf29"
+    }
+   },
+   "files": [
+    "UD_Vietnamese-VTB/vi_vtb-ud-train.conllu",
+    "UD_Vietnamese-VTB/vi_vtb-ud-dev.conllu",
+    "UD_Vietnamese-VTB/vi_vtb-ud-test.conllu",
+    "UD_Vietnamese-TueCL/vi_tuecl-ud-test.conllu"
+   ],
+   "n_sentences": 3423,
+   "n_documents": 18,
+   "n_words": 63769
+  },
+  "ZHO": {
+   "repositories": {
+    "UD_Chinese-GSD": {
+     "url": "https://github.com/UniversalDependencies/UD_Chinese-GSD",
+     "commit": "d01c0c04c7de341c85212f30c184d9b16a516ccc"
+    }
+   },
+   "files": [
+    "UD_Chinese-GSD/zh_gsd-ud-train.conllu",
+    "UD_Chinese-GSD/zh_gsd-ud-dev.conllu",
+    "UD_Chinese-GSD/zh_gsd-ud-test.conllu"
+   ],
+   "n_sentences": 4997,
+   "n_documents": 25,
+   "n_words": 162819
+  }
+ },
+ "pypinyin": "0.56.0"
+}
