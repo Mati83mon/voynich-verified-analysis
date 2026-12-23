@@ -1,0 +1,19 @@
+{
+ "command": "PYTHONHASHSEED=0 bash tools/reproduce_series24.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-23T19:37:50+00:00",
+ "head": "75eb766",
+ "clone": "fresh git clone of the repository at head",
+ "byte_identical_to_committed": {"check.json": true, "reps.json": true, "targets.json": true, "calibration.json": true,
+                                 "vms.json": true, "decisions.json": true, "es24_1.json": true},
+ "recomputed_from_scratch_identical_features": {
+  "cache/reps/R3_ZHO_-_CW_-_L_1.json (highest density on VMS, H20)": true,
+  "cache/reps/R1_CES_-_CW_-_L_0.json": true,
+  "cache/reps/M3_FIN_a_0_h_1_CW_SLOT_L_0.json": true,
+  "cache/targets/C1_R1_0.json": true,
+  "cache/targets/C1_M3_5.json": true,
+  "cache/targets/C2_TRANS_0.json": true
+ },
+ "changed": ["the three recomputed replicate files differ only in the runtime_s field; the three target files are byte-identical",
+             "results/series24/manifest.json (stage times)", "results/series24/SUMMARY_S24.md (stage times in the header only)"]
+}
