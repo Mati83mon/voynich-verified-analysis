@@ -22,5 +22,7 @@
 | `IMPLEMENTATION_ERRORS_S18.md` | błędy i zdarzenia serii 18: I1 kandydat lag3 nieokreślony, I2 kandydaci zależni od klucza, I3 opis S3 w rejestracji, I4 błędy testów, I5 nowe rodziny bez mini-kalibracji w pilocie, I6 kierunek F18 we wnioskach (złapany przez S13); restart procesu sesji |
 | `NEGATIVE_RESULTS_S19.md` | wyniki negatywne serii 19 (NS19-1…5): profil słowny VMS poza 11 rodzinami (W18, kalibracja zaliczona), kontrfakt ES18-2 niepotwierdzony dla H18, R1 nierozpoznane, wybór konfiguracji zależny od ziaren, przewidywania 3/6 chybione |
 | `IMPLEMENTATION_ERRORS_S19.md` | błędy i zdarzenia serii 19: I1 założenie identycznych cech VMS (D1), I2 zbyt optymistyczna szansa zaliczenia, I3 nieużywane importy; restart procesu sesji |
+| `NEGATIVE_RESULTS_S20.md` | wyniki negatywne serii 20 (NS20-1…4): profil z efektami wiersza i profil słowny poza 11 rodzinami (obie kalibracje zaliczone), cechy VMS poza zakresem, specjalizacja brzegów słów silniejsza niż w szyfrze pozycyjnym |
+| `IMPLEMENTATION_ERRORS_S20.md` | błędy i zdarzenia serii 20: I1 przypadkowy etap check w tle, I2 spowolnienie i restarty środowiska, I3 błędny test syntetyczny F19 |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.

@@ -1,0 +1,141 @@
+OK: 28 files match their SHA-256
+[05:49:51] === stage check
+[05:49:55] check: 326 configurations, 22 units, 314 strings; passes True
+[05:49:56] === stage reps
+[05:49:56] reps: 20/326 (M1|ITA|B=WORD,h=1|CW=SLOT|L=1)
+[05:49:56] reps: 40/326 (M1|DEU|B=WORD,h=3|CW=SLOT|L=1)
+[05:49:56] reps: 60/326 (M2|LAT|k=3,pa=1.0|CW=RAND|L=0)
+[05:49:56] reps: 80/326 (M3|ITA|a=0,h=1|CW=RAND|L=0)
+[05:49:56] reps: 100/326 (M3|DEU|a=0,h=3|CW=RAND|L=0)
+[05:51:14] reps: 120/326 (M2|LAT|k=2,pa=1.0|CW=RAND|L=1)
+[05:51:14] reps: 140/326 (M4|DEU|N=ADD,W=SUM|CW=-|L=0)
+[05:51:14] reps: 160/326 (M4|ARA|N=ADD,W=LETTER|CW=-|L=0)
+[05:51:14] reps: 180/326 (M5|LAT|P=24,h=1|CW=RAND|L=0)
+[05:51:14] reps: 200/326 (M5|ITA|P=24,h=4|CW=RAND|L=0)
+[05:51:14] reps: 220/326 (M5|HEB|P=1,h=1|CW=RAND|L=0)
+[05:51:14] reps: 240/326 (M5|ARA|P=1,h=4|CW=RAND|L=0)
+[05:51:14] reps: 260/326 (M6|-|R=120,T=VMS,ng=1|CW=-|L=0)
+[05:51:14] reps: 280/326 (M7|-|p0=0.2,g=0.1|CW=-|L=0)
+[05:51:14] reps: 300/326 (R1|ARA|-|CW=-|L=0)
+[05:51:24] reps: 320/326 (R3|ARA|-|CW=-|L=0)
+[05:52:39] reps: {'n_configs': 326, 'n_samples': 19560}; runtime of the cached configurations 42445 s total, max 398 s
+[05:52:41] === stage targets
+[05:52:49] targets: C1 110, C2 150
+[05:52:50] === stage calibrate
+[05:52:52] calibrate H20: C1 92/110 wrong 1; C2 false 1/150; passes True
+[05:52:53] calibrate W20: C1 91/110 wrong 1; C2 false 0/150; passes True
+[05:52:54] === stage vms
+[05:53:01] vms: {'H20': {'decision': 'ŻADNA Z BADANYCH RODZIN', 'winner': None, 'best': 'M2', 'margin': 5.475060420731154, 'best_adequacy': 8, 'calibration_passes': True}, 'W20': {'decision': 'ŻADNA Z BADANYCH RODZIN', 'winner': None, 'best': 'M4', 'margin': 12.796344724339946, 'best_adequacy': 5, 'calibration_passes': True}}
+[05:53:03] === stage report
+{
+ "what": "ES20-1 (R24 §6), registered description",
+ "H20": {
+  "confusion_s20": {
+   "R1": {
+    "R1": 6,
+    "None": 3,
+    "M4": 1
+   },
+   "R3": {
+    "None": 3,
+    "R3": 7
+   }
+  },
+  "confusion_s19": {
+   "R1": {
+    "None": 6,
+    "R3": 3,
+    "M4": 1
+   },
+   "R3": {
+    "None": 5,
+    "R3": 4,
+    "M4": 1
+   }
+  },
+  "F19_vms": 0.5161427271163008,
+  "F19_ranges": {
+   "R1": {
+    "config": "R1|ARA|-|CW=-|L=1",
+    "range": [
+     0.08934213370663457,
+     0.22045221480051036
+    ]
+   },
+   "R3": {
+    "config": "R3|ITA|-|CW=-|L=1",
+    "range": [
+     0.26902211197501225,
+     0.4628617026150249
+    ]
+   }
+  },
+  "true_adequacy_distribution": {
+   "10": 3,
+   "11": 2,
+   "12": 5,
+   "13": 8,
+   "14": 8,
+   "15": 20,
+   "16": 37,
+   "17": 27
+  },
+  "vms_best_adequacy": 9,
+  "n_true_adequacy_le_vms_best": 0,
+  "n_C1": 110
+ },
+ "W20": {
+  "confusion_s20": {
+   "R1": {
+    "None": 3,
+    "R1": 7
+   },
+   "R3": {
+    "None": 3,
+    "R3": 7
+   }
+  },
+  "confusion_s19": {
+   "R1": {
+    "None": 5,
+    "R1": 2,
+    "R3": 3
+   },
+   "R3": {
+    "None": 5,
+    "R3": 4,
+    "R1": 1
+   }
+  },
+  "F19_vms": 0.5161427271163008,
+  "F19_ranges": {
+   "R1": {
+    "config": "R1|ITA|-|CW=-|L=0",
+    "range": [
+     0.17626635648250355,
+     0.30817762954500827
+    ]
+   },
+   "R3": {
+    "config": "R3|DEU|-|CW=-|L=1",
+    "range": [
+     0.15738393390093708,
+     0.34496140694425337
+    ]
+   }
+  },
+  "true_adequacy_distribution": {
+   "7": 3,
+   "8": 5,
+   "9": 8,
+   "10": 6,
+   "11": 17,
+   "12": 35,
+   "13": 36
+  },
+  "vms_best_adequacy": 7,
+  "n_true_adequacy_le_vms_best": 3,
+  "n_C1": 110
+ }
+}
+EXIT 0

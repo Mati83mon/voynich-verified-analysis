@@ -323,7 +323,26 @@ odtworzenie (bajtowo identyczne).
 **Pliki:** `results/series19/` (`CONCLUSIONS_S19.md`, `SUMMARY_S19.md`, `es19_1.json`),
 `negative_results/NEGATIVE_RESULTS_S19.md`, `negative_results/IMPLEMENTATION_ERRORS_S19.md`, `docs/s19_proposal/`.
 
-## Co wiadomo po 19 krokach
+## Krok 20 — seria 20 (22–23 XII): turniej 11 rodzin z F19 (R24, `R24_SERIES20.md`)
+
+**Pytanie:** czy turniej 11 rodzin przechodzi kalibrację, gdy profil dostaje cechę F19 (jeden klucz vs klucze
+pozycyjne), a wybór konfiguracji 20 replik TRAIN? Jeśli tak — czy któraś rodzina odtwarza VMS?
+**Przegląd własny** (S1–S9) i pilot: wszyscy kandydaci F19 określeni dla 326 konfiguracji; F19 = edgemid; progi
+H20 ≥ 13/17, W20 ≥ 10/13.
+**Kolejność w git:** R24 `c7f8a5a` → kod `b0c9195` → check → repliki `afd5a03` → cele → kalibracja → VMS → raport i
+ES20-1 `e238833` → odtworzenie (bajtowo identyczne).
+**Wynik:**
+- H20: kalibracja zaliczona (C1 92/110, 1 błędny, C2 1/150), decyzja **ŻADNA Z BADANYCH RODZIN** — pierwsza
+  skalibrowana decyzja dla profilu z efektami wiersza.
+- W20: kalibracja zaliczona, **ŻADNA Z BADANYCH RODZIN**.
+- F19 VMS 0,516, powyżej zakresu replik R3. Żaden ze 110 celów C1 nie ma adekwatności tak niskiej jak VMS (H20).
+- Przewidywania: 6 z 6.
+
+**Wniosek:** 2.
+**Pliki:** `results/series20/`, `negative_results/NEGATIVE_RESULTS_S20.md`, `negative_results/IMPLEMENTATION_ERRORS_S20.md`,
+`docs/s20_proposal/`.
+
+## Co wiadomo po 20 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
   na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),
@@ -340,8 +359,8 @@ odtworzenie (bajtowo identyczne).
 - **Nie znaleziono:** dopasowania do szyfru podstawieniowego (mono-, homo-, pozycyjnego) w 5 językach; do szyfru
   rozwlekłego rodziny Naibbe; do szyfru dyplomatycznego XV w. w badanej siatce; okresowości polialfabetu (test
   nieskalibrowany); cribów w etykietach zodiaku.
-- **Żadna z badanych rodzin mechanizmów (serie 17 i 19, profil słowny, dwie zaliczone kalibracje na różnych ziarnach,
-  seria 19 z cechą F18):** podstawienia, Naibbe, kod
+- **Żadna z badanych rodzin mechanizmów (serie 17, 19 i 20, profil słowny; seria 20 także profil z efektami wiersza;
+  wszystkie z zaliczoną kalibracją, na różnych ziarnach):** podstawienia, Naibbe, kod
   sylabiczny i jednoczęściowy, skróty łacińskie, zapis liczbowy, tablice słowne, kratka, samokopiowanie — 326
   konfiguracji, 5 języków, pule wielu dokumentów.
 - **Rodziny złożone i lokalnego podobieństwa (seria 18, opis, kalibracja niezaliczona):** żadna nie jest adekwatna na
@@ -386,6 +405,7 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 17 | `bash tools/reproduce_series17.sh` | od zera ok. 2,5–3 h; z cache minuty |
 | 18 | `bash tools/reproduce_series18.sh` | od zera ok. 4,5 h (24 300 próbek replik); z cache ok. 6 min |
 | 19 | `bash tools/reproduce_series19.sh` | od zera ok. 2,5 h (16 300 próbek replik); z cache ok. 3 min |
+| 20 | `bash tools/reproduce_series20.sh` | od zera ok. 6–12 h zależnie od maszyny (19 560 próbek); z cache minuty |
 | testy | `python -m pytest -q` | 290 testów (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 

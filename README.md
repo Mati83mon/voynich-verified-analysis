@@ -4,10 +4,27 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 19):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 20):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-22, po serii 19)
+## Status (2026-12-23, po serii 20)
+
+**Seria 20 — turniej 11 rodzin z cechą F19** (rejestracja `R24_SERIES20.md`; przegląd własny i pilot bez VMS:
+[`docs/s20_proposal/`](docs/s20_proposal/)). F19 rozróżnia jeden klucz podstawienia od kluczy pozycyjnych; 20 replik
+TRAIN. Wnioski: [`results/series20/CONCLUSIONS_S20.md`](results/series20/CONCLUSIONS_S20.md).
+
+- **pierwsza skalibrowana decyzja dla profilu z efektami wiersza:** H20 (C1 92/110, 1 błędny zwycięzca, C2 1/150) —
+  **ŻADNA Z BADANYCH RODZIN**. Najwyższe ℓ M2 z adekwatnością 8/17 (próg 13). Żaden ze 110 celów kalibracji nie
+  dopasował się do swojej rodziny tak słabo;
+- profil słowny W20 (C1 91/110, 1 błędny, C2 0/150): **ŻADNA Z BADANYCH RODZIN** (trzeci raz, po W17 i W18);
+- cechy VMS, których nie odtwarza żaden generator: lokalne podobieństwo sąsiednich słów (F16), mały rozrzut długości
+  słów (F2), niska entropia warunkowa glifów (F4), mało powtórzeń sąsiednich (F8), bardzo silna specjalizacja glifów na
+  brzegach słów (F19 0,516 — więcej niż szyfr z kluczami pozycyjnymi);
+- przewidywania R24 §7: 6 z 6.
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po serii 19 (2026-12-22; zapis historyczny)
 
 **Seria 19 — zarejestrowana powtórka turnieju 11 rodzin z F18 na nowych ziarnach** (rejestracja `R23_SERIES19.md`;
 przegląd własny: [`docs/s19_proposal/`](docs/s19_proposal/)). Sprawdza kontrfakt post hoc z serii 18: turniej bez
@@ -650,6 +667,25 @@ między seriami, w etapie `report`, decyzje bez zmian). Liczby:
 
 Przewidywania R23 §7: trafione 3 z 6. Zdarzenia: I1–I3 (`negative_results/IMPLEMENTATION_ERRORS_S19.md`).
 
+## Seria 20 (2026-12-22/23): turniej 11 rodzin z F19 (rejestracja R24, plik `R24_SERIES20.md`)
+
+Przegląd własny (S1–S9) i pilot bez VMS: [`docs/s20_proposal/`](docs/s20_proposal/). Rejestracja `c7f8a5a` → kod;
+bez odstępstw. Liczby: [`results/series20/SUMMARY_S20.md`](results/series20/SUMMARY_S20.md); wnioski:
+[`results/series20/CONCLUSIONS_S20.md`](results/series20/CONCLUSIONS_S20.md) (sprawdzane przez
+`tools/s20_check_conclusions.py`); wyniki negatywne:
+[`negative_results/NEGATIVE_RESULTS_S20.md`](negative_results/NEGATIVE_RESULTS_S20.md). Nie zawiera próby odczytu.
+
+| element | co zrobiono | wynik |
+|---|---|---|
+| F19 | 3 kandydatów, wszyscy określeni dla 326 konfiguracji | edgemid: cele R1 w zakresie R3 20%, R3 w zakresie R1 4% |
+| turniej | 11 rodzin, 326 konfiguracji, 20 replik TRAIN + 40 TEST, ziarna R24 | 19 560 próbek |
+| C1 / C2, profil H20 | 110 / 150 celów | 92/110, 1 błędny / 1/150 — **zaliczona** |
+| C1 / C2, profil W20 | jw. | 91/110, 1 błędny / 0/150 — **zaliczona** |
+| VMS | H20 i W20 | H20: M2 8/17 (najlepsza adekwatność 9/17); W20: M4 5/13 (najlepsza 7/13) |
+| decyzja | R24 §5 | H20 i W20 **ŻADNA Z BADANYCH RODZIN** |
+
+Przewidywania R24 §7: trafione 6 z 6. Zdarzenia: I1–I3 (`negative_results/IMPLEMENTATION_ERRORS_S20.md`).
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -671,6 +707,8 @@ Przewidywania R23 §7: trafione 3 z 6. Zdarzenia: I1–I3 (`negative_results/IMP
   ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
 - Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
   kolacji fizycznej.
+- Seria 20: F19 rozdziela R1 i R3 tylko częściowo (pilot: 20% celów R1 w zakresie R3); wynik „żadna” dotyczy 11 rodzin
+  i 326 konfiguracji, nie mechanizmów spoza turnieju.
 - Seria 19: W18 przeszedł kalibrację na granicy (5/110 błędnych przy dozwolonych 5); wybór konfiguracji na VMS zależy
   od ziaren replik (ES19-1). Cechy z tasowaniami (F11, F12, F16, F18) różnią się między seriami w 3.–4. miejscu po
   przecinku (ziarno z etykiety).

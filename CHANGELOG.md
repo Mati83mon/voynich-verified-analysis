@@ -331,3 +331,12 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   NIEROZSTRZYGNIĘTE. Wniosek: 2.
 - Dokumentacja: `results/series19/CONCLUSIONS_S19.md`, `negative_results/NEGATIVE_RESULTS_S19.md`,
   `negative_results/IMPLEMENTATION_ERRORS_S19.md` (I1–I3).
+
+## [16.0.0] — 2026-12-23 — seria 20: turniej 11 rodzin z F19 (`c7f8a5a` → następne)
+- Przegląd własny (S1–S9) i pilot bez VMS (`docs/s20_proposal/`); rejestracja R24 (`R24_SERIES20.md`); bez odstępstw.
+- Kod: `methods/s20_features.py` (F19 = edgemid), `analysis/s20_tournament.py` (20 replik TRAIN), liczba replik jako
+  atrybut klasy w `analysis/s16_tournament.py` (wyniki serii 16–19 bez zmian), `analysis/run_series20.py`,
+  `tools/make_report_s20.py`, `tools/reproduce_series20.sh`, `tools/s20_es1.py`, `tools/s20_check_conclusions.py`,
+  `tests/test_series20.py` (5 testów; razem 311).
+- Wyniki: H20 — C1 92/110, 1 błędny, C2 1/150, **ŻADNA Z BADANYCH RODZIN**; W20 — C1 91/110, 1 błędny, C2 0/150,
+  **ŻADNA Z BADANYCH RODZIN**. Wniosek: 2.
