@@ -19,6 +19,11 @@
    "finished_utc": "2026-12-23T05:49:03+00:00",
    "runtime_s": 3.9,
    "head_at_start": "b79020adc8d0a70c9075d1c80a8d238a9f71888a"
+  },
+  "vms": {
+   "finished_utc": "2026-12-23T05:49:17+00:00",
+   "runtime_s": 5.4,
+   "head_at_start": "179b5eda9b8346bc1ae468daa2a5fc3b9cd7512d"
   }
  },
  "registration_commit": "c7f8a5a643f83d08b78de0aa76a42de6be647e8a",

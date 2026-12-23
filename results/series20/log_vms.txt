@@ -1,0 +1,3 @@
+[05:49:11] === stage vms
+[05:49:17] vms: {'H20': {'decision': 'ŻADNA Z BADANYCH RODZIN', 'winner': None, 'best': 'M2', 'margin': 5.475060420731154, 'best_adequacy': 8, 'calibration_passes': True}, 'W20': {'decision': 'ŻADNA Z BADANYCH RODZIN', 'winner': None, 'best': 'M4', 'margin': 12.796344724339946, 'best_adequacy': 5, 'calibration_passes': True}}
+EXIT 0
