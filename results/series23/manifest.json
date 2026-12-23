@@ -1,0 +1,14 @@
+{
+ "stages": {
+  "surrogates": {
+   "finished_utc": "2026-12-23T18:30:01+00:00",
+   "runtime_s": 126.1,
+   "head_at_start": "04b644061d95eadee5826b51200b5c7074131071"
+  }
+ },
+ "registration_commit": "214b3c26ae5c05cc9adae35fe3e3fed8805924fd",
+ "code_commit": "04b644061d95eadee5826b51200b5c7074131071",
+ "python": "3.13.18",
+ "numpy": "2.5.3",
+ "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39"
+}
