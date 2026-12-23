@@ -4,10 +4,34 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 22):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 25):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
-## Status (2026-12-23, po seriach 20–22)
+## Status (2026-12-23, po seriach 23–25)
+
+**Angielskie podsumowanie dla innych badaczy: [`docs/SUMMARY_EN.md`](docs/SUMMARY_EN.md)** (generowane z plików
+wynikowych przez `tools/make_summary_en.py`).
+
+- **Seria 23** (rejestracja `R27_SERIES23.md`; wnioski [`results/series23/CONCLUSIONS_S23.md`](results/series23/CONCLUSIONS_S23.md)):
+  modele zastępcze uczone na VMS TRAIN rozkładają własności VMS na trzy poziomy:
+  - specjalizacja brzegów słów wynika z rozkładu pierwszych i ostatnich glifów;
+  - mały rozrzut długości słów wymaga kontroli długości całego słowa (łańcuchy glifów dają 2,1–3,4 wobec 1,8);
+  - powtórzenia sąsiednie wynikają z zależności sąsiednich słów;
+  - lokalnego podobieństwa słów i efektów wiersza nie odtwarza żaden z sześciu modeli.
+
+  Literatura: odsetek par koniec→początek (Parisel 2026) powtarza się (VMS 0,800 wobec 0,068–0,506 w pięciu
+  językach); asymetria kierunku formalnie też, ale jest znikoma.
+- **Seria 24** (rejestracja `R28_SERIES24.md`; wnioski [`results/series24/CONCLUSIONS_S24.md`](results/series24/CONCLUSIONS_S24.md)):
+  osiem dodatkowych języków (czeski, turecki, fiński, baskijski, starofrancuski, staroruski, wietnamski, mandaryński w
+  pinyinie). Obie kalibracje zaliczone, decyzja **ŻADNA Z BADANYCH RODZIN** w obu profilach. Najbliżej jest
+  mandaryński z kluczami pozycyjnymi (9/17): odtwarza budowę słowa, ale nie bogactwo słownika VMS ani zależności słów.
+- **Seria 25** ([`docs/s25_proposal/FEASIBILITY.md`](docs/s25_proposal/FEASIBILITY.md)): test kształtów glifów na
+  skanach jest niewykonalny prostą segmentacją (dokładna liczba słów tylko w 19% wierszy); potrzebne byłyby ręcznie
+  oznaczone ramki słów.
+
+Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
+
+### Status po seriach 20–22 (2026-12-23; zapis historyczny)
 
 **Podsumowanie serii 16–22 (turniej mechanizmów zapisu): [`docs/SUMMARY_S16_S22.md`](docs/SUMMARY_S16_S22.md)**
 (generowane z plików wynikowych przez `tools/make_summary_s16_s22.py`).
@@ -717,6 +741,16 @@ Generator: `methods/s22_mechanisms.py` (testy: `tests/test_series22.py`); pilot 
 [`negative_results/NEGATIVE_RESULTS_S22.md`](negative_results/NEGATIVE_RESULTS_S22.md). P1 nie przeszła reguły pilotu
 (W20: 2/5 własnych celów), więc nie ma rejestracji ani decyzji.
 
+## Serie 23–25 (2026-12-23)
+
+| seria | rejestracja | co zrobiono | wynik |
+|---|---|---|---|
+| 23 | `R27_SERIES23.md` | 6 modeli zastępczych VMS (TRAIN → TEST); E→S i Δ z literatury | F19: budowa słowa; F2: słownik całych słów; F8, F11, F18: sąsiednie słowa; F16, F17, efekty wiersza: żaden model. E→S 0,800 (replikacja), Δ znikome. Przewidywania 5/6 |
+| 24 | `R28_SERIES24.md` | 8 dodatkowych języków (UD) w R1, R2, R3, M3; 406 konfiguracji | kalibracja H20 97/110, W20 92/110 (zaliczone); **ŻADNA Z BADANYCH RODZIN**; najbliżej mandaryński pinyin (9/17). Przewidywania 6/6 |
+| 25 | — (wykonalność) | segmentacja słów na 6 skanach | 19% wierszy z dokładną liczbą słów — test kształtów niewykonalny |
+
+Wyniki negatywne i błędy: `negative_results/NEGATIVE_RESULTS_S23.md`–`S25.md`, `IMPLEMENTATION_ERRORS_S23.md`–`S25.md`.
+
 ## Ograniczenia
 
 - H1 (efekty pozycyjne) to replikacja: widziałem je na pełnym korpusie przed rejestracją (ujawnione w `PRE_REGISTRATIONS.md` §0).
@@ -738,6 +772,8 @@ Generator: `methods/s22_mechanisms.py` (testy: `tests/test_series22.py`); pilot 
   ziaren, a kontrola NULL-SHUF nie nadaje się do kalibracji H11 (I3).
 - Kolejności bifoliów nie da się rozstrzygnąć podobieństwem stron (moc 6–8%). Brak kontroli na kodeksach o znanej
   kolacji fizycznej.
+- Serie 23–24: modele zastępcze uczone na TRAIN nie odtworzą cech, w których TRAIN i TEST się różnią; teksty
+  ośmiu nowych języków są współczesne (poza starofrancuskim i staroruskim), a wietnamska pula replik jest mała.
 - Seria 20: F19 rozdziela R1 i R3 tylko częściowo (pilot: 20% celów R1 w zakresie R3); wynik „żadna” dotyczy 11 rodzin
   i 326 konfiguracji, nie mechanizmów spoza turnieju.
 - Seria 19: W18 przeszedł kalibrację na granicy (5/110 błędnych przy dozwolonych 5); wybór konfiguracji na VMS zależy

@@ -356,3 +356,12 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - P1 nie przeszła reguły pilotu (W20: 2/5 własnych celów); bez rejestracji i bez decyzji.
 - `tools/s22_explore.py` → `results/series22/explore_p1.json` (eksploracja, nie rejestrowana).
 - `tools/make_summary_s16_s22.py` → `docs/SUMMARY_S16_S22.md` (podsumowanie serii 16–22, liczby z plików wynikowych).
+
+## [17.0.0] — 2026-12-23 — serie 23–25 i podsumowanie angielskie
+- Seria 23: rejestracja R27, `methods/s23_models.py`, `analysis/run_series23.py`, `tests/test_series23.py`,
+  `tools/s23_check_conclusions.py`, `tools/reproduce_series23.sh`; wyniki w `results/series23/`.
+- Seria 24: dane `data/controls/ud24/` (`tools/build_ud24.py`, Universal Dependencies), rejestracja R28,
+  `methods/s24_languages.py`, `analysis/run_series24.py`, `tools/make_report_s24.py`, `tools/s24_es1.py`,
+  `tools/s24_check_conclusions.py`, `tools/reproduce_series24.sh`, `tests/test_series24.py`; wyniki w `results/series24/`.
+- Seria 25: `tools/s25_feasibility.py`, `results/series25/feasibility.json`, `docs/s25_proposal/FEASIBILITY.md`.
+- `tools/make_summary_en.py` → `docs/SUMMARY_EN.md`.

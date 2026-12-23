@@ -363,7 +363,31 @@ konfiguracji), ale razem z najwyżej 6 z 17 cech.
 **Podsumowanie serii 16–22:** `docs/SUMMARY_S16_S22.md`.
 **Wniosek:** 2.
 
-## Co wiadomo po 22 krokach
+## Krok 23 — seria 23 (23 XII): z czego wynikają własności VMS; dwa twierdzenia z literatury (R27)
+
+Modele zastępcze uczone na VMS TRAIN (glify i.i.d., rozkład brzegów, łańcuchy glifów rzędu 1–2, słowa i.i.d., łańcuch
+słów) porównane z cechami VMS TEST:
+- F19 — budowa słowa;
+- F2 — słownik całych słów (łańcuchy glifów dają za duży rozrzut długości);
+- F8, F11, F18 — zależność sąsiednich słów;
+- F16, F17 i efekty wiersza — żaden model.
+
+E→S (Parisel 2026) powtórzone: 0,800. Δ formalnie powtórzone, ale znikome. Przewidywania 5/6.
+
+## Krok 24 — seria 24 (23 XII): osiem dodatkowych języków (R28)
+
+Czeski, turecki, fiński, baskijski, starofrancuski, staroruski, wietnamski, mandaryński (pinyin) z Universal
+Dependencies w rodzinach R1, R2, R3, M3; repliki 326 konfiguracji serii 20 bez zmian. Kalibracja H20 97/110 i W20
+92/110 zaliczone; **ŻADNA Z BADANYCH RODZIN**. Najbliżej mandaryński z kluczami pozycyjnymi (9/17). Przewidywania 6/6.
+
+## Krok 25 — seria 25 (23 XII): wykonalność testu kształtów glifów
+
+Segmentacja słów na sześciu skanach: dokładna liczba słów w 19% wierszy transliteracji. Test form pozycyjnych na
+obrazach jest niewykonalny tą metodą (`docs/s25_proposal/FEASIBILITY.md`).
+
+Angielskie podsumowanie serii 16–25: `docs/SUMMARY_EN.md`.
+
+## Co wiadomo po 25 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
   na końcu wiersza (H1b), galgant na początku akapitu (H1c), markery krawędzi wybrane na TRAIN (P1-sel, P2-sel),
@@ -427,6 +451,8 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 18 | `bash tools/reproduce_series18.sh` | od zera ok. 4,5 h (24 300 próbek replik); z cache ok. 6 min |
 | 19 | `bash tools/reproduce_series19.sh` | od zera ok. 2,5 h (16 300 próbek replik); z cache ok. 3 min |
 | 20 | `bash tools/reproduce_series20.sh` | od zera ok. 6–12 h zależnie od maszyny (19 560 próbek); z cache minuty |
+| 23 | `bash tools/reproduce_series23.sh` | ok. 10 min |
+| 24 | `bash tools/reproduce_series24.sh` | od zera ok. 1 h dla 80 nowych konfiguracji (wymaga cache serii 20); z cache minuty |
 | testy | `python -m pytest -q` | 290 testów (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 

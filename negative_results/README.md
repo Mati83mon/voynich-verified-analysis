@@ -28,5 +28,11 @@
 | `IMPLEMENTATION_ERRORS_S21.md` | błędy serii 21: I1 rodziny S4/S5 źle odróżnialne (złapane regułą pilotu), I2 nieużywany kod serii nierejestrowanej |
 | `NEGATIVE_RESULTS_S22.md` | wyniki negatywne serii 22 (NS22-1…2): pismo z formami pozycyjnymi nie przechodzi reguły pilotu (seria zamknięta), specjalizacja brzegów osiągalna tylko kosztem pozostałych cech (eksploracja) |
 | `IMPLEMENTATION_ERRORS_S22.md` | błędy serii 22: I1 fałszywe „running” przy starcie pilotu, I2 projekt P1 zmieniany przed pilotem ze znajomością F19 VMS (ujawnienie) |
+| `NEGATIVE_RESULTS_S23.md` | wyniki negatywne serii 23: długości słów nie z gramatyki glifów, F16/F17/efekty wiersza poza modelami zastępczymi, Δ znikome |
+| `IMPLEMENTATION_ERRORS_S23.md` | błędy serii 23: I1 przewidywanie o łańcuchu glifów, I2 wąskie zakresy TRAIN → TEST |
+| `NEGATIVE_RESULTS_S24.md` | wyniki negatywne serii 24: żaden z 13 języków przy prostym zapisie, mandaryński 9/17, wietnamski 3/17 |
+| `IMPLEMENTATION_ERRORS_S24.md` | błędy serii 24: I1 generator raportu, I2 ograniczenia danych |
+| `NEGATIVE_RESULTS_S25.md` | wynik serii 25: test kształtów glifów niewykonalny prostą segmentacją (19% wierszy) |
+| `IMPLEMENTATION_ERRORS_S25.md` | seria 25: trzy podejścia do segmentacji (ujawnienie) |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.
