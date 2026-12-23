@@ -1,0 +1,26 @@
+{
+ "1": {
+  "text": "A3 odtwarza F2, F4 i F19",
+  "hit": false
+ },
+ "2": {
+  "text": "A3 nie odtwarza F16 ani F8",
+  "hit": true
+ },
+ "3": {
+  "text": "A4 nie odtwarza F16",
+  "hit": true
+ },
+ "4": {
+  "text": "A5 nie odtwarza F16",
+  "hit": true
+ },
+ "5": {
+  "text": "E→S VMS > 0,506",
+  "hit": true
+ },
+ "6": {
+  "text": "replikacja Δ potwierdzona",
+  "hit": true
+ }
+}
