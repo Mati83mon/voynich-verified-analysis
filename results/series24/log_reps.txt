@@ -1,0 +1,24 @@
+=== relaunch at 18:43:03, cache kept
+[18:43:03] === stage reps
+[18:43:04] reps: 20/406 (M1|ITA|B=WORD,h=1|CW=SLOT|L=1)
+[18:43:04] reps: 40/406 (M1|DEU|B=WORD,h=3|CW=SLOT|L=1)
+[18:43:04] reps: 60/406 (M2|LAT|k=3,pa=0.5|CW=SLOT|L=1)
+[18:43:04] reps: 80/406 (M3|LAT|a=1,h=3|CW=SLOT|L=1)
+[18:43:04] reps: 100/406 (M3|DEU|a=0,h=1|CW=SLOT|L=1)
+[18:43:04] reps: 120/406 (M4|LAT|N=CIPH,W=WORD|CW=-|L=0)
+[18:43:04] reps: 140/406 (M4|DEU|N=ADD,W=WORD|CW=-|L=1)
+[18:43:04] reps: 160/406 (M4|ARA|N=ADD,W=LETTER|CW=-|L=0)
+[18:43:04] reps: 180/406 (M5|LAT|P=1,h=4|CW=SLOT|L=1)
+[18:43:04] reps: 200/406 (M5|ITA|P=24,h=1|CW=SLOT|L=1)
+[18:43:04] reps: 220/406 (M5|HEB|P=1,h=1|CW=RAND|L=0)
+[18:43:04] reps: 240/406 (M5|ARA|P=1,h=1|CW=SLOT|L=1)
+[18:43:04] reps: 260/406 (M6|-|R=36,T=RAND,ng=3|CW=-|L=1)
+[18:43:04] reps: 280/406 (M7|-|p0=0.1,g=0.3|CW=-|L=1)
+[18:43:04] reps: 300/406 (R1|ARA|-|CW=-|L=0)
+[18:43:04] reps: 320/406 (R3|HEB|-|CW=-|L=1)
+[18:49:41] reps: 340/406 (R2|TUR|-|CW=-|L=1)
+[18:59:55] reps: 360/406 (R2|EUS|-|CW=-|L=1)
+[19:09:53] reps: 380/406 (R2|ORV|-|CW=-|L=1)
+[19:21:29] reps: 400/406 (R2|ZHO|-|CW=-|L=1)
+[19:24:20] reps: {'n_configs': 406, 'n_samples': 24360}; runtime of the cached configurations 47465 s total, max 398 s
+EXIT 0
