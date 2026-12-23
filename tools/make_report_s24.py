@@ -5,6 +5,7 @@ import json
 
 from analysis import s11_status as ST11
 from analysis.paths import ROOT
+from methods import s16_mechanisms as M16
 from methods import s24_languages as M
 
 OUT = ROOT / "results" / "series24"
@@ -61,7 +62,7 @@ def main() -> None:
          f"Konfiguracji: {chk['n_configs']} w {len(FAMS)} rodzinach; próbek replik: {reps['n_samples']}; jednostek VMS TRAIN: "
          f"{chk['n_units']}; ciągów Σ: {chk['n_sigma']}; celów C1: {tg['n_C1']}, C2: {tg['n_C2']}.\n",
          md_table(["rodzina", "opis", "konfiguracji"],
-                  [[f, M.FAMILY_NAMES[f], chk["per_family"][f]] for f in FAMS]) + "\n"]
+                  [[f, M16.FAMILY_NAMES[f], chk["per_family"][f]] for f in FAMS]) + "\n"]
     for prof in ("H20", "W20"):
         c = cal[prof]
         s.append(f"## 2{'a' if prof == 'H20' else 'b'}. Kalibracja — {PROF_NAME[prof]}\n")
