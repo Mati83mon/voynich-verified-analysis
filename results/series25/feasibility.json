@@ -1,0 +1,65 @@
+{
+ "what": "series-25 feasibility (exploratory, not registered)",
+ "pages": {
+  "f58r": {
+   "transliteration_lines": 41,
+   "detected_lines": 44,
+   "line_spacing_px": 63.0,
+   "aligned_lines": 33,
+   "exact_word_count_lines": 11,
+   "within_1_lines": 20,
+   "mean_abs_diff": 1.303030303030303
+  },
+  "f58v": {
+   "transliteration_lines": 39,
+   "detected_lines": 42,
+   "line_spacing_px": 60.0,
+   "aligned_lines": 34,
+   "exact_word_count_lines": 14,
+   "within_1_lines": 21,
+   "mean_abs_diff": 1.6470588235294117
+  },
+  "f103r": {
+   "transliteration_lines": 54,
+   "detected_lines": 52,
+   "line_spacing_px": 59.0,
+   "aligned_lines": 33,
+   "exact_word_count_lines": 12,
+   "within_1_lines": 17,
+   "mean_abs_diff": 1.696969696969697
+  },
+  "f105r": {
+   "transliteration_lines": 37,
+   "detected_lines": 40,
+   "line_spacing_px": 68.0,
+   "aligned_lines": 12,
+   "exact_word_count_lines": 4,
+   "within_1_lines": 6,
+   "mean_abs_diff": 1.8333333333333333
+  },
+  "f107r": {
+   "transliteration_lines": 51,
+   "detected_lines": 54,
+   "line_spacing_px": 60.0,
+   "aligned_lines": 43,
+   "exact_word_count_lines": 9,
+   "within_1_lines": 14,
+   "mean_abs_diff": 2.13953488372093
+  },
+  "f111r": {
+   "transliteration_lines": 54,
+   "detected_lines": 56,
+   "line_spacing_px": 55.0,
+   "aligned_lines": 30,
+   "exact_word_count_lines": 3,
+   "within_1_lines": 10,
+   "mean_abs_diff": 2.9
+  }
+ },
+ "summary": {
+  "transliteration_lines": 276,
+  "aligned_lines": 185,
+  "share_tl_lines_exact_word_count": 0.19202898550724637,
+  "share_tl_lines_within_1": 0.3188405797101449
+ }
+}
