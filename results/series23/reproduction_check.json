@@ -1,0 +1,9 @@
+{
+ "command": "PYTHONHASHSEED=0 bash tools/reproduce_series23.sh",
+ "exit_code": 0,
+ "finished_utc": "2026-12-23T18:40:58+00:00",
+ "head": "c15103c",
+ "clone": "fresh git clone of the repository",
+ "byte_identical_to_committed": {"surrogates.json": true, "literature.json": true, "predictions.json": true},
+ "changed": ["results/series23/manifest.json (stage times)"]
+}

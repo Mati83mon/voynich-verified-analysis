@@ -1,0 +1,479 @@
+{
+ "n_configs": 406,
+ "per_family": {
+  "M1": 48,
+  "M2": 16,
+  "M3": 80,
+  "M4": 60,
+  "M5": 80,
+  "M6": 16,
+  "M7": 24,
+  "R1": 26,
+  "R2": 26,
+  "R3": 26,
+  "R4": 4
+ },
+ "labels_sha256": "4c598683194c04eead0d12333da5718702a26db41ad99352f245c5c70ad110f7",
+ "n_tokens": {
+  "train": 18916,
+  "test": 15910
+ },
+ "n_units": 22,
+ "units": [
+  "o",
+  "e",
+  "y",
+  "a",
+  "d",
+  "i",
+  "ch",
+  "l",
+  "k",
+  "r",
+  "n",
+  "q",
+  "t",
+  "sh",
+  "s",
+  "p",
+  "ckh",
+  "m",
+  "cth",
+  "f",
+  "cph",
+  "h"
+ ],
+ "n_sigma": 314,
+ "n_types": 4535,
+ "line_length_mean": 8.382716049382717,
+ "para_size_mean": 5.3871733966745845,
+ "shares": {
+  "train": {
+   "section": {
+    "H": 0.31438993444702895,
+    "S": 0.3181962359906957,
+    "B": 0.19306407274265172,
+    "P": 0.09161556354408966,
+    "O": 0.08273419327553394
+   },
+   "hand": {
+    "1": 0.32364136181010783,
+    "2": 0.27489955593148657,
+    "3": 0.34869951363924717,
+    "4": 0.026591245506449566,
+    "5": 0.026168323112708818
+   }
+  },
+  "test": {
+   "section": {
+    "H": 0.34739157762413575,
+    "S": 0.34990571967316153,
+    "B": 0.16266499057196732,
+    "P": 0.036015084852294155,
+    "O": 0.10402262727844123
+   },
+   "hand": {
+    "1": 0.2739786297925833,
+    "2": 0.35235700817096166,
+    "3": 0.32099308610936517,
+    "5": 0.023758642363293527,
+    "X": 0.028912633563796353
+   }
+  }
+ },
+ "pools": {
+  "LAT": {
+   "s17tgt": {
+    "documents": [
+     "apicius",
+     "dipl-lat-an-ll-108a",
+     "dipl-lat-an-ll-110",
+     "dipl-lat-an-ll-125",
+     "dipl-lat-bnf-lat-15168",
+     "dipl-lat-bnf-lat-16204",
+     "dipl-lat-bnf-nal-775",
+     "dipl-lat-leipzig-ubl-758",
+     "dipl-lat-phil-cpp-10a135",
+     "pliny-nh16"
+    ],
+    "n_documents": 10,
+    "n_words": 40523
+   },
+   "s17rep": {
+    "documents": [
+     "dipl-lat-an-ll-106b",
+     "dipl-lat-an-ll-108b",
+     "dipl-lat-arras-861",
+     "dipl-lat-berlin-germ-oct-511",
+     "dipl-lat-berlin-hdschr-25",
+     "dipl-lat-bis-193",
+     "dipl-lat-biu-sante-5119",
+     "dipl-lat-bl-egerton-821",
+     "dipl-lat-bnf-fr-442",
+     "dipl-lat-bnf-lat-16195",
+     "dipl-lat-bnf-lat-16657",
+     "dipl-lat-bnf-lat-7720",
+     "dipl-lat-bnf-nal-632",
+     "dipl-lat-laur-53-08",
+     "dipl-lat-laur-53-09",
+     "dipl-lat-lisboa-bn-il-134",
+     "dipl-lat-lisboa-bn-il-135",
+     "dipl-lat-mazarine-915",
+     "dipl-lat-montpellier-h318",
+     "dipl-lat-munich-clm-13027",
+     "dipl-lat-vat-pal-lat-373",
+     "gesta"
+    ],
+    "n_documents": 22,
+    "n_words": 74017
+   },
+   "n_groups": 32,
+   "largest_group": 1
+  },
+  "ITA": {
+   "s17tgt": {
+    "documents": [
+     "dante-purgatorio",
+     "dipl-ita-bnf-it-434",
+     "dipl-ita-bnf-it-590",
+     "dipl-ita-bodl-canon-ital-260"
+    ],
+    "n_documents": 4,
+    "n_words": 40332
+   },
+   "s17rep": {
+    "documents": [
+     "dante-inferno",
+     "dante-paradiso",
+     "dipl-ita-bnf-it-481",
+     "dipl-ita-bnf-it-783",
+     "dipl-ita-bnf-it-912",
+     "dipl-ita-harvard-typ-316",
+     "dipl-ita-rouen-leber-1158"
+    ],
+    "n_documents": 7,
+    "n_words": 76250
+   },
+   "n_groups": 11,
+   "largest_group": 1
+  },
+  "DEU": {
+   "s17tgt": {
+    "documents": [
+     "dipl-deu-ref-F005",
+     "dipl-deu-ref-F089",
+     "dipl-deu-ref-F113",
+     "dipl-deu-ref-F181",
+     "dipl-deu-ref-F262",
+     "dipl-deu-ref-F329"
+    ],
+    "n_documents": 6,
+    "n_words": 41025
+   },
+   "s17rep": {
+    "documents": [
+     "dipl-deu-ref-F001",
+     "dipl-deu-ref-F002",
+     "dipl-deu-ref-F004",
+     "dipl-deu-ref-F007",
+     "dipl-deu-ref-F008",
+     "dipl-deu-ref-F019",
+     "dipl-deu-ref-F022",
+     "dipl-deu-ref-F025",
+     "dipl-deu-ref-F040",
+     "dipl-deu-ref-F046",
+     "dipl-deu-ref-F064",
+     "dipl-deu-ref-F065",
+     "dipl-deu-ref-F067",
+     "dipl-deu-ref-F070",
+     "dipl-deu-ref-F071",
+     "dipl-deu-ref-F088",
+     "dipl-deu-ref-F091",
+     "dipl-deu-ref-F092",
+     "dipl-deu-ref-F112",
+     "dipl-deu-ref-F115",
+     "dipl-deu-ref-F116",
+     "dipl-deu-ref-F118",
+     "dipl-deu-ref-F120",
+     "dipl-deu-ref-F133",
+     "dipl-deu-ref-F137",
+     "dipl-deu-ref-F154",
+     "dipl-deu-ref-F155",
+     "dipl-deu-ref-F161",
+     "dipl-deu-ref-F175",
+     "dipl-deu-ref-F202",
+     "dipl-deu-ref-F203",
+     "dipl-deu-ref-F215",
+     "dipl-deu-ref-F218",
+     "dipl-deu-ref-F220",
+     "dipl-deu-ref-F241",
+     "dipl-deu-ref-F245",
+     "dipl-deu-ref-F259",
+     "dipl-deu-ref-F260",
+     "dipl-deu-ref-F280",
+     "dipl-deu-ref-F281",
+     "dipl-deu-ref-F283",
+     "dipl-deu-ref-F286",
+     "dipl-deu-ref-F304",
+     "dipl-deu-ref-F308",
+     "dipl-deu-ref-F310",
+     "dipl-deu-ref-F332"
+    ],
+    "n_documents": 46,
+    "n_words": 350944
+   },
+   "n_groups": 52,
+   "largest_group": 1
+  },
+  "HEB": {
+   "s17tgt": {
+    "documents": [
+     "allo-BnF héb. 1",
+     "allo-BnF héb. 102",
+     "allo-BnF héb. 106",
+     "allo-BnF héb. 107",
+     "allo-BnF héb. 108",
+     "allo-BnF héb. 11",
+     "allo-BnF héb. 12",
+     "allo-BnF héb. 1349",
+     "allo-BnF héb. 14",
+     "allo-BnF héb. 16",
+     "allo-BnF héb. 17",
+     "allo-BnF héb. 22",
+     "allo-BnF héb. 27",
+     "allo-BnF héb. 28",
+     "allo-BnF héb. 29",
+     "allo-BnF héb. 3",
+     "allo-BnF héb. 30",
+     "allo-BnF héb. 32",
+     "allo-BnF héb. 34",
+     "allo-BnF héb. 35",
+     "allo-BnF héb. 36",
+     "allo-BnF héb. 37",
+     "allo-BnF héb. 38",
+     "allo-BnF héb. 39",
+     "allo-BnF héb. 4",
+     "allo-BnF héb. 40",
+     "allo-BnF héb. 41",
+     "allo-BnF héb. 42",
+     "allo-BnF héb. 43",
+     "allo-BnF héb. 46",
+     "allo-BnF héb. 48",
+     "allo-BnF héb. 49",
+     "allo-BnF héb. 5",
+     "allo-BnF héb. 50",
+     "allo-BnF héb. 51",
+     "allo-BnF héb. 54",
+     "allo-BnF héb. 6",
+     "allo-BnF héb. 61",
+     "allo-BnF héb. 62",
+     "allo-BnF héb. 63",
+     "allo-BnF héb. 66",
+     "allo-BnF héb. 7",
+     "allo-BnF héb. 72",
+     "allo-BnF héb. 73",
+     "allo-BnF héb. 8",
+     "allo-BnF héb. 80",
+     "allo-BnF héb. 82",
+     "allo-BnF héb. 84",
+     "allo-BnF héb. 86",
+     "allo-BnF héb. 87",
+     "allo-BnF héb. 88",
+     "allo-BnF héb. 89",
+     "allo-BnF héb. 93",
+     "allo-BnF héb. 94",
+     "allo-BnF héb. 95",
+     "allo-Ross.553",
+     "allo-Ross.556",
+     "allo-Urb.ebr.2",
+     "allo-Vat.ebr.25",
+     "allo-Vat.ebr.32",
+     "allo-Vat.ebr.481",
+     "allo-Vat.ebr.9"
+    ],
+    "n_documents": 62,
+    "n_words": 42595
+   },
+   "s17rep": {
+    "documents": [
+     "allo-BnF héb. 103",
+     "allo-BnF héb. 104",
+     "allo-BnF héb. 105",
+     "allo-BnF héb. 109",
+     "allo-BnF héb. 113",
+     "allo-BnF héb. 13",
+     "allo-BnF héb. 15",
+     "allo-BnF héb. 19",
+     "allo-BnF héb. 2",
+     "allo-BnF héb. 20",
+     "allo-BnF héb. 21",
+     "allo-BnF héb. 23",
+     "allo-BnF héb. 24",
+     "allo-BnF héb. 25",
+     "allo-BnF héb. 26",
+     "allo-BnF héb. 44",
+     "allo-BnF héb. 45",
+     "allo-BnF héb. 47",
+     "allo-BnF héb. 52",
+     "allo-BnF héb. 53",
+     "allo-BnF héb. 55",
+     "allo-BnF héb. 65",
+     "allo-BnF héb. 67",
+     "allo-BnF héb. 83",
+     "allo-BnF héb. 85",
+     "allo-BnF héb. 9",
+     "allo-Urb.ebr.5",
+     "allo-Urb.ebr.6",
+     "allo-Vat.ebr.299",
+     "allo-Vat.ebr.31",
+     "allo-Vat.ebr.436",
+     "allo-Vat.ebr.6"
+    ],
+    "n_documents": 32,
+    "n_words": 26199
+   },
+   "n_groups": 71,
+   "largest_group": 6
+  },
+  "ARA": {
+   "s17tgt": {
+    "documents": [
+     "allo-BULAC_MS_ARA_1977",
+     "allo-BULAC_MS_ARA_1983"
+    ],
+    "n_documents": 2,
+    "n_words": 63059
+   },
+   "s17rep": {
+    "documents": [
+     "allo-BULAC_MS_ARA_1926",
+     "allo-BULAC_MS_ARA_1936",
+     "allo-BULAC_MS_ARA_1943",
+     "allo-BULAC_MS_ARA_1944",
+     "allo-BULAC_MS_ARA_1946",
+     "allo-BULAC_MS_ARA_1947",
+     "allo-BULAC_MS_ARA_1960",
+     "allo-BULAC_MS_ARA_1982",
+     "allo-BULAC_MS_ARA_23",
+     "allo-BULAC_MS_ARA_24",
+     "allo-BULAC_MS_ARA_417",
+     "allo-BULAC_MS_ARA_45b",
+     "allo-BULAC_MS_ARA_6",
+     "allo-BULAC_MS_ARA_609",
+     "allo-BULAC_MS_ARA_65",
+     "allo-BULAC_MS_ARA_9"
+    ],
+    "n_documents": 16,
+    "n_words": 78127
+   },
+   "n_groups": 18,
+   "largest_group": 1
+  }
+ },
+ "rep_tgt_shared_8grams": {
+  "LAT": 0,
+  "ITA": 0,
+  "DEU": 0,
+  "HEB": 16,
+  "ARA": 2
+ },
+ "new_language_pools": {
+  "CES": {
+   "tgt": {
+    "n_documents": 17,
+    "n_words": 42078
+   },
+   "rep": {
+    "n_documents": 28,
+    "n_words": 68106
+   },
+   "alphabet_size": 46,
+   "types_rep": 16707
+  },
+  "TUR": {
+   "tgt": {
+    "n_documents": 21,
+    "n_words": 41419
+   },
+   "rep": {
+    "n_documents": 28,
+    "n_words": 54642
+   },
+   "alphabet_size": 35,
+   "types_rep": 21875
+  },
+  "FIN": {
+   "tgt": {
+    "n_documents": 19,
+    "n_words": 40475
+   },
+   "rep": {
+    "n_documents": 57,
+    "n_words": 123998
+   },
+   "alphabet_size": 134,
+   "types_rep": 40726
+  },
+  "EUS": {
+   "tgt": {
+    "n_documents": 19,
+    "n_words": 41613
+   },
+   "rep": {
+    "n_documents": 26,
+    "n_words": 57644
+   },
+   "alphabet_size": 29,
+   "types_rep": 16248
+  },
+  "FRO": {
+   "tgt": {
+    "n_documents": 23,
+    "n_words": 40757
+   },
+   "rep": {
+    "n_documents": 79,
+    "n_words": 155046
+   },
+   "alphabet_size": 39,
+   "types_rep": 16248
+  },
+  "ORV": {
+   "tgt": {
+    "n_documents": 24,
+    "n_words": 41085
+   },
+   "rep": {
+    "n_documents": 109,
+    "n_words": 186428
+   },
+   "alphabet_size": 62,
+   "types_rep": 43027
+  },
+  "VIE": {
+   "tgt": {
+    "n_documents": 11,
+    "n_words": 40102
+   },
+   "rep": {
+    "n_documents": 7,
+    "n_words": 23667
+   },
+   "alphabet_size": 93,
+   "types_rep": 2395
+  },
+  "ZHO": {
+   "tgt": {
+    "n_documents": 7,
+    "n_words": 45256
+   },
+   "rep": {
+    "n_documents": 18,
+    "n_words": 117563
+   },
+   "alphabet_size": 30,
+   "types_rep": 1610
+  }
+ },
+ "passes": true
+}

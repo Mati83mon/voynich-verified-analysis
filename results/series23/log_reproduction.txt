@@ -1,0 +1,10 @@
+OK: 28 files match their SHA-256
+[18:36:49] === stage surrogates
+[18:39:19] surrogates: inside counts [('A0', 2), ('A1', 3), ('A2', 3), ('A3', 3), ('A4', 3), ('A5', 7)]; interpretation {'F2': 'poza tymi modelami', 'F4': 'zależność sąsiednich słów', 'F8': 'zależność sąsiednich słów', 'F16': 'poza tymi modelami', 'F19': 'gramatyka słowa', 'F11': 'zależność sąsiednich słów', 'F12': 'poza tymi modelami'}
+[18:39:19] === stage literature
+[18:40:10] literature ZL3b:all: E->S 0.800, delta 0.0019 [0.0016812327758715996, 0.0022127140046529605]
+[18:40:24] literature ZL3b:A: E->S 0.771, delta 0.0068 [0.005772070343848945, 0.007567415583012194]
+[18:40:57] literature ZL3b:B: E->S 0.816, delta 0.0026 [0.0023005592423752607, 0.0030179535480053697]
+[18:40:57] literature IT2a:all: E->S 0.808, delta 0.0021 None
+[18:40:58] === stage report
+EXIT 0
