@@ -35,5 +35,7 @@
 | `NEGATIVE_RESULTS_S25.md` | wynik serii 25: test kształtów glifów niewykonalny prostą segmentacją (19% wierszy) |
 | `IMPLEMENTATION_ERRORS_S25.md` | seria 25: trzy podejścia do segmentacji (ujawnienie) |
 | `IMPLEMENTATION_ERRORS_S26.md` | seria 26 przed oznaczeniami: dwa błędy projektu wykryte przebiegiem na sucho (D1, D2), błąd przewijania w narzędziu |
+| `NEGATIVE_RESULTS_S27.md` | seria 27: porównanie kształtów VMS z 8 pismami — kalibracja niespełniona (C1 22,6%, C2a 95,2%, C2b 65%), NIEROZSTRZYGNIĘTE |
+| `IMPLEMENTATION_ERRORS_S27.md` | seria 27: efekt magnesu tradycji łacińskiej, zmiana reguł puli przed rejestracją, grupy VMS według ręki |
 
 Wyniki negatywne serii 1–6: `results/negative_findings.md` (N1–N29); seria 7 ma tam skrócone wpisy N30–N38, seria 8 — N39–N45, z odsyłaczami tutaj.

@@ -399,6 +399,18 @@ Angielskie podsumowanie serii 16–25: `docs/SUMMARY_EN.md`.
   istotnych.
 - Czeka na oznaczenia człowieka (ok. 1,5–2 h pracy).
 
+## Krok 27 — seria 27 (25 XII): atlas pism — kształty VMS wobec rękopisów ośmiu pism
+
+- Pula przed rejestracją: 123 rękopisy (LAT 16, GRC 16, HEB 16, ARA 15, SYR 16, ARM 16, ETH 12, SLA 16) po 4 strony
+  z DigiVatLib i Heidelbergu (`data/s27/pool.json`); koptyjskie, gruzińskie, samarytańskie odpadły (< 12). VMS: 40
+  stron gęstego tekstu (ręce 2 i 3) w 10 pseudo-rękopisach; 20 pism wymyślonych jako kontrola.
+- Rejestracja R30: fragmenty atramentu → DINOv2-small → mediana odległości do najbliższego fragmentu tradycji; progi z
+  odłożonych rękopisów; bramki C1, C2a, C2b.
+- Wynik: wszystkie bramki niespełnione (C1 22,6%, C2a 95,2%, C2b 65%) → **NIEROZSTRZYGNIĘTE (narzędzie)**. Przyczyna:
+  efekt magnesu najbardziej zróżnicowanej tradycji (LAT) i miara śledząca prostotę kształtów. Przewidywania 1/6.
+- Wnioski: `results/series27/CONCLUSIONS_S27.md` (13 twierdzeń sprawdzonych skryptem), galeria skupień
+  `results/series27/gallery.html`.
+
 ## Co wiadomo po 25 krokach
 
 - **Realne, kalibracja zwalidowana w badanych kontrolach, także na podziale bez wspólnych kart i bifoliów:** końcowe `m`
@@ -464,6 +476,7 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 19 | `bash tools/reproduce_series19.sh` | od zera ok. 2,5 h (16 300 próbek replik); z cache ok. 3 min |
 | 20 | `bash tools/reproduce_series20.sh` | od zera ok. 6–12 h zależnie od maszyny (19 560 próbek); z cache minuty |
 | 23 | `bash tools/reproduce_series23.sh` | ok. 10 min |
+| 27 | `bash tools/reproduce_series27.sh <obrazy> <cache>` | ok. 30–40 min (pobranie 452 MB obrazów osobno: `tools/s27_build_pool.py`) |
 | 24 | `bash tools/reproduce_series24.sh` | od zera ok. 1 h dla 80 nowych konfiguracji (wymaga cache serii 20); z cache minuty |
 | testy | `PYTHONHASHSEED=0 python -m pytest -q` | 340 testów po serii 26 (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min; bez `PYTHONHASHSEED=0` testy odmawiają startu |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |

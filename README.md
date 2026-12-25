@@ -4,7 +4,7 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 26):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 27):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
 ## Status (2026-12-23, po seriach 23–25)
@@ -34,6 +34,11 @@ wynikowych przez `tools/make_summary_en.py`).
   `docs/s26_proposal/INSTRUKCJA_OZNACZANIA.md`), test przeglądarkowy, przebieg na sucho z losowymi ramkami (0 z 6
   porównań istotnych). Przebieg na sucho wykrył dwa błędy projektu, poprawione przed oznaczeniami (odstępstwa D1, D2).
   Analiza ruszy po otrzymaniu oznaczeń.
+- **Seria 27** (rejestracja `R30_SERIES27.md`; wnioski [`results/series27/CONCLUSIONS_S27.md`](results/series27/CONCLUSIONS_S27.md)):
+  kształty atramentu VMS (ręce 2 i 3) wobec 123 rękopisów ośmiu pism z DigiVatLib i Heidelbergu (cechy DINOv2,
+  wyszukiwanie najbliższych sąsiadów). Kalibracja niespełniona (C1 22,6%, C2a 95,2%, C2b 65%) — decyzja
+  **NIEROZSTRZYGNIĘTE (narzędzie)**: metoda nie rozróżnia pism (efekt magnesu tradycji łacińskiej). Opisy „najbliżej
+  łaciny” i „36 kandydatów” są skutkiem tej wady, nie wynikami o VMS.
 
 Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
 

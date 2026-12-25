@@ -377,3 +377,11 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
 - Wyniki przed danymi: `results/series26/design.json`, `design_summary.json`, `dryrun.json`, `tool_check.json`,
   `tool_build.json`. `negative_results/IMPLEMENTATION_ERRORS_S26.md`.
 
+## [19.0.0] — 2026-12-25 — seria 27: atlas pism (wynik nierozstrzygnięty, narzędzie)
+- Dane: `data/s27/pool.json` (`tools/s27_build_pool.py`, `methods/s27_glyphs.py`), wpis w `DATA_PROVENANCE.md`.
+- Rejestracja `R30_SERIES27.md`, `docs/s27_proposal/` (przegląd własny, pilot, montaż).
+- `methods/s27_embed.py`, `methods/s27_synth.py`, `analysis/run_series27.py`, `tools/make_report_s27.py`,
+  `tools/s27_check_conclusions.py`, `tools/reproduce_series27.sh`, `tests/test_series27.py`; wyniki w
+  `results/series27/` (kalibracja niespełniona, decyzja NIEROZSTRZYGNIĘTE (narzędzie)).
+- `negative_results/NEGATIVE_RESULTS_S27.md`, `IMPLEMENTATION_ERRORS_S27.md`.
+
