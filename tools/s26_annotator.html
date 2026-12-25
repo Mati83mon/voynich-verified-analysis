@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Voynich — seria 26: oznaczanie znaków</title>
+<style>
+  :root { --bg:#f6f3ec; --panel:#fffdf8; --ink:#1d1b16; --muted:#6b665a; --acc:#b3261e; --ok:#1e7b34; --line:#d9d3c4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; gap:12px; align-items:center; padding:8px 14px; background:var(--panel); border-bottom:1px solid var(--line); position:sticky; top:0; z-index:5; flex-wrap:wrap; }
+  header h1 { font-size:15px; margin:0 8px 0 0; }
+  button { font:inherit; padding:5px 10px; border:1px solid #bdb5a3; background:#fff; border-radius:6px; cursor:pointer; }
+  button:hover { background:#f1ece0; }
+  button.primary { background:var(--ok); color:#fff; border-color:var(--ok); }
+  button.primary:disabled { background:#9bb9a3; border-color:#9bb9a3; cursor:default; }
+  button.tab.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .muted { color:var(--muted); }
+  .bar { flex:1; min-width:160px; height:8px; background:#e5dfd0; border-radius:4px; overflow:hidden; }
+  .bar > div { height:100%; background:var(--ok); width:0; }
+  main { padding:10px 14px; }
+  .row { display:flex; gap:12px; }
+  .side { width:330px; flex:none; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px; max-height:calc(100vh - 80px); overflow:auto; }
+  .stage { flex:1; min-width:0; }
+  .scroll { background:#ddd6c6; border:1px solid var(--line); border-radius:8px; overflow:auto; max-height:calc(100vh - 90px); }
+  canvas { display:block; }
+  .lines div { padding:2px 4px; border-radius:4px; cursor:pointer; font-family:ui-monospace,Consolas,monospace; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .lines div.cur { background:#ffe7a3; }
+  .lines div.done::before { content:"✓ "; color:var(--ok); }
+  .lines div.skip::before { content:"– "; color:var(--acc); }
+  .pages button { margin:2px; }
+  .linetext { font-family:ui-monospace,Consolas,monospace; font-size:15px; padding:6px 8px; background:var(--panel); border:1px solid var(--line); border-radius:6px; margin:6px 0; overflow-x:auto; white-space:nowrap; }
+  .linetext .tw { background:#ffe7a3; outline:2px solid #e0a800; border-radius:3px; padding:0 2px; }
+  .units { display:flex; gap:4px; margin:6px 0; flex-wrap:wrap; }
+  .units span { font-family:ui-monospace,Consolas,monospace; font-size:20px; padding:2px 8px; border:1px solid var(--line); border-radius:5px; background:#fff; }
+  .units span.t { background:var(--acc); color:#fff; border-color:var(--acc); }
+  .tools { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0; align-items:center; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:8px; margin-bottom:8px; }
+  #overview, #detail { cursor:crosshair; }
+  .wrap { background:#ddd6c6; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+  .help { max-width:900px; }
+  .help li { margin:4px 0; }
+  .warn { color:var(--acc); font-weight:600; }
+  kbd { border:1px solid #bbb; border-bottom-width:2px; border-radius:3px; padding:0 4px; font-size:12px; background:#fff; }
+  #toast { position:fixed; right:16px; bottom:16px; background:var(--ink); color:#fff; padding:8px 12px; border-radius:6px; opacity:0; transition:opacity .3s; pointer-events:none; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Voynich · seria 26</h1>
+  <button class="tab" id="tabHelp">Instrukcja</button>
+  <button class="tab" id="tabA">A. Początki wierszy</button>
+  <button class="tab" id="tabB">B. Ramki znaków</button>
+  <span id="progA" class="muted"></span>
+  <span id="progB" class="muted"></span>
+  <div class="bar"><div id="barB"></div></div>
+  <button id="btnExport">Eksportuj JSON</button>
+  <button id="btnImport">Importuj JSON</button>
+  <input type="file" id="fileImport" accept=".json,application/json" style="display:none">
+</header>
+<main>
+  <section id="viewHelp" class="help panel">
+    <h2>Jak oznaczać</h2>
+    <p>Narzędzie zapisuje postęp automatycznie w tej przeglądarce. Mimo to co jakiś czas kliknij <b>Eksportuj JSON</b> i zachowaj plik:
+    jeśli wyczyścisz dane przeglądarki, możesz wrócić przez <b>Importuj JSON</b>. Na końcu wyślij ostatni wyeksportowany plik.</p>
+    <h3>Etap A — początki wierszy (ok. 15 min)</h3>
+    <ol>
+      <li>Wybierz stronę. Po lewej jest lista wierszy transliteracji; bieżący jest podświetlony, a nad stroną widać jego tekst w EVA.</li>
+      <li>Kliknij na skanie <b>początek tego wiersza</b>: lewą krawędź pierwszego znaku, w połowie wysokości małych liter. Narzędzie przejdzie do następnego wiersza.</li>
+      <li>Jeśli wiersza nie ma na skanie albo nie umiesz go wskazać, kliknij <b>Pomiń wiersz</b>. Pomyłkę poprawisz, klikając wiersz na liście i klikając jeszcze raz na skanie.</li>
+      <li>Wiersze idą w kolejności transliteracji, zwykle z góry na dół. Czerwone kropki z numerami to wiersze już zaznaczone.</li>
+    </ol>
+    <h3>Etap B — ramki znaków (ok. 1–1,5 h, można w kilku podejściach)</h3>
+    <ol>
+      <li>Na górze widzisz wiersz transliteracji z podświetlonym słowem i rozbicie słowa na znaki. Czerwony znak to ten do oznaczenia.</li>
+      <li>W pasku podglądu (pas wiersza na całej szerokości) kliknij miejsce, gdzie jest to słowo. Niżej pojawi się powiększenie.</li>
+      <li>W powiększeniu przeciągnij myszą prostokąt wokół <b>całego znaku</b>, razem z ogonkami i zawijasami, ale bez sąsiednich znaków. Rysuj tak samo starannie dla każdego znaku, niezależnie od tego, czy jest na początku, w środku czy na końcu słowa.</li>
+      <li><kbd>Enter</kbd> zatwierdza i przechodzi dalej. Prostokąt można narysować od nowa.</li>
+      <li>Jeśli się nie da: <kbd>1</kbd> nie mogę znaleźć słowa, <kbd>2</kbd> skan nie zgadza się z transliteracją, <kbd>3</kbd> znak nieczytelny lub uszkodzony.</li>
+      <li><kbd>←</kbd> <kbd>→</kbd> przesuwają powiększenie, <kbd>Z</kbd> wraca do poprzedniego zadania.</li>
+      <li>Niektóre zadania mogą się powtórzyć — to celowe (sprawdzenie zgodności). Oznacz je normalnie.</li>
+    </ol>
+    <p class="muted">Jednostki EVA: <code>ch</code>, <code>sh</code>, <code>cth</code>, <code>ckh</code>, <code>cph</code>, <code>cfh</code> to po jednym znaku; każda inna litera to jeden znak (np. <code>aiin</code> = a·i·i·n).</p>
+    <p class="muted" id="metaInfo"></p>
+  </section>
+
+  <section id="viewA" style="display:none">
+    <div class="row">
+      <div class="side">
+        <div class="pages" id="pagesA"></div>
+        <div class="tools">
+          <button id="btnSkipLine">Pomiń wiersz</button>
+          <button id="btnZoomOut">−</button><button id="btnZoomIn">+</button>
+        </div>
+        <div class="lines" id="linesA"></div>
+      </div>
+      <div class="stage">
+        <div class="linetext" id="curLineA"></div>
+        <div class="scroll" id="scrollA"><canvas id="pageCanvas"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="viewB" style="display:none">
+    <div class="panel">
+      <div id="taskHead"></div>
+      <div class="linetext" id="lineB"></div>
+      <div class="units" id="unitsB"></div>
+      <div class="tools">
+        <button class="primary" id="btnOk" disabled>Zatwierdź (Enter)</button>
+        <button id="btnClear">Wyczyść ramkę</button>
+        <button id="btnS1">1 · nie mogę znaleźć słowa</button>
+        <button id="btnS2">2 · skan ≠ transliteracja</button>
+        <button id="btnS3">3 · znak nieczytelny</button>
+        <button id="btnPrev">◀ Z · poprzednie</button>
+        <button id="btnNextOpen">Następne nieoznaczone</button>
+        <button id="btnLeft">← w lewo</button><button id="btnRight">w prawo →</button>
+        <span id="taskStatus" class="muted"></span>
+      </div>
+      <div id="needLine" class="warn" style="display:none"></div>
+    </div>
+    <div class="wrap"><canvas id="overview"></canvas></div>
+    <div style="height:8px"></div>
+    <div class="wrap"><canvas id="detail"></canvas></div>
+  </section>
+</main>
+<div id="toast"></div>
+
+<script id="design" type="application/json">/*__DESIGN__*/</script>
+<script id="scans" type="application/json">/*__SCANS__*/</script>
+<script>
+"use strict";
+const DESIGN = JSON.parse(document.getElementById("design").textContent);
+const SCANS = JSON.parse(document.getElementById("scans").textContent);
+const META = DESIGN.meta;
+const TOOL = "s26_annotator v1";
+const KEY = "s26:" + META.design_sha256;
+const PAGES = META.pages;
+const LINES = DESIGN.lines;
+const TASKS = DESIGN.tasks;
+const LINE_BY_ID = Object.fromEntries(LINES.map((l, i) => [l.line_id, Object.assign({ index: i }, l)]));
+const LINES_OF = Object.fromEntries(PAGES.map(p => [p, LINES.filter(l => l.page === p)]));
+
+function freshState() {
+  return { schema: "s26-annotations-v1", design_sha256: META.design_sha256, tool: TOOL,
+           started: new Date().toISOString(), updated: null, line_starts: {}, boxes: {} };
+}
+let S = freshState();
+try { const raw = localStorage.getItem(KEY); if (raw) { const s = JSON.parse(raw); if (s.design_sha256 === META.design_sha256) S = s; } } catch (e) { console.warn(e); }
+function save() {
+  S.updated = new Date().toISOString();
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("Nie udało się zapisać w przeglądarce — wyeksportuj JSON!"); }
+  updateProgress();
+}
+function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.opacity = 1; clearTimeout(t._h); t._h = setTimeout(() => t.style.opacity = 0, 2200); }
+
+// ---------- images (lazy decode, small cache) ----------
+const imgCache = new Map();
+function getImage(page) {
+  if (imgCache.has(page)) return imgCache.get(page);
+  const img = new Image();
+  const pr = new Promise((res, rej) => { img.onload = () => res(img); img.onerror = rej; });
+  img.src = "data:image/jpeg;base64," + SCANS[page];
+  const entry = { img, ready: pr };
+  imgCache.set(page, entry);
+  if (imgCache.size > 3) { const first = imgCache.keys().next().value; if (first !== page) imgCache.delete(first); }
+  return entry;
+}
+function scanSize(page) { const s = DESIGN.scans[page]; return { w: s.width, h: s.height }; }
+
+// ---------- line height ----------
+function lineHeight(page) {
+  const ys = LINES_OF[page].map(l => { const s = S.line_starts[l.line_id]; return s && !s.skip ? s.y : null; });
+  const d = [];
+  for (let i = 1; i < ys.length; i++) if (ys[i - 1] !== null && ys[i] !== null && ys[i] > ys[i - 1]) d.push(ys[i] - ys[i - 1]);
+  if (d.length < 3) return null;
+  d.sort((a, b) => a - b);
+  const m = d.length >> 1;
+  return d.length % 2 ? d[m] : (d[m - 1] + d[m]) / 2;
+}
+
+// ---------- progress ----------
+function updateProgress() {
+  const nl = LINES.length, dl = LINES.filter(l => S.line_starts[l.line_id]).length;
+  const nt = TASKS.length, dt = TASKS.filter(t => S.boxes[t.task]).length;
+  document.getElementById("progA").textContent = `A: ${dl}/${nl} wierszy`;
+  document.getElementById("progB").textContent = `B: ${dt}/${nt} zadań`;
+  document.getElementById("barB").style.width = (100 * dt / nt).toFixed(1) + "%";
+}
+
+// ---------- views ----------
+let view = "help";
+function show(v) {
+  view = v;
+  for (const [id, name] of [["viewHelp", "help"], ["viewA", "A"], ["viewB", "B"]]) document.getElementById(id).style.display = v === name ? "" : "none";
+  for (const [id, name] of [["tabHelp", "help"], ["tabA", "A"], ["tabB", "B"]]) document.getElementById(id).classList.toggle("active", v === name);
+  if (v === "A") renderA(); if (v === "B") renderB();
+}
+document.getElementById("tabHelp").onclick = () => show("help");
+document.getElementById("tabA").onclick = () => show("A");
+document.getElementById("tabB").onclick = () => show("B");
+
+function lineHTML(line, wordIndex) {
+  const out = [];
+  line.items.forEach((w, k) => {
+    const esc = w.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+    out.push(k === wordIndex ? `<span class="tw">${esc}</span>` : esc);
+    const s = line.seps[k];
+    if (k < line.items.length - 1) out.push(s === "," ? " <span class=muted>,</span> " : s === "|" ? " <span class=muted>|</span> " : " ");
+  });
+  return out.join("");
+}
+
+// =================== phase A ===================
+let pageA = PAGES[0], curLineA = null, zoomA = null;
+function firstOpenLine(page) { const l = LINES_OF[page].find(l => !S.line_starts[l.line_id]); return l ? l.line_id : null; }
+function renderPagesA() {
+  const box = document.getElementById("pagesA"); box.innerHTML = "";
+  for (const p of PAGES) {
+    const n = LINES_OF[p].length, d = LINES_OF[p].filter(l => S.line_starts[l.line_id]).length;
+    const b = document.createElement("button"); b.textContent = `${p} ${d}/${n}`;
+    if (p === pageA) b.classList.add("tab", "active");
+    b.onclick = () => { pageA = p; curLineA = firstOpenLine(p) || LINES_OF[p][0].line_id; zoomA = null; renderA(true); };
+    box.appendChild(b);
+  }
+}
+function renderLinesA() {
+  const box = document.getElementById("linesA"); box.innerHTML = "";
+  LINES_OF[pageA].forEach((l, i) => {
+    const d = document.createElement("div"); const s = S.line_starts[l.line_id];
+    d.textContent = `${i + 1}. ${l.items.join(".")}`;
+    if (s) d.classList.add(s.skip ? "skip" : "done");
+    if (l.line_id === curLineA) d.classList.add("cur");
+    d.onclick = () => { curLineA = l.line_id; renderA(); };
+    box.appendChild(d);
+  });
+  const cur = box.querySelector(".cur"); if (cur) cur.scrollIntoView({ block: "nearest" });
+}
+let lastRender = Promise.resolve();
+function renderA(scrollToLine) { lastRender = renderA_(scrollToLine); return lastRender; }
+async function renderA_(scrollToLine) {
+  if (!curLineA || LINE_BY_ID[curLineA].page !== pageA) curLineA = firstOpenLine(pageA) || LINES_OF[pageA][0].line_id;
+  renderPagesA(); renderLinesA();
+  const l = LINE_BY_ID[curLineA], idx = LINES_OF[pageA].findIndex(x => x.line_id === curLineA);
+  document.getElementById("curLineA").innerHTML = `<b>${pageA} · wiersz ${idx + 1}/${LINES_OF[pageA].length}</b> (${l.line_id}) &nbsp; ` + lineHTML(l, -1);
+  const { img, ready } = getImage(pageA); await ready;
+  const sc = document.getElementById("scrollA"), cv = document.getElementById("pageCanvas");
+  const size = scanSize(pageA);
+  if (zoomA === null) zoomA = Math.max(0.2, (sc.clientWidth - 4) / size.w);
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.width = Math.round(size.w * zoomA) + "px"; cv.style.height = Math.round(size.h * zoomA) + "px";
+  cv.width = Math.round(size.w * zoomA * dpr); cv.height = Math.round(size.h * zoomA * dpr);
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr * zoomA, 0, 0, dpr * zoomA, 0, 0);
+  ctx.drawImage(img, 0, 0);
+  const r = 9 / zoomA;
+  ctx.font = `${Math.round(14 / zoomA)}px sans-serif`;
+  LINES_OF[pageA].forEach((x, i) => {
+    const s = S.line_starts[x.line_id]; if (!s || s.skip) return;
+    ctx.fillStyle = x.line_id === curLineA ? "rgba(0,120,40,.9)" : "rgba(200,20,20,.85)";
+    ctx.beginPath(); ctx.arc(s.x, s.y, r * 0.6, 0, 2 * Math.PI); ctx.fill();
+    ctx.fillText(String(i + 1), s.x - 3.2 * r, s.y + r * 0.6);
+  });
+  if (scrollToLine) {
+    const prev = LINES_OF[pageA].slice(0, Math.max(0, idx)).reverse().map(x => S.line_starts[x.line_id]).find(s => s && !s.skip);
+    sc.scrollTop = prev ? Math.max(0, prev.y * zoomA - sc.clientHeight * 0.35) : 0;
+  }
+}
+document.getElementById("pageCanvas").addEventListener("click", ev => {
+  const cv = ev.currentTarget, rect = cv.getBoundingClientRect();
+  const x = (ev.clientX - rect.left) / zoomA, y = (ev.clientY - rect.top) / zoomA;
+  setLineStart(curLineA, { x: +x.toFixed(1), y: +y.toFixed(1), at: new Date().toISOString() });
+});
+function setLineStart(lineId, val) {
+  S.line_starts[lineId] = val; save();
+  const nxt = LINES_OF[pageA].slice(LINES_OF[pageA].findIndex(x => x.line_id === lineId) + 1).find(x => !S.line_starts[x.line_id]);
+  curLineA = nxt ? nxt.line_id : (firstOpenLine(pageA) || lineId);
+  if (!nxt && !firstOpenLine(pageA)) toast(`Strona ${pageA} gotowa`);
+  renderA(true);
+}
+document.getElementById("btnSkipLine").onclick = () => setLineStart(curLineA, { skip: true, at: new Date().toISOString() });
+document.getElementById("btnZoomIn").onclick = () => { zoomA *= 1.25; renderA(true); };
+document.getElementById("btnZoomOut").onclick = () => { zoomA /= 1.25; renderA(true); };
+
+// =================== phase B ===================
+let ti = 0, draft = null, detailCx = null, t0 = performance.now();
+function firstOpenTask() { const i = TASKS.findIndex(t => !S.boxes[t.task]); return i < 0 ? TASKS.length - 1 : i; }
+ti = firstOpenTask();
+const OV = { x0: 0, y0: 0, w: 1, h: 1, scale: 1 }, DT = { x0: 0, y0: 0, w: 1, h: 1, scale: 1 };
+
+function renderB() { lastRender = renderB_(); return lastRender; }
+async function renderB_() {
+  const t = TASKS[ti], line = LINE_BY_ID[t.line_id], ann = S.boxes[t.task];
+  const head = document.getElementById("taskHead");
+  head.innerHTML = `<b>Zadanie ${ti + 1}/${TASKS.length}</b> · strona ${t.page} · wiersz ${LINES_OF[t.page].findIndex(x => x.line_id === t.line_id) + 1} (${t.line_id}) · słowo ${t.word_index + 1} z ${line.items.length}`;
+  document.getElementById("lineB").innerHTML = lineHTML(line, t.word_index);
+  document.getElementById("unitsB").innerHTML = t.units.map((u, j) => `<span class="${j === t.unit_index ? "t" : ""}">${u}</span>`).join("");
+  const st = document.getElementById("taskStatus");
+  st.textContent = ann ? (ann.skip ? `pominięte (powód ${ann.skip})` : "oznaczone") : "";
+  draft = ann && !ann.skip ? { x0: ann.x0, y0: ann.y0, x1: ann.x1, y1: ann.y1 } : null;
+  document.getElementById("btnOk").disabled = !draft;
+  const ls = S.line_starts[t.line_id], h = lineHeight(t.page), need = document.getElementById("needLine");
+  const ov = document.getElementById("overview"), dc = document.getElementById("detail");
+  if (!ls || ls.skip || !h) {
+    need.style.display = ""; ov.style.display = "none"; dc.style.display = "none";
+    need.innerHTML = !h ? `Najpierw zrób etap A dla strony ${t.page} (za mało zaznaczonych wierszy).`
+                        : `Ten wiersz nie ma zaznaczonego początku. Zaznacz go w etapie A albo pomiń zadanie (1).`;
+    const b = document.createElement("button"); b.textContent = "Przejdź do etapu A"; b.style.marginLeft = "8px";
+    b.onclick = () => { pageA = t.page; curLineA = t.line_id; zoomA = null; show("A"); };
+    need.appendChild(b);
+    t0 = performance.now();
+    return;
+  }
+  need.style.display = "none"; ov.style.display = ""; dc.style.display = "";
+  const size = scanSize(t.page);
+  OV.x0 = Math.max(0, ls.x - 2 * h); OV.w = size.w - OV.x0; OV.y0 = Math.max(0, ls.y - 1.5 * h); OV.h = Math.min(size.h - OV.y0, 3 * h);
+  if (detailCx === null) detailCx = draft ? (draft.x0 + draft.x1) / 2 : null;
+  await drawDetail(t);
+  await drawOverview(t);
+  t0 = performance.now();
+}
+async function drawOverview(t) {
+  const { img, ready } = getImage(t.page); await ready;
+  const cv = document.getElementById("overview"), W = cv.parentElement.clientWidth;
+  OV.scale = W / OV.w;
+  const dpr = window.devicePixelRatio || 1, Hc = Math.round(OV.h * OV.scale);
+  cv.style.width = W + "px"; cv.style.height = Hc + "px"; cv.width = Math.round(W * dpr); cv.height = Math.round(Hc * dpr);
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.drawImage(img, OV.x0, OV.y0, OV.w, OV.h, 0, 0, W, Hc);
+  if (detailCx !== null) {
+    ctx.strokeStyle = "rgba(0,90,200,.9)"; ctx.lineWidth = 2;
+    ctx.strokeRect((DT.x0 - OV.x0) * OV.scale, 1, DT.w * OV.scale, Hc - 2);
+  }
+  if (draft) drawBox(ctx, draft, OV, 1.5);
+}
+async function drawDetail(t) {
+  const cv = document.getElementById("detail");
+  if (detailCx === null) { cv.style.height = "0px"; cv.height = 0; return; }
+  const { img, ready } = getImage(t.page); await ready;
+  const h = lineHeight(t.page), size = scanSize(t.page), W = cv.parentElement.clientWidth;
+  DT.w = Math.min(10 * h, size.w); DT.x0 = Math.min(Math.max(0, detailCx - DT.w / 2), size.w - DT.w);
+  DT.y0 = OV.y0; DT.h = OV.h;
+  const top = cv.getBoundingClientRect().top + window.scrollY;
+  const avail = Math.max(180, window.innerHeight - (top - window.scrollY) - 16);
+  DT.scale = Math.min(W / DT.w, 4, avail / DT.h);
+  const dpr = window.devicePixelRatio || 1, Wc = Math.round(DT.w * DT.scale), Hc = Math.round(DT.h * DT.scale);
+  cv.style.width = Wc + "px"; cv.style.height = Hc + "px"; cv.width = Math.round(Wc * dpr); cv.height = Math.round(Hc * dpr);
+  const ctx = cv.getContext("2d"); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.imageSmoothingQuality = "high";
+  ctx.drawImage(img, DT.x0, DT.y0, DT.w, DT.h, 0, 0, Wc, Hc);
+  if (draft) drawBox(ctx, draft, DT, 2);
+}
+function drawBox(ctx, b, V, lw) {
+  ctx.strokeStyle = "rgba(220,20,20,.95)"; ctx.lineWidth = lw;
+  const x0 = Math.min(b.x0, b.x1), y0 = Math.min(b.y0, b.y1);
+  ctx.strokeRect((x0 - V.x0) * V.scale, (y0 - V.y0) * V.scale, Math.abs(b.x1 - b.x0) * V.scale, Math.abs(b.y1 - b.y0) * V.scale);
+}
+document.getElementById("overview").addEventListener("click", ev => {
+  const r = ev.currentTarget.getBoundingClientRect();
+  detailCx = OV.x0 + (ev.clientX - r.left) / OV.scale;
+  const t = TASKS[ti]; lastRender = drawDetail(t).then(() => drawOverview(t));
+});
+let dragging = null;
+function detailPoint(ev) {
+  const r = document.getElementById("detail").getBoundingClientRect();
+  const x = DT.x0 + Math.min(Math.max(ev.clientX - r.left, 0), r.width) / DT.scale;
+  const y = DT.y0 + Math.min(Math.max(ev.clientY - r.top, 0), r.height) / DT.scale;
+  return { x: +x.toFixed(1), y: +y.toFixed(1) };
+}
+const detailEl = document.getElementById("detail");
+detailEl.addEventListener("mousedown", ev => { ev.preventDefault(); const p = detailPoint(ev); dragging = p; draft = { x0: p.x, y0: p.y, x1: p.x, y1: p.y }; });
+window.addEventListener("mousemove", ev => {
+  if (!dragging) return; const p = detailPoint(ev); draft.x1 = p.x; draft.y1 = p.y;
+  const t = TASKS[ti]; drawDetail(t);
+});
+window.addEventListener("mouseup", ev => {
+  if (!dragging) return; dragging = null;
+  const tiny = Math.abs(draft.x1 - draft.x0) < 2 || Math.abs(draft.y1 - draft.y0) < 2;
+  if (tiny) draft = null;
+  document.getElementById("btnOk").disabled = !draft;
+  const t = TASKS[ti]; drawDetail(t).then(() => drawOverview(t));
+});
+function commit(val) {
+  const t = TASKS[ti];
+  val.ms = Math.round(performance.now() - t0); val.at = new Date().toISOString();
+  S.boxes[t.task] = val; save();
+  if (ti < TASKS.length - 1) { ti++; detailCx = null; } else toast("To było ostatnie zadanie. Wyeksportuj JSON.");
+  if (TASKS.every(x => S.boxes[x.task])) toast("Wszystkie zadania gotowe — kliknij Eksportuj JSON.");
+  renderB();
+}
+function confirmBox() {
+  if (!draft) return;
+  commit({ x0: Math.min(draft.x0, draft.x1), y0: Math.min(draft.y0, draft.y1), x1: Math.max(draft.x0, draft.x1), y1: Math.max(draft.y0, draft.y1) });
+}
+document.getElementById("btnOk").onclick = confirmBox;
+document.getElementById("btnClear").onclick = () => { draft = null; document.getElementById("btnOk").disabled = true; renderBoxesOnly(); };
+function renderBoxesOnly() { const t = TASKS[ti]; drawDetail(t).then(() => drawOverview(t)); }
+document.getElementById("btnS1").onclick = () => commit({ skip: 1 });
+document.getElementById("btnS2").onclick = () => commit({ skip: 2 });
+document.getElementById("btnS3").onclick = () => commit({ skip: 3 });
+document.getElementById("btnPrev").onclick = () => { if (ti > 0) { ti--; detailCx = null; renderB(); } };
+document.getElementById("btnNextOpen").onclick = () => { ti = firstOpenTask(); detailCx = null; renderB(); };
+function shiftDetail(dir) { if (detailCx === null) return; detailCx += dir * 4 * lineHeight(TASKS[ti].page); renderBoxesOnly(); }
+document.getElementById("btnLeft").onclick = () => shiftDetail(-1);
+document.getElementById("btnRight").onclick = () => shiftDetail(1);
+window.addEventListener("keydown", ev => {
+  if (view !== "B" || ev.target.tagName === "INPUT") return;
+  if (ev.key === "Enter") { ev.preventDefault(); confirmBox(); }
+  else if (ev.key === "Backspace") { ev.preventDefault(); document.getElementById("btnClear").click(); }
+  else if (ev.key === "1" || ev.key === "2" || ev.key === "3") commit({ skip: +ev.key });
+  else if (ev.key === "ArrowLeft") { ev.preventDefault(); shiftDetail(-1); }
+  else if (ev.key === "ArrowRight") { ev.preventDefault(); shiftDetail(1); }
+  else if (ev.key === "z" || ev.key === "Z") document.getElementById("btnPrev").click();
+});
+window.addEventListener("resize", () => { if (view === "B") renderB(); else if (view === "A") { zoomA = null; renderA(); } });
+
+// =================== export / import ===================
+document.getElementById("btnExport").onclick = () => {
+  const out = Object.assign({}, S, { exported: new Date().toISOString(), counts: {
+    lines_total: LINES.length, lines_done: LINES.filter(l => S.line_starts[l.line_id]).length,
+    tasks_total: TASKS.length, tasks_done: TASKS.filter(t => S.boxes[t.task]).length } });
+  const blob = new Blob([JSON.stringify(out, null, 1)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+  const stamp = new Date().toISOString().replace(/[:.]/g, "-").slice(0, 19);
+  a.download = `s26_annotations_${stamp}.json`; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  toast("Zapisano plik " + a.download);
+};
+document.getElementById("btnImport").onclick = () => document.getElementById("fileImport").click();
+document.getElementById("fileImport").addEventListener("change", async ev => {
+  const f = ev.target.files[0]; if (!f) return;
+  try {
+    const s = JSON.parse(await f.text());
+    if (s.schema !== "s26-annotations-v1") throw new Error("to nie jest plik z oznaczeniami serii 26");
+    if (s.design_sha256 !== META.design_sha256) throw new Error("plik pochodzi z innej wersji listy zadań");
+    if (!confirm("Zastąpić bieżący postęp zawartością pliku?")) return;
+    delete s.exported; delete s.counts;
+    S = s; save(); ti = firstOpenTask(); detailCx = null; show(view); toast("Wczytano plik");
+  } catch (e) { alert("Nie wczytano: " + e.message); }
+  ev.target.value = "";
+});
+
+// test hook (used only by the automated test; harmless for annotation)
+window.__s26 = {
+  state: () => S, design: () => DESIGN, taskIndex: () => ti,
+  pageToClientA: (x, y) => { const r = document.getElementById("pageCanvas").getBoundingClientRect(); return { x: r.left + x * zoomA, y: r.top + y * zoomA }; },
+  pageToClientOverview: (x, y) => { const r = document.getElementById("overview").getBoundingClientRect(); return { x: r.left + (x - OV.x0) * OV.scale, y: r.top + (y - OV.y0) * OV.scale }; },
+  pageToClientDetail: (x, y) => { const r = document.getElementById("detail").getBoundingClientRect(); return { x: r.left + (x - DT.x0) * DT.scale, y: r.top + (y - DT.y0) * DT.scale }; },
+  settled: () => lastRender.then(() => true),
+  ready: () => Promise.all([...imgCache.values()].map(e => e.ready)),
+};
+
+document.getElementById("metaInfo").textContent = `Projekt ${META.design_sha256.slice(0, 12)} · ${LINES.length} wierszy · ${TASKS.length} zadań · ${TOOL}`;
+updateProgress();
+show(Object.keys(S.boxes).length || Object.keys(S.line_starts).length ? (LINES.every(l => S.line_starts[l.line_id]) ? "B" : "A") : "help");
+</script>
+</body>
+</html>
