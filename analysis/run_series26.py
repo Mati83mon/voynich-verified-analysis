@@ -48,6 +48,7 @@ MIN_VALID = 45
 G1_AUC, ALPHA, G2_P, G3_MIN_PAIRS, G3_IOU = 0.90, 0.05, 0.01, 30, 0.50
 CAT_AUC = 0.90
 N_DRY_PERM = 199
+DRY_TRIES = 50
 _PAGES: dict = {}
 
 
@@ -156,17 +157,20 @@ def stage_dryrun(scans: Path | None, workers: int) -> dict:
     for iid in sorted({t["iid"] for t in des["tasks"]}):
         page = iid.split(".")[0]
         w, h = G.SCANS[page][1]
-        bw, bh = rng.uniform(15, 35), rng.uniform(20, 45)
-        x0, y0 = rng.uniform(0.12 * w, 0.92 * w - bw), rng.uniform(0.03 * h, 0.97 * h - bh)
-        m = S.glyph_mask(ink[page], {"x0": x0, "y0": y0, "x1": x0 + bw, "y1": y0 + bh})
-        if m is None:
+        for _ in range(DRY_TRIES):              # R29 deviation D1: redraw until the box holds ink
+            bw, bh = rng.uniform(15, 35), rng.uniform(20, 45)
+            x0, y0 = rng.uniform(0.12 * w, 0.92 * w - bw), rng.uniform(0.03 * h, 0.97 * h - bh)
+            m = S.glyph_mask(ink[page], {"x0": x0, "y0": y0, "x1": x0 + bw, "y1": y0 + bh})
+            if m is not None:
+                break
             empty += 1
-            continue
+        else:
+            raise RuntimeError(f"{iid}: {DRY_TRIES} random boxes without ink")
         feats[iid] = S.features(m, 60.0)
     tests = run_tests(feats, des, "DRYPERM", N_DRY_PERM, workers)
     p_test = [v["p"] for v in tests.values() if v["kind"] == "test" and "p" in v]
     out = {"what": "R29 §7 dry run: random boxes, no annotations; not a result about the VMS",
-           "design_sha256": sha, "n_instances": len(feats), "empty_boxes": empty, "n_perm": N_DRY_PERM,
+           "design_sha256": sha, "n_instances": len(feats), "redrawn_empty_boxes": empty, "n_perm": N_DRY_PERM,
            "tests": tests, "decision_if_real": decide(tests),
            "n_test_p_below_005": sum(p < 0.05 for p in p_test)}
     R8.dump(OUT / "dryrun.json", out)

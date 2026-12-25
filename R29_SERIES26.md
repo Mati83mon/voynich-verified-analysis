@@ -125,3 +125,11 @@ Dla pozostałych, z p skorygowanym metodą Holma na sześciu porównaniach testo
 5. Etapy `analyse`, `report`; sprawdzenie wniosków; odtworzenie w czystym klonie.
 
 ## Odstępstwa
+
+### D1 (2026-12-25, przed oznaczeniami): reguła losowych ramek przebiegu na sucho
+
+Pierwszy przebieg na sucho (§7) losował ramki jednostajnie w obszarze 12–92% szerokości i 3–97% wysokości strony.
+257 z 827 ramek (31%) trafiło w pusty pergamin, więc każde porównanie miało mniej niż 45 ważnych instancji i potok nie
+został sprawdzony. Zmiana: ramkę losuje się ponownie z tego samego strumienia `R29|DRY`, aż zawiera atrament (najwyżej
+50 prób; inaczej błąd). Liczba ponownych losowań trafia do `dryrun.json`. Przebieg na sucho nie zawiera oznaczeń ani
+pozycji znaków, więc zmiana nie korzysta z żadnej informacji o wyniku; reguły decyzji (§6) bez zmian.
