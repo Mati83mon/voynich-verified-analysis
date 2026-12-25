@@ -465,7 +465,7 @@ przeczytane (limit sesji) — **nic z nich nie wchodzi do wyników tego repozyto
 | 20 | `bash tools/reproduce_series20.sh` | od zera ok. 6–12 h zależnie od maszyny (19 560 próbek); z cache minuty |
 | 23 | `bash tools/reproduce_series23.sh` | ok. 10 min |
 | 24 | `bash tools/reproduce_series24.sh` | od zera ok. 1 h dla 80 nowych konfiguracji (wymaga cache serii 20); z cache minuty |
-| testy | `PYTHONHASHSEED=0 python -m pytest -q` | 341 testów po serii 26 (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min; bez `PYTHONHASHSEED=0` testy odmawiają startu |
+| testy | `PYTHONHASHSEED=0 python -m pytest -q` | 340 testów po serii 26 (1 test serii 7 wymaga `transformers`; bez niego pominięty), ok. 10–15 min; bez `PYTHONHASHSEED=0` testy odmawiają startu |
 | krok 0 | `docs/phase0_audit/package/README.md` (wymaga sklonowania starego repozytorium) | ok. 6 min |
 
 Szczegóły każdej serii: `README.md`, `CHANGELOG.md`, rejestracje (`PRE_REGISTRATIONS.md`, `R10_AI_DECIPHERMENT.md`,
