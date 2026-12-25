@@ -4,7 +4,7 @@ Rzetelna, pre-rejestrowana analiza statystyczna tekstu Rękopisu Voynicha (Beine
 zweryfikowanych transliteracjach (ZL3b, IT2a) i oficjalnych skanach Yale. Następca wycofanego repozytorium
 `voynich-morphemic-decryption` — **errata:** [`docs/ERRATA_voynich-morphemic-decryption.md`](docs/ERRATA_voynich-morphemic-decryption.md).
 
-**Wszystkie kroki badania po kolei (audyt → seria 25):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
+**Wszystkie kroki badania po kolei (audyt → seria 26):** [`RESEARCH_LOG.md`](RESEARCH_LOG.md); historia commitów:
 [`docs/COMMIT_HISTORY.md`](docs/COMMIT_HISTORY.md); audyt starego repozytorium (krok 0): [`docs/phase0_audit/`](docs/phase0_audit/).
 
 ## Status (2026-12-23, po seriach 23–25)
@@ -28,6 +28,12 @@ wynikowych przez `tools/make_summary_en.py`).
 - **Seria 25** ([`docs/s25_proposal/FEASIBILITY.md`](docs/s25_proposal/FEASIBILITY.md)): test kształtów glifów na
   skanach jest niewykonalny prostą segmentacją (dokładna liczba słów tylko w 19% wierszy); potrzebne byłyby ręcznie
   oznaczone ramki słów.
+- **Seria 26 — w toku** (rejestracja `R29_SERIES26.md`, przegląd `docs/s26_proposal/SELF_REVIEW.md`): formy
+  pozycyjne znaków na skanach z ręcznych ramek. Gotowe: projekt 867 zadań (827 instancji, 40 ukrytych powtórzeń) na
+  sześciu stronach, narzędzie HTML (`tools/s26_build_annotator.py`, instrukcja
+  `docs/s26_proposal/INSTRUKCJA_OZNACZANIA.md`), test przeglądarkowy, przebieg na sucho z losowymi ramkami (0 z 6
+  porównań istotnych). Przebieg na sucho wykrył dwa błędy projektu, poprawione przed oznaczeniami (odstępstwa D1, D2).
+  Analiza ruszy po otrzymaniu oznaczeń.
 
 Wniosek końcowy: **2** (struktura tak, odczyt nie). Rękopis nie został odczytany.
 
@@ -962,7 +968,7 @@ voynich-verified-analysis/
 ```bash
 pip install -r requirements.txt
 python -m tools.verify_data                  # SHA-256 wszystkich wejść
-python -m pytest -q                          # 214 testów, ok. 7 min (test DINOv2 wymaga wag z przebiegu części E)
+PYTHONHASHSEED=0 python -m pytest -q         # 214 testów, ok. 7 min (test DINOv2 wymaga wag z przebiegu części E)
 python -m tools.build_controls               # deterministyczne korpusy kontrolne (już w repo)
 python -m analysis.run_all --stage train     # ok. 4 min
 git add results/train && git commit -m "train"   # etap TEST wymaga zacommitowanego TRAIN

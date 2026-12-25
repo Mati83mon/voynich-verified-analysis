@@ -365,3 +365,15 @@ Format: każdy wpis ma datę UTC i odpowiada commitowi w historii gita.
   `tools/s24_check_conclusions.py`, `tools/reproduce_series24.sh`, `tests/test_series24.py`; wyniki w `results/series24/`.
 - Seria 25: `tools/s25_feasibility.py`, `results/series25/feasibility.json`, `docs/s25_proposal/FEASIBILITY.md`.
 - `tools/make_summary_en.py` → `docs/SUMMARY_EN.md`.
+
+## [18.0.0] — 2026-12-25 — seria 26: rejestracja, narzędzie do oznaczania, przebieg na sucho
+- Rejestracja `R29_SERIES26.md` (odstępstwa D1, D2 przed oznaczeniami), `docs/s26_proposal/` (przegląd własny, pilot,
+  instrukcja oznaczania).
+- `methods/s26_glyphs.py` (instancje, próbkowanie, projekt zadań o SHA-256 z rejestracji), `methods/s26_shapes.py`
+  (maska, cechy, AUC, permutacje, Holm), `methods/s26_annot.py` (walidacja pliku z oznaczeniami).
+- `tools/s26_annotator.html`, `tools/s26_build_annotator.py`, `tools/s26_fetch_scans.py`, `tools/s26_tool_check.py`,
+  `tools/make_report_s26.py`; `analysis/run_series26.py` (etapy design, dryrun, analyse, report);
+  `tests/test_series26.py`.
+- Wyniki przed danymi: `results/series26/design.json`, `design_summary.json`, `dryrun.json`, `tool_check.json`,
+  `tool_build.json`. `negative_results/IMPLEMENTATION_ERRORS_S26.md`.
+

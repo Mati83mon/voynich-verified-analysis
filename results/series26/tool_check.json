@@ -1,0 +1,22 @@
+{
+ "html": "voynich_s26_annotator.html",
+ "steps": [
+  "help view",
+  "phase A: 276 lines, 1 skip, 1 correction",
+  "phase B: 17 tasks answered (15 boxes + skips + revisit)",
+  "reload: state restored from browser storage",
+  "import of a complete file and strict re-export: identical"
+ ],
+ "partial_export": {
+  "lines": 276,
+  "tasks": 17,
+  "counts": {
+   "lines_total": 276,
+   "lines_done": 276,
+   "tasks_total": 867,
+   "tasks_done": 17
+  }
+ },
+ "browser_errors": 0,
+ "passed": true
+}
