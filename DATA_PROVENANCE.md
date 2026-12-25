@@ -227,3 +227,17 @@ Teksty jawne generatora: korpus modelu LAT-D (seria 9, z `data/controls/diplomat
   małe litery, tylko ciągi alfabetyczne; wietnamski dzielony na sylaby (spacje w formie), mandaryński zamieniony na
   pinyin z numerami tonów (pypinyin 0.56.0, styl TONE3), sylaby jako słowa; pseudo-dokumenty po 200 zdań.
 - Pobranie: 2026-12-23. Korpusy Leipzig (wortschatz) były niedostępne z tego środowiska; węgierski UD (Szeged) za mały.
+
+## Seria 27 — pula datowanych rękopisów wielu pism (`data/s27/pool.json`)
+
+- Źródła (dostępne z tego środowiska 2026-12-25): Biblioteca Apostolica Vaticana, DigiVatLib IIIF (fondy Vat.lat.,
+  Pal.lat., Vat.gr., Vat.ebr., Vat.ar., Vat.pers., Vat.turc., Vat.sir., Vat.arm., Borg.arm., Vat.iber., Vat.et.,
+  Borg.et., Vat.copt., Vat.slav., Borg.ill., Vat.sam.) i Universitätsbibliothek Heidelberg (Cod. Pal. germ., IIIF).
+  VMS: Beinecke MS 408, manifest https://collections.library.yale.edu/manifests/2002046. Niedostępne: British Library,
+  Gallica, e-codices, Library of Congress.
+- Budowa: `tools/s27_build_pool.py` (reguły w nagłówku pliku; ziarna `R30|POOL|…`, `R30|PAGES|…`). Wynik: 8 tradycji
+  pisma, 123 rękopisy po 4 strony tekstu, 40 stron VMS; koptyjskie (11), gruzińskie (2) i samarytańskie (3) odrzucone
+  (< 12 rękopisów). Wschodnie fondy DigiVatLib w większości nie mają daty w manifeście; takie rękopisy uzupełniają
+  tradycje z flagą `undated`.
+- Obrazy (452 MB) poza repozytorium; `pool.json` zapisuje adres IIIF i SHA-256 każdego obrazu. Ponowne pobranie
+  czterech losowych obrazów 2026-12-25 dało identyczne pliki.
