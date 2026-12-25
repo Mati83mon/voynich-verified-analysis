@@ -21,6 +21,7 @@ import argparse  # noqa: E402
 import datetime as dt  # noqa: E402
 import hashlib  # noqa: E402
 import json  # noqa: E402
+import math  # noqa: E402
 import multiprocessing as mp  # noqa: E402
 import platform  # noqa: E402
 import sys  # noqa: E402
@@ -44,7 +45,7 @@ PREREG = ROOT / "R29_SERIES26.md"
 OUT = RESULTS / "series26"
 ANNOT = "data/s26/annotations.json"
 STAGES = ("design", "dryrun", "analyse", "report")
-MIN_VALID = 45
+MIN_VALID_SHARE = 0.75   # R29 §6 (45 of 60), deviation D2 for the halves of the negative controls
 G1_AUC, ALPHA, G2_P, G3_MIN_PAIRS, G3_IOU = 0.90, 0.05, 0.01, 30, 0.50
 CAT_AUC = 0.90
 N_DRY_PERM = 199
@@ -91,13 +92,19 @@ def _perm_job(job):
                   "perm_q95": t.perm_q95}
 
 
+def min_valid(n_drawn: int) -> int:
+    """R29 §6 with deviation D2: at least 75% of the drawn instances of a class must be valid (45 of 60)."""
+    return math.ceil(MIN_VALID_SHARE * n_drawn)
+
+
 def run_tests(feats: dict[str, np.ndarray], des: dict, prefix: str, n_perm: int, workers: int) -> dict:
     jobs, out = [], {}
     for name, c in des["comparisons"].items():
         a = [feats[i] for i in c["a"] if i in feats]
         b = [feats[i] for i in c["b"] if i in feats]
-        out[name] = {"kind": c["kind"], "n_valid_a": len(a), "n_valid_b": len(b)}
-        if min(len(a), len(b)) < MIN_VALID:
+        need_a, need_b = min_valid(len(c["a"])), min_valid(len(c["b"]))
+        out[name] = {"kind": c["kind"], "n_valid_a": len(a), "n_valid_b": len(b), "min_valid": [need_a, need_b]}
+        if len(a) < need_a or len(b) < need_b:
             out[name]["status"] = "za mało ważnych instancji"
             continue
         jobs.append((name, np.array(a).tolist(), np.array(b).tolist(), f"R29|{prefix}|{name}", n_perm))
@@ -260,7 +267,7 @@ def stage_analyse(scans: Path | None, workers: int) -> dict:
         es2[name] = {"d_box_area_h2": S.cohen_d(np.array([box_area[i] for i in a]), np.array([box_area[i] for i in b])),
                      "mean_a": float(np.mean([box_area[i] for i in a])),
                      "mean_b": float(np.mean([box_area[i] for i in b]))}
-        if min(len(a), len(b)) >= MIN_VALID:
+        if len(a) >= min_valid(len(c["a"])) and len(b) >= min_valid(len(c["b"])):
             y = np.r_[np.zeros(len(a), int), np.ones(len(b), int)]
             X = np.vstack([Xa, Xb])
             es4[name] = {"auc_scalars": S.cv_auc(X[:, :13], y), "auc_hog": S.cv_auc(X[:, 13:], y)}

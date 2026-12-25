@@ -133,3 +133,11 @@ Pierwszy przebieg na sucho (§7) losował ramki jednostajnie w obszarze 12–92%
 został sprawdzony. Zmiana: ramkę losuje się ponownie z tego samego strumienia `R29|DRY`, aż zawiera atrament (najwyżej
 50 prób; inaczej błąd). Liczba ponownych losowań trafia do `dryrun.json`. Przebieg na sucho nie zawiera oznaczeń ani
 pozycji znaków, więc zmiana nie korzysta z żadnej informacji o wyniku; reguły decyzji (§6) bez zmian.
+
+### D2 (2026-12-25, przed oznaczeniami): próg ważności dla kontroli ujemnych
+
+§6 wymaga co najmniej 45 ważnych instancji w klasie. Kontrole ujemne KN1 i KN2 to połowy jednej klasy po około 30
+instancji, więc nigdy nie spełniłyby tego progu, bramka G2 nie mogłaby przejść, a seria zawsze kończyłaby się
+NIEROZSTRZYGNIĘTE (narzędzie). Wykrył to przebieg na sucho po D1. Zmiana: próg to 75% wylosowanej liczebności klasy,
+zaokrąglone w górę (dla 60 nadal 45; KN1 30/30 → 23/23; KN2 31/29 → 24/22). Dla porównań testowych i KP nic się nie
+zmienia. Zmiana nie korzysta z żadnej informacji o oznaczeniach (jeszcze nie istnieją).

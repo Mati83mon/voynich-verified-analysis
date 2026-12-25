@@ -217,3 +217,11 @@ def test_report_renders(tmp_path, monkeypatch):
     des = {"design_sha256": "b" * 64, "tasks": 867, "unique_instances": 827, "duplicates": 40, "lines": 276}
     text = MR.render(an, dry, des)
     assert "BRAK RÓŻNICY" in text and "0,970" in text and "Trafione 2 z 2" in text
+
+
+def test_min_valid_rule_d2(des):
+    assert R.min_valid(60) == 45
+    for name in G.NEGATIVE:
+        c = des["comparisons"][name]
+        assert R.min_valid(len(c["a"])) <= len(c["a"]) and R.min_valid(len(c["b"])) <= len(c["b"])
+        assert R.min_valid(len(c["a"])) >= 0.75 * len(c["a"])
