@@ -1,0 +1,8 @@
+{
+ "what": "fresh clone, empty crop/embedding cache, tools/reproduce_series27.sh (all stages from check to report)",
+ "date_utc": "2026-12-25",
+ "byte_identical": ["check.json", "extract_summary.json", "calibration.json", "vms.json", "search.json",
+                    "gallery.json", "gallery.html", "SUMMARY_S27.md"],
+ "conclusions_check": "13 claims checked, all hold",
+ "not_compared": ["manifest.json (times, commits)", "embed_summary.json (counts crops embedded in that run)"]
+}
