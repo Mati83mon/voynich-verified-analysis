@@ -1,0 +1,91 @@
+{
+ "traditions": {
+  "LAT": {
+   "pages": 16,
+   "valid_median": 1046.5,
+   "h_med_median": 15.5,
+   "h_med_range": [
+    12.0,
+    41.0
+   ]
+  },
+  "GRC": {
+   "pages": 16,
+   "valid_median": 1283.5,
+   "h_med_median": 16.5,
+   "h_med_range": [
+    13.0,
+    22.0
+   ]
+  },
+  "HEB": {
+   "pages": 16,
+   "valid_median": 1022.5,
+   "h_med_median": 17.0,
+   "h_med_range": [
+    10.0,
+    30.0
+   ]
+  },
+  "ARA": {
+   "pages": 15,
+   "valid_median": 826.0,
+   "h_med_median": 19.0,
+   "h_med_range": [
+    9.0,
+    38.0
+   ]
+  },
+  "SYR": {
+   "pages": 16,
+   "valid_median": 591.0,
+   "h_med_median": 20.25,
+   "h_med_range": [
+    11.0,
+    28.0
+   ]
+  },
+  "ARM": {
+   "pages": 16,
+   "valid_median": 831.0,
+   "h_med_median": 20.5,
+   "h_med_range": [
+    16.0,
+    35.0
+   ]
+  },
+  "ETH": {
+   "pages": 12,
+   "valid_median": 510.0,
+   "h_med_median": 19.5,
+   "h_med_range": [
+    14.0,
+    30.0
+   ]
+  },
+  "SLA": {
+   "pages": 16,
+   "valid_median": 1045.5,
+   "h_med_median": 26.25,
+   "h_med_range": [
+    16.0,
+    48.0
+   ]
+  },
+  "VMS": {
+   "pages": 16,
+   "valid_median": 2730.5,
+   "h_med_median": 15.0,
+   "h_med_range": [
+    14.0,
+    16.0
+   ]
+  }
+ },
+ "invented": {
+  "valid_median": 1351.0,
+  "h_med_median": 27.0
+ },
+ "seconds_per_crop": 0.004780793562531471,
+ "model_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056"
+}
