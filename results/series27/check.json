@@ -1,0 +1,295 @@
+{
+ "traditions": {
+  "LAT": {
+   "n": 16,
+   "R": 8,
+   "Q": 8,
+   "wide_date": 0
+  },
+  "GRC": {
+   "n": 16,
+   "R": 8,
+   "Q": 8,
+   "wide_date": 0
+  },
+  "HEB": {
+   "n": 16,
+   "R": 8,
+   "Q": 8,
+   "wide_date": 0
+  },
+  "ARA": {
+   "n": 15,
+   "R": 7,
+   "Q": 8,
+   "wide_date": 12
+  },
+  "SYR": {
+   "n": 16,
+   "R": 8,
+   "Q": 8,
+   "wide_date": 4
+  },
+  "ARM": {
+   "n": 16,
+   "R": 8,
+   "Q": 8,
+   "wide_date": 13
+  },
+  "ETH": {
+   "n": 12,
+   "R": 6,
+   "Q": 6,
+   "wide_date": 11
+  },
+  "SLA": {
+   "n": 16,
+   "R": 8,
+   "Q": 8,
+   "wide_date": 12
+  }
+ },
+ "dropped": [
+  "KAT",
+  "COP",
+  "SAM"
+ ],
+ "vms_pages": 40,
+ "vms_groups": [
+  [
+   "f75r",
+   "f75v",
+   "f76r",
+   "f76v"
+  ],
+  [
+   "f77v",
+   "f78r",
+   "f78v",
+   "f79r"
+  ],
+  [
+   "f79v",
+   "f80r",
+   "f80v",
+   "f81v"
+  ],
+  [
+   "f82r",
+   "f83r",
+   "f83v",
+   "f84r"
+  ],
+  [
+   "f84v",
+   "f58r",
+   "f103v",
+   "f104r"
+  ],
+  [
+   "f104v",
+   "f105r",
+   "f105v",
+   "f106r"
+  ],
+  [
+   "f106v",
+   "f107r",
+   "f107v",
+   "f108r"
+  ],
+  [
+   "f108v",
+   "f111r",
+   "f111v",
+   "f112r"
+  ],
+  [
+   "f112v",
+   "f113v",
+   "f114r",
+   "f114v"
+  ],
+  [
+   "f115v",
+   "f116r",
+   "f66r",
+   "f115r"
+  ]
+ ],
+ "pages": 612,
+ "model_revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+ "split": {
+  "LAT": {
+   "R": [
+    "Pal.lat.1283",
+    "Pal.lat.1946",
+    "Pal.lat.965",
+    "Vat.lat.161",
+    "cpg386",
+    "cpg400",
+    "cpg744",
+    "cpg790"
+   ],
+   "Q": [
+    "Pal.lat.1053",
+    "Pal.lat.1243",
+    "Pal.lat.1855",
+    "Pal.lat.801",
+    "cpg237",
+    "cpg318",
+    "cpg367",
+    "cpg632"
+   ]
+  },
+  "GRC": {
+   "R": [
+    "Vat.gr.1819",
+    "Vat.gr.1881",
+    "Vat.gr.1896",
+    "Vat.gr.1911",
+    "Vat.gr.1940",
+    "Vat.gr.221",
+    "Vat.gr.244",
+    "Vat.gr.909"
+   ],
+   "Q": [
+    "Vat.gr.1763",
+    "Vat.gr.1770",
+    "Vat.gr.1838",
+    "Vat.gr.1876",
+    "Vat.gr.1885",
+    "Vat.gr.1919",
+    "Vat.gr.1935",
+    "Vat.gr.835"
+   ]
+  },
+  "HEB": {
+   "R": [
+    "Vat.ebr.156",
+    "Vat.ebr.196",
+    "Vat.ebr.3",
+    "Vat.ebr.429",
+    "Vat.ebr.434",
+    "Vat.ebr.592",
+    "Vat.ebr.594",
+    "Vat.ebr.92"
+   ],
+   "Q": [
+    "Vat.ebr.146",
+    "Vat.ebr.187",
+    "Vat.ebr.251",
+    "Vat.ebr.253",
+    "Vat.ebr.320",
+    "Vat.ebr.443",
+    "Vat.ebr.473",
+    "Vat.ebr.90"
+   ]
+  },
+  "ARA": {
+   "R": [
+    "Vat.ar.209",
+    "Vat.pers.10",
+    "Vat.pers.110",
+    "Vat.pers.32",
+    "Vat.pers.4",
+    "Vat.turc.300",
+    "Vat.turc.330"
+   ],
+   "Q": [
+    "Vat.ar.1",
+    "Vat.pers.61",
+    "Vat.pers.93",
+    "Vat.turc.139",
+    "Vat.turc.152",
+    "Vat.turc.206",
+    "Vat.turc.249",
+    "Vat.turc.331"
+   ]
+  },
+  "SYR": {
+   "R": [
+    "Vat.sir.19",
+    "Vat.sir.203",
+    "Vat.sir.26",
+    "Vat.sir.272",
+    "Vat.sir.37",
+    "Vat.sir.395",
+    "Vat.sir.396",
+    "Vat.sir.469"
+   ],
+   "Q": [
+    "Vat.sir.155",
+    "Vat.sir.197",
+    "Vat.sir.21",
+    "Vat.sir.22",
+    "Vat.sir.25",
+    "Vat.sir.556",
+    "Vat.sir.559",
+    "Vat.sir.584"
+   ]
+  },
+  "ARM": {
+   "R": [
+    "Borg.arm.22",
+    "Borg.arm.49",
+    "Borg.arm.53",
+    "Borg.arm.60",
+    "Borg.arm.75",
+    "Vat.arm.1",
+    "Vat.arm.19",
+    "Vat.arm.44"
+   ],
+   "Q": [
+    "Borg.arm.1",
+    "Borg.arm.16",
+    "Borg.arm.54",
+    "Borg.arm.6",
+    "Borg.arm.68",
+    "Borg.arm.84",
+    "Vat.arm.15",
+    "Vat.arm.22"
+   ]
+  },
+  "ETH": {
+   "R": [
+    "Borg.et.3",
+    "Borg.et.9",
+    "Vat.et.25",
+    "Vat.et.29",
+    "Vat.et.36",
+    "Vat.et.75"
+   ],
+   "Q": [
+    "Borg.et.23",
+    "Borg.et.24",
+    "Borg.et.8",
+    "Vat.et.16",
+    "Vat.et.316",
+    "Vat.et.64"
+   ]
+  },
+  "SLA": {
+   "R": [
+    "Borg.ill.12",
+    "Borg.ill.8",
+    "Borg.ill.9",
+    "Vat.slav.13",
+    "Vat.slav.14",
+    "Vat.slav.4",
+    "Vat.slav.5",
+    "Vat.slav.6"
+   ],
+   "Q": [
+    "Borg.ill.14",
+    "Vat.slav.12",
+    "Vat.slav.15",
+    "Vat.slav.20",
+    "Vat.slav.29",
+    "Vat.slav.3",
+    "Vat.slav.7",
+    "Vat.slav.9"
+   ]
+  }
+ }
+}

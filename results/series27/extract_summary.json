@@ -1,0 +1,52 @@
+{
+ "ARA": {
+  "pages": 60,
+  "crops": 17986,
+  "h_med_median": 20.0
+ },
+ "ARM": {
+  "pages": 64,
+  "crops": 18972,
+  "h_med_median": 20.5
+ },
+ "ETH": {
+  "pages": 48,
+  "crops": 13855,
+  "h_med_median": 19.5
+ },
+ "GRC": {
+  "pages": 64,
+  "crops": 19169,
+  "h_med_median": 16.0
+ },
+ "HEB": {
+  "pages": 64,
+  "crops": 19034,
+  "h_med_median": 18.0
+ },
+ "LAT": {
+  "pages": 64,
+  "crops": 18895,
+  "h_med_median": 17.5
+ },
+ "SLA": {
+  "pages": 64,
+  "crops": 18973,
+  "h_med_median": 26.0
+ },
+ "SYN": {
+  "pages": 80,
+  "crops": 24000,
+  "h_med_median": 27.0
+ },
+ "SYR": {
+  "pages": 64,
+  "crops": 19160,
+  "h_med_median": 20.75
+ },
+ "VMS": {
+  "pages": 40,
+  "crops": 12000,
+  "h_med_median": 15.0
+ }
+}

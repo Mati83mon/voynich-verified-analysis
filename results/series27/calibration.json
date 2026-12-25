@@ -1,0 +1,3128 @@
+{
+ "n_ref_per_tradition": 6710,
+ "tau": {
+  "LAT": 0.06592243909835815,
+  "GRC": 0.04073530435562134,
+  "HEB": 0.03339672088623047,
+  "ARA": 0.058446407318115234,
+  "SYR": 0.04532289505004883,
+  "ARM": 0.04799744486808777,
+  "ETH": 0.04059189558029175,
+  "SLA": 0.04988253116607666
+ },
+ "C1": {
+  "rate": 0.22580645161290322,
+  "n": 62,
+  "passed": false
+ },
+ "C2a": {
+  "rate": 0.9516129032258065,
+  "n": 62,
+  "passed": false,
+  "related_pairs": [
+   "ARA-SYR",
+   "COP-GRC",
+   "COP-SLA",
+   "GRC-SLA"
+  ]
+ },
+ "C2b": {
+  "rate": 0.65,
+  "n": 20,
+  "passed": false
+ },
+ "gates_passed": false,
+ "per_tradition_C1": {
+  "LAT": 0.875,
+  "GRC": 0.0,
+  "HEB": 0.0,
+  "ARA": 0.625,
+  "SYR": 0.0,
+  "ARM": 0.125,
+  "ETH": 0.0,
+  "SLA": 0.125
+ },
+ "confusion": {
+  "ARA->ARA": 5,
+  "ARA->LAT": 3,
+  "ARM->ARM": 1,
+  "ARM->LAT": 6,
+  "ARM->ŻADNA": 1,
+  "ETH->LAT": 6,
+  "GRC->LAT": 8,
+  "HEB->LAT": 8,
+  "LAT->LAT": 7,
+  "LAT->ŻADNA": 1,
+  "SLA->LAT": 6,
+  "SLA->SLA": 1,
+  "SLA->ŻADNA": 1,
+  "SYR->LAT": 8
+ },
+ "ES27_4_library": {
+  "vat": {
+   "correct": 4,
+   "n": 4
+  },
+  "hd": {
+   "correct": 3,
+   "n": 4
+  }
+ },
+ "held_out": [
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.1053",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "ARA",
+   "loto_accepted": [
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5505395594012631,
+    "GRC": 0.8840194608040385,
+    "HEB": 1.094691453211114,
+    "ARA": 0.6520307617625702,
+    "SYR": 0.8988192932066619,
+    "ARM": 0.7193341061652491,
+    "ETH": 1.0171669219214148,
+    "SLA": 0.8777676875097086
+   }
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.1243",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "ARA",
+   "loto_accepted": [
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.6698240046293157,
+    "GRC": 1.1073958371437977,
+    "HEB": 1.3778948570775864,
+    "ARA": 0.8398713806691632,
+    "SYR": 1.0527109701311954,
+    "ARM": 0.9562981558210449,
+    "ETH": 1.2587681107281883,
+    "SLA": 0.989928783950101
+   }
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.1855",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "ARA",
+   "loto_accepted": [
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.4816314721133459,
+    "GRC": 0.81716647766763,
+    "HEB": 1.0435692052885577,
+    "ARA": 0.6500227419210091,
+    "SYR": 0.878205583435912,
+    "ARM": 0.6904286609290002,
+    "ETH": 0.8809034696535633,
+    "SLA": 0.8777360226553071
+   }
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.801",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "ARA",
+   "loto_accepted": [
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3325548488013056,
+    "GRC": 0.5543966053334309,
+    "HEB": 0.753109026528456,
+    "ARA": 0.46638172977294795,
+    "SYR": 0.6202300918473629,
+    "ARM": 0.5254876198908804,
+    "ETH": 0.5940032510106179,
+    "SLA": 0.598452604284912
+   }
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg237",
+   "library": "hd",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "ARA",
+   "loto_accepted": [
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.4887522095488678,
+    "GRC": 0.8077411566741047,
+    "HEB": 1.0327590022559183,
+    "ARA": 0.6102034739049205,
+    "SYR": 0.8602010541931004,
+    "ARM": 0.737792039500114,
+    "ETH": 0.9683547742427157,
+    "SLA": 0.85351539628864
+   }
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg318",
+   "library": "hd",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "SYR",
+    "ARM"
+   ],
+   "loto_attributed": "ARA",
+   "loto_accepted": [
+    "ARA",
+    "SYR",
+    "ARM"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5999339960849732,
+    "GRC": 1.0100128031605515,
+    "HEB": 1.2512421828150433,
+    "ARA": 0.726972530206982,
+    "SYR": 0.9830192847899505,
+    "ARM": 0.8304586014391563,
+    "ETH": 1.18958648730799,
+    "SLA": 1.0051954259221643
+   }
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg367",
+   "library": "hd",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "ARA",
+   "loto_accepted": [
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.6072224557977206,
+    "GRC": 1.0142590628086476,
+    "HEB": 1.204556812016334,
+    "ARA": 0.7670798965497548,
+    "SYR": 1.0083759429346968,
+    "ARM": 0.8682673435465534,
+    "ETH": 1.093879172240422,
+    "SLA": 0.92132179856373
+   }
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg632",
+   "library": "hd",
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "loto_attributed": "ŻADNA",
+   "loto_accepted": [],
+   "loto_false": false,
+   "ratios": {
+    "LAT": 1.4929294756365226,
+    "GRC": 1.8561970955115776,
+    "HEB": 2.113201940375225,
+    "ARA": 1.286414608675788,
+    "SYR": 1.615680464812886,
+    "ARM": 1.3897817298312913,
+    "ETH": 2.098202840155708,
+    "SLA": 1.569732581342829
+   }
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1763",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.4325553008829154,
+    "GRC": 0.6670285693382595,
+    "HEB": 0.9055218238670436,
+    "ARA": 0.5328717641203874,
+    "SYR": 0.7914174531031363,
+    "ARM": 0.639345381977452,
+    "ETH": 0.7940696221397641,
+    "SLA": 0.7663050102163964
+   }
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1770",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5170507099941681,
+    "GRC": 0.7798558729926474,
+    "HEB": 1.0461267454810246,
+    "ARA": 0.5848987525597409,
+    "SYR": 0.8954907468779261,
+    "ARM": 0.7433604031475411,
+    "ETH": 0.9466343817132855,
+    "SLA": 0.8568300493493769
+   }
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1838",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.332597796554234,
+    "GRC": 0.5291436514613893,
+    "HEB": 0.6927516134098632,
+    "ARA": 0.421966656060569,
+    "SYR": 0.5482231533209186,
+    "ARM": 0.549702054048147,
+    "ETH": 0.6506191457213382,
+    "SLA": 0.677721086403231
+   }
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1876",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5342632652046347,
+    "GRC": 0.7965175403299557,
+    "HEB": 1.0287897284331362,
+    "ARA": 0.6025201719819533,
+    "SYR": 0.8183594777430588,
+    "ARM": 0.7414989006704017,
+    "ETH": 0.9780321841240847,
+    "SLA": 0.8312508214938642
+   }
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1885",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.4389612972933874,
+    "GRC": 0.6467073929107071,
+    "HEB": 0.9092555112938691,
+    "ARA": 0.5092538202348027,
+    "SYR": 0.6692771623057581,
+    "ARM": 0.6945055873015479,
+    "ETH": 0.8675851921899389,
+    "SLA": 0.799448553573349
+   }
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1919",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "ARM"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "ARM"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.6516177740405698,
+    "GRC": 0.9777985879942934,
+    "HEB": 1.331619977726377,
+    "ARA": 0.7674658973166573,
+    "SYR": 1.047842428642069,
+    "ARM": 0.920271439100369,
+    "ETH": 1.2148310105885445,
+    "SLA": 1.0348689791967882
+   }
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1935",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "ARM"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.6672055479455151,
+    "GRC": 1.0227055063060044,
+    "HEB": 1.2790681487192668,
+    "ARA": 0.7271550774653058,
+    "SYR": 1.048613083777841,
+    "ARM": 0.8864644926784835,
+    "ETH": 1.2057739945581547,
+    "SLA": 1.010111245205463
+   }
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.835",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.40056148535933706,
+    "GRC": 0.6131675019204741,
+    "HEB": 0.8585651717638996,
+    "ARA": 0.5221636847215083,
+    "SYR": 0.7218053319866595,
+    "ARM": 0.5821814846941404,
+    "ETH": 0.6787791530045417,
+    "SLA": 0.6648585835653431
+   }
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.146",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.30213382519812476,
+    "GRC": 0.4933547938691151,
+    "HEB": 0.6136454496130672,
+    "ARA": 0.3950705101532989,
+    "SYR": 0.49751180969815567,
+    "ARM": 0.5220061507817007,
+    "ETH": 0.5876399924231189,
+    "SLA": 0.6298952072554338
+   }
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.187",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3007056993928544,
+    "GRC": 0.4806262574532685,
+    "HEB": 0.60364819812102,
+    "ARA": 0.35859267281820334,
+    "SYR": 0.4700582068196404,
+    "ARM": 0.46318627380975297,
+    "ETH": 0.5526527160035183,
+    "SLA": 0.5875724408225693
+   }
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.251",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5365643605983752,
+    "GRC": 0.8603365402202143,
+    "HEB": 1.0844177271904725,
+    "ARA": 0.6481172136965514,
+    "SYR": 0.8616792391292912,
+    "ARM": 0.7411406328487508,
+    "ETH": 0.9140728819607089,
+    "SLA": 0.81620762585286
+   }
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.253",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3634369956464541,
+    "GRC": 0.5911650876101986,
+    "HEB": 0.7371748193837631,
+    "ARA": 0.46578972595475276,
+    "SYR": 0.6377644688529075,
+    "ARM": 0.547998884837075,
+    "ETH": 0.641817629170405,
+    "SLA": 0.636060294662381
+   }
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.320",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.4973919411932242,
+    "GRC": 0.8170647839923912,
+    "HEB": 0.9221538664724863,
+    "ARA": 0.5900335315857748,
+    "SYR": 0.7975682279666277,
+    "ARM": 0.7127927690749674,
+    "ETH": 0.8850773620119262,
+    "SLA": 0.7762023682921292
+   }
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.443",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.2779601173603859,
+    "GRC": 0.44980209971833046,
+    "HEB": 0.6122024829378337,
+    "ARA": 0.39612296138564584,
+    "SYR": 0.4529880640511736,
+    "ARM": 0.4912901180793616,
+    "ETH": 0.5297664235505911,
+    "SLA": 0.5565211676564423
+   }
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.473",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3467312239205421,
+    "GRC": 0.5677587152942898,
+    "HEB": 0.6878453482395271,
+    "ARA": 0.43165032919695523,
+    "SYR": 0.5630799640185589,
+    "ARM": 0.5368267654003938,
+    "ETH": 0.6236933183949347,
+    "SLA": 0.6147181827958275
+   }
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.90",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.44148120018625764,
+    "GRC": 0.7116538025386838,
+    "HEB": 0.8053913589765556,
+    "ARA": 0.501644964959085,
+    "SYR": 0.6845114099043651,
+    "ARM": 0.6249823815434327,
+    "ETH": 0.8243771465994341,
+    "SLA": 0.6992639414976879
+   }
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.ar.1",
+   "library": "vat",
+   "attributed": "ARA",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.7052161176135516,
+    "GRC": 1.161993635000183,
+    "HEB": 1.2967888860332961,
+    "ARA": 0.6683136712599228,
+    "SYR": 0.9579098675420047,
+    "ARM": 0.9592493637175906,
+    "ETH": 1.3637387503138678,
+    "SLA": 0.9620475809246137
+   }
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.61",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.8703665025610423,
+    "GRC": 1.4558203167867725,
+    "HEB": 1.4886936377395128,
+    "ARA": 1.2860397313471594,
+    "SYR": 1.231898152531852,
+    "ARM": 1.1124408345839591,
+    "ETH": 1.525033075435487,
+    "SLA": 1.0647086235944987
+   }
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.93",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.30908910076447,
+    "GRC": 0.47249954274426603,
+    "HEB": 0.6738547288614752,
+    "ARA": 0.40571893025266986,
+    "SYR": 0.5266217950741197,
+    "ARM": 0.4726949625805715,
+    "ETH": 0.586096716831689,
+    "SLA": 0.6057074406433343
+   }
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.139",
+   "library": "vat",
+   "attributed": "ARA",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5589320024050741,
+    "GRC": 0.9164246259648096,
+    "HEB": 1.0540858176989634,
+    "ARA": 0.5413964151389806,
+    "SYR": 0.8971911855990068,
+    "ARM": 0.7295630560679827,
+    "ETH": 1.0948952966069962,
+    "SLA": 0.8475450776087657
+   }
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.152",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.7670527443614121,
+    "GRC": 1.1111628927826755,
+    "HEB": 1.4277999086210342,
+    "ARA": 0.7775809530802555,
+    "SYR": 1.1563930183379099,
+    "ARM": 1.0141376083729114,
+    "ETH": 1.452949917696863,
+    "SLA": 1.1318285557241692
+   }
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.206",
+   "library": "vat",
+   "attributed": "ARA",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3799944846043608,
+    "GRC": 0.5345948714196876,
+    "HEB": 0.7572835460749878,
+    "ARA": 0.35030716890618496,
+    "SYR": 0.6400054182579512,
+    "ARM": 0.5840578891257334,
+    "ETH": 0.7277873304562722,
+    "SLA": 0.7308881692934556
+   }
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.249",
+   "library": "vat",
+   "attributed": "ARA",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.46452560816278554,
+    "GRC": 0.6732765116874566,
+    "HEB": 0.7894517975955909,
+    "ARA": 0.44145332093235756,
+    "SYR": 0.6260415680333302,
+    "ARM": 0.5801591652918578,
+    "ETH": 0.8013447495591166,
+    "SLA": 0.6362455041881251
+   }
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.331",
+   "library": "vat",
+   "attributed": "ARA",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.4961582104801559,
+    "GRC": 0.7353250173757179,
+    "HEB": 0.9082944258830921,
+    "ARA": 0.45843225559063727,
+    "SYR": 0.7554399572851898,
+    "ARM": 0.6396837805264984,
+    "ETH": 0.8505900716426414,
+    "SLA": 0.7478205020970498
+   }
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.155",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.474953322573791,
+    "GRC": 0.72586750557852,
+    "HEB": 0.9024618778377452,
+    "ARA": 0.5254056832366547,
+    "SYR": 0.6275565760818105,
+    "ARM": 0.6762078499770572,
+    "ETH": 0.880915216756067,
+    "SLA": 0.8117930671892364
+   }
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.197",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.6161139968987202,
+    "GRC": 0.9756330248381315,
+    "HEB": 1.2177407264627773,
+    "ARA": 0.7529600190909759,
+    "SYR": 1.1853546982099459,
+    "ARM": 0.8220923958430998,
+    "ETH": 1.1037151680055917,
+    "SLA": 0.9328973939227377
+   }
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.21",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5664388175353415,
+    "GRC": 1.0062135567180013,
+    "HEB": 1.1599979653902168,
+    "ARA": 0.7315657863605584,
+    "SYR": 0.8436293385516944,
+    "ARM": 0.7994172093979176,
+    "ETH": 0.9685698930573156,
+    "SLA": 0.9055712220243999
+   }
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.22",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.46534342379486343,
+    "GRC": 0.7044057504481106,
+    "HEB": 0.8922522416402524,
+    "ARA": 0.5091870222156953,
+    "SYR": 0.4710031141832108,
+    "ARM": 0.6983117948348584,
+    "ETH": 0.7936048773969595,
+    "SLA": 0.8295062672513711
+   }
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.25",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3912730166049575,
+    "GRC": 0.6678070014997988,
+    "HEB": 0.8503035851966075,
+    "ARA": 0.5011600419348785,
+    "SYR": 0.6186032993508611,
+    "ARM": 0.5794736753870007,
+    "ETH": 0.6749929150288024,
+    "SLA": 0.693626999964153
+   }
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.556",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.7306127062057243,
+    "GRC": 1.1588908804916414,
+    "HEB": 1.295461035437905,
+    "ARA": 0.8117478848993644,
+    "SYR": 0.833972477353786,
+    "ARM": 0.932414669235598,
+    "ETH": 1.2012278658892042,
+    "SLA": 0.9164639319384865
+   }
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.559",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.4995085872901776,
+    "GRC": 0.7632476131250686,
+    "HEB": 0.949423884177161,
+    "ARA": 0.5833924827242986,
+    "SYR": 0.6203977685193952,
+    "ARM": 0.7185480280678312,
+    "ETH": 0.8804093571544993,
+    "SLA": 0.8050986390087108
+   }
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.584",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.2678126935474392,
+    "GRC": 0.4422343344185536,
+    "HEB": 0.5779755275707473,
+    "ARA": 0.38496463274347115,
+    "SYR": 0.2871453145219834,
+    "ARM": 0.5317861793065252,
+    "ETH": 0.5155259985404225,
+    "SLA": 0.5921518957091135
+   }
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.1",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5994927644338356,
+    "GRC": 0.923042030947068,
+    "HEB": 1.1572592735372227,
+    "ARA": 0.6850192949392597,
+    "SYR": 0.9610687645319782,
+    "ARM": 0.6619783462183496,
+    "ETH": 0.9561576108742927,
+    "SLA": 0.8628595155874726
+   }
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.16",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.38799587701571886,
+    "GRC": 0.6319281559790759,
+    "HEB": 0.8279032453810788,
+    "ARA": 0.5013502378213444,
+    "SYR": 0.6627739376532105,
+    "ARM": 0.5212318700648918,
+    "ETH": 0.7355514310173431,
+    "SLA": 0.726225668845368
+   }
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.54",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.47796056944199566,
+    "GRC": 0.7589486776164173,
+    "HEB": 0.9386145735172335,
+    "ARA": 0.5757178492465591,
+    "SYR": 0.7492188239750024,
+    "ARM": 0.690216308078039,
+    "ETH": 0.7567380645767592,
+    "SLA": 0.7265052754842333
+   }
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.6",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.545995235059833,
+    "GRC": 0.8808311080220946,
+    "HEB": 1.0981404737428253,
+    "ARA": 0.6513235186137014,
+    "SYR": 0.9595241664825511,
+    "ARM": 0.663730567696164,
+    "ETH": 0.9511739026370777,
+    "SLA": 0.863991683494844
+   }
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.68",
+   "library": "vat",
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "loto_attributed": "ŻADNA",
+   "loto_accepted": [],
+   "loto_false": false,
+   "ratios": {
+    "LAT": 1.0128996966532398,
+    "GRC": 1.6585075172842667,
+    "HEB": 1.8363923869899197,
+    "ARA": 1.0872458615822667,
+    "SYR": 1.3607704973224337,
+    "ARM": 1.2956711391578157,
+    "ETH": 1.494989126588245,
+    "SLA": 1.2287678189487268
+   }
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.84",
+   "library": "vat",
+   "attributed": "ARM",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.8196985519826039,
+    "GRC": 1.2869971101437612,
+    "HEB": 1.5052855235729174,
+    "ARA": 0.9171607680446435,
+    "SYR": 1.2552558417237425,
+    "ARM": 0.7718007832218895,
+    "ETH": 1.2715372111497623,
+    "SLA": 1.1087036528098078
+   }
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Vat.arm.15",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.594358021510043,
+    "GRC": 0.9928126714709002,
+    "HEB": 1.1523985193751962,
+    "ARA": 0.6871665198130064,
+    "SYR": 0.9014218981788341,
+    "ARM": 0.6917648695116567,
+    "ETH": 1.0080093213258368,
+    "SLA": 0.861092855691907
+   }
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Vat.arm.22",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ETH",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5120276312279892,
+    "GRC": 0.8115228444964699,
+    "HEB": 1.0223905237156972,
+    "ARA": 0.6229460883895864,
+    "SYR": 0.8798389514881798,
+    "ARM": 0.6695771011600551,
+    "ETH": 0.8584914664642249,
+    "SLA": 0.7719748115044988
+   }
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.23",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3998621151090195,
+    "GRC": 0.6573844972015949,
+    "HEB": 0.8803810074530969,
+    "ARA": 0.5529443139078575,
+    "SYR": 0.7474434239181895,
+    "ARM": 0.6013559536723072,
+    "ETH": 0.6310572832769717,
+    "SLA": 0.6363918794584712
+   }
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.24",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.289490006736016,
+    "GRC": 0.47642243113728644,
+    "HEB": 0.5849931465775722,
+    "ARA": 0.3422057419781188,
+    "SYR": 0.4640672179612621,
+    "ARM": 0.43426841027812635,
+    "ETH": 0.4923107872173904,
+    "SLA": 0.5136039383909474
+   }
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.8",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3805690803303812,
+    "GRC": 0.6340834766067966,
+    "HEB": 0.8477290899226134,
+    "ARA": 0.5606153780257973,
+    "SYR": 0.7899846395017307,
+    "ARM": 0.6108484986591346,
+    "ETH": 0.6415562561396966,
+    "SLA": 0.6289763290277097
+   }
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.16",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.42620129385756717,
+    "GRC": 0.6843047883820463,
+    "HEB": 0.8324052657128987,
+    "ARA": 0.5217899217596332,
+    "SYR": 0.6821987869414723,
+    "ARM": 0.59754229516177,
+    "ETH": 0.6884139796393346,
+    "SLA": 0.6593327677472547
+   }
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.316",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.7417709844981216,
+    "GRC": 1.14596773603541,
+    "HEB": 1.3489177303749393,
+    "ARA": 0.8776194001843829,
+    "SYR": 1.073103083672632,
+    "ARM": 0.8975558931952088,
+    "ETH": 1.0252079714093882,
+    "SLA": 0.8938952550514404
+   }
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.64",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.7041858236248808,
+    "GRC": 1.095763251271171,
+    "HEB": 1.3020039121619693,
+    "ARA": 0.8575478702139984,
+    "SYR": 1.089046176182811,
+    "ARM": 0.8893225633596953,
+    "ETH": 0.9754118460718424,
+    "SLA": 0.826054798121617
+   }
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Borg.ill.14",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.47639998372506204,
+    "GRC": 0.8084574020558217,
+    "HEB": 0.9805525214883349,
+    "ARA": 0.5802672532654544,
+    "SYR": 0.8413962798135698,
+    "ARM": 0.664538998725262,
+    "ETH": 0.8748933583350832,
+    "SLA": 0.7793831925342638
+   }
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.12",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "HEB",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.3967499853073477,
+    "GRC": 0.6546636426820792,
+    "HEB": 0.8651660527142409,
+    "ARA": 0.5038426707785691,
+    "SYR": 0.6946745888962536,
+    "ARM": 0.6059035334396753,
+    "ETH": 0.723319026341409,
+    "SLA": 0.7520629951367563
+   }
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.15",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "ARM"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.7567706002287533,
+    "GRC": 1.1905615100413358,
+    "HEB": 1.3282941046289158,
+    "ARA": 0.853859191815356,
+    "SYR": 1.0625466864459383,
+    "ARM": 0.9871203649488646,
+    "ETH": 1.256119139113593,
+    "SLA": 0.8619495991109942
+   }
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.20",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "ARA",
+    "ARM"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.6483966925709429,
+    "GRC": 1.007699454951165,
+    "HEB": 1.3192570461749336,
+    "ARA": 0.806118494586811,
+    "SYR": 1.140663631390125,
+    "ARM": 0.9130700696107548,
+    "ETH": 1.0826577525737167,
+    "SLA": 0.9094176056590472
+   }
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.29",
+   "library": "vat",
+   "attributed": "SLA",
+   "accepted": [
+    "LAT",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.9287994068689279,
+    "GRC": 1.3268061601492482,
+    "HEB": 1.639360061680802,
+    "ARA": 1.0198160657904398,
+    "SYR": 1.2570634620038086,
+    "ARM": 1.206478376332716,
+    "ETH": 1.45521637428618,
+    "SLA": 0.8705110588010372
+   }
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.3",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5273577186153644,
+    "GRC": 0.8486176244650108,
+    "HEB": 1.0536583711699363,
+    "ARA": 0.6949681205179039,
+    "SYR": 0.9103876684657387,
+    "ARM": 0.7981846935816661,
+    "ETH": 0.8949706249018016,
+    "SLA": 0.7939125811038488
+   }
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.7",
+   "library": "vat",
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH",
+    "SLA"
+   ],
+   "loto_attributed": "LAT",
+   "loto_accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "ETH"
+   ],
+   "loto_false": true,
+   "ratios": {
+    "LAT": 0.5322799831825641,
+    "GRC": 0.8210732706588141,
+    "HEB": 1.0308573560067391,
+    "ARA": 0.6221220761844156,
+    "SYR": 0.8373253532388557,
+    "ARM": 0.7466686370361999,
+    "ETH": 0.9195573104421463,
+    "SLA": 0.7195402024160882
+   }
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.9",
+   "library": "vat",
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "loto_attributed": "ŻADNA",
+   "loto_accepted": [],
+   "loto_false": false,
+   "ratios": {
+    "LAT": 1.0418311113522214,
+    "GRC": 1.5605011522844496,
+    "HEB": 1.966459279248408,
+    "ARA": 1.2547997691134118,
+    "SYR": 1.5247845847931067,
+    "ARM": 1.30920686210166,
+    "ETH": 1.4931352869743721,
+    "SLA": 1.0996048391600122
+   }
+  }
+ ],
+ "invented": [
+  {
+   "script": 0,
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "ratios": {
+    "LAT": 1.0892843096035696,
+    "GRC": 1.721841460291912,
+    "HEB": 2.021451747622719,
+    "ARA": 1.2016020306597808,
+    "SYR": 1.546775873496828,
+    "ARM": 1.4160228297942226,
+    "ETH": 1.817643854283067,
+    "SLA": 1.3072470695073426
+   }
+  },
+  {
+   "script": 1,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "SYR",
+    "ARM",
+    "SLA"
+   ],
+   "ratios": {
+    "LAT": 0.6344142604622987,
+    "GRC": 0.9068427406079672,
+    "HEB": 1.1435399354636056,
+    "ARA": 0.7093531504189409,
+    "SYR": 0.9351584445917369,
+    "ARM": 0.8496964037237501,
+    "ETH": 1.1744958657541127,
+    "SLA": 0.9175273930863076
+   }
+  },
+  {
+   "script": 2,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT"
+   ],
+   "ratios": {
+    "LAT": 0.9331479798733268,
+    "GRC": 1.435904451841826,
+    "HEB": 1.704595184042948,
+    "ARA": 1.0535072529391127,
+    "SYR": 1.284578875106524,
+    "ARM": 1.2202539913953632,
+    "ETH": 1.481089367550685,
+    "SLA": 1.094820107779995
+   }
+  },
+  {
+   "script": 3,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA"
+   ],
+   "ratios": {
+    "LAT": 0.871047789546969,
+    "GRC": 1.2405589494092255,
+    "HEB": 1.50478490248151,
+    "ARA": 0.9359942400731005,
+    "SYR": 1.1648524708308345,
+    "ARM": 1.1099708356333051,
+    "ETH": 1.547376064397616,
+    "SLA": 1.0423096225310375
+   }
+  },
+  {
+   "script": 4,
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "ratios": {
+    "LAT": 1.044266927065674,
+    "GRC": 1.6594447086366464,
+    "HEB": 2.077043890459465,
+    "ARA": 1.2025550497262811,
+    "SYR": 1.525331013477259,
+    "ARM": 1.404350873968583,
+    "ETH": 1.846971964071487,
+    "SLA": 1.3994802184277504
+   }
+  },
+  {
+   "script": 5,
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "ratios": {
+    "LAT": 1.0753023295765352,
+    "GRC": 1.63931667703113,
+    "HEB": 1.9288859262114852,
+    "ARA": 1.1897298300576808,
+    "SYR": 1.4987861524056014,
+    "ARM": 1.3521673340465574,
+    "ETH": 1.8351000486036366,
+    "SLA": 1.268004158252578
+   }
+  },
+  {
+   "script": 6,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT"
+   ],
+   "ratios": {
+    "LAT": 0.9359445567113776,
+    "GRC": 1.4140790869517503,
+    "HEB": 1.5787447528484537,
+    "ARA": 1.0100885405193725,
+    "SYR": 1.208260344664331,
+    "ARM": 1.1503302956113124,
+    "ETH": 1.5464575878206042,
+    "SLA": 1.0741447502061203
+   }
+  },
+  {
+   "script": 7,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT"
+   ],
+   "ratios": {
+    "LAT": 0.9109611707105366,
+    "GRC": 1.4173976661667338,
+    "HEB": 1.6953894671464063,
+    "ARA": 1.053343572296873,
+    "SYR": 1.2334368325810898,
+    "ARM": 1.1949243943131658,
+    "ETH": 1.5555006541667706,
+    "SLA": 1.1390959385343356
+   }
+  },
+  {
+   "script": 8,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT"
+   ],
+   "ratios": {
+    "LAT": 0.9993105755450974,
+    "GRC": 1.6013483557083805,
+    "HEB": 1.8539471429795253,
+    "ARA": 1.1631493175384062,
+    "SYR": 1.4676929794106197,
+    "ARM": 1.3657740602920658,
+    "ETH": 1.7209563903503426,
+    "SLA": 1.1940010037161395
+   }
+  },
+  {
+   "script": 9,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "ratios": {
+    "LAT": 0.7585739537701346,
+    "GRC": 1.136102717928083,
+    "HEB": 1.2992420186184643,
+    "ARA": 0.8096215662758728,
+    "SYR": 1.0169248229860388,
+    "ARM": 0.945193095179404,
+    "ETH": 1.3375471168939486,
+    "SLA": 0.9590794489120434
+   }
+  },
+  {
+   "script": 10,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT"
+   ],
+   "ratios": {
+    "LAT": 0.9167803651915244,
+    "GRC": 1.4964992501005963,
+    "HEB": 1.7442209943173705,
+    "ARA": 1.0276543799104192,
+    "SYR": 1.2704164430977707,
+    "ARM": 1.1628839504087793,
+    "ETH": 1.5189767099008986,
+    "SLA": 1.0752088088040244
+   }
+  },
+  {
+   "script": 11,
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "ratios": {
+    "LAT": 1.0508962517913734,
+    "GRC": 1.5719874163222007,
+    "HEB": 1.9379024600930923,
+    "ARA": 1.2000590474092567,
+    "SYR": 1.50888357583983,
+    "ARM": 1.3925721208026938,
+    "ETH": 1.779617749284528,
+    "SLA": 1.2012522553740634
+   }
+  },
+  {
+   "script": 12,
+   "attributed": "ARA",
+   "accepted": [
+    "LAT",
+    "GRC",
+    "ARA",
+    "ARM",
+    "SLA"
+   ],
+   "ratios": {
+    "LAT": 0.7075682982291963,
+    "GRC": 0.9360412627574349,
+    "HEB": 1.2387810902652845,
+    "ARA": 0.6797886531071787,
+    "SYR": 1.0308058212080085,
+    "ARM": 0.8819510632234046,
+    "ETH": 1.28363525834081,
+    "SLA": 0.9939257250056758
+   }
+  },
+  {
+   "script": 13,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT"
+   ],
+   "ratios": {
+    "LAT": 0.9587891446163862,
+    "GRC": 1.5171057541061566,
+    "HEB": 1.7824234701162227,
+    "ARA": 1.1128024777475911,
+    "SYR": 1.4576738050900062,
+    "ARM": 1.2665326318652217,
+    "ETH": 1.6382597254995823,
+    "SLA": 1.1770232647062338
+   }
+  },
+  {
+   "script": 14,
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "ratios": {
+    "LAT": 1.0313089118847734,
+    "GRC": 1.5963222006803965,
+    "HEB": 2.045278991404666,
+    "ARA": 1.1736381362638797,
+    "SYR": 1.4815831834106619,
+    "ARM": 1.4465022939696137,
+    "ETH": 1.796334610341268,
+    "SLA": 1.2755499528014433
+   }
+  },
+  {
+   "script": 15,
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "ratios": {
+    "LAT": 1.0004769460983096,
+    "GRC": 1.4567333650363976,
+    "HEB": 1.836918886889974,
+    "ARA": 1.0710037447683383,
+    "SYR": 1.36248145693274,
+    "ARM": 1.2966575537075753,
+    "ETH": 1.7409543639751608,
+    "SLA": 1.3047855751651949
+   }
+  },
+  {
+   "script": 16,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT"
+   ],
+   "ratios": {
+    "LAT": 0.9319232907924538,
+    "GRC": 1.416131982295058,
+    "HEB": 1.7228486678660155,
+    "ARA": 1.0701190534465739,
+    "SYR": 1.3112499868488885,
+    "ARM": 1.2155698103788388,
+    "ETH": 1.5700487064237563,
+    "SLA": 1.1565020492537847
+   }
+  },
+  {
+   "script": 17,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA"
+   ],
+   "ratios": {
+    "LAT": 0.8796893295177646,
+    "GRC": 1.232173245052493,
+    "HEB": 1.543519232416688,
+    "ARA": 0.9686227778185704,
+    "SYR": 1.2750022356889605,
+    "ARM": 1.1518738897267788,
+    "ETH": 1.4990822576168947,
+    "SLA": 1.1104171396479825
+   }
+  },
+  {
+   "script": 18,
+   "attributed": "ŻADNA",
+   "accepted": [],
+   "ratios": {
+    "LAT": 1.041369536028644,
+    "GRC": 1.5815832022533562,
+    "HEB": 1.9411489120191896,
+    "ARA": 1.1510706039764709,
+    "SYR": 1.468163131647887,
+    "ARM": 1.3621920029903256,
+    "ETH": 1.8014218399192974,
+    "SLA": 1.1579962719114818
+   }
+  },
+  {
+   "script": 19,
+   "attributed": "LAT",
+   "accepted": [
+    "LAT",
+    "ARA"
+   ],
+   "ratios": {
+    "LAT": 0.7893399156415716,
+    "GRC": 1.1300801112045944,
+    "HEB": 1.4103147577029613,
+    "ARA": 0.84368090739245,
+    "SYR": 1.0760673442119328,
+    "ARM": 1.0108765640066886,
+    "ETH": 1.4841135122514937,
+    "SLA": 1.1031939681439615
+   }
+  }
+ ],
+ "distances_held_out": {
+  "LAT": {
+   "Pal.lat.1053": {
+    "LAT": 0.0362929105758667,
+    "GRC": 0.036010801792144775,
+    "HEB": 0.036559104919433594,
+    "ARA": 0.03810885548591614,
+    "SYR": 0.0407370924949646,
+    "ARM": 0.03452619910240173,
+    "ETH": 0.04128873348236084,
+    "SLA": 0.043785274028778076
+   },
+   "Pal.lat.1243": {
+    "LAT": 0.044156432151794434,
+    "GRC": 0.045110106468200684,
+    "HEB": 0.04601716995239258,
+    "ARA": 0.049087464809417725,
+    "SYR": 0.04771190881729126,
+    "ARM": 0.04589986801147461,
+    "ETH": 0.051095783710479736,
+    "SLA": 0.04938015341758728
+   },
+   "Pal.lat.1855": {
+    "LAT": 0.03175032138824463,
+    "GRC": 0.03328752517700195,
+    "HEB": 0.034851789474487305,
+    "ARA": 0.037991493940353394,
+    "SYR": 0.03980281949043274,
+    "ARM": 0.033138811588287354,
+    "ETH": 0.03575754165649414,
+    "SLA": 0.04378369450569153
+   },
+   "Pal.lat.801": {
+    "LAT": 0.021922826766967773,
+    "GRC": 0.02258351445198059,
+    "HEB": 0.025151371955871582,
+    "ARA": 0.027258336544036865,
+    "SYR": 0.028110623359680176,
+    "ARM": 0.025222063064575195,
+    "ETH": 0.02411171793937683,
+    "SLA": 0.029852330684661865
+   },
+   "cpg237": {
+    "LAT": 0.03221973776817322,
+    "GRC": 0.032903581857681274,
+    "HEB": 0.034490764141082764,
+    "ARA": 0.03566420078277588,
+    "SYR": 0.038986802101135254,
+    "ARM": 0.03541213274002075,
+    "ETH": 0.039307355880737305,
+    "SLA": 0.04257550835609436
+   },
+   "cpg318": {
+    "LAT": 0.03954911231994629,
+    "GRC": 0.041143178939819336,
+    "HEB": 0.04178738594055176,
+    "ARA": 0.042488932609558105,
+    "SYR": 0.044553279876708984,
+    "ARM": 0.039859890937805176,
+    "ETH": 0.04828757047653198,
+    "SLA": 0.05014169216156006
+   },
+   "cpg367": {
+    "LAT": 0.04002958536148071,
+    "GRC": 0.04131615161895752,
+    "HEB": 0.04022824764251709,
+    "ARA": 0.04483306407928467,
+    "SYR": 0.04570251703262329,
+    "ARM": 0.04167461395263672,
+    "ETH": 0.044402629137039185,
+    "SLA": 0.045957863330841064
+   },
+   "cpg632": {
+    "LAT": 0.06592243909835815,
+    "GRC": 0.07561275362968445,
+    "HEB": 0.07057401537895203,
+    "ARA": 0.07518631219863892,
+    "SYR": 0.07322731614112854,
+    "ARM": 0.06670597195625305,
+    "ETH": 0.08517003059387207,
+    "SLA": 0.07830223441123962
+   }
+  },
+  "GRC": {
+   "Vat.gr.1763": {
+    "LAT": 0.028515100479125977,
+    "GRC": 0.027171611785888672,
+    "HEB": 0.030241459608078003,
+    "ARA": 0.031144440174102783,
+    "SYR": 0.035869330167770386,
+    "ARM": 0.030686944723129272,
+    "ETH": 0.03223279118537903,
+    "SLA": 0.03822523355484009
+   },
+   "Vat.gr.1770": {
+    "LAT": 0.034085243940353394,
+    "GRC": 0.03176766633987427,
+    "HEB": 0.03493720293045044,
+    "ARA": 0.03418523073196411,
+    "SYR": 0.040586233139038086,
+    "ARM": 0.035679399967193604,
+    "ETH": 0.03842568397521973,
+    "SLA": 0.042740851640701294
+   },
+   "Vat.gr.1838": {
+    "LAT": 0.021925657987594604,
+    "GRC": 0.02155482769012451,
+    "HEB": 0.023135632276535034,
+    "ARA": 0.024662435054779053,
+    "SYR": 0.024847060441970825,
+    "ARM": 0.026384294033050537,
+    "ETH": 0.02640986442565918,
+    "SLA": 0.033806443214416504
+   },
+   "Vat.gr.1876": {
+    "LAT": 0.035219937562942505,
+    "GRC": 0.03244638442993164,
+    "HEB": 0.034358203411102295,
+    "ARA": 0.035215139389038086,
+    "SYR": 0.037090420722961426,
+    "ARM": 0.03559005260467529,
+    "ETH": 0.03970018029212952,
+    "SLA": 0.04146489500999451
+   },
+   "Vat.gr.1885": {
+    "LAT": 0.02893739938735962,
+    "GRC": 0.026343822479248047,
+    "HEB": 0.03036615252494812,
+    "ARA": 0.02976405620574951,
+    "SYR": 0.03033357858657837,
+    "ARM": 0.03333449363708496,
+    "ETH": 0.03521692752838135,
+    "SLA": 0.039878517389297485
+   },
+   "Vat.gr.1919": {
+    "LAT": 0.04295623302459717,
+    "GRC": 0.039830923080444336,
+    "HEB": 0.04447174072265625,
+    "ARA": 0.04485562443733215,
+    "SYR": 0.047491252422332764,
+    "ARM": 0.04417067766189575,
+    "ETH": 0.0493122935295105,
+    "SLA": 0.05162188410758972
+   },
+   "Vat.gr.1935": {
+    "LAT": 0.0439838171005249,
+    "GRC": 0.04073530435562134,
+    "HEB": 0.04271668195724487,
+    "ARA": 0.0424996018409729,
+    "SYR": 0.04752618074417114,
+    "ARM": 0.042548030614852905,
+    "ETH": 0.04894465208053589,
+    "SLA": 0.050386905670166016
+   },
+   "Vat.gr.835": {
+    "LAT": 0.02640599012374878,
+    "GRC": 0.024977564811706543,
+    "HEB": 0.028673261404037476,
+    "ARA": 0.03051859140396118,
+    "SYR": 0.03271430730819702,
+    "ARM": 0.02794322371482849,
+    "ETH": 0.027552932500839233,
+    "SLA": 0.03316482901573181
+   }
+  },
+  "HEB": {
+   "Vat.ebr.146": {
+    "LAT": 0.019917398691177368,
+    "GRC": 0.020096957683563232,
+    "HEB": 0.020493745803833008,
+    "ARA": 0.023090451955795288,
+    "SYR": 0.022548675537109375,
+    "ARM": 0.025054961442947388,
+    "ETH": 0.023853421211242676,
+    "SLA": 0.031420767307281494
+   },
+   "Vat.ebr.187": {
+    "LAT": 0.01982325315475464,
+    "GRC": 0.01957845687866211,
+    "HEB": 0.020159870386123657,
+    "ARA": 0.02095845341682434,
+    "SYR": 0.021304398775100708,
+    "ARM": 0.022231757640838623,
+    "ETH": 0.022433221340179443,
+    "SLA": 0.029309600591659546
+   },
+   "Vat.ebr.251": {
+    "LAT": 0.035371631383895874,
+    "GRC": 0.03504607081413269,
+    "HEB": 0.03339672088623047,
+    "ARA": 0.037880122661590576,
+    "SYR": 0.03905379772186279,
+    "ARM": 0.03557285666465759,
+    "ETH": 0.03710395097732544,
+    "SLA": 0.04071450233459473
+   },
+   "Vat.ebr.253": {
+    "LAT": 0.023958653211593628,
+    "GRC": 0.024081289768218994,
+    "HEB": 0.024619221687316895,
+    "ARA": 0.02722373604774475,
+    "SYR": 0.02890533208847046,
+    "ARM": 0.02630254626274109,
+    "ETH": 0.02605259418487549,
+    "SLA": 0.03172829747200012
+   },
+   "Vat.ebr.320": {
+    "LAT": 0.03278928995132446,
+    "GRC": 0.033283382654190063,
+    "HEB": 0.030796915292739868,
+    "ARA": 0.0344853401184082,
+    "SYR": 0.03614810109138489,
+    "ARM": 0.03421223163604736,
+    "ETH": 0.03592696785926819,
+    "SLA": 0.03871893882751465
+   },
+   "Vat.ebr.443": {
+    "LAT": 0.018323808908462524,
+    "GRC": 0.01832282543182373,
+    "HEB": 0.020445555448532104,
+    "ARA": 0.02315196394920349,
+    "SYR": 0.020530730485916138,
+    "ARM": 0.02358067035675049,
+    "ETH": 0.021504223346710205,
+    "SLA": 0.027760684490203857
+   },
+   "Vat.ebr.473": {
+    "LAT": 0.022857367992401123,
+    "GRC": 0.023127824068069458,
+    "HEB": 0.022971779108047485,
+    "ARA": 0.025228410959243774,
+    "SYR": 0.025520414113998413,
+    "ARM": 0.025766313076019287,
+    "ETH": 0.025316894054412842,
+    "SLA": 0.03066369891166687
+   },
+   "Vat.ebr.90": {
+    "LAT": 0.029103517532348633,
+    "GRC": 0.028989434242248535,
+    "HEB": 0.026897430419921875,
+    "ARA": 0.029319345951080322,
+    "SYR": 0.031024038791656494,
+    "ARM": 0.029997557401657104,
+    "ETH": 0.03346303105354309,
+    "SLA": 0.03488105535507202
+   }
+  },
+  "ARA": {
+   "Vat.ar.1": {
+    "LAT": 0.046489566564559937,
+    "GRC": 0.04733416438102722,
+    "HEB": 0.04330849647521973,
+    "ARA": 0.03906053304672241,
+    "SYR": 0.04341524839401245,
+    "ARM": 0.046041518449783325,
+    "ETH": 0.055356740951538086,
+    "SLA": 0.0479893684387207
+   },
+   "Vat.pers.61": {
+    "LAT": 0.0573766827583313,
+    "GRC": 0.05930328369140625,
+    "HEB": 0.049717485904693604,
+    "ARA": 0.058446407318115234,
+    "SYR": 0.05583319067955017,
+    "ARM": 0.053394317626953125,
+    "ETH": 0.06190398335456848,
+    "SLA": 0.053110361099243164
+   },
+   "Vat.pers.93": {
+    "LAT": 0.02037590742111206,
+    "GRC": 0.01924741268157959,
+    "HEB": 0.022504538297653198,
+    "ARA": 0.02371281385421753,
+    "SYR": 0.023868024349212646,
+    "ARM": 0.02268815040588379,
+    "ETH": 0.02379077672958374,
+    "SLA": 0.03021422028541565
+   },
+   "Vat.turc.139": {
+    "LAT": 0.036846160888671875,
+    "GRC": 0.037330836057662964,
+    "HEB": 0.035203009843826294,
+    "ARA": 0.03164267539978027,
+    "SYR": 0.040663301944732666,
+    "ARM": 0.035017162561416626,
+    "ETH": 0.044443875551223755,
+    "SLA": 0.04227769374847412
+   },
+   "Vat.turc.152": {
+    "LAT": 0.05056598782539368,
+    "GRC": 0.04526355862617493,
+    "HEB": 0.04768383502960205,
+    "ARA": 0.045446813106536865,
+    "SYR": 0.05241107940673828,
+    "ARM": 0.0486760139465332,
+    "ETH": 0.058977991342544556,
+    "SLA": 0.056458473205566406
+   },
+   "Vat.turc.206": {
+    "LAT": 0.02505016326904297,
+    "GRC": 0.02177688479423523,
+    "HEB": 0.02529078722000122,
+    "ARA": 0.02047419548034668,
+    "SYR": 0.029006898403167725,
+    "ARM": 0.028033286333084106,
+    "ETH": 0.029542267322540283,
+    "SLA": 0.03645855188369751
+   },
+   "Vat.turc.249": {
+    "LAT": 0.030622661113739014,
+    "GRC": 0.02742612361907959,
+    "HEB": 0.02636510133743286,
+    "ARA": 0.025801360607147217,
+    "SYR": 0.028374016284942627,
+    "ARM": 0.027846157550811768,
+    "ETH": 0.0325281023979187,
+    "SLA": 0.03173753619194031
+   },
+   "Vat.turc.331": {
+    "LAT": 0.03270795941352844,
+    "GRC": 0.029953688383102417,
+    "HEB": 0.030334055423736572,
+    "ARA": 0.026793718338012695,
+    "SYR": 0.034238725900650024,
+    "ARM": 0.030703186988830566,
+    "ETH": 0.03452706336975098,
+    "SLA": 0.03730317950248718
+   }
+  },
+  "SYR": {
+   "Vat.sir.155": {
+    "LAT": 0.031310081481933594,
+    "GRC": 0.02956843376159668,
+    "HEB": 0.030139267444610596,
+    "ARA": 0.03070807456970215,
+    "SYR": 0.028442680835723877,
+    "ARM": 0.03245624899864197,
+    "ETH": 0.035758018493652344,
+    "SLA": 0.040494292974472046
+   },
+   "Vat.sir.197": {
+    "LAT": 0.040615737438201904,
+    "GRC": 0.03974270820617676,
+    "HEB": 0.0406685471534729,
+    "ARA": 0.044007807970047,
+    "SYR": 0.04532289505004883,
+    "ARM": 0.03945833444595337,
+    "ETH": 0.04480189085006714,
+    "SLA": 0.04653528332710266
+   },
+   "Vat.sir.21": {
+    "LAT": 0.037341028451919556,
+    "GRC": 0.040988415479660034,
+    "HEB": 0.0387401282787323,
+    "ARA": 0.042757391929626465,
+    "SYR": 0.03823572397232056,
+    "ARM": 0.038369983434677124,
+    "ETH": 0.0393160879611969,
+    "SLA": 0.04517218470573425
+   },
+   "Vat.sir.22": {
+    "LAT": 0.030676573514938354,
+    "GRC": 0.028694182634353638,
+    "HEB": 0.029798299074172974,
+    "ARA": 0.029760152101516724,
+    "SYR": 0.021347224712371826,
+    "ARM": 0.03351718187332153,
+    "ETH": 0.03221392631530762,
+    "SLA": 0.041377872228622437
+   },
+   "Vat.sir.25": {
+    "LAT": 0.02579367160797119,
+    "GRC": 0.02720332145690918,
+    "HEB": 0.028397351503372192,
+    "ARA": 0.029291003942489624,
+    "SYR": 0.028036892414093018,
+    "ARM": 0.027813255786895752,
+    "ETH": 0.02739924192428589,
+    "SLA": 0.034599870443344116
+   },
+   "Vat.sir.556": {
+    "LAT": 0.048163771629333496,
+    "GRC": 0.047207772731781006,
+    "HEB": 0.043264150619506836,
+    "ARA": 0.04744374752044678,
+    "SYR": 0.03779804706573486,
+    "ARM": 0.04475352168083191,
+    "ETH": 0.04876011610031128,
+    "SLA": 0.045715540647506714
+   },
+   "Vat.sir.559": {
+    "LAT": 0.03292882442474365,
+    "GRC": 0.031091123819351196,
+    "HEB": 0.03170764446258545,
+    "ARA": 0.03409719467163086,
+    "SYR": 0.028118222951889038,
+    "ARM": 0.03448846936225891,
+    "ETH": 0.03573748469352722,
+    "SLA": 0.04016035795211792
+   },
+   "Vat.sir.584": {
+    "LAT": 0.017654865980148315,
+    "GRC": 0.01801455020904541,
+    "HEB": 0.01930248737335205,
+    "ARA": 0.022499799728393555,
+    "SYR": 0.013014256954193115,
+    "ARM": 0.025524377822875977,
+    "ETH": 0.020926177501678467,
+    "SLA": 0.02953803539276123
+   }
+  },
+  "ARM": {
+   "Borg.arm.1": {
+    "LAT": 0.0395200252532959,
+    "GRC": 0.03760039806365967,
+    "HEB": 0.03864866495132446,
+    "ARA": 0.040036916732788086,
+    "SYR": 0.04355841875076294,
+    "ARM": 0.031773269176483154,
+    "ETH": 0.03881224989891052,
+    "SLA": 0.043041616678237915
+   },
+   "Borg.arm.16": {
+    "LAT": 0.025577634572982788,
+    "GRC": 0.025741785764694214,
+    "HEB": 0.027649253606796265,
+    "ARA": 0.029302120208740234,
+    "SYR": 0.030038833618164062,
+    "ARM": 0.02501779794692993,
+    "ETH": 0.02985742688179016,
+    "SLA": 0.036225974559783936
+   },
+   "Borg.arm.54": {
+    "LAT": 0.03150832653045654,
+    "GRC": 0.0309160053730011,
+    "HEB": 0.031346648931503296,
+    "ARA": 0.03364863991737366,
+    "SYR": 0.03395676612854004,
+    "ARM": 0.03312861919403076,
+    "ETH": 0.030717432498931885,
+    "SLA": 0.03623992204666138
+   },
+   "Borg.arm.6": {
+    "LAT": 0.035993337631225586,
+    "GRC": 0.0358809232711792,
+    "HEB": 0.036674290895462036,
+    "ARA": 0.038067519664764404,
+    "SYR": 0.04348841309547424,
+    "ARM": 0.03185737133026123,
+    "ETH": 0.03860995173454285,
+    "SLA": 0.0430980920791626
+   },
+   "Borg.arm.68": {
+    "LAT": 0.06677281856536865,
+    "GRC": 0.06755980849266052,
+    "HEB": 0.06132948398590088,
+    "ARA": 0.06354561448097229,
+    "SYR": 0.06167405843734741,
+    "ARM": 0.04799744486808777,
+    "ETH": 0.0606844425201416,
+    "SLA": 0.06129404902458191
+   },
+   "Borg.arm.84": {
+    "LAT": 0.05403652787208557,
+    "GRC": 0.05242621898651123,
+    "HEB": 0.05027160048484802,
+    "ARA": 0.05360475182533264,
+    "SYR": 0.056891828775405884,
+    "ARM": 0.0370444655418396,
+    "ETH": 0.05161410570144653,
+    "SLA": 0.05530494451522827
+   },
+   "Vat.arm.15": {
+    "LAT": 0.039181530475616455,
+    "GRC": 0.04044252634048462,
+    "HEB": 0.038486331701278687,
+    "ARA": 0.04016241431236267,
+    "SYR": 0.0408550500869751,
+    "ARM": 0.033202946186065674,
+    "ETH": 0.040917009115219116,
+    "SLA": 0.0429534912109375
+   },
+   "Vat.arm.22": {
+    "LAT": 0.03375411033630371,
+    "GRC": 0.03305763006210327,
+    "HEB": 0.03414449095726013,
+    "ARA": 0.036408960819244385,
+    "SYR": 0.039876848459243774,
+    "ARM": 0.03213798999786377,
+    "ETH": 0.034847795963287354,
+    "SLA": 0.038508057594299316
+   }
+  },
+  "ETH": {
+   "Borg.et.23": {
+    "LAT": 0.026359885931015015,
+    "GRC": 0.026778757572174072,
+    "HEB": 0.029401838779449463,
+    "ARA": 0.03231760859489441,
+    "SYR": 0.03387629985809326,
+    "ARM": 0.02886354923248291,
+    "ETH": 0.025615811347961426,
+    "SLA": 0.03174483776092529
+   },
+   "Borg.et.24": {
+    "LAT": 0.019083887338638306,
+    "GRC": 0.019407212734222412,
+    "HEB": 0.019536852836608887,
+    "ARA": 0.020000696182250977,
+    "SYR": 0.021032869815826416,
+    "ARM": 0.02084377408027649,
+    "ETH": 0.01998382806777954,
+    "SLA": 0.025619864463806152
+   },
+   "Borg.et.8": {
+    "LAT": 0.02508804202079773,
+    "GRC": 0.025829583406448364,
+    "HEB": 0.02831137180328369,
+    "ARA": 0.0327659547328949,
+    "SYR": 0.0358043909072876,
+    "ARM": 0.029319167137145996,
+    "ETH": 0.02604198455810547,
+    "SLA": 0.03137493133544922
+   },
+   "Vat.et.16": {
+    "LAT": 0.02809622883796692,
+    "GRC": 0.02787536382675171,
+    "HEB": 0.027799606323242188,
+    "ARA": 0.030496746301651,
+    "SYR": 0.03091922402381897,
+    "ARM": 0.028680503368377686,
+    "ETH": 0.02794402837753296,
+    "SLA": 0.03288918733596802
+   },
+   "Vat.et.316": {
+    "LAT": 0.04889935255050659,
+    "GRC": 0.046681344509124756,
+    "HEB": 0.045049428939819336,
+    "ARA": 0.05129370093345642,
+    "SYR": 0.04863613843917847,
+    "ARM": 0.04308038949966431,
+    "ETH": 0.04059189558029175,
+    "SLA": 0.04458975791931152
+   },
+   "Vat.et.64": {
+    "LAT": 0.04642164707183838,
+    "GRC": 0.04463624954223633,
+    "HEB": 0.04348266124725342,
+    "ARA": 0.05012059211730957,
+    "SYR": 0.04935872554779053,
+    "ARM": 0.04268521070480347,
+    "ETH": 0.03959381580352783,
+    "SLA": 0.04120570421218872
+   }
+  },
+  "SLA": {
+   "Borg.ill.14": {
+    "LAT": 0.03140544891357422,
+    "GRC": 0.03293275833129883,
+    "HEB": 0.032747238874435425,
+    "ARA": 0.033914536237716675,
+    "SYR": 0.03813451528549194,
+    "ARM": 0.03189617395401001,
+    "ETH": 0.03551357984542847,
+    "SLA": 0.03887760639190674
+   },
+   "Vat.slav.12": {
+    "LAT": 0.02615472674369812,
+    "GRC": 0.026667922735214233,
+    "HEB": 0.028893709182739258,
+    "ARA": 0.02944779396057129,
+    "SYR": 0.03148466348648071,
+    "ARM": 0.02908182144165039,
+    "ETH": 0.02936089038848877,
+    "SLA": 0.03751480579376221
+   },
+   "Vat.slav.15": {
+    "LAT": 0.049888163805007935,
+    "GRC": 0.04849788546562195,
+    "HEB": 0.04436066746711731,
+    "ARA": 0.04990500211715698,
+    "SYR": 0.048157691955566406,
+    "ARM": 0.047379255294799805,
+    "ETH": 0.05098825693130493,
+    "SLA": 0.042996227741241455
+   },
+   "Vat.slav.20": {
+    "LAT": 0.04274389147758484,
+    "GRC": 0.04104894399642944,
+    "HEB": 0.04405885934829712,
+    "ARA": 0.04711472988128662,
+    "SYR": 0.05169817805290222,
+    "ARM": 0.04382503032684326,
+    "ETH": 0.04394713044166565,
+    "SLA": 0.045364052057266235
+   },
+   "Vat.slav.29": {
+    "LAT": 0.06122872233390808,
+    "GRC": 0.054047852754592896,
+    "HEB": 0.054749250411987305,
+    "ARA": 0.05960458517074585,
+    "SYR": 0.05697375535964966,
+    "ARM": 0.05790787935256958,
+    "ETH": 0.05906999111175537,
+    "SLA": 0.04342329502105713
+   },
+   "Vat.slav.3": {
+    "LAT": 0.03476470708847046,
+    "GRC": 0.03456869721412659,
+    "HEB": 0.03518873453140259,
+    "ARA": 0.04061838984489441,
+    "SYR": 0.04126140475273132,
+    "ARM": 0.03831082582473755,
+    "ETH": 0.03632855415344238,
+    "SLA": 0.0396023690700531
+   },
+   "Vat.slav.7": {
+    "LAT": 0.035089194774627686,
+    "GRC": 0.033446669578552246,
+    "HEB": 0.034427255392074585,
+    "ARA": 0.03636080026626587,
+    "SYR": 0.03795000910758972,
+    "ARM": 0.035838186740875244,
+    "ETH": 0.03732657432556152,
+    "SLA": 0.035892486572265625
+   },
+   "Vat.slav.9": {
+    "LAT": 0.0686800479888916,
+    "GRC": 0.06356748938560486,
+    "HEB": 0.06567329168319702,
+    "ARA": 0.07333853840827942,
+    "SYR": 0.06910765171051025,
+    "ARM": 0.0628385841846466,
+    "ETH": 0.06060919165611267,
+    "SLA": 0.04988253116607666
+   }
+  }
+ }
+}

@@ -1,0 +1,6 @@
+{
+ "model": "facebook/dinov2-small",
+ "revision": "ed25f3a31f01632728cabb09d1542f84ab7b0056",
+ "pages": 612,
+ "new_crops": 182044
+}
