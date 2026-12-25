@@ -1,0 +1,869 @@
+{
+ "k": 40,
+ "clusters": [
+  {
+   "cluster": 24,
+   "size": 624,
+   "median_nn_dist_to_pool": 0.013184547424316406,
+   "nearest_traditions": {
+    "LAT": 3,
+    "HEB": 1,
+    "GRC": 3,
+    "SYR": 1
+   },
+   "nearest_sources": [
+    "LAT|cpg790|140",
+    "LAT|cpg790|140",
+    "HEB|Vat.ebr.594|204",
+    "GRC|Vat.gr.244|688",
+    "LAT|Pal.lat.1283|599",
+    "SYR|Vat.sir.469|216",
+    "GRC|Vat.gr.1819|137",
+    "GRC|Vat.gr.244|688"
+   ]
+  },
+  {
+   "cluster": 33,
+   "size": 577,
+   "median_nn_dist_to_pool": 0.020558595657348633,
+   "nearest_traditions": {
+    "GRC": 4,
+    "LAT": 3,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.244|688",
+    "GRC|Vat.gr.244|1058",
+    "LAT|cpg744|190",
+    "ARA|Vat.pers.110|264",
+    "LAT|cpg386|336",
+    "GRC|Vat.gr.909|198",
+    "LAT|cpg386|73",
+    "GRC|Vat.gr.1881|177"
+   ]
+  },
+  {
+   "cluster": 7,
+   "size": 527,
+   "median_nn_dist_to_pool": 0.018018007278442383,
+   "nearest_traditions": {
+    "ETH": 1,
+    "GRC": 2,
+    "HEB": 3,
+    "SYR": 1,
+    "LAT": 1
+   },
+   "nearest_sources": [
+    "ETH|Vat.et.29|44",
+    "GRC|Vat.gr.909|390",
+    "HEB|Vat.ebr.429|151",
+    "HEB|Vat.ebr.594|288",
+    "GRC|Vat.gr.221|260",
+    "HEB|Vat.ebr.3|852",
+    "SYR|Vat.sir.469|188",
+    "LAT|cpg790|140"
+   ]
+  },
+  {
+   "cluster": 30,
+   "size": 505,
+   "median_nn_dist_to_pool": 0.016899943351745605,
+   "nearest_traditions": {
+    "GRC": 3,
+    "ETH": 1,
+    "LAT": 3,
+    "SYR": 1
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.221|103",
+    "ETH|Vat.et.29|44",
+    "GRC|Vat.gr.1819|137",
+    "LAT|cpg386|321",
+    "LAT|Pal.lat.1283|599",
+    "GRC|Vat.gr.221|103",
+    "SYR|Vat.sir.469|256",
+    "LAT|cpg386|336"
+   ]
+  },
+  {
+   "cluster": 17,
+   "size": 474,
+   "median_nn_dist_to_pool": 0.022349625825881958,
+   "nearest_traditions": {
+    "LAT": 1,
+    "HEB": 3,
+    "GRC": 1,
+    "ARM": 2,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "LAT|cpg744|271",
+    "HEB|Vat.ebr.196|72",
+    "HEB|Vat.ebr.592|131",
+    "GRC|Vat.gr.1881|193",
+    "ARM|Borg.arm.53|657",
+    "HEB|Vat.ebr.196|72",
+    "ARM|Borg.arm.53|657",
+    "ARA|Vat.ar.209|62"
+   ]
+  },
+  {
+   "cluster": 14,
+   "size": 418,
+   "median_nn_dist_to_pool": 0.017137616872787476,
+   "nearest_traditions": {
+    "HEB": 4,
+    "ARM": 1,
+    "LAT": 2,
+    "ETH": 1
+   },
+   "nearest_sources": [
+    "HEB|Vat.ebr.3|418",
+    "HEB|Vat.ebr.3|418",
+    "ARM|Borg.arm.53|475",
+    "LAT|Vat.lat.161|119",
+    "HEB|Vat.ebr.429|179",
+    "LAT|cpg790|102",
+    "HEB|Vat.ebr.3|418",
+    "ETH|Vat.et.29|32"
+   ]
+  },
+  {
+   "cluster": 29,
+   "size": 413,
+   "median_nn_dist_to_pool": 0.02165907621383667,
+   "nearest_traditions": {
+    "GRC": 2,
+    "ETH": 3,
+    "ARM": 1,
+    "LAT": 1,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.1896|126",
+    "ETH|Vat.et.29|32",
+    "GRC|Vat.gr.1896|408",
+    "ETH|Vat.et.29|32",
+    "ARM|Borg.arm.53|782",
+    "LAT|Pal.lat.1946|52",
+    "ETH|Vat.et.29|35",
+    "ARA|Vat.turc.330|22"
+   ]
+  },
+  {
+   "cluster": 1,
+   "size": 409,
+   "median_nn_dist_to_pool": 0.012830138206481934,
+   "nearest_traditions": {
+    "ARM": 2,
+    "ARA": 1,
+    "HEB": 2,
+    "LAT": 2,
+    "GRC": 1
+   },
+   "nearest_sources": [
+    "ARM|Borg.arm.53|237",
+    "ARA|Vat.pers.32|14",
+    "HEB|Vat.ebr.3|743",
+    "LAT|cpg790|140",
+    "HEB|Vat.ebr.592|213",
+    "GRC|Vat.gr.1881|177",
+    "ARM|Borg.arm.53|657",
+    "LAT|Pal.lat.965|239"
+   ]
+  },
+  {
+   "cluster": 13,
+   "size": 389,
+   "median_nn_dist_to_pool": 0.031162619590759277,
+   "nearest_traditions": {
+    "GRC": 4,
+    "LAT": 3,
+    "ARM": 1
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.1896|408",
+    "GRC|Vat.gr.1881|193",
+    "LAT|cpg744|249",
+    "LAT|Pal.lat.1283|372",
+    "GRC|Vat.gr.1896|408",
+    "GRC|Vat.gr.244|346",
+    "ARM|Borg.arm.60|90",
+    "LAT|Pal.lat.1946|66"
+   ]
+  },
+  {
+   "cluster": 18,
+   "size": 373,
+   "median_nn_dist_to_pool": 0.02523219585418701,
+   "nearest_traditions": {
+    "ARM": 1,
+    "GRC": 3,
+    "LAT": 1,
+    "HEB": 1,
+    "SLA": 1,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "ARM|Vat.arm.1|756",
+    "GRC|Vat.gr.221|77",
+    "LAT|cpg744|271",
+    "HEB|Vat.ebr.592|281",
+    "SLA|Borg.ill.9|139",
+    "GRC|Vat.gr.909|348",
+    "GRC|Vat.gr.909|198",
+    "ARA|Vat.turc.330|22"
+   ]
+  },
+  {
+   "cluster": 5,
+   "size": 369,
+   "median_nn_dist_to_pool": 0.023384511470794678,
+   "nearest_traditions": {
+    "LAT": 3,
+    "ARM": 2,
+    "ARA": 1,
+    "HEB": 2
+   },
+   "nearest_sources": [
+    "LAT|cpg744|271",
+    "ARM|Borg.arm.75|275",
+    "ARM|Borg.arm.53|237",
+    "ARA|Vat.pers.32|32",
+    "HEB|Vat.ebr.196|230",
+    "LAT|cpg386|73",
+    "HEB|Vat.ebr.92|41",
+    "LAT|Pal.lat.1946|66"
+   ]
+  },
+  {
+   "cluster": 27,
+   "size": 367,
+   "median_nn_dist_to_pool": 0.01751643419265747,
+   "nearest_traditions": {
+    "ETH": 1,
+    "HEB": 4,
+    "ARA": 1,
+    "SYR": 1,
+    "LAT": 1
+   },
+   "nearest_sources": [
+    "ETH|Vat.et.29|32",
+    "HEB|Vat.ebr.429|172",
+    "HEB|Vat.ebr.594|430",
+    "ARA|Vat.pers.4|52",
+    "SYR|Vat.sir.469|188",
+    "HEB|Vat.ebr.3|820",
+    "LAT|cpg744|271",
+    "HEB|Vat.ebr.3|743"
+   ]
+  },
+  {
+   "cluster": 38,
+   "size": 366,
+   "median_nn_dist_to_pool": 0.011323601007461548,
+   "nearest_traditions": {
+    "LAT": 2,
+    "GRC": 5,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "LAT|cpg744|249",
+    "GRC|Vat.gr.909|395",
+    "GRC|Vat.gr.909|198",
+    "GRC|Vat.gr.221|260",
+    "GRC|Vat.gr.221|103",
+    "ARA|Vat.pers.110|469",
+    "GRC|Vat.gr.1911|44",
+    "LAT|cpg386|73"
+   ]
+  },
+  {
+   "cluster": 4,
+   "size": 352,
+   "median_nn_dist_to_pool": 0.011760205030441284,
+   "nearest_traditions": {
+    "ETH": 2,
+    "HEB": 3,
+    "GRC": 1,
+    "ARM": 1,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "ETH|Vat.et.29|32",
+    "HEB|Vat.ebr.196|72",
+    "HEB|Vat.ebr.594|288",
+    "ETH|Vat.et.29|32",
+    "GRC|Vat.gr.909|198",
+    "HEB|Vat.ebr.429|172",
+    "ARM|Borg.arm.53|237",
+    "ARA|Vat.pers.110|469"
+   ]
+  },
+  {
+   "cluster": 35,
+   "size": 342,
+   "median_nn_dist_to_pool": 0.022932231426239014,
+   "nearest_traditions": {
+    "LAT": 6,
+    "ARA": 1,
+    "ARM": 1
+   },
+   "nearest_sources": [
+    "LAT|Vat.lat.161|121",
+    "LAT|Vat.lat.161|34",
+    "ARA|Vat.turc.330|74",
+    "LAT|cpg744|190",
+    "LAT|Vat.lat.161|34",
+    "LAT|Pal.lat.1946|66",
+    "LAT|Vat.lat.161|34",
+    "ARM|Borg.arm.53|657"
+   ]
+  },
+  {
+   "cluster": 23,
+   "size": 332,
+   "median_nn_dist_to_pool": 0.024823248386383057,
+   "nearest_traditions": {
+    "GRC": 1,
+    "ETH": 2,
+    "LAT": 2,
+    "HEB": 3
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.221|79",
+    "ETH|Vat.et.36|38",
+    "LAT|cpg386|96",
+    "HEB|Vat.ebr.429|151",
+    "ETH|Vat.et.36|38",
+    "HEB|Vat.ebr.196|187",
+    "HEB|Vat.ebr.3|820",
+    "LAT|Pal.lat.965|239"
+   ]
+  },
+  {
+   "cluster": 34,
+   "size": 314,
+   "median_nn_dist_to_pool": 0.030056893825531006,
+   "nearest_traditions": {
+    "LAT": 1,
+    "SLA": 1,
+    "ARA": 3,
+    "GRC": 3
+   },
+   "nearest_sources": [
+    "LAT|cpg744|102",
+    "SLA|Borg.ill.8|134",
+    "ARA|Vat.pers.4|52",
+    "GRC|Vat.gr.1911|44",
+    "GRC|Vat.gr.1881|193",
+    "ARA|Vat.turc.300|158",
+    "GRC|Vat.gr.909|198",
+    "ARA|Vat.pers.110|469"
+   ]
+  },
+  {
+   "cluster": 26,
+   "size": 312,
+   "median_nn_dist_to_pool": 0.01981884241104126,
+   "nearest_traditions": {
+    "ETH": 2,
+    "GRC": 3,
+    "ARM": 1,
+    "LAT": 1,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "ETH|Vat.et.29|32",
+    "GRC|Vat.gr.221|77",
+    "ETH|Borg.et.9|51",
+    "ARM|Borg.arm.53|782",
+    "LAT|cpg790|140",
+    "GRC|Vat.gr.244|688",
+    "ARA|Vat.pers.4|52",
+    "GRC|Vat.gr.909|390"
+   ]
+  },
+  {
+   "cluster": 3,
+   "size": 302,
+   "median_nn_dist_to_pool": 0.03828206658363342,
+   "nearest_traditions": {
+    "ARM": 1,
+    "LAT": 4,
+    "GRC": 1,
+    "ETH": 2
+   },
+   "nearest_sources": [
+    "ARM|Borg.arm.53|657",
+    "LAT|Pal.lat.1946|40",
+    "GRC|Vat.gr.1896|408",
+    "LAT|Pal.lat.1946|90",
+    "ETH|Vat.et.29|44",
+    "LAT|cpg744|271",
+    "ETH|Vat.et.36|62",
+    "LAT|Pal.lat.1946|90"
+   ]
+  },
+  {
+   "cluster": 21,
+   "size": 291,
+   "median_nn_dist_to_pool": 0.020168006420135498,
+   "nearest_traditions": {
+    "GRC": 1,
+    "LAT": 2,
+    "SYR": 1,
+    "ETH": 3,
+    "HEB": 1
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.1881|193",
+    "LAT|cpg386|321",
+    "SYR|Vat.sir.19|95",
+    "ETH|Vat.et.36|38",
+    "HEB|Vat.ebr.592|281",
+    "LAT|Pal.lat.1283|372",
+    "ETH|Vat.et.29|45",
+    "ETH|Vat.et.36|38"
+   ]
+  },
+  {
+   "cluster": 15,
+   "size": 290,
+   "median_nn_dist_to_pool": 0.03301355242729187,
+   "nearest_traditions": {
+    "ARM": 1,
+    "GRC": 1,
+    "ARA": 3,
+    "HEB": 2,
+    "LAT": 1
+   },
+   "nearest_sources": [
+    "ARM|Borg.arm.53|237",
+    "GRC|Vat.gr.909|348",
+    "ARA|Vat.pers.32|32",
+    "HEB|Vat.ebr.429|172",
+    "ARA|Vat.pers.110|264",
+    "LAT|cpg386|96",
+    "HEB|Vat.ebr.594|204",
+    "ARA|Vat.pers.110|264"
+   ]
+  },
+  {
+   "cluster": 2,
+   "size": 284,
+   "median_nn_dist_to_pool": 0.04675173759460449,
+   "nearest_traditions": {
+    "ARM": 2,
+    "GRC": 1,
+    "LAT": 1,
+    "ETH": 3,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "ARM|Borg.arm.53|657",
+    "GRC|Vat.gr.221|103",
+    "LAT|Pal.lat.1946|90",
+    "ETH|Vat.et.36|38",
+    "ETH|Vat.et.75|25",
+    "ARM|Borg.arm.49|40",
+    "ETH|Vat.et.36|62",
+    "ARA|Vat.turc.330|32"
+   ]
+  },
+  {
+   "cluster": 22,
+   "size": 275,
+   "median_nn_dist_to_pool": 0.015429019927978516,
+   "nearest_traditions": {
+    "SLA": 1,
+    "HEB": 3,
+    "ARM": 1,
+    "ETH": 1,
+    "LAT": 2
+   },
+   "nearest_sources": [
+    "SLA|Borg.ill.9|136",
+    "HEB|Vat.ebr.594|288",
+    "HEB|Vat.ebr.429|151",
+    "ARM|Borg.arm.49|40",
+    "HEB|Vat.ebr.429|172",
+    "ETH|Vat.et.75|16",
+    "LAT|cpg386|321",
+    "LAT|cpg790|102"
+   ]
+  },
+  {
+   "cluster": 28,
+   "size": 257,
+   "median_nn_dist_to_pool": 0.027720510959625244,
+   "nearest_traditions": {
+    "LAT": 2,
+    "ARA": 1,
+    "GRC": 3,
+    "ETH": 1,
+    "HEB": 1
+   },
+   "nearest_sources": [
+    "LAT|Vat.lat.161|34",
+    "ARA|Vat.ar.209|130",
+    "GRC|Vat.gr.244|346",
+    "LAT|cpg386|73",
+    "GRC|Vat.gr.909|390",
+    "ETH|Borg.et.9|112",
+    "HEB|Vat.ebr.196|187",
+    "GRC|Vat.gr.1819|514"
+   ]
+  },
+  {
+   "cluster": 10,
+   "size": 254,
+   "median_nn_dist_to_pool": 0.034297049045562744,
+   "nearest_traditions": {
+    "LAT": 2,
+    "GRC": 4,
+    "HEB": 2
+   },
+   "nearest_sources": [
+    "LAT|Pal.lat.1946|40",
+    "GRC|Vat.gr.1881|186",
+    "HEB|Vat.ebr.196|52",
+    "HEB|Vat.ebr.429|172",
+    "LAT|cpg386|321",
+    "GRC|Vat.gr.1881|60",
+    "GRC|Vat.gr.909|348",
+    "GRC|Vat.gr.909|198"
+   ]
+  },
+  {
+   "cluster": 25,
+   "size": 251,
+   "median_nn_dist_to_pool": 0.036517977714538574,
+   "nearest_traditions": {
+    "ETH": 3,
+    "ARM": 2,
+    "GRC": 1,
+    "LAT": 2
+   },
+   "nearest_sources": [
+    "ETH|Vat.et.29|45",
+    "ETH|Vat.et.29|32",
+    "ARM|Borg.arm.60|90",
+    "ARM|Borg.arm.60|90",
+    "GRC|Vat.gr.1881|60",
+    "LAT|Pal.lat.1283|372",
+    "ETH|Vat.et.29|45",
+    "LAT|Pal.lat.1283|372"
+   ]
+  },
+  {
+   "cluster": 32,
+   "size": 218,
+   "median_nn_dist_to_pool": 0.02276819944381714,
+   "nearest_traditions": {
+    "LAT": 5,
+    "ETH": 1,
+    "GRC": 1,
+    "ARM": 1
+   },
+   "nearest_sources": [
+    "LAT|cpg744|271",
+    "ETH|Vat.et.29|45",
+    "GRC|Vat.gr.1911|44",
+    "LAT|cpg744|190",
+    "LAT|cpg744|249",
+    "LAT|cpg386|336",
+    "LAT|cpg790|140",
+    "ARM|Borg.arm.53|475"
+   ]
+  },
+  {
+   "cluster": 8,
+   "size": 215,
+   "median_nn_dist_to_pool": 0.03418684005737305,
+   "nearest_traditions": {
+    "SYR": 1,
+    "ARM": 1,
+    "HEB": 1,
+    "LAT": 2,
+    "GRC": 3
+   },
+   "nearest_sources": [
+    "SYR|Vat.sir.37|65",
+    "ARM|Borg.arm.53|657",
+    "HEB|Vat.ebr.594|485",
+    "LAT|Pal.lat.1946|90",
+    "LAT|cpg744|271",
+    "GRC|Vat.gr.1881|177",
+    "GRC|Vat.gr.1911|73",
+    "GRC|Vat.gr.1911|73"
+   ]
+  },
+  {
+   "cluster": 11,
+   "size": 212,
+   "median_nn_dist_to_pool": 0.059237003326416016,
+   "nearest_traditions": {
+    "HEB": 2,
+    "ARM": 2,
+    "LAT": 2,
+    "ETH": 1,
+    "GRC": 1
+   },
+   "nearest_sources": [
+    "HEB|Vat.ebr.594|430",
+    "ARM|Borg.arm.22|83",
+    "LAT|Pal.lat.965|239",
+    "LAT|Pal.lat.1946|90",
+    "ARM|Vat.arm.19|293",
+    "ETH|Vat.et.36|62",
+    "HEB|Vat.ebr.594|204",
+    "GRC|Vat.gr.1911|120"
+   ]
+  },
+  {
+   "cluster": 37,
+   "size": 196,
+   "median_nn_dist_to_pool": 0.046517908573150635,
+   "nearest_traditions": {
+    "GRC": 2,
+    "LAT": 2,
+    "HEB": 2,
+    "ARA": 1,
+    "ETH": 1
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.1940|309",
+    "LAT|cpg386|336",
+    "HEB|Vat.ebr.196|230",
+    "GRC|Vat.gr.1896|116",
+    "LAT|cpg744|249",
+    "ARA|Vat.ar.209|62",
+    "HEB|Vat.ebr.196|230",
+    "ETH|Vat.et.75|25"
+   ]
+  },
+  {
+   "cluster": 9,
+   "size": 193,
+   "median_nn_dist_to_pool": 0.03856539726257324,
+   "nearest_traditions": {
+    "ARM": 3,
+    "GRC": 2,
+    "LAT": 3
+   },
+   "nearest_sources": [
+    "ARM|Borg.arm.53|782",
+    "GRC|Vat.gr.221|77",
+    "GRC|Vat.gr.909|348",
+    "LAT|cpg386|73",
+    "ARM|Borg.arm.60|268",
+    "LAT|cpg744|249",
+    "LAT|cpg386|336",
+    "ARM|Borg.arm.22|83"
+   ]
+  },
+  {
+   "cluster": 20,
+   "size": 186,
+   "median_nn_dist_to_pool": 0.04701003432273865,
+   "nearest_traditions": {
+    "HEB": 3,
+    "ARA": 1,
+    "LAT": 2,
+    "ARM": 1,
+    "GRC": 1
+   },
+   "nearest_sources": [
+    "HEB|Vat.ebr.594|204",
+    "HEB|Vat.ebr.594|430",
+    "HEB|Vat.ebr.92|52",
+    "ARA|Vat.pers.32|20",
+    "LAT|cpg386|336",
+    "ARM|Borg.arm.53|782",
+    "LAT|cpg790|70",
+    "GRC|Vat.gr.909|395"
+   ]
+  },
+  {
+   "cluster": 36,
+   "size": 170,
+   "median_nn_dist_to_pool": 0.049595773220062256,
+   "nearest_traditions": {
+    "HEB": 1,
+    "ARM": 3,
+    "GRC": 3,
+    "LAT": 1
+   },
+   "nearest_sources": [
+    "HEB|Vat.ebr.92|36",
+    "ARM|Borg.arm.22|267",
+    "ARM|Borg.arm.22|221",
+    "GRC|Vat.gr.1881|177",
+    "LAT|cpg386|336",
+    "ARM|Borg.arm.22|83",
+    "GRC|Vat.gr.221|103",
+    "GRC|Vat.gr.1819|460"
+   ]
+  },
+  {
+   "cluster": 6,
+   "size": 166,
+   "median_nn_dist_to_pool": 0.07876235246658325,
+   "nearest_traditions": {
+    "ARM": 1,
+    "LAT": 4,
+    "SLA": 3
+   },
+   "nearest_sources": [
+    "ARM|Borg.arm.53|475",
+    "LAT|Pal.lat.965|269",
+    "LAT|Pal.lat.965|269",
+    "SLA|Borg.ill.8|134",
+    "LAT|Pal.lat.1283|372",
+    "SLA|Vat.slav.13|52",
+    "LAT|Pal.lat.1946|66",
+    "SLA|Borg.ill.12|18"
+   ]
+  },
+  {
+   "cluster": 19,
+   "size": 165,
+   "median_nn_dist_to_pool": 0.05361735820770264,
+   "nearest_traditions": {
+    "LAT": 1,
+    "ARM": 1,
+    "GRC": 1,
+    "ARA": 2,
+    "HEB": 3
+   },
+   "nearest_sources": [
+    "LAT|cpg744|249",
+    "ARM|Vat.arm.19|293",
+    "GRC|Vat.gr.1819|460",
+    "ARA|Vat.pers.110|302",
+    "HEB|Vat.ebr.594|430",
+    "HEB|Vat.ebr.592|213",
+    "HEB|Vat.ebr.592|131",
+    "ARA|Vat.pers.110|302"
+   ]
+  },
+  {
+   "cluster": 31,
+   "size": 163,
+   "median_nn_dist_to_pool": 0.045212388038635254,
+   "nearest_traditions": {
+    "GRC": 2,
+    "LAT": 3,
+    "ARA": 2,
+    "ETH": 1
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.244|688",
+    "LAT|cpg744|190",
+    "LAT|cpg386|321",
+    "ARA|Vat.turc.300|208",
+    "GRC|Vat.gr.909|390",
+    "ETH|Vat.et.29|35",
+    "LAT|cpg386|336",
+    "ARA|Vat.pers.32|31"
+   ]
+  },
+  {
+   "cluster": 16,
+   "size": 124,
+   "median_nn_dist_to_pool": 0.03325137495994568,
+   "nearest_traditions": {
+    "LAT": 2,
+    "ARM": 3,
+    "HEB": 2,
+    "ARA": 1
+   },
+   "nearest_sources": [
+    "LAT|Pal.lat.965|83",
+    "ARM|Borg.arm.53|237",
+    "ARM|Borg.arm.49|40",
+    "ARM|Borg.arm.22|221",
+    "HEB|Vat.ebr.592|192",
+    "HEB|Vat.ebr.592|213",
+    "ARA|Vat.pers.32|20",
+    "LAT|cpg790|102"
+   ]
+  },
+  {
+   "cluster": 39,
+   "size": 120,
+   "median_nn_dist_to_pool": 0.06901276111602783,
+   "nearest_traditions": {
+    "LAT": 3,
+    "ETH": 1,
+    "ARM": 1,
+    "SYR": 1,
+    "HEB": 2
+   },
+   "nearest_sources": [
+    "LAT|Pal.lat.965|83",
+    "ETH|Vat.et.36|35",
+    "ARM|Borg.arm.53|475",
+    "SYR|Vat.sir.469|216",
+    "LAT|cpg744|190",
+    "LAT|Pal.lat.1946|66",
+    "HEB|Vat.ebr.429|179",
+    "HEB|Vat.ebr.594|430"
+   ]
+  },
+  {
+   "cluster": 0,
+   "size": 114,
+   "median_nn_dist_to_pool": 0.054199784994125366,
+   "nearest_traditions": {
+    "LAT": 4,
+    "ARM": 1,
+    "HEB": 1,
+    "GRC": 2
+   },
+   "nearest_sources": [
+    "LAT|Pal.lat.1946|66",
+    "ARM|Borg.arm.53|237",
+    "HEB|Vat.ebr.92|36",
+    "LAT|cpg790|102",
+    "LAT|cpg790|140",
+    "LAT|Vat.lat.161|119",
+    "GRC|Vat.gr.1881|177",
+    "GRC|Vat.gr.909|198"
+   ]
+  },
+  {
+   "cluster": 12,
+   "size": 91,
+   "median_nn_dist_to_pool": 0.04988455772399902,
+   "nearest_traditions": {
+    "GRC": 3,
+    "HEB": 1,
+    "LAT": 2,
+    "ARA": 1,
+    "ARM": 1
+   },
+   "nearest_sources": [
+    "GRC|Vat.gr.244|346",
+    "HEB|Vat.ebr.429|172",
+    "LAT|cpg744|102",
+    "ARA|Vat.turc.330|36",
+    "GRC|Vat.gr.909|390",
+    "GRC|Vat.gr.909|390",
+    "ARM|Borg.arm.22|267",
+    "LAT|cpg744|249"
+   ]
+  }
+ ],
+ "nearest_tradition_totals": {
+  "LAT": 88,
+  "HEB": 53,
+  "GRC": 69,
+  "SYR": 7,
+  "ARA": 27,
+  "ETH": 31,
+  "ARM": 39,
+  "SLA": 6
+ }
+}

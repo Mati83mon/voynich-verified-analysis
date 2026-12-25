@@ -1,0 +1,1555 @@
+{
+ "tau_vms": 0.028206437826156616,
+ "vms_self": [
+  0.028206437826156616,
+  0.025730788707733154,
+  0.023282945156097412,
+  0.024829745292663574,
+  0.02220708131790161,
+  0.024155080318450928,
+  0.023721158504486084,
+  0.021424949169158936,
+  0.02132478356361389,
+  0.022941112518310547
+ ],
+ "n_manuscripts": 123,
+ "candidates": [
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.469",
+   "date": "[\"1804\"]",
+   "d_vms": 0.016369014978408813,
+   "ratio": 0.5803290397495485,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.469/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.24",
+   "date": "",
+   "d_vms": 0.01779651641845703,
+   "ratio": 0.6309381045611447,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.24/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.443",
+   "date": "[\"Between 1477 and 1495\"]",
+   "d_vms": 0.017937690019607544,
+   "ratio": 0.6359431180272407,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.443/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.93",
+   "date": "",
+   "d_vms": 0.018023133277893066,
+   "ratio": 0.638972329259518,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.93/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.187",
+   "date": "[\"1462-1463\"]",
+   "d_vms": 0.018812954425811768,
+   "ratio": 0.6669737788855419,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.187/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.584",
+   "date": "[\"1899\"]",
+   "d_vms": 0.01883557438850403,
+   "ratio": 0.6677757221451507,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.584/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.330",
+   "date": "",
+   "d_vms": 0.019854873418807983,
+   "ratio": 0.7039128280280754,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.330/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.801",
+   "date": "[\"Sec. XV\"]",
+   "d_vms": 0.02008846402168274,
+   "ratio": 0.7121942921503596,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.801/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Vat.lat.161",
+   "date": "[\"Sec. XV\"]",
+   "d_vms": 0.0201491117477417,
+   "ratio": 0.7143444298753977,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.lat.161/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.146",
+   "date": "[\"Mid-14th century\"]",
+   "d_vms": 0.020192772150039673,
+   "ratio": 0.7158923177216782,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.146/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1838",
+   "date": "[\"sec. XIII\"]",
+   "d_vms": 0.021390855312347412,
+   "ratio": 0.7583678394338429,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1838/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.909",
+   "date": "[\"Sec. XIII ex.\"]",
+   "d_vms": 0.022173672914505005,
+   "ratio": 0.7861209930572212,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.909/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.473",
+   "date": "[\"1495\"]",
+   "d_vms": 0.022195041179656982,
+   "ratio": 0.7868785600099741,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.473/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.253",
+   "date": "[\"Late 14th century\"]",
+   "d_vms": 0.02263432741165161,
+   "ratio": 0.8024525305588984,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.253/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.53",
+   "date": "",
+   "d_vms": 0.02273055911064148,
+   "ratio": 0.8058642232931235,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.53/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg744",
+   "date": "[\"um 1585\"]",
+   "d_vms": 0.02273547649383545,
+   "ratio": 0.8060385587843427,
+   "candidate": true,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg744/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.3",
+   "date": "[\"Last third of 13th century\"]",
+   "d_vms": 0.022925883531570435,
+   "ratio": 0.8127890403201011,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.3/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.206",
+   "date": "",
+   "d_vms": 0.023774027824401855,
+   "ratio": 0.8428582145298594,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.206/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.12",
+   "date": "",
+   "d_vms": 0.0240667462348938,
+   "ratio": 0.8532359308617139,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.12/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.835",
+   "date": "[\"sec. XVI\"]",
+   "d_vms": 0.024131804704666138,
+   "ratio": 0.8555424422394821,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.835/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.25",
+   "date": "[\"1482\"]",
+   "d_vms": 0.024233371019363403,
+   "ratio": 0.8591432625672116,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.25/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.8",
+   "date": "",
+   "d_vms": 0.024436473846435547,
+   "ratio": 0.8663438466439362,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.8/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.29",
+   "date": "",
+   "d_vms": 0.02450340986251831,
+   "ratio": 0.868716922481988,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.29/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg386",
+   "date": "[\"um 1465\"]",
+   "d_vms": 0.02490249276161194,
+   "ratio": 0.8828655683178527,
+   "candidate": true,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg386/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.221",
+   "date": "[\"sec. XVI med\"]",
+   "d_vms": 0.025022923946380615,
+   "ratio": 0.8871352029846236,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.221/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.16",
+   "date": "",
+   "d_vms": 0.025200486183166504,
+   "ratio": 0.8934302990857425,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.16/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.23",
+   "date": "",
+   "d_vms": 0.025519967079162598,
+   "ratio": 0.9047568231213238,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.23/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.429",
+   "date": "[\"Late 14th century (ff. 1–8, 57. 10–11. 12. 13–19. 20–21. 29, 73. 89 and 125), 14th century (ff. 22. 87. 126. 128), Ff. 23–28, 81–88, second half of 14th century (ff. 30–38), early 14th century (ff. 39–46. 47–56. 62–69. 70–72), 15th century (ff. 58–61. 108–117. 122. 123. 127. 131–143. 144–151. 152), 14th century [?] (f. 74), 14–15th century (ff. 75–80. 124. 153–159), early 15th century (ff. 90–103), late 15th century (ff. 104–107), Ca. 1400 (ff. 118–119. 120), early-mid 14th century (ff. 129–130)\"]",
+   "d_vms": 0.02576884627342224,
+   "ratio": 0.9135803121344898,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.429/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1763",
+   "date": "[\"sec. XVI med.\"]",
+   "d_vms": 0.02614593505859375,
+   "ratio": 0.9269492028641736,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1763/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.32",
+   "date": "",
+   "d_vms": 0.026348233222961426,
+   "ratio": 0.9341212593150623,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.32/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.244",
+   "date": "[\"sec. XIII\"]",
+   "d_vms": 0.027382761240005493,
+   "ratio": 0.9707982769313995,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.244/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.594",
+   "date": "[\"Mid-15th century\"]",
+   "d_vms": 0.02751275897026062,
+   "ratio": 0.9754070733719971,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.594/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.16",
+   "date": "",
+   "d_vms": 0.027538418769836426,
+   "ratio": 0.9763167876625415,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.16/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.965",
+   "date": "[\"um 1360\"]",
+   "d_vms": 0.02765345573425293,
+   "ratio": 0.9803951815783385,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.965/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1885",
+   "date": "[\"sec. XIII\"]",
+   "d_vms": 0.027845799922943115,
+   "ratio": 0.9872143407318498,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1885/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.196",
+   "date": "[\"ca. 1400 (ff. 1-141). Early 15th century (ff. 142-157)\"]",
+   "d_vms": 0.028167545795440674,
+   "ratio": 0.9986211647512655,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.196/manifest.json"
+  }
+ ],
+ "nearest_10": [
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.469",
+   "date": "[\"1804\"]",
+   "d_vms": 0.016369014978408813,
+   "ratio": 0.5803290397495485,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.469/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.24",
+   "date": "",
+   "d_vms": 0.01779651641845703,
+   "ratio": 0.6309381045611447,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.24/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.443",
+   "date": "[\"Between 1477 and 1495\"]",
+   "d_vms": 0.017937690019607544,
+   "ratio": 0.6359431180272407,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.443/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.93",
+   "date": "",
+   "d_vms": 0.018023133277893066,
+   "ratio": 0.638972329259518,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.93/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.187",
+   "date": "[\"1462-1463\"]",
+   "d_vms": 0.018812954425811768,
+   "ratio": 0.6669737788855419,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.187/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.584",
+   "date": "[\"1899\"]",
+   "d_vms": 0.01883557438850403,
+   "ratio": 0.6677757221451507,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.584/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.330",
+   "date": "",
+   "d_vms": 0.019854873418807983,
+   "ratio": 0.7039128280280754,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.330/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.801",
+   "date": "[\"Sec. XV\"]",
+   "d_vms": 0.02008846402168274,
+   "ratio": 0.7121942921503596,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.801/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Vat.lat.161",
+   "date": "[\"Sec. XV\"]",
+   "d_vms": 0.0201491117477417,
+   "ratio": 0.7143444298753977,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.lat.161/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.146",
+   "date": "[\"Mid-14th century\"]",
+   "d_vms": 0.020192772150039673,
+   "ratio": 0.7158923177216782,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.146/manifest.json"
+  }
+ ],
+ "ratio_by_tradition": {
+  "LAT": 1.2168083714846305,
+  "GRC": 1.185456510690992,
+  "HEB": 0.9870141190616313,
+  "ARA": 1.242086489422062,
+  "SYR": 1.4615479301094298,
+  "ARM": 1.5660414538100755,
+  "ETH": 1.0692634906614287,
+  "SLA": 2.0953842301397536
+ },
+ "invented_ratio_min": 1.4965455158270211,
+ "invented_ratio_median": 2.541655088324699,
+ "all": [
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.469",
+   "date": "[\"1804\"]",
+   "d_vms": 0.016369014978408813,
+   "ratio": 0.5803290397495485,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.469/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.24",
+   "date": "",
+   "d_vms": 0.01779651641845703,
+   "ratio": 0.6309381045611447,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.24/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.443",
+   "date": "[\"Between 1477 and 1495\"]",
+   "d_vms": 0.017937690019607544,
+   "ratio": 0.6359431180272407,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.443/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.93",
+   "date": "",
+   "d_vms": 0.018023133277893066,
+   "ratio": 0.638972329259518,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.93/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.187",
+   "date": "[\"1462-1463\"]",
+   "d_vms": 0.018812954425811768,
+   "ratio": 0.6669737788855419,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.187/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.584",
+   "date": "[\"1899\"]",
+   "d_vms": 0.01883557438850403,
+   "ratio": 0.6677757221451507,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.584/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.330",
+   "date": "",
+   "d_vms": 0.019854873418807983,
+   "ratio": 0.7039128280280754,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.330/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.801",
+   "date": "[\"Sec. XV\"]",
+   "d_vms": 0.02008846402168274,
+   "ratio": 0.7121942921503596,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.801/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Vat.lat.161",
+   "date": "[\"Sec. XV\"]",
+   "d_vms": 0.0201491117477417,
+   "ratio": 0.7143444298753977,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.lat.161/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.146",
+   "date": "[\"Mid-14th century\"]",
+   "d_vms": 0.020192772150039673,
+   "ratio": 0.7158923177216782,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.146/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1838",
+   "date": "[\"sec. XIII\"]",
+   "d_vms": 0.021390855312347412,
+   "ratio": 0.7583678394338429,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1838/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.909",
+   "date": "[\"Sec. XIII ex.\"]",
+   "d_vms": 0.022173672914505005,
+   "ratio": 0.7861209930572212,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.909/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.473",
+   "date": "[\"1495\"]",
+   "d_vms": 0.022195041179656982,
+   "ratio": 0.7868785600099741,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.473/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.253",
+   "date": "[\"Late 14th century\"]",
+   "d_vms": 0.02263432741165161,
+   "ratio": 0.8024525305588984,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.253/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.53",
+   "date": "",
+   "d_vms": 0.02273055911064148,
+   "ratio": 0.8058642232931235,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.53/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg744",
+   "date": "[\"um 1585\"]",
+   "d_vms": 0.02273547649383545,
+   "ratio": 0.8060385587843427,
+   "candidate": true,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg744/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.3",
+   "date": "[\"Last third of 13th century\"]",
+   "d_vms": 0.022925883531570435,
+   "ratio": 0.8127890403201011,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.3/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.206",
+   "date": "",
+   "d_vms": 0.023774027824401855,
+   "ratio": 0.8428582145298594,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.206/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.12",
+   "date": "",
+   "d_vms": 0.0240667462348938,
+   "ratio": 0.8532359308617139,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.12/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.835",
+   "date": "[\"sec. XVI\"]",
+   "d_vms": 0.024131804704666138,
+   "ratio": 0.8555424422394821,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.835/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.25",
+   "date": "[\"1482\"]",
+   "d_vms": 0.024233371019363403,
+   "ratio": 0.8591432625672116,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.25/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.8",
+   "date": "",
+   "d_vms": 0.024436473846435547,
+   "ratio": 0.8663438466439362,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.8/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.29",
+   "date": "",
+   "d_vms": 0.02450340986251831,
+   "ratio": 0.868716922481988,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.29/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg386",
+   "date": "[\"um 1465\"]",
+   "d_vms": 0.02490249276161194,
+   "ratio": 0.8828655683178527,
+   "candidate": true,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg386/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.221",
+   "date": "[\"sec. XVI med\"]",
+   "d_vms": 0.025022923946380615,
+   "ratio": 0.8871352029846236,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.221/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.16",
+   "date": "",
+   "d_vms": 0.025200486183166504,
+   "ratio": 0.8934302990857425,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.16/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.23",
+   "date": "",
+   "d_vms": 0.025519967079162598,
+   "ratio": 0.9047568231213238,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.23/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.429",
+   "date": "[\"Late 14th century (ff. 1–8, 57. 10–11. 12. 13–19. 20–21. 29, 73. 89 and 125), 14th century (ff. 22. 87. 126. 128), Ff. 23–28, 81–88, second half of 14th century (ff. 30–38), early 14th century (ff. 39–46. 47–56. 62–69. 70–72), 15th century (ff. 58–61. 108–117. 122. 123. 127. 131–143. 144–151. 152), 14th century [?] (f. 74), 14–15th century (ff. 75–80. 124. 153–159), early 15th century (ff. 90–103), late 15th century (ff. 104–107), Ca. 1400 (ff. 118–119. 120), early-mid 14th century (ff. 129–130)\"]",
+   "d_vms": 0.02576884627342224,
+   "ratio": 0.9135803121344898,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.429/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1763",
+   "date": "[\"sec. XVI med.\"]",
+   "d_vms": 0.02614593505859375,
+   "ratio": 0.9269492028641736,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1763/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.32",
+   "date": "",
+   "d_vms": 0.026348233222961426,
+   "ratio": 0.9341212593150623,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.32/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.244",
+   "date": "[\"sec. XIII\"]",
+   "d_vms": 0.027382761240005493,
+   "ratio": 0.9707982769313995,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.244/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.594",
+   "date": "[\"Mid-15th century\"]",
+   "d_vms": 0.02751275897026062,
+   "ratio": 0.9754070733719971,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.594/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.16",
+   "date": "",
+   "d_vms": 0.027538418769836426,
+   "ratio": 0.9763167876625415,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.16/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.965",
+   "date": "[\"um 1360\"]",
+   "d_vms": 0.02765345573425293,
+   "ratio": 0.9803951815783385,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.965/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1885",
+   "date": "[\"sec. XIII\"]",
+   "d_vms": 0.027845799922943115,
+   "ratio": 0.9872143407318498,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1885/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.196",
+   "date": "[\"ca. 1400 (ff. 1-141). Early 15th century (ff. 142-157)\"]",
+   "d_vms": 0.028167545795440674,
+   "ratio": 0.9986211647512655,
+   "candidate": true,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.196/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.110",
+   "date": "",
+   "d_vms": 0.02881184220314026,
+   "ratio": 1.0214633404159328,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.110/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.36",
+   "date": "",
+   "d_vms": 0.02894386649131775,
+   "ratio": 1.0261439842104874,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.36/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Borg.ill.14",
+   "date": "",
+   "d_vms": 0.03009861707687378,
+   "ratio": 1.0670832404424528,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.ill.14/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.90",
+   "date": "[\"Mid-14th century\"]",
+   "d_vms": 0.030880719423294067,
+   "ratio": 1.0948110361761993,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.90/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.1855",
+   "date": "[\"1518-post 1538\"]",
+   "d_vms": 0.03108656406402588,
+   "ratio": 1.1021088254965128,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.1855/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.1946",
+   "date": "[\"1555/56\"]",
+   "d_vms": 0.0311928391456604,
+   "ratio": 1.105876585264319,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.1946/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.9",
+   "date": "",
+   "d_vms": 0.03137636184692383,
+   "ratio": 1.1123829971123702,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.9/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg237",
+   "date": "[\"um 1576\"]",
+   "d_vms": 0.03205925226211548,
+   "ratio": 1.1365934422384254,
+   "candidate": false,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg237/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.54",
+   "date": "",
+   "d_vms": 0.032604068517684937,
+   "ratio": 1.1559087580867895,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.54/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1881",
+   "date": "[\"sec. XIII ex.\"]",
+   "d_vms": 0.03272250294685364,
+   "ratio": 1.160107601978338,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1881/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.559",
+   "date": "[\"sec. XIII med.\"]",
+   "d_vms": 0.032878994941711426,
+   "ratio": 1.1656556969140506,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.559/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.249",
+   "date": "",
+   "d_vms": 0.03367546200752258,
+   "ratio": 1.1938927635979042,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.249/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Vat.arm.22",
+   "date": "",
+   "d_vms": 0.03396996855735779,
+   "ratio": 1.2043338746538383,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.arm.22/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1770",
+   "date": "[\"sec. XVI\"]",
+   "d_vms": 0.03415250778198242,
+   "ratio": 1.2108054194036457,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1770/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.19",
+   "date": "[\"1030\"]",
+   "d_vms": 0.034346431493759155,
+   "ratio": 1.2176805772300943,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.19/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.331",
+   "date": "",
+   "d_vms": 0.03458374738693237,
+   "ratio": 1.2260941136942114,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.331/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.320",
+   "date": "[\"Late 14th century\"]",
+   "d_vms": 0.03461304306983948,
+   "ratio": 1.2271327305903845,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.320/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.251",
+   "date": "[\"Late 14th century\"]",
+   "d_vms": 0.03472417593002319,
+   "ratio": 1.2310727126919407,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.251/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.ar.209",
+   "date": "",
+   "d_vms": 0.03503483533859253,
+   "ratio": 1.242086489422062,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ar.209/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.300",
+   "date": "",
+   "d_vms": 0.03516674041748047,
+   "ratio": 1.246762906901678,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.300/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1896",
+   "date": "[\"sec. XV\"]",
+   "d_vms": 0.03535604476928711,
+   "ratio": 1.2534742950242537,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1896/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.6",
+   "date": "",
+   "d_vms": 0.035626351833343506,
+   "ratio": 1.2630574641476422,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.6/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.3",
+   "date": "[\"sec. X/XI\"]",
+   "d_vms": 0.03587442636489868,
+   "ratio": 1.2718524255349721,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.3/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1876",
+   "date": "[\"sec. XII-XIII\"]",
+   "d_vms": 0.0358927845954895,
+   "ratio": 1.2725032780355243,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1876/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.592",
+   "date": "[\"18th century\"]",
+   "d_vms": 0.03642737865447998,
+   "ratio": 1.2914561873778991,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.592/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1819",
+   "date": "[\"sec. XVI\"]",
+   "d_vms": 0.03643476963043213,
+   "ratio": 1.2917182189040954,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1819/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.155",
+   "date": "[\"1515\"]",
+   "d_vms": 0.03658267855644226,
+   "ratio": 1.296962019164225,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.155/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.1053",
+   "date": "[\"um 1469 (I) ; um 1456 (II)\"]",
+   "d_vms": 0.03658440709114075,
+   "ratio": 1.2970233007308356,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.1053/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.60",
+   "date": "",
+   "d_vms": 0.037332892417907715,
+   "ratio": 1.3235592756518826,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.60/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.75",
+   "date": "",
+   "d_vms": 0.0373803973197937,
+   "ratio": 1.3252434621549345,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.75/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.22",
+   "date": "[\"1301\"]",
+   "d_vms": 0.03743898868560791,
+   "ratio": 1.327320695947281,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.22/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.7",
+   "date": "[\"sec. XVI in.\"]",
+   "d_vms": 0.038059115409851074,
+   "ratio": 1.349305986258137,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.7/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1911",
+   "date": "[\"sec. XIV\"]",
+   "d_vms": 0.03834548592567444,
+   "ratio": 1.3594586513195084,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1911/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.1",
+   "date": "",
+   "d_vms": 0.03861504793167114,
+   "ratio": 1.36901540597453,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.1/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.139",
+   "date": "",
+   "d_vms": 0.039880841970443726,
+   "ratio": 1.4138914745718478,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.139/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.92",
+   "date": "[\"Mid-14th century\"]",
+   "d_vms": 0.04002082347869873,
+   "ratio": 1.4188542248885574,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.92/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.21",
+   "date": "[\"1215\"]",
+   "d_vms": 0.04034942388534546,
+   "ratio": 1.4305040620169454,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.21/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg790",
+   "date": "[\"um 1565/ um 1585\"]",
+   "d_vms": 0.040424466133117676,
+   "ratio": 1.4331645272708253,
+   "candidate": false,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg790/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Vat.arm.15",
+   "date": "",
+   "d_vms": 0.04122459888458252,
+   "ratio": 1.4615315531390425,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.arm.15/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.4",
+   "date": "[\"sec. XIV in.\"]",
+   "d_vms": 0.041582345962524414,
+   "ratio": 1.4742147242699306,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.4/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg318",
+   "date": "[\"1544\"]",
+   "d_vms": 0.04208838939666748,
+   "ratio": 1.4921554311844987,
+   "candidate": false,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg318/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Borg.ill.9",
+   "date": "",
+   "d_vms": 0.04209676384925842,
+   "ratio": 1.492452329808939,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.ill.9/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.197",
+   "date": "[\"sec. XV ex.\"]",
+   "d_vms": 0.0421006977558136,
+   "ratio": 1.4925917982019143,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.197/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1940",
+   "date": "[\"sec. XVII\"]",
+   "d_vms": 0.04387456178665161,
+   "ratio": 1.5554804210677573,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1940/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.20",
+   "date": "",
+   "d_vms": 0.04390370845794678,
+   "ratio": 1.5565137550702572,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.20/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg367",
+   "date": "[\"1415 und später\"]",
+   "d_vms": 0.04529494047164917,
+   "ratio": 1.605836963561769,
+   "candidate": false,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg367/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1919",
+   "date": "[\"sec. XVI med.\"]",
+   "d_vms": 0.04573798179626465,
+   "ratio": 1.621544063031261,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1919/manifest.json"
+  },
+  {
+   "tradition": "GRC",
+   "manuscript": "Vat.gr.1935",
+   "date": "[\"sec. XVII\"]",
+   "d_vms": 0.04602539539337158,
+   "ratio": 1.6317337083483456,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.gr.1935/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.1283",
+   "date": "[\"1560-1600\"]",
+   "d_vms": 0.046456754207611084,
+   "ratio": 1.6470266289538498,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.1283/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Vat.arm.1",
+   "date": "[\"sec. XVII in.\"]",
+   "d_vms": 0.04712030291557312,
+   "ratio": 1.6705513544811088,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.arm.1/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.75",
+   "date": "",
+   "d_vms": 0.0474872887134552,
+   "ratio": 1.6835620650197423,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.75/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.37",
+   "date": "[\"1627\"]",
+   "d_vms": 0.047541916370391846,
+   "ratio": 1.6854987738403784,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.37/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Borg.ill.8",
+   "date": "",
+   "d_vms": 0.04902258515357971,
+   "ratio": 1.7379927751146125,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.ill.8/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Vat.arm.44",
+   "date": "[\"sec. XVI in.\"]",
+   "d_vms": 0.04957270622253418,
+   "ratio": 1.7574961619777463,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.arm.44/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.64",
+   "date": "",
+   "d_vms": 0.04977923631668091,
+   "ratio": 1.764818252608957,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.64/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "Pal.lat.1243",
+   "date": "[\"1401-1450\"]",
+   "d_vms": 0.0502094030380249,
+   "ratio": 1.7800689100650746,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Pal.lat.1243/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.22",
+   "date": "",
+   "d_vms": 0.05044284462928772,
+   "ratio": 1.7883450912936856,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.22/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.49",
+   "date": "",
+   "d_vms": 0.05116531252861023,
+   "ratio": 1.8139586729793724,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.49/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.turc.152",
+   "date": "",
+   "d_vms": 0.051374197006225586,
+   "ratio": 1.8213642333306215,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.turc.152/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.26",
+   "date": "[\"1484\"]",
+   "d_vms": 0.051583677530288696,
+   "ratio": 1.8287909252565637,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.26/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.316",
+   "date": "",
+   "d_vms": 0.05193397402763367,
+   "ratio": 1.841209951703786,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.316/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg400",
+   "date": "[\"1432\"]",
+   "d_vms": 0.05383223295211792,
+   "ratio": 1.9085087342081102,
+   "candidate": false,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg400/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.434",
+   "date": "[\"1658\"]",
+   "d_vms": 0.05438917875289917,
+   "ratio": 1.9282540776014818,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.434/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.15",
+   "date": "",
+   "d_vms": 0.05464717745780945,
+   "ratio": 1.9374008797074544,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.15/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.556",
+   "date": "[\"1729\"]",
+   "d_vms": 0.05556994676589966,
+   "ratio": 1.9701157270688077,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.556/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.ar.1",
+   "date": "[\"1329 (Mart. 1045)\"]",
+   "d_vms": 0.055592864751815796,
+   "ratio": 1.970928236115763,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ar.1/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Vat.arm.19",
+   "date": "",
+   "d_vms": 0.05797684192657471,
+   "ratio": 2.0554471388376157,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.arm.19/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.84",
+   "date": "",
+   "d_vms": 0.05950149893760681,
+   "ratio": 2.109500650324211,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.84/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.272",
+   "date": "[\"1487\"]",
+   "d_vms": 0.05977910757064819,
+   "ratio": 2.1193426812375917,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.272/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.396",
+   "date": "[\"1689\"]",
+   "d_vms": 0.06194967031478882,
+   "ratio": 2.1962954236405268,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.396/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Vat.et.25",
+   "date": "[\"sec. XV\"]",
+   "d_vms": 0.06223064661026001,
+   "ratio": 2.206256847950924,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.et.25/manifest.json"
+  },
+  {
+   "tradition": "ETH",
+   "manuscript": "Borg.et.3",
+   "date": "",
+   "d_vms": 0.06326431035995483,
+   "ratio": 2.242903224783956,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.et.3/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.13",
+   "date": "",
+   "d_vms": 0.06355947256088257,
+   "ratio": 2.253367580572053,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.13/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.61",
+   "date": "[\"Late 15th century\"]",
+   "d_vms": 0.0672629177570343,
+   "ratio": 2.38466545019235,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.61/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.29",
+   "date": "",
+   "d_vms": 0.06792515516281128,
+   "ratio": 2.408143686255284,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.29/manifest.json"
+  },
+  {
+   "tradition": "HEB",
+   "manuscript": "Vat.ebr.156",
+   "date": "[\"Late[?] 14th century\"]",
+   "d_vms": 0.06840825080871582,
+   "ratio": 2.4252708275441623,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.ebr.156/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.203",
+   "date": "[\"1575\"]",
+   "d_vms": 0.06842756271362305,
+   "ratio": 2.4259554905642235,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.203/manifest.json"
+  },
+  {
+   "tradition": "SYR",
+   "manuscript": "Vat.sir.395",
+   "date": "[\"1689\"]",
+   "d_vms": 0.06998077034950256,
+   "ratio": 2.4810212044786257,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.sir.395/manifest.json"
+  },
+  {
+   "tradition": "ARA",
+   "manuscript": "Vat.pers.10",
+   "date": "",
+   "d_vms": 0.0712020993232727,
+   "ratio": 2.5243208576038274,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.pers.10/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.9",
+   "date": "",
+   "d_vms": 0.07458585500717163,
+   "ratio": 2.6442848071374008,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.9/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Borg.ill.12",
+   "date": "",
+   "d_vms": 0.07572555541992188,
+   "ratio": 2.6846904911083618,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.ill.12/manifest.json"
+  },
+  {
+   "tradition": "ARM",
+   "manuscript": "Borg.arm.68",
+   "date": "[\"sec. XIV med.\"]",
+   "d_vms": 0.07761245965957642,
+   "ratio": 2.751586717114779,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Borg.arm.68/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.4",
+   "date": "[\"sec. XIII med.\"]",
+   "d_vms": 0.07878914475440979,
+   "ratio": 2.7933036152954562,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.4/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.5",
+   "date": "[\"sec. XV\"]",
+   "d_vms": 0.08563712239265442,
+   "ratio": 3.0360842769461915,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.5/manifest.json"
+  },
+  {
+   "tradition": "LAT",
+   "manuscript": "cpg632",
+   "date": "[\"um 1570/1580\"]",
+   "d_vms": 0.08823242783546448,
+   "ratio": 3.1280953794755355,
+   "candidate": false,
+   "manifest": "https://digi.ub.uni-heidelberg.de/diglit/iiif/cpg632/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.6",
+   "date": "[\"sec. XVI med.\"]",
+   "d_vms": 0.09833231568336487,
+   "ratio": 3.4861656863376975,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.6/manifest.json"
+  },
+  {
+   "tradition": "SLA",
+   "manuscript": "Vat.slav.14",
+   "date": "",
+   "d_vms": 0.10402095317840576,
+   "ratio": 3.687844378631329,
+   "candidate": false,
+   "manifest": "https://digi.vatlib.it/iiif/MSS_Vat.slav.14/manifest.json"
+  }
+ ]
+}

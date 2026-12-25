@@ -24,6 +24,16 @@
    "finished_utc": "2026-12-25T15:09:23+00:00",
    "runtime_s": 20.4,
    "head_at_start": "73169c4f88473d6fe33969dec85b15bdd461f260"
+  },
+  "search": {
+   "finished_utc": "2026-12-25T15:09:58+00:00",
+   "runtime_s": 26.3,
+   "head_at_start": "17e84214edc6ecf5615524f4408718903d224371"
+  },
+  "gallery": {
+   "finished_utc": "2026-12-25T15:10:15+00:00",
+   "runtime_s": 15.1,
+   "head_at_start": "17e84214edc6ecf5615524f4408718903d224371"
   }
  },
  "registration_commit": "ea2d147acae1c9f8aab0bda8d2a2309005fc8389",
